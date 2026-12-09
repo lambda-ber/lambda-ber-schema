@@ -1,5 +1,5 @@
 # metamodel_version: 1.7.0
-# version: 0.1.2.post389.dev0+6f146a5d
+# version: 0.1.2.post396.dev0+b3749870
 enum AffinityUnitEnum
   {
     molar

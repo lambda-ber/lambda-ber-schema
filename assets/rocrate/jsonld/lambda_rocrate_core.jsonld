@@ -11418,7 +11418,7 @@
       "description": "The part of the cell this sample consists of or was prepared to target, as a GO cellular component term. Examples: GO:0005739 (mitochondrion) for a preparation of purified mitochondria, or GO:0005634 (nucleus) for cells milled so the lamellae pass through the nucleus.",
       "comments": [
         "A property of the whole sample, set when it is prepared. It does not identify anything picked, segmented or otherwise located in an image: a picked ribosome or a segmented membrane is a finding about one image, not a description of the sample, and this schema does not yet model those.",
-        "Leave it unset for a purified protein or complex, and for whole cells or tissue imaged without targeting a particular compartment.",
+        "Leave it unset for a purified protein or complex, and for whole cells or tissue imaged without targeting a particular compartment; sample_type: cell or tissue already says what the sample is.",
         "Corresponds to cell_component on a Biohub CryoET Data Portal dataset."
       ],
       "from_schema": "http://w3id.org/lambda/",
@@ -27483,7 +27483,7 @@
           "description": "The part of the cell this sample consists of or was prepared to target, as a GO cellular component term. Examples: GO:0005739 (mitochondrion) for a preparation of purified mitochondria, or GO:0005634 (nucleus) for cells milled so the lamellae pass through the nucleus.",
           "comments": [
             "A property of the whole sample, set when it is prepared. It does not identify anything picked, segmented or otherwise located in an image: a picked ribosome or a segmented membrane is a finding about one image, not a description of the sample, and this schema does not yet model those.",
-            "Leave it unset for a purified protein or complex, and for whole cells or tissue imaged without targeting a particular compartment.",
+            "Leave it unset for a purified protein or complex, and for whole cells or tissue imaged without targeting a particular compartment; sample_type: cell or tissue already says what the sample is.",
             "Corresponds to cell_component on a Biohub CryoET Data Portal dataset."
           ],
           "range": "OntologyTerm",
@@ -36806,7 +36806,7 @@
   "source_file": "lambda_rocrate_core.yaml",
   "source_file_date": "2026-11-18T10:33:14",
   "source_file_size": 94945,
-  "generation_date": "2026-11-18T12:01:56",
+  "generation_date": "2026-12-09T10:19:04",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/rocrate/jsonld/lambda_rocrate_core.context.jsonld",

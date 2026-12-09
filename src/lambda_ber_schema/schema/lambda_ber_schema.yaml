@@ -1,6 +1,6 @@
 id: http://w3id.org/lambda/
 name: lambda-ber-schema
-version: "0.1.2.post389.dev0+6f146a5d" # Managed by uv-dynamic-versioning
+version: "0.1.2.post396.dev0+b3749870" # Managed by uv-dynamic-versioning
 description: |
   lambda-ber-schema is a comprehensive schema for representing multimodal structural biology imaging data, 
   from atomic-resolution structures to tissue-level organization. It supports diverse experimental 
@@ -632,7 +632,7 @@ classes:
         range: OntologyTerm
         comments:
           - "A property of the whole sample, set when it is prepared. It does not identify anything picked, segmented or otherwise located in an image: a picked ribosome or a segmented membrane is a finding about one image, not a description of the sample, and this schema does not yet model those."
-          - "Leave it unset for a purified protein or complex, and for whole cells or tissue imaged without targeting a particular compartment."
+          - "Leave it unset for a purified protein or complex, and for whole cells or tissue imaged without targeting a particular compartment; sample_type: cell or tissue already says what the sample is."
           - "Corresponds to cell_component on a Biohub CryoET Data Portal dataset."
       development_stage:
         description: "Developmental stage of the organism the sample was taken from (e.g., an HsapDv or UBERON stage term)."
