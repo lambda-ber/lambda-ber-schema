@@ -116,8 +116,10 @@ def test_ts026_links_tilt_series_alignment_and_tomogram():
     assert alignment.workflow_id in workflows
     assert set(alignment.file_ids) <= files
 
+    tilt_series_images = {"lambdaber:tomogram_ts026_raw", "lambdaber:tilt_ts026_z22"}
     for image in dataset.images:
-        assert image.tilt_series_id == series.id
+        if image.id in tilt_series_images:
+            assert image.tilt_series_id == series.id
     assert tomogram_record(ts026())["alignment_id"] == alignment.id
 
 
@@ -134,6 +136,24 @@ def test_dataset_round_trips_the_tomogram():
     assert tomogram_record(dumped)["processing"] == "raw"
     reloaded = model.Dataset(**dumped)
     assert {type(i).__name__ for i in reloaded.images} == {"Tomogram", "Micrograph"}
+
+
+def test_pydantic_without_the_designator_picks_a_class_by_fit():
+    """Pydantic does not reject a record without image_type; it picks a class the fields fit.
+
+    Dataset.images is a plain union (no discriminator), so a tomogram with tomogram-only fields
+    still loads as a Tomogram, but the tilt image, whose fields all exist on Image2D, comes back
+    as an Image2D rather than a Micrograph. Only the dataclass layer (make test) rejects such
+    records. This pins that behaviour so a change to it is noticed.
+    """
+    record = ts026()
+    for image in record["images"]:
+        del image["image_type"]
+    classes = {i.id: type(i).__name__ for i in model.Dataset(**record).images}
+    assert classes == {
+        "lambdaber:tomogram_ts026_raw": "Tomogram",
+        "lambdaber:tilt_ts026_z22": "Image2D",
+    }
 
 
 def test_pydantic_rejects_a_free_text_reconstruction_method_on_a_tomogram():
@@ -187,6 +207,9 @@ def test_dataclasses_load_and_dump_rdf_without_a_stray_slot(dataclasses):
 def test_dataclasses_reject_tomogram_fields_without_the_designator(dataclasses):
     from linkml_runtime.loaders import yaml_loader
 
+    # The dataclass layer loads the entry as a plain Image, whose generated __init__ has no
+    # parameter for a Tomogram field, so Python raises TypeError; that is what makes
+    # linkml-run-examples (make test) reject a record that forgot to name its class.
     record = ts026()
     del tomogram_record(record)["image_type"]
     with pytest.raises(TypeError, match="unexpected keyword argument"):

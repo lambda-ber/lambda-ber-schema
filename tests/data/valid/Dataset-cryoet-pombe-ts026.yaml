@@ -156,6 +156,8 @@ data_files:
   data_type: tomogram
   storage_uri: s3://cryoet-data-portal-public/10000/TS_026/Reconstructions/VoxelSpacing13.480/Tomograms/100/TS_026.mrc
 images:
+# Image has no reference to a DataFile yet, so the tomogram names its file by
+# file_name; file_ts026_tomogram_mrc and _zarr above are the same volume.
 - id: lambdaber:tomogram_ts026_raw
   image_type: Tomogram
   title: TS_026 tomogram, raw, 13.48 Angstrom voxels
@@ -188,6 +190,9 @@ images:
   offset_z:
     numeric_value: 0
     unit: voxels
+# tilt_index is zero-based in stack (angle) order, so the 0-degree tilt of 44
+# is at 22; it was collected first (acquisition_order 0) in the dose-symmetric
+# scheme. The portal's z_index for it is also 22.
 - id: lambdaber:tilt_ts026_z22
   image_type: Micrograph
   title: TS_026 tilt image at 0 degrees

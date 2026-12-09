@@ -8004,7 +8004,10 @@ class TiltSeries(NamedThing):
                       'acquisition.number_of_tilt_images when tilts were discarded '
                       'before deposition.'],
          'domain_of': ['TiltSeries', 'Image3D']} })
-    binning_from_frames: Optional[float] = Field(default=None, description="""Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'binning_from_frames', 'domain_of': ['TiltSeries']} })
+    binning_from_frames: Optional[float] = Field(default=None, description="""Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)""", ge=1, json_schema_extra = { "linkml_meta": {'alias': 'binning_from_frames',
+         'comments': ["A float because the portal's is, but a factor below 1 would "
+                      'mean the stack was upsampled from the frames.'],
+         'domain_of': ['TiltSeries']} })
     aligned_tilt_series_binning: Optional[int] = Field(default=None, description="""Binning factor of the aligned tilt series derived from this one, where the source reports it""", ge=1, json_schema_extra = { "linkml_meta": {'alias': 'aligned_tilt_series_binning', 'domain_of': ['TiltSeries']} })
     is_aligned: Optional[bool] = Field(default=None, description="""Whether the images in this stack have already been aligned to one another""", json_schema_extra = { "linkml_meta": {'alias': 'is_aligned', 'domain_of': ['TiltSeries']} })
     tilt_series_quality: Optional[int] = Field(default=None, description="""The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)""", ge=1, le=5, json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_quality', 'domain_of': ['TiltSeries']} })
@@ -8058,7 +8061,9 @@ class TiltSeriesAcquisition(AttributeGroup):
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
     number_of_tilt_images: Optional[QuantityValue] = Field(default=None, description="""Number of images collected in the tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'number_of_tilt_images',
          'comments': ['Record the actual count, since tilts are often skipped or '
-                      'discarded.'],
+                      'discarded.',
+                      'A QuantityValue, with unit images, to match '
+                      'ExperimentRun.number_of_tilt_images.'],
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
     dose_per_tilt: Optional[QuantityValue] = Field(default=None, description="""Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dose_per_tilt',
          'close_mappings': ['mmCIF:_em_image_recording.avg_electron_dose_per_image'],
@@ -8150,6 +8155,8 @@ class Image2D(Image):
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
     tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id',
+         'comments': ['On Image2D so that both the Movie recorded at a tilt and the '
+                      'Micrograph made from it can name their tilt series.'],
          'domain_of': ['TiltSeriesAlignment', 'Image2D', 'Tomogram']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
@@ -8268,6 +8275,8 @@ class Movie(Image2D):
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
     tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id',
+         'comments': ['On Image2D so that both the Movie recorded at a tilt and the '
+                      'Micrograph made from it can name their tilt series.'],
          'domain_of': ['TiltSeriesAlignment', 'Image2D', 'Tomogram']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
@@ -8340,6 +8349,8 @@ class Micrograph(Image2D):
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
     tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id',
+         'comments': ['On Image2D so that both the Movie recorded at a tilt and the '
+                      'Micrograph made from it can name their tilt series.'],
          'domain_of': ['TiltSeriesAlignment', 'Image2D', 'Tomogram']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
@@ -8516,6 +8527,8 @@ class FluorescenceImage(Image2D):
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
     tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id',
+         'comments': ['On Image2D so that both the Movie recorded at a tilt and the '
+                      'Micrograph made from it can name their tilt series.'],
          'domain_of': ['TiltSeriesAlignment', 'Image2D', 'Tomogram']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
@@ -8583,6 +8596,8 @@ class OpticalImage(Image2D):
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
     tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id',
+         'comments': ['On Image2D so that both the Movie recorded at a tilt and the '
+                      'Micrograph made from it can name their tilt series.'],
          'domain_of': ['TiltSeriesAlignment', 'Image2D', 'Tomogram']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
@@ -8661,6 +8676,8 @@ class XRFImage(Image2D):
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
     tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id',
+         'comments': ['On Image2D so that both the Movie recorded at a tilt and the '
+                      'Micrograph made from it can name their tilt series.'],
          'domain_of': ['TiltSeriesAlignment', 'Image2D', 'Tomogram']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '

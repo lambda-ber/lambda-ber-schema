@@ -3035,7 +3035,9 @@ classes:
       binning_from_frames:
         description: "Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)"
         range: float
-        minimum_value: 0
+        minimum_value: 1
+        comments:
+          - "A float because the portal's is, but a factor below 1 would mean the stack was upsampled from the frames."
       aligned_tilt_series_binning:
         description: "Binning factor of the aligned tilt series derived from this one, where the source reports it"
         range: integer
@@ -3098,6 +3100,7 @@ classes:
         inlined: true
         comments:
           - "Record the actual count, since tilts are often skipped or discarded."
+          - "A QuantityValue, with unit images, to match ExperimentRun.number_of_tilt_images."
       dose_per_tilt:
         description: "Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -3198,6 +3201,8 @@ classes:
       tilt_series_id:
         description: "The tilt series this image is one tilt of"
         range: TiltSeries
+        comments:
+          - "On Image2D so that both the Movie recorded at a tilt and the Micrograph made from it can name their tilt series."
       tilt_angle:
         description: "Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue

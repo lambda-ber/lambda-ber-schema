@@ -12828,7 +12828,7 @@
                 },
                 "binning_from_frames": {
                     "description": "Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)",
-                    "minimum": 0,
+                    "minimum": 1,
                     "type": [
                         "number",
                         "null"
