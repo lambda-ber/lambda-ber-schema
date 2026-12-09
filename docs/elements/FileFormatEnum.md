@@ -54,6 +54,14 @@ URI: [lambda:FileFormatEnum](http://w3id.org/lambda/FileFormatEnum)
 | trr | None | TRR full-precision trajectory format (GROMACS) |
 | gro | None | GROMACS coordinate file format |
 | top | None | GROMACS topology file format |
+| tpr | None | GROMACS portable binary run input (topology and simulation parameters) |
+| itp | None | GROMACS include topology file |
+| mdp | None | GROMACS molecular dynamics parameter file |
+| cpt | None | GROMACS checkpoint file |
+| edr | None | GROMACS binary energy file |
+| mdc | None | MDCompress compressed molecular dynamics trajectory |
+| toml | None | TOML configuration or metadata file |
+| png | None | Portable Network Graphics image |
 | lib | None | Amber residue library file |
 | ome_zarr | None | OME-Zarr (OME-NGFF) chunked, multiscale array, as used for tomograms and segm... |
 | tlt | None | Tilt angle list with one angle per line, as written by IMOD ( |
@@ -235,6 +243,30 @@ permissible_values:
   top:
     text: top
     description: GROMACS topology file format
+  tpr:
+    text: tpr
+    description: GROMACS portable binary run input (topology and simulation parameters)
+  itp:
+    text: itp
+    description: GROMACS include topology file
+  mdp:
+    text: mdp
+    description: GROMACS molecular dynamics parameter file
+  cpt:
+    text: cpt
+    description: GROMACS checkpoint file
+  edr:
+    text: edr
+    description: GROMACS binary energy file
+  mdc:
+    text: mdc
+    description: MDCompress compressed molecular dynamics trajectory
+  toml:
+    text: toml
+    description: TOML configuration or metadata file
+  png:
+    text: png
+    description: Portable Network Graphics image
   lib:
     text: lib
     description: Amber residue library file

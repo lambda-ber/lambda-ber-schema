@@ -17,8 +17,8 @@ Alias: interaction_type
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [SampleComponentInteraction](SampleComponentInteraction.md) | A relationship between two components of one sample: this ligand binds that p... |  no  |
 | [LigandInteraction](LigandInteraction.md) | Small molecule/ligand interactions with proteins |  no  |
+| [SampleComponentInteraction](SampleComponentInteraction.md) | A relationship between two components of one sample: this ligand binds that p... |  no  |
 
 
 

@@ -22,13 +22,13 @@ Alias: instrument_registry_id
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [NMRInstrument](NMRInstrument.md) | An NMR spectrometer |  no  |
 | [SANSInstrument](SANSInstrument.md) | Small-angle neutron scattering (SANS) instrument specifications |  no  |
-| [BeamlineInstrument](BeamlineInstrument.md) | Multi-technique synchrotron beamline that supports multiple experimental meth... |  no  |
 | [XRayInstrument](XRayInstrument.md) | X-ray diffractometer or synchrotron beamline specifications |  no  |
-| [SAXSInstrument](SAXSInstrument.md) | SAXS/WAXS instrument specifications |  no  |
-| [Instrument](Instrument.md) | An instrument used to collect data |  no  |
+| [NMRInstrument](NMRInstrument.md) | An NMR spectrometer |  no  |
+| [BeamlineInstrument](BeamlineInstrument.md) | Multi-technique synchrotron beamline that supports multiple experimental meth... |  no  |
 | [CryoEMInstrument](CryoEMInstrument.md) | Cryo-EM microscope specifications |  no  |
+| [Instrument](Instrument.md) | An instrument used to collect data |  no  |
+| [SAXSInstrument](SAXSInstrument.md) | SAXS/WAXS instrument specifications |  no  |
 
 
 

@@ -4375,6 +4375,14 @@
                 "trr",
                 "gro",
                 "top",
+                "tpr",
+                "itp",
+                "mdp",
+                "cpt",
+                "edr",
+                "mdc",
+                "toml",
+                "png",
                 "lib",
                 "ome_zarr",
                 "tlt",
@@ -14595,5 +14603,5 @@
     ],
     "title": "lambda-ber-schema",
     "type": "object",
-    "version": "0.1.2.post323.dev0+88a7054e00"
+    "version": "0.1.2.post390.dev0+f48381e065"
 }

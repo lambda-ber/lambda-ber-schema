@@ -40,41 +40,41 @@ lambdaber:dataset_cryoet_pombe_ts026 a lambdaber:Dataset ;
             lambdaber:experiment_id lambdaber:exp_cdp_ts026 ;
             lambdaber:workflow_id lambdaber:workflow_ts026_reconstruction ] ;
     lambdaber:workflow_input_associations [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id lambdaber:file_ts026_tiltseries ;
-            lambdaber:input_type "tilt_series" ;
-            lambdaber:workflow_id lambdaber:workflow_ts026_alignment ],
-        [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id lambdaber:file_ts026_rawtlt ;
             lambdaber:input_type "parameters" ;
             lambdaber:workflow_id lambdaber:workflow_ts026_alignment ],
         [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id lambdaber:file_ts026_tiltseries ;
+            lambdaber:input_type "tilt_series" ;
+            lambdaber:workflow_id lambdaber:workflow_ts026_alignment ],
+        [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id lambdaber:file_ts026_tiltseries ;
+            lambdaber:input_type "tilt_series" ;
+            lambdaber:workflow_id lambdaber:workflow_ts026_reconstruction ],
+        [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id lambdaber:file_ts026_xf ;
             lambdaber:input_type "tilt_series_alignment" ;
             lambdaber:workflow_id lambdaber:workflow_ts026_reconstruction ],
         [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id lambdaber:file_ts026_tlt ;
             lambdaber:input_type "tilt_series_alignment" ;
-            lambdaber:workflow_id lambdaber:workflow_ts026_reconstruction ],
-        [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id lambdaber:file_ts026_tiltseries ;
-            lambdaber:input_type "tilt_series" ;
             lambdaber:workflow_id lambdaber:workflow_ts026_reconstruction ] ;
     lambdaber:workflow_output_associations [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:file_ts026_tomogram_mrc ;
+            lambdaber:output_type "tomogram" ;
+            lambdaber:workflow_id lambdaber:workflow_ts026_reconstruction ],
+        [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:file_ts026_tomogram_zarr ;
             lambdaber:output_type "tomogram" ;
             lambdaber:workflow_id lambdaber:workflow_ts026_reconstruction ],
         [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:file_ts026_xf ;
-            lambdaber:output_type "tilt_series_alignment" ;
-            lambdaber:workflow_id lambdaber:workflow_ts026_alignment ],
-        [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:file_ts026_tlt ;
             lambdaber:output_type "tilt_series_alignment" ;
             lambdaber:workflow_id lambdaber:workflow_ts026_alignment ],
         [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:file_ts026_tomogram_mrc ;
-            lambdaber:output_type "tomogram" ;
-            lambdaber:workflow_id lambdaber:workflow_ts026_reconstruction ] ;
+            lambdaber:file_id lambdaber:file_ts026_xf ;
+            lambdaber:output_type "tilt_series_alignment" ;
+            lambdaber:workflow_id lambdaber:workflow_ts026_alignment ] ;
     lambdaber:workflow_runs lambdaber:workflow_ts026_alignment,
         lambdaber:workflow_ts026_reconstruction .
 

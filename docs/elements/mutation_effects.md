@@ -17,8 +17,8 @@ Alias: mutation_effects
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Protein](Protein.md) | A protein as a biological entity: its sequence, source organism, gene, and th... |  no  |
 | [Sample](Sample.md) | A physical biological sample used in structural biology experiments |  no  |
+| [Protein](Protein.md) | A protein as a biological entity: its sequence, source organism, gene, and th... |  no  |
 
 
 

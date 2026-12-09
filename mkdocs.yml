@@ -42,6 +42,7 @@ nav:
   - Examples:
     - Simple Scattering GluRS Dataset: examples/simplescattering-glurs-analysis.md
     - "PDB 7ZYI (NTCP): archive to paper": examples/pdb-7zyi-ntcp-case-study.md
+    - MDRepo Metadata Import: examples/mdrepo-import.md
   - Use Cases:
     - Overview: use-cases/index.html
     - Federated Data Pull: use-cases/01-federated-data-pull.html

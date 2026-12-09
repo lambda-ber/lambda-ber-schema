@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-09T08:03:42
+# Generation date: 2026-12-09T08:28:17
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -202,7 +202,7 @@ from linkml_runtime.linkml_model.types import Boolean, Curie, Date, Float, Integ
 from linkml_runtime.utils.metamodelcore import Bool, Curie, URI, URIorCURIE, XSDDate
 
 metamodel_version = "1.7.0"
-version = "0.1.2.post323.dev0+88a7054e00"
+version = "0.1.2.post390.dev0+f48381e065"
 
 # Namespaces
 CHEBI = CurieNamespace('CHEBI', 'http://purl.obolibrary.org/obo/CHEBI_')
@@ -7958,6 +7958,30 @@ class FileFormatEnum(EnumDefinitionImpl):
     top = PermissibleValue(
         text="top",
         description="GROMACS topology file format")
+    tpr = PermissibleValue(
+        text="tpr",
+        description="GROMACS portable binary run input (topology and simulation parameters)")
+    itp = PermissibleValue(
+        text="itp",
+        description="GROMACS include topology file")
+    mdp = PermissibleValue(
+        text="mdp",
+        description="GROMACS molecular dynamics parameter file")
+    cpt = PermissibleValue(
+        text="cpt",
+        description="GROMACS checkpoint file")
+    edr = PermissibleValue(
+        text="edr",
+        description="GROMACS binary energy file")
+    mdc = PermissibleValue(
+        text="mdc",
+        description="MDCompress compressed molecular dynamics trajectory")
+    toml = PermissibleValue(
+        text="toml",
+        description="TOML configuration or metadata file")
+    png = PermissibleValue(
+        text="png",
+        description="Portable Network Graphics image")
     lib = PermissibleValue(
         text="lib",
         description="Amber residue library file")

@@ -12,11 +12,11 @@ lambdaber:dataset_authorship a lambdaber:Dataset ;
     lambdaber:experiment_person_associations [ a lambdaber:ExperimentPersonAssociation ;
             lambdaber:experiment_id lambdaber:exp_xa_x16 ;
             lambdaber:person_id lambdaber:person_clyde_smith ;
-            lambdaber:role "operator" ],
+            lambdaber:role "local_contact" ],
         [ a lambdaber:ExperimentPersonAssociation ;
             lambdaber:experiment_id lambdaber:exp_xa_x16 ;
             lambdaber:person_id lambdaber:person_clyde_smith ;
-            lambdaber:role "local_contact" ] ;
+            lambdaber:role "operator" ] ;
     lambdaber:experiment_runs lambdaber:exp_xa_x16 ;
     lambdaber:instruments lambdaber:instrument_ssrl_bl12_1 ;
     lambdaber:organizations lambdaber:org_doe_ber,
@@ -25,18 +25,18 @@ lambdaber:dataset_authorship a lambdaber:Dataset ;
         lambdaber:org_ssrl,
         lambdaber:org_utoronto ;
     lambdaber:person_organization_associations [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:org_ssrl ;
+            lambdaber:person_id lambdaber:person_clyde_smith ;
+            lambdaber:role "primary_affiliation" ;
+            lambdaber:start_date "2001-06-01" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
             lambdaber:organization_id lambdaber:org_utoronto ;
             lambdaber:person_id lambdaber:person_emma_master ;
             lambdaber:role "primary_affiliation" ],
         [ a lambdaber:PersonOrganizationAssociation ;
             lambdaber:organization_id lambdaber:org_pnnl ;
             lambdaber:person_id lambdaber:person_garry_buchko ;
-            lambdaber:role "primary_affiliation" ],
-        [ a lambdaber:PersonOrganizationAssociation ;
-            lambdaber:organization_id lambdaber:org_ssrl ;
-            lambdaber:person_id lambdaber:person_clyde_smith ;
-            lambdaber:role "primary_affiliation" ;
-            lambdaber:start_date "2001-06-01" ] ;
+            lambdaber:role "primary_affiliation" ] ;
     lambdaber:persons lambdaber:person_clyde_smith,
         lambdaber:person_emma_master,
         lambdaber:person_garry_buchko,
@@ -59,8 +59,14 @@ lambdaber:dataset_authorship a lambdaber:Dataset ;
             lambdaber:role "collaborating_institution" ;
             lambdaber:study_id lambdaber:study_expansin ] ;
     lambdaber:study_person_associations [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:person_id lambdaber:person_unnamed_curator ;
-            lambdaber:role "data_curator" ;
+            lambdaber:author_position 3 ;
+            lambdaber:person_id lambdaber:person_clyde_smith ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:study_expansin ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 2 ;
+            lambdaber:person_id lambdaber:person_garry_buchko ;
+            lambdaber:role "co_investigator" ;
             lambdaber:study_id lambdaber:study_expansin ],
         [ a lambdaber:StudyPersonAssociation ;
             lambdaber:author_position 1 ;
@@ -69,14 +75,8 @@ lambdaber:dataset_authorship a lambdaber:Dataset ;
             lambdaber:role "principal_investigator" ;
             lambdaber:study_id lambdaber:study_expansin ],
         [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 2 ;
-            lambdaber:person_id lambdaber:person_garry_buchko ;
-            lambdaber:role "co_investigator" ;
-            lambdaber:study_id lambdaber:study_expansin ],
-        [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 3 ;
-            lambdaber:person_id lambdaber:person_clyde_smith ;
-            lambdaber:role "author" ;
+            lambdaber:person_id lambdaber:person_unnamed_curator ;
+            lambdaber:role "data_curator" ;
             lambdaber:study_id lambdaber:study_expansin ] ;
     lambdaber:study_workflow_associations [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:study_expansin ;

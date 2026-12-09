@@ -17,8 +17,8 @@ Alias: affinity_type
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [SampleComponentInteraction](SampleComponentInteraction.md) | A relationship between two components of one sample: this ligand binds that p... |  no  |
 | [SamplePreparation](SamplePreparation.md) | A process that prepares a sample for imaging |  no  |
+| [SampleComponentInteraction](SampleComponentInteraction.md) | A relationship between two components of one sample: this ligand binds that p... |  no  |
 
 
 
