@@ -17,10 +17,11 @@ Alias: study_id
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [StudySampleAssociation](StudySampleAssociation.md) | M:N link between Study and Sample with role metadata |  no  |
-| [StudyWorkflowAssociation](StudyWorkflowAssociation.md) | M:N link between Study and WorkflowRun |  no  |
 | [StudyExperimentAssociation](StudyExperimentAssociation.md) | M:N link between Study and ExperimentRun |  no  |
+| [StudyWorkflowAssociation](StudyWorkflowAssociation.md) | M:N link between Study and WorkflowRun |  no  |
 | [StudyPersonAssociation](StudyPersonAssociation.md) | M:N link between Study and Person with role metadata |  no  |
+| [StudySampleAssociation](StudySampleAssociation.md) | M:N link between Study and Sample with role metadata |  no  |
+| [StudyPublicationAssociation](StudyPublicationAssociation.md) | Links a study to a publication that describes it |  no  |
 | [StudyOrganizationAssociation](StudyOrganizationAssociation.md) | M:N link between Study and Organization with role metadata - the host institu... |  no  |
 
 
@@ -60,6 +61,7 @@ Alias: study_id
 name: study_id
 alias: study_id
 domain_of:
+- StudyPublicationAssociation
 - StudySampleAssociation
 - StudyExperimentAssociation
 - StudyWorkflowAssociation

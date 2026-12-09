@@ -20,23 +20,23 @@ lambdaber:dataset-prokaryotic-vault-l05 a lambdaber:Dataset ;
         lambdaber:file-l05-predicted-shell ;
     lambdaber:description "Worked example covering the structural half of Athukoralage et al., \"Prokaryotic homologs of the major vault protein form engineerable vault nanocapsules\" (bioRxiv 2026.11.04.764334). Tracks one bacteriophage MVP homolog (L05) from construct through E. coli expression, size-exclusion capture, cryo-EM and model building, beside the human MVP control expressed in Sf9 cells. Exercises the prediction-as-experimental-reference pattern: an OpenFold3 whole-shell model supplies the starting reference for refinement, because ab initio maps could not distinguish the vault from its mirror image. No PDB, EMDB or EMPIAR accessions had been released when this example was written, so file names are placeholders and no checksums or storage URIs are asserted. Several facts from the paper have no slot in the schema and are carried as free text here; each is marked \"SCHEMA GAP\" in the description of the record that carries it." ;
     lambdaber:experiment_instrument_associations [ a lambdaber:ExperimentInstrumentAssociation ;
-            lambdaber:experiment_id lambdaber:exp-l05-plus2-cryoem ;
+            lambdaber:experiment_id lambdaber:exp-l05-cryoem ;
             lambdaber:instrument_id lambdaber:instrument-krios-g4-tfs ;
             lambdaber:role "primary" ],
         [ a lambdaber:ExperimentInstrumentAssociation ;
-            lambdaber:experiment_id lambdaber:exp-l05-cryoem ;
+            lambdaber:experiment_id lambdaber:exp-l05-plus2-cryoem ;
             lambdaber:instrument_id lambdaber:instrument-krios-g4-tfs ;
             lambdaber:role "primary" ] ;
     lambdaber:experiment_runs lambdaber:exp-l05-cryoem,
         lambdaber:exp-l05-plus2-cryoem ;
     lambdaber:experiment_sample_associations [ a lambdaber:ExperimentSampleAssociation ;
-            lambdaber:experiment_id lambdaber:exp-l05-plus2-cryoem ;
-            lambdaber:role "target" ;
-            lambdaber:sample_id lambdaber:sample-l05-plus2-vault ],
-        [ a lambdaber:ExperimentSampleAssociation ;
             lambdaber:experiment_id lambdaber:exp-l05-cryoem ;
             lambdaber:role "target" ;
-            lambdaber:sample_id lambdaber:sample-l05-vault ] ;
+            lambdaber:sample_id lambdaber:sample-l05-vault ],
+        [ a lambdaber:ExperimentSampleAssociation ;
+            lambdaber:experiment_id lambdaber:exp-l05-plus2-cryoem ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:sample-l05-plus2-vault ] ;
     lambdaber:instruments lambdaber:instrument-krios-g4-tfs ;
     lambdaber:keywords "bacteriophage",
         "cryo-EM",
@@ -70,13 +70,6 @@ lambdaber:dataset-prokaryotic-vault-l05 a lambdaber:Dataset ;
     lambdaber:sample_preparations lambdaber:prep-l05-ecoli,
         lambdaber:prep-l05-grids ;
     lambdaber:sample_protein_associations [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:construct_id lambdaber:construct-l05-wt ;
-            lambdaber:copy_number 96 ;
-            lambdaber:protein_id lambdaber:protein-l05 ;
-            lambdaber:residue_range "8-798" ;
-            lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:sample-l05-vault ],
-        [ a lambdaber:SampleProteinAssociation ;
             lambdaber:construct_id lambdaber:construct-l05-plus2 ;
             lambdaber:copy_number 96 ;
             lambdaber:protein_id lambdaber:protein-l05 ;
@@ -87,109 +80,116 @@ lambdaber:dataset-prokaryotic-vault-l05 a lambdaber:Dataset ;
             lambdaber:copy_number 78 ;
             lambdaber:protein_id uniprot:Q14764 ;
             lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:sample-human-vault ] ;
+            lambdaber:sample_id lambdaber:sample-human-vault ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:construct_id lambdaber:construct-l05-wt ;
+            lambdaber:copy_number 96 ;
+            lambdaber:protein_id lambdaber:protein-l05 ;
+            lambdaber:residue_range "8-798" ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:sample-l05-vault ] ;
     lambdaber:samples lambdaber:sample-human-vault,
         lambdaber:sample-l05-plus2-vault,
         lambdaber:sample-l05-vault ;
     lambdaber:small_molecules chebi:15346 ;
     lambdaber:studies lambdaber:study-prokaryotic-vaults ;
     lambdaber:study_experiment_associations [ a lambdaber:StudyExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:exp-l05-plus2-cryoem ;
+            lambdaber:experiment_id lambdaber:exp-l05-cryoem ;
             lambdaber:study_id lambdaber:study-prokaryotic-vaults ],
         [ a lambdaber:StudyExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:exp-l05-cryoem ;
+            lambdaber:experiment_id lambdaber:exp-l05-plus2-cryoem ;
             lambdaber:study_id lambdaber:study-prokaryotic-vaults ] ;
     lambdaber:study_sample_associations [ a lambdaber:StudySampleAssociation ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:sample-l05-plus2-vault ;
+            lambdaber:study_id lambdaber:study-prokaryotic-vaults ],
+        [ a lambdaber:StudySampleAssociation ;
             lambdaber:role "control" ;
             lambdaber:sample_id lambdaber:sample-human-vault ;
             lambdaber:study_id lambdaber:study-prokaryotic-vaults ],
         [ a lambdaber:StudySampleAssociation ;
             lambdaber:role "target" ;
             lambdaber:sample_id lambdaber:sample-l05-vault ;
-            lambdaber:study_id lambdaber:study-prokaryotic-vaults ],
-        [ a lambdaber:StudySampleAssociation ;
-            lambdaber:role "target" ;
-            lambdaber:sample_id lambdaber:sample-l05-plus2-vault ;
             lambdaber:study_id lambdaber:study-prokaryotic-vaults ] ;
     lambdaber:study_workflow_associations [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:study-prokaryotic-vaults ;
-            lambdaber:workflow_id lambdaber:workflow-l05-consensus-refine ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:study-prokaryotic-vaults ;
-            lambdaber:workflow_id lambdaber:workflow-c0-shell-relaxation ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:study-prokaryotic-vaults ;
             lambdaber:workflow_id lambdaber:workflow-l05-composite ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:study-prokaryotic-vaults ;
+            lambdaber:workflow_id lambdaber:workflow-l05-ligand-search ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:study-prokaryotic-vaults ;
             lambdaber:workflow_id lambdaber:workflow-l05-shell-prediction ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:study-prokaryotic-vaults ;
-            lambdaber:workflow_id lambdaber:workflow-l05-ligand-search ],
+            lambdaber:workflow_id lambdaber:workflow-c0-shell-relaxation ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:study-prokaryotic-vaults ;
+            lambdaber:workflow_id lambdaber:workflow-l05-consensus-refine ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:study-prokaryotic-vaults ;
             lambdaber:workflow_id lambdaber:workflow-l05-model-refinement ] ;
     lambdaber:workflow_experiment_associations [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:exp-l05-cryoem ;
-            lambdaber:workflow_id lambdaber:workflow-l05-motioncorr ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:exp-l05-plus2-cryoem ;
             lambdaber:workflow_id lambdaber:workflow-l05-plus2-halves-refine ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:exp-l05-cryoem ;
+            lambdaber:workflow_id lambdaber:workflow-l05-consensus-refine ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:exp-l05-cryoem ;
             lambdaber:workflow_id lambdaber:workflow-l05-ctf ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:exp-l05-cryoem ;
-            lambdaber:workflow_id lambdaber:workflow-l05-picking ],
+            lambdaber:workflow_id lambdaber:workflow-l05-motioncorr ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:exp-l05-cryoem ;
-            lambdaber:workflow_id lambdaber:workflow-l05-consensus-refine ] ;
+            lambdaber:workflow_id lambdaber:workflow-l05-picking ] ;
     lambdaber:workflow_input_associations [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id lambdaber:file-l05-predicted-shell ;
-            lambdaber:input_type "reference" ;
-            lambdaber:workflow_id lambdaber:workflow-l05-consensus-refine ],
-        [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id lambdaber:file-l05-movies ;
-            lambdaber:input_type "raw_data" ;
-            lambdaber:workflow_id lambdaber:workflow-l05-motioncorr ],
-        [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id lambdaber:file-l05-composite-map ;
             lambdaber:input_type "reference" ;
             lambdaber:workflow_id lambdaber:workflow-l05-model-building ],
-        [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id lambdaber:file-l05-particles ;
-            lambdaber:input_type "particles" ;
-            lambdaber:workflow_id lambdaber:workflow-l05-consensus-refine ],
         [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id lambdaber:file-l05-composite-map ;
             lambdaber:input_type "reference" ;
             lambdaber:workflow_id lambdaber:workflow-l05-ligand-search ],
         [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id lambdaber:file-l05-movies ;
+            lambdaber:input_type "raw_data" ;
+            lambdaber:workflow_id lambdaber:workflow-l05-motioncorr ],
+        [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id lambdaber:file-l05-predicted-shell ;
+            lambdaber:input_type "reference" ;
+            lambdaber:workflow_id lambdaber:workflow-l05-consensus-refine ],
+        [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id lambdaber:file-l05-consensus-map ;
             lambdaber:input_type "raw_data" ;
-            lambdaber:workflow_id lambdaber:workflow-l05-composite ] ;
-    lambdaber:workflow_output_associations [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:file-l05-model ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:workflow-l05-model-refinement ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:file-l05-composite-map ;
-            lambdaber:output_type "map" ;
             lambdaber:workflow_id lambdaber:workflow-l05-composite ],
+        [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id lambdaber:file-l05-particles ;
+            lambdaber:input_type "particles" ;
+            lambdaber:workflow_id lambdaber:workflow-l05-consensus-refine ] ;
+    lambdaber:workflow_output_associations [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:file-l05-predicted-shell ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:workflow-l05-shell-prediction ],
         [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:file-l05-consensus-map ;
             lambdaber:number_of_particles 11675 ;
             lambdaber:output_type "map" ;
             lambdaber:workflow_id lambdaber:workflow-l05-consensus-refine ],
         [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:file-l05-predicted-shell ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:workflow-l05-shell-prediction ],
-        [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:file-l05-plus2-map ;
             lambdaber:number_of_particles 35558 ;
             lambdaber:output_type "map" ;
             lambdaber:workflow_id lambdaber:workflow-l05-plus2-halves-refine ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:file-l05-composite-map ;
+            lambdaber:output_type "map" ;
+            lambdaber:workflow_id lambdaber:workflow-l05-composite ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:file-l05-model ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:workflow-l05-model-refinement ],
         [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:file-l05-particles ;
             lambdaber:number_of_particles 28358 ;

@@ -22,6 +22,28 @@ URI: [lambda:SAXSInstrument](http://w3id.org/lambda/SAXSInstrument)
       Instrument <|-- SAXSInstrument
         click Instrument href "../Instrument/"
       
+      SAXSInstrument : additional_metrics
+        
+          
+    
+        
+        
+        SAXSInstrument --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      SAXSInstrument : additional_properties
+        
+          
+    
+        
+        
+        SAXSInstrument --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
       SAXSInstrument : beamline_id
         
       SAXSInstrument : current_status
@@ -170,6 +192,8 @@ URI: [lambda:SAXSInstrument](http://w3id.org/lambda/SAXSInstrument)
 | [sample_changer_capacity](sample_changer_capacity.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Number of samples in automatic sample changer | direct |
 | [temperature_control_range](temperature_control_range.md) | 0..1 <br/> [String](String.md) | Temperature control range in Celsius | direct |
 | [instrument_type](instrument_type.md) | 0..1 <br/> [String](String.md) | Which Instrument class this record is: `Instrument` or the name of one of its... | [Instrument](Instrument.md) |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | [Instrument](Instrument.md) |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | [Instrument](Instrument.md) |
 | [instrument_code](instrument_code.md) | 1 <br/> [String](String.md) | Human-friendly facility or laboratory identifier for the instrument (e | [Instrument](Instrument.md) |
 | [instrument_registry_id](instrument_registry_id.md) | 0..1 <br/> [String](String.md)&nbsp;or&nbsp;<br />[BeamlineEnum](BeamlineEnum.md) | Controlled-vocabulary identifier linking this instrument to its canonical ent... | [Instrument](Instrument.md) |
 | [instrument_category](instrument_category.md) | 0..1 <br/> [InstrumentCategoryEnum](InstrumentCategoryEnum.md) | Category distinguishing beamlines from laboratory equipment | [Instrument](Instrument.md) |
@@ -373,8 +397,8 @@ attributes:
   instrument_type:
     name: instrument_type
     description: 'Which Instrument class this record is: `Instrument` or the name
-      of one of its subclasses, such as `CryoEMInstrument`. A loader uses it to pick
-      the class, so an entry in a collection typed Instrument (Dataset.instruments)
+      of one of its subclasses, such as `CryoEMInstrument` or `NMRInstrument`. A loader
+      uses it to pick the class, so an entry in a collection typed Instrument (Dataset.instruments)
       can carry the subclass''s fields.'
     comments:
     - 'Write it whenever an instrument record uses fields of an Instrument subclass,
@@ -397,6 +421,57 @@ attributes:
     domain_of:
     - Instrument
     range: string
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: SAXSInstrument
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: SAXSInstrument
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   instrument_code:
     name: instrument_code
     description: Human-friendly facility or laboratory identifier for the instrument

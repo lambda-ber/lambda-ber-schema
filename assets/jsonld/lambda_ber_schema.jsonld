@@ -2,7 +2,7 @@
   "name": "lambda-ber-schema",
   "description": "lambda-ber-schema is a comprehensive schema for representing multimodal structural biology imaging data, \nfrom atomic-resolution structures to tissue-level organization. It supports diverse experimental \ntechniques including cryo-EM, X-ray crystallography, SAXS/SANS, fluorescence microscopy, and \nspectroscopic imaging.\n\n## Schema Organization\n\nThe schema follows a **relational design** with flat entity collections and explicit association\ntables for many-to-many relationships. This maps cleanly to SQL databases while supporting\nflexible data reuse across studies.\n\nThe top-level entity is a [Dataset](Dataset.md), which serves as a container for related research.\nA dataset might represent all data from a specific grant, collaboration, or publication.\n\n### Entity Tables\n\nAll entities are stored in flat collections at the Dataset level:\n\n**Biological Materials**\n- [Proteins](Protein.md): The protein as a biological entity - sequence, source organism, gene,\n  and the functional and structural annotations that hold for it in every preparation. Identified\n  by UniProt accession as a CURIE (`uniprot:P69905`) wherever one exists. One record serves every\n  sample that contains the protein; what varies between preparations lives on the sample and on\n  the sample-protein association.\n\n- [Nucleic Acids](NucleicAcid.md): The DNA or RNA strand as a molecular entity - sequence, type,\n  source organism, gene - shared by every sample that contains it, as Protein is for proteins.\n  Identified by RNAcentral, RefSeq or INSDC accession where one exists; a synthetic\n  oligonucleotide, which is most of what structural biology sees, gets a local id.\n\n- [Samples](Sample.md): The physical specimens being studied (proteins, nucleic acids, complexes,\n  cells, tissues). Each sample records the preparation-specific facts - buffer conditions,\n  concentration, storage, purity - and links to the proteins and nucleic acids it contains through\n  [SampleProteinAssociation](SampleProteinAssociation.md) and\n  [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md).\n\n- [Protein Constructs](ProteinConstruct.md): How a protein was cloned and expressed - vector,\n  tags, cleavage sites, codon optimization. A construct realizes one protein and may feed many samples.\n\n- [Sample Preparations](SamplePreparation.md): How samples were prepared for specific techniques.\n  This includes cryo-EM grid preparation (vitrification parameters), crystallization conditions for\n  X-ray studies, or staining protocols for fluorescence microscopy.\n\n**Data Collection**\n- [Instruments](Instrument.md): The equipment used, from Titan Krios microscopes to synchrotron\n  beamlines. Each instrument type ([CryoEMInstrument](CryoEMInstrument.md),\n  [XRayInstrument](XRayInstrument.md), [SANSInstrument](SANSInstrument.md),\n  [SAXSInstrument](SAXSInstrument.md)) has specific parameters like accelerating voltage,\n  detector type, or beam energy.\n\n- [Experiment Runs](ExperimentRun.md): Individual data collection sessions. An experiment run\n  captures when, how, and under what conditions data was collected, including quality metrics\n  like resolution and completeness.\n\n**Data Processing**\n- [Workflow Runs](WorkflowRun.md): Computational processing steps applied to raw data. This includes\n  motion correction for cryo-EM movies, 3D reconstruction, model building, or phase determination\n  for crystallography. Each workflow tracks the software used, parameters, and computational resources.\n\n**Data Products**\n- [Data Files](DataFile.md): Any files generated or used, from raw data to final models. Each file\n  is tracked with checksums for data integrity and typed (micrograph, particles, volume, model).\n\n- [Images](Image.md): Specialized classes for different imaging modalities:\n  - [Image2D](Image2D.md): Micrographs, diffraction patterns\n  - [Image3D](Image3D.md): 3D reconstructions, tomograms\n  - [FTIRImage](FTIRImage.md): Molecular composition maps from infrared spectroscopy\n  - [FluorescenceImage](FluorescenceImage.md): Fluorophore-labeled cellular components\n  - [OpticalImage](OpticalImage.md): Brightfield/phase contrast microscopy\n  - [XRFImage](XRFImage.md): Elemental distribution maps\n\n**Logical Groupings**\n- [Studies](Study.md): Lightweight groupings representing focused investigations of specific\n  biological questions. For example, a study might investigate \"Heat stress response in Arabidopsis\"\n  or \"Structure of the human ribosome under different conditions.\"\n\n**People and organizations**\n- [Persons](Person.md): People involved in producing, processing or publishing the data - principal\n  investigators, beamline operators, analysts, curators. Identified by ORCID where available. Which\n  work a person is attached to, and in what capacity, is carried by the person association tables,\n  so one record serves every role a person holds across the dataset.\n\n- [Organizations](Organization.md): Institutions, facilities and funding bodies, identified by ROR.\n  The structured home for organizational identity that would otherwise live as free text on\n  instruments, on people, and in FacilityEnum's annotations - so a parent institution is stated\n  once rather than restated by everything that refers to it.\n\n### Association Tables\n\nMany-to-many relationships are represented via explicit association tables, which can carry\nrelationship metadata (e.g., the role of a sample in an experiment):\n\n- **StudySampleAssociation**: Links samples to studies (with role: target, control, reference)\n- **StudyExperimentAssociation**: Links experiments to studies\n- **StudyWorkflowAssociation**: Links workflows to studies\n- **ExperimentSampleAssociation**: Links samples to experiments (with role and preparation used)\n- **SampleProteinAssociation**: Links proteins to samples (with role, copy number, residue range,\n  modifications, observed mass, and the construct used)\n- **SampleNucleicAcidAssociation**: Links nucleic acids to samples (with role, copy number,\n  structural form, how the strand was made, modifications, and observed mass)\n- **ExperimentInstrumentAssociation**: Links instruments to experiments (with role: primary, detector)\n- **WorkflowExperimentAssociation**: Links source experiments to workflows\n- **WorkflowInputAssociation**: Links input files to workflows\n- **WorkflowOutputAssociation**: Links output files to workflows\n- **StudyPersonAssociation**: Links people to studies (with role, author position, corresponding flag)\n- **ExperimentPersonAssociation**: Links people to experiment runs (with role: operator, local contact)\n- **WorkflowPersonAssociation**: Links people to workflow runs (with role: analyst, reviewer)\n- **StudyOrganizationAssociation**: Links organizations to studies (with role and award number)\n- **PersonOrganizationAssociation**: Links people to organizations (with role and affiliation dates)\n\nThis relational design enables:\n- **Sample reuse**: The same sample can be used in multiple studies and experiments\n- **Protein reuse**: The same protein is described once and linked from every sample that contains it\n- **Nucleic acid reuse**: Likewise for a DNA or RNA strand - one record, linked from every sample it is in\n- **Multi-instrument experiments**: An experiment can use multiple instruments with different roles\n- **Integrative workflows**: A workflow can combine data from multiple experiments\n\n## Example Usage\n\nA typical cryo-EM study of a protein complex would include:\n1. Sample records for the purified complex with molecular weight and buffer composition\n2. Grid preparation details with vitrification parameters\n3. Microscope specifications and data collection parameters\n4. Processing workflows from motion correction through 3D refinement\n5. Final reconstructed volumes and fitted atomic models\n\nA multimodal plant imaging study might combine:\n1. Whole plant optical imaging for morphology\n2. XRF imaging to map nutrient distribution\n3. FTIR spectroscopy to identify stress-related molecular changes\n4. Fluorescence microscopy to track specific protein responses\n5. Cryo-EM of isolated organelles for ultrastructural details\n\n## Key Features\n\n- **Relational design**: Flat entity tables with explicit association tables for M:N relationships\n- **SQL-friendly**: Maps directly to normalized database tables\n- **Technique-agnostic core**: The same schema handles data from any structural biology method\n- **Rich metadata**: Comprehensive tracking from sample to structure\n- **Workflow provenance**: Complete computational reproducibility\n- **Multimodal support**: Seamlessly integrate data across scales and techniques\n- **Standards-compliant**: Follows FAIR principles and integrates with existing ontologies\n",
   "id": "http://w3id.org/lambda/",
-  "version": "0.1.2.post391.dev0+1a57e22b",
+  "version": "0.1.2.post390.dev0+f48381e065",
   "imports": [
     "linkml:types",
     "lambda_ber_types",
@@ -149,6 +149,22 @@
     {
       "prefix_prefix": "pdb",
       "prefix_reference": "https://www.rcsb.org/structure/"
+    },
+    {
+      "prefix_prefix": "pmid",
+      "prefix_reference": "https://pubmed.ncbi.nlm.nih.gov/"
+    },
+    {
+      "prefix_prefix": "emdb",
+      "prefix_reference": "https://www.ebi.ac.uk/emdb/"
+    },
+    {
+      "prefix_prefix": "glytoucan",
+      "prefix_reference": "https://glytoucan.org/Structures/Glycans/"
+    },
+    {
+      "prefix_prefix": "rcsb",
+      "prefix_reference": "https://data.rcsb.org/data-attributes.html#"
     },
     {
       "prefix_prefix": "sasbdb",
@@ -3038,6 +3054,33 @@
           ]
         },
         {
+          "text": "solid_state_nmr",
+          "description": "Solid-state nuclear magnetic resonance spectroscopy"
+        },
+        {
+          "text": "powder_diffraction",
+          "description": "Powder diffraction"
+        },
+        {
+          "text": "epr",
+          "description": "Electron paramagnetic resonance spectroscopy"
+        },
+        {
+          "text": "fluorescence_transfer",
+          "description": "Fluorescence resonance energy transfer as a structural restraint"
+        },
+        {
+          "text": "infrared_spectroscopy",
+          "description": "Infrared spectroscopy"
+        },
+        {
+          "text": "integrative_modeling",
+          "description": "Integrative or hybrid modelling from several kinds of data",
+          "comments": [
+            "Archived by PDB-IHM; the input data are listed on the modelling workflow"
+          ]
+        },
+        {
           "text": "molecular_dynamics",
           "description": "Molecular dynamics simulation",
           "meaning": "sio:000983",
@@ -3417,8 +3460,16 @@
           "description": "Gzip compressed format"
         },
         {
+          "text": "pdf",
+          "description": "Portable Document Format, as for a validation report"
+        },
+        {
           "text": "nmr_star",
           "description": "NMR-STAR format for NMR data (chemical shifts, restraints, sample conditions), as distributed by BMRB"
+        },
+        {
+          "text": "other",
+          "description": "A format with no value of its own here; DataFile.description names it"
         },
         {
           "text": "yaml",
@@ -3962,6 +4013,29 @@
         {
           "text": "fiber_diffraction",
           "description": "Fiber diffraction"
+        },
+        {
+          "text": "single_particle_analysis",
+          "description": "Single-particle cryo-EM reconstruction",
+          "exact_mappings": [
+            "mmCIF:_em_experiment.reconstruction_method"
+          ]
+        },
+        {
+          "text": "helical_reconstruction",
+          "description": "Helical reconstruction of filaments"
+        },
+        {
+          "text": "subtomogram_averaging",
+          "description": "Averaging of subvolumes extracted from electron tomograms"
+        },
+        {
+          "text": "electron_tomography",
+          "description": "Electron tomography of a unique object, without averaging"
+        },
+        {
+          "text": "electron_crystallography",
+          "description": "Structure from 2D or 3D crystals by electron diffraction or imaging"
         }
       ]
     },
@@ -6303,6 +6377,94 @@
         {
           "text": "modomics",
           "description": "MODOMICS, modified RNA nucleosides"
+        },
+        {
+          "text": "emdb",
+          "description": "Electron Microscopy Data Bank"
+        },
+        {
+          "text": "empiar",
+          "description": "Electron Microscopy Public Image Archive"
+        },
+        {
+          "text": "bmrb",
+          "description": "Biological Magnetic Resonance Data Bank"
+        },
+        {
+          "text": "sasbdb",
+          "description": "Small Angle Scattering Biological Data Bank"
+        },
+        {
+          "text": "pdb_ihm",
+          "description": "PDB-IHM, the archive of integrative structures"
+        },
+        {
+          "text": "nakb",
+          "description": "Nucleic Acid Knowledgebase"
+        },
+        {
+          "text": "sbgrid",
+          "description": "SBGrid Data Bank"
+        },
+        {
+          "text": "proteindiffraction",
+          "description": "Integrated Resource for Reproducibility in Macromolecular Crystallography (proteindiffraction.org)"
+        },
+        {
+          "text": "olderado",
+          "description": "OLDERADO, representative models of NMR ensembles"
+        },
+        {
+          "text": "ecod",
+          "description": "ECOD, Evolutionary Classification of Protein Domains"
+        },
+        {
+          "text": "scop2",
+          "description": "SCOP2"
+        },
+        {
+          "text": "mpstruc",
+          "description": "Membrane Proteins of Known 3D Structure"
+        },
+        {
+          "text": "opm",
+          "description": "Orientations of Proteins in Membranes"
+        },
+        {
+          "text": "pdbtm",
+          "description": "Protein Data Bank of Transmembrane Proteins"
+        },
+        {
+          "text": "memprotmd",
+          "description": "MemProtMD"
+        },
+        {
+          "text": "glytoucan",
+          "description": "GlyTouCan glycan structure repository"
+        },
+        {
+          "text": "glygen",
+          "description": "GlyGen"
+        },
+        {
+          "text": "bindingdb",
+          "description": "BindingDB"
+        },
+        {
+          "text": "binding_moad",
+          "description": "Binding MOAD"
+        },
+        {
+          "text": "pdbbind",
+          "description": "PDBbind-CN"
+        },
+        {
+          "text": "atc",
+          "description": "WHO Anatomical Therapeutic Chemical classification"
+        },
+        {
+          "text": "other",
+          "description": "A database with no value of its own here; DatabaseCrossReference.description names it"
         }
       ]
     }
@@ -6311,7 +6473,7 @@
     {
       "name": "instrument_type",
       "definition_uri": "http://w3id.org/lambda/instrument_type",
-      "description": "Which Instrument class this record is: `Instrument` or the name of one of its subclasses, such as `CryoEMInstrument`. A loader uses it to pick the class, so an entry in a collection typed Instrument (Dataset.instruments) can carry the subclass's fields.",
+      "description": "Which Instrument class this record is: `Instrument` or the name of one of its subclasses, such as `CryoEMInstrument` or `NMRInstrument`. A loader uses it to pick the class, so an entry in a collection typed Instrument (Dataset.instruments) can carry the subclass's fields.",
       "comments": [
         "Write it whenever an instrument record uses fields of an Instrument subclass, e.g. `instrument_type: CryoEMInstrument` for an instrument with `cs` or `detector_model`. A record without it loads as a plain Instrument, and the Python loader then rejects the subclass fields.",
         "Code that builds an instrument object need not set it: the generated classes fill it in from the class.",
@@ -6326,6 +6488,57 @@
         "Instrument"
       ],
       "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "additional_metrics",
+      "definition_uri": "http://w3id.org/lambda/additional_metrics",
+      "description": "Numeric values the source reports that have no named slot on this class, each a QuantityValue whose attribute names the source item it came from (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts a value here only after checking that no named slot fits; a value that recurs across sources should get a named slot instead.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/additional_metrics",
+      "owner": "ResolutionShell",
+      "domain_of": [
+        "Sample",
+        "Protein",
+        "ProteinConstruct",
+        "NucleicAcid",
+        "SmallMolecule",
+        "SampleComponent",
+        "SamplePreparation",
+        "Instrument",
+        "ExperimentRun",
+        "WorkflowRun",
+        "ResolutionShell"
+      ],
+      "range": "QuantityValue",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "additional_properties",
+      "definition_uri": "http://w3id.org/lambda/additional_properties",
+      "description": "Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/additional_properties",
+      "owner": "WorkflowRun",
+      "domain_of": [
+        "Sample",
+        "Protein",
+        "ProteinConstruct",
+        "NucleicAcid",
+        "SmallMolecule",
+        "SampleComponent",
+        "SamplePreparation",
+        "Instrument",
+        "ExperimentRun",
+        "WorkflowRun"
+      ],
+      "range": "TextValue",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -6527,6 +6740,61 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "dataset__deposition_date",
+      "description": "Date the dataset was first deposited with the archive it was loaded from (YYYY-MM-DD)",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_pdbx_database_status.recvd_initial_deposition_date"
+      ],
+      "slot_uri": "http://w3id.org/lambda/deposition_date",
+      "alias": "deposition_date",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__release_date",
+      "description": "Date the archive first made the dataset public (YYYY-MM-DD)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/release_date",
+      "alias": "release_date",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__last_revision_date",
+      "description": "Date of the archive's most recent revision of the dataset (YYYY-MM-DD)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/last_revision_date",
+      "alias": "last_revision_date",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__revision",
+      "description": "The archive's version label for the dataset as loaded, so a reload can tell whether the source changed: '1.4' for a PDB entry at major revision 1, minor revision 4",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/revision",
+      "alias": "revision",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "dataset__studies",
       "description": "All studies in this dataset",
       "from_schema": "http://w3id.org/lambda/",
@@ -6569,6 +6837,22 @@
         "Dataset"
       ],
       "range": "Organization",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__publications",
+      "description": "All publications describing studies in this dataset",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/publications",
+      "alias": "publications",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "Publication",
       "multivalued": true,
       "inlined": true,
       "inlined_as_list": true,
@@ -7007,6 +7291,22 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "dataset__study_publication_associations",
+      "description": "Links between studies and the publications that describe them (M:N, marking the primary citation)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/study_publication_associations",
+      "alias": "study_publication_associations",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "StudyPublicationAssociation",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "dataset__person_organization_associations",
       "description": "Links between people and organizations (M:N with role and dates)",
       "from_schema": "http://w3id.org/lambda/",
@@ -7047,6 +7347,302 @@
       ],
       "range": "string",
       "multivalued": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "study__database_cross_references",
+      "description": "Records for this study in other archives: the PDB entry and its DOI, the EMDB map, the BMRB chemical shifts, a SASBDB entry, an entry this one supersedes",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/database_cross_references",
+      "alias": "database_cross_references",
+      "owner": "Study",
+      "domain_of": [
+        "Study"
+      ],
+      "range": "DatabaseCrossReference",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__doi",
+      "description": "DOI as a CURIE (doi:10.1038/s41422-022-00680-4)",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_citation.pdbx_database_id_DOI"
+      ],
+      "slot_uri": "http://w3id.org/lambda/doi",
+      "alias": "doi",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "uriorcurie",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__pubmed_id",
+      "description": "PubMed id as a CURIE (pmid:35726088)",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_citation.pdbx_database_id_PubMed"
+      ],
+      "slot_uri": "http://w3id.org/lambda/pubmed_id",
+      "alias": "pubmed_id",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "uriorcurie",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__authors",
+      "description": "Author names in publication order, as the source writes them ('Liu, H.')",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/authors",
+      "alias": "authors",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "multivalued": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__journal",
+      "description": "Full journal name",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_citation.journal_full"
+      ],
+      "slot_uri": "http://w3id.org/lambda/journal",
+      "alias": "journal",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__journal_abbreviation",
+      "description": "Journal abbreviation as the source gives it ('Cell Res.')",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_citation.journal_abbrev"
+      ],
+      "slot_uri": "http://w3id.org/lambda/journal_abbreviation",
+      "alias": "journal_abbreviation",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__journal_issn",
+      "description": "Journal ISSN",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/journal_issn",
+      "alias": "journal_issn",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__journal_country",
+      "description": "Country of the journal's publisher, as the source records it",
+      "comments": [
+        "This is where the journal is published, not where the authors work"
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/journal_country",
+      "alias": "journal_country",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__volume",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/volume",
+      "alias": "volume",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__issue",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/issue",
+      "alias": "issue",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__page_first",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/page_first",
+      "alias": "page_first",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__page_last",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/page_last",
+      "alias": "page_last",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__year",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/year",
+      "alias": "year",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "integer",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__language",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/language",
+      "alias": "language",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__book_title",
+      "description": "For a chapter, the title of the book",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/book_title",
+      "alias": "book_title",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__book_publisher",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/book_publisher",
+      "alias": "book_publisher",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__book_publisher_city",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/book_publisher_city",
+      "alias": "book_publisher_city",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__book_isbn",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/book_isbn",
+      "alias": "book_isbn",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "publication__unpublished",
+      "description": "True when the source records the publication as not yet published ('To be published')",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/unpublished",
+      "alias": "unpublished",
+      "owner": "Publication",
+      "domain_of": [
+        "Publication"
+      ],
+      "range": "boolean",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "studyPublicationAssociation__study_id",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/study_id",
+      "alias": "study_id",
+      "owner": "StudyPublicationAssociation",
+      "domain_of": [
+        "StudyPublicationAssociation"
+      ],
+      "range": "Study",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "studyPublicationAssociation__publication_id",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/publication_id",
+      "alias": "publication_id",
+      "owner": "StudyPublicationAssociation",
+      "domain_of": [
+        "StudyPublicationAssociation"
+      ],
+      "range": "Publication",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "studyPublicationAssociation__is_primary",
+      "description": "Whether this is the study's primary citation",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/is_primary",
+      "alias": "is_primary",
+      "owner": "StudyPublicationAssociation",
+      "domain_of": [
+        "StudyPublicationAssociation"
+      ],
+      "range": "boolean",
       "@type": "SlotDefinition"
     },
     {
@@ -8483,6 +9079,39 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "proteinConstruct__amino_acid_sequence",
+      "description": "One-letter sequence of the expressed construct, tags, linkers and mutations included: the sequence of the molecule in the sample, which may differ from the canonical sequence on Protein",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_entity_poly.pdbx_seq_one_letter_code_can"
+      ],
+      "slot_uri": "http://w3id.org/lambda/amino_acid_sequence",
+      "alias": "amino_acid_sequence",
+      "owner": "ProteinConstruct",
+      "domain_of": [
+        "ProteinConstruct"
+      ],
+      "range": "string",
+      "pattern": "^[ACDEFGHIKLMNPQRSTVWYBJOUXZ]+$",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "proteinConstruct__mutations",
+      "description": "Point mutations or other engineered changes relative to the canonical sequence, as the source states them ('C145A', 'E166Q, del 1-20')",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_entity.pdbx_mutation"
+      ],
+      "slot_uri": "http://w3id.org/lambda/mutations",
+      "alias": "mutations",
+      "owner": "ProteinConstruct",
+      "domain_of": [
+        "ProteinConstruct"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "nucleicAcid__nucleic_acid_type",
       "description": "Chemical type of the polymer: DNA, RNA, a DNA/RNA hybrid, or an analogue",
       "from_schema": "http://w3id.org/lambda/",
@@ -9569,6 +10198,48 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "samplePreparation__cryoem_preparation",
+      "description": "Grid, vitrification, staining and embedding detail, where preparation_type is cryo_em or negative_stain",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/cryoem_preparation",
+      "alias": "cryoem_preparation",
+      "owner": "SamplePreparation",
+      "domain_of": [
+        "SamplePreparation"
+      ],
+      "range": "CryoEMPreparation",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "samplePreparation__xray_preparation",
+      "description": "Crystallization, crystal and mounting detail, where preparation_type is xray_crystallography",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/xray_preparation",
+      "alias": "xray_preparation",
+      "owner": "SamplePreparation",
+      "domain_of": [
+        "SamplePreparation"
+      ],
+      "range": "XRayPreparation",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "samplePreparation__saxs_preparation",
+      "description": "Solution scattering sample detail, where preparation_type is saxs or sans",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/saxs_preparation",
+      "alias": "saxs_preparation",
+      "owner": "SamplePreparation",
+      "domain_of": [
+        "SamplePreparation"
+      ],
+      "range": "SAXSPreparation",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "instrument__instrument_code",
       "description": "Human-friendly facility or laboratory identifier for the instrument (e.g., 'TITAN-KRIOS-1', 'ALS-12.3.1-SIBYLS', 'RIGAKU-FR-E'). Used for local reference and equipment tracking.",
       "from_schema": "http://w3id.org/lambda/",
@@ -10159,6 +10830,54 @@
       ],
       "range": "QuantityValue",
       "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "cryoEMInstrument__electron_source",
+      "description": "Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN)",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_imaging.electron_source"
+      ],
+      "slot_uri": "http://w3id.org/lambda/electron_source",
+      "alias": "electron_source",
+      "owner": "CryoEMInstrument",
+      "domain_of": [
+        "CryoEMInstrument"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "cryoEMInstrument__illumination_mode",
+      "description": "Illumination mode (FLOOD BEAM, SPOT SCAN)",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_imaging.illumination_mode"
+      ],
+      "slot_uri": "http://w3id.org/lambda/illumination_mode",
+      "alias": "illumination_mode",
+      "owner": "CryoEMInstrument",
+      "domain_of": [
+        "CryoEMInstrument"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "cryoEMInstrument__specimen_holder_model",
+      "description": "Specimen holder model, or the autoloader for a microscope that has one",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_imaging.specimen_holder_model"
+      ],
+      "slot_uri": "http://w3id.org/lambda/specimen_holder_model",
+      "alias": "specimen_holder_model",
+      "owner": "CryoEMInstrument",
+      "domain_of": [
+        "CryoEMInstrument"
+      ],
+      "range": "string",
       "@type": "SlotDefinition"
     },
     {
@@ -10846,6 +11565,39 @@
       "owner": "SANSInstrument",
       "domain_of": [
         "SANSInstrument"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "nMRInstrument__field_strength",
+      "description": "Magnetic field strength, as the proton frequency in MHz",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_pdbx_nmr_spectrometer.field_strength"
+      ],
+      "slot_uri": "http://w3id.org/lambda/field_strength",
+      "alias": "field_strength",
+      "owner": "NMRInstrument",
+      "domain_of": [
+        "NMRInstrument"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "nMRInstrument__spectrometer_type",
+      "description": "Spectrometer type as the source records it",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_pdbx_nmr_spectrometer.type"
+      ],
+      "slot_uri": "http://w3id.org/lambda/spectrometer_type",
+      "alias": "spectrometer_type",
+      "owner": "NMRInstrument",
+      "domain_of": [
+        "NMRInstrument"
       ],
       "range": "string",
       "@type": "SlotDefinition"
@@ -13436,6 +14188,22 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "workflowRun__resolution_shells",
+      "description": "Statistics per resolution shell, as the data-reduction or scaling program reported them. The overall statistics stay on the run itself; a shell table adds the breakdown, of which the highest-resolution shell is the one most often quoted.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/resolution_shells",
+      "alias": "resolution_shells",
+      "owner": "WorkflowRun",
+      "domain_of": [
+        "WorkflowRun"
+      ],
+      "range": "ResolutionShell",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "dataFile__file_name",
       "description": "Name of the file",
       "from_schema": "http://w3id.org/lambda/",
@@ -15101,6 +15869,70 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "cryoEMPreparation__cryogen",
+      "description": "Cryogen the grid was plunged into (ETHANE, ETHANE-PROPANE, NITROGEN)",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_vitrification.cryogen_name"
+      ],
+      "slot_uri": "http://w3id.org/lambda/cryogen",
+      "alias": "cryogen",
+      "owner": "CryoEMPreparation",
+      "domain_of": [
+        "CryoEMPreparation"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "cryoEMPreparation__stain_material",
+      "description": "Negative stain or other stain applied (uranyl acetate, ammonium molybdate)",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_staining.material"
+      ],
+      "slot_uri": "http://w3id.org/lambda/stain_material",
+      "alias": "stain_material",
+      "owner": "CryoEMPreparation",
+      "domain_of": [
+        "CryoEMPreparation"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "cryoEMPreparation__stain_type",
+      "description": "Kind of staining: NEGATIVE or POSITIVE",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_staining.type"
+      ],
+      "slot_uri": "http://w3id.org/lambda/stain_type",
+      "alias": "stain_type",
+      "owner": "CryoEMPreparation",
+      "domain_of": [
+        "CryoEMPreparation"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "cryoEMPreparation__embedding_material",
+      "description": "Embedding medium (trehalose, glucose, tannin, vitreous ice is not embedding)",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_embedding.material"
+      ],
+      "slot_uri": "http://w3id.org/lambda/embedding_material",
+      "alias": "embedding_material",
+      "owner": "CryoEMPreparation",
+      "domain_of": [
+        "CryoEMPreparation"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "crystallizationConditions__method",
       "description": "Crystallization method used",
       "from_schema": "http://w3id.org/lambda/",
@@ -15639,6 +16471,55 @@
       ],
       "range": "QuantityValue",
       "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "xRayPreparation__crystallization_ph",
+      "description": "pH of the crystallization condition",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_exptl_crystal_grow.pH"
+      ],
+      "slot_uri": "http://w3id.org/lambda/crystallization_ph",
+      "alias": "crystallization_ph",
+      "owner": "XRayPreparation",
+      "domain_of": [
+        "XRayPreparation"
+      ],
+      "range": "float",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "xRayPreparation__matthews_coefficient",
+      "description": "Matthews coefficient V_M of the crystal, in cubic angstroms per dalton",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_exptl_crystal.density_Matthews"
+      ],
+      "slot_uri": "http://w3id.org/lambda/matthews_coefficient",
+      "alias": "matthews_coefficient",
+      "owner": "XRayPreparation",
+      "domain_of": [
+        "XRayPreparation"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "xRayPreparation__solvent_content_percent",
+      "description": "Solvent content of the crystal, as a percentage of its volume",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_exptl_crystal.density_percent_sol"
+      ],
+      "slot_uri": "http://w3id.org/lambda/solvent_content_percent",
+      "alias": "solvent_content_percent",
+      "owner": "XRayPreparation",
+      "domain_of": [
+        "XRayPreparation"
+      ],
+      "range": "float",
       "@type": "SlotDefinition"
     },
     {
@@ -17153,6 +18034,22 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "particlePickingParameters__number_of_particles_selected",
+      "description": "Number of particles the picking step selected",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_particle_selection.num_particles_selected"
+      ],
+      "slot_uri": "http://w3id.org/lambda/number_of_particles_selected",
+      "alias": "number_of_particles_selected",
+      "owner": "ParticlePickingParameters",
+      "domain_of": [
+        "ParticlePickingParameters"
+      ],
+      "range": "integer",
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "refinementParameters__symmetry",
       "description": "Symmetry applied (C1, Cn, Dn, T, O, I)",
       "from_schema": "http://w3id.org/lambda/",
@@ -17262,6 +18159,220 @@
       "owner": "RefinementParameters",
       "domain_of": [
         "RefinementParameters"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "refinementParameters__helical_rise",
+      "description": "Axial rise per subunit for a helical reconstruction, in angstroms",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_helical_entity.axial_rise_per_subunit"
+      ],
+      "slot_uri": "http://w3id.org/lambda/helical_rise",
+      "alias": "helical_rise",
+      "owner": "RefinementParameters",
+      "domain_of": [
+        "RefinementParameters"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "refinementParameters__helical_twist",
+      "description": "Angular rotation per subunit for a helical reconstruction, in degrees",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_helical_entity.angular_rotation_per_subunit"
+      ],
+      "slot_uri": "http://w3id.org/lambda/helical_twist",
+      "alias": "helical_twist",
+      "owner": "RefinementParameters",
+      "domain_of": [
+        "RefinementParameters"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "refinementParameters__axial_symmetry",
+      "description": "Point symmetry about the helical axis (C1, C3, D2)",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_helical_entity.axial_symmetry"
+      ],
+      "slot_uri": "http://w3id.org/lambda/axial_symmetry",
+      "alias": "axial_symmetry",
+      "owner": "RefinementParameters",
+      "domain_of": [
+        "RefinementParameters"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "resolutionShell__resolution_high",
+      "description": "High-resolution limit of the shell",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.d_res_high"
+      ],
+      "slot_uri": "http://w3id.org/lambda/resolution_high",
+      "alias": "resolution_high",
+      "owner": "ResolutionShell",
+      "domain_of": [
+        "ResolutionShell"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "resolutionShell__resolution_low",
+      "description": "Low-resolution limit of the shell",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.d_res_low"
+      ],
+      "slot_uri": "http://w3id.org/lambda/resolution_low",
+      "alias": "resolution_low",
+      "owner": "ResolutionShell",
+      "domain_of": [
+        "ResolutionShell"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "resolutionShell__completeness_percent",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.percent_possible_all"
+      ],
+      "slot_uri": "http://w3id.org/lambda/completeness_percent",
+      "alias": "completeness_percent",
+      "owner": "ResolutionShell",
+      "domain_of": [
+        "ResolutionShell"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "resolutionShell__multiplicity",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.pdbx_redundancy"
+      ],
+      "slot_uri": "http://w3id.org/lambda/multiplicity",
+      "alias": "multiplicity",
+      "owner": "ResolutionShell",
+      "domain_of": [
+        "ResolutionShell"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "resolutionShell__i_over_sigma",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.meanI_over_sigI_obs"
+      ],
+      "slot_uri": "http://w3id.org/lambda/i_over_sigma",
+      "alias": "i_over_sigma",
+      "owner": "ResolutionShell",
+      "domain_of": [
+        "ResolutionShell"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "resolutionShell__rmerge",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.Rmerge_I_obs"
+      ],
+      "slot_uri": "http://w3id.org/lambda/rmerge",
+      "alias": "rmerge",
+      "owner": "ResolutionShell",
+      "domain_of": [
+        "ResolutionShell"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "resolutionShell__rpim",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.pdbx_Rpim_I_all"
+      ],
+      "slot_uri": "http://w3id.org/lambda/rpim",
+      "alias": "rpim",
+      "owner": "ResolutionShell",
+      "domain_of": [
+        "ResolutionShell"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "resolutionShell__cc_half",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.pdbx_CC_half"
+      ],
+      "slot_uri": "http://w3id.org/lambda/cc_half",
+      "alias": "cc_half",
+      "owner": "ResolutionShell",
+      "domain_of": [
+        "ResolutionShell"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "resolutionShell__n_unique",
+      "description": "Number of unique reflections in the shell",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.number_unique_obs"
+      ],
+      "slot_uri": "http://w3id.org/lambda/n_unique",
+      "alias": "n_unique",
+      "owner": "ResolutionShell",
+      "domain_of": [
+        "ResolutionShell"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "resolutionShell__n_observations",
+      "description": "Number of observations in the shell before merging",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_reflns_shell.number_measured_obs"
+      ],
+      "slot_uri": "http://w3id.org/lambda/n_observations",
+      "alias": "n_observations",
+      "owner": "ResolutionShell",
+      "domain_of": [
+        "ResolutionShell"
       ],
       "range": "QuantityValue",
       "inlined": true,
@@ -20775,9 +21886,14 @@
         "namedThing__title",
         "namedThing__description",
         "dataset__keywords",
+        "dataset__deposition_date",
+        "dataset__release_date",
+        "dataset__last_revision_date",
+        "dataset__revision",
         "dataset__studies",
         "dataset__persons",
         "dataset__organizations",
+        "dataset__publications",
         "dataset__instruments",
         "dataset__proteins",
         "dataset__protein_constructs",
@@ -20805,6 +21921,7 @@
         "dataset__experiment_person_associations",
         "dataset__workflow_person_associations",
         "dataset__study_organization_associations",
+        "dataset__study_publication_associations",
         "dataset__person_organization_associations"
       ],
       "slot_usage": {},
@@ -20814,6 +21931,33 @@
           "description": "Keywords or tags describing the dataset for search and categorization",
           "range": "string",
           "multivalued": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "deposition_date",
+          "description": "Date the dataset was first deposited with the archive it was loaded from (YYYY-MM-DD)",
+          "exact_mappings": [
+            "mmCIF:_pdbx_database_status.recvd_initial_deposition_date"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "release_date",
+          "description": "Date the archive first made the dataset public (YYYY-MM-DD)",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "last_revision_date",
+          "description": "Date of the archive's most recent revision of the dataset (YYYY-MM-DD)",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "revision",
+          "description": "The archive's version label for the dataset as loaded, so a reload can tell whether the source changed: '1.4' for a PDB entry at major revision 1, minor revision 4",
+          "range": "string",
           "@type": "SlotDefinition"
         },
         {
@@ -20836,6 +21980,14 @@
           "name": "organizations",
           "description": "All organizations referenced anywhere in this dataset",
           "range": "Organization",
+          "multivalued": true,
+          "inlined_as_list": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "publications",
+          "description": "All publications describing studies in this dataset",
+          "range": "Publication",
           "multivalued": true,
           "inlined_as_list": true,
           "@type": "SlotDefinition"
@@ -21057,6 +22209,14 @@
           "@type": "SlotDefinition"
         },
         {
+          "name": "study_publication_associations",
+          "description": "Links between studies and the publications that describe them (M:N, marking the primary citation)",
+          "range": "StudyPublicationAssociation",
+          "multivalued": true,
+          "inlined_as_list": true,
+          "@type": "SlotDefinition"
+        },
+        {
           "name": "person_organization_associations",
           "description": "Links between people and organizations (M:N with role and dates)",
           "range": "PersonOrganizationAssociation",
@@ -21084,7 +22244,8 @@
         "namedThing__title",
         "namedThing__description",
         "study__proposal_id",
-        "study__keywords"
+        "study__keywords",
+        "study__database_cross_references"
       ],
       "slot_usage": {},
       "attributes": [
@@ -21100,9 +22261,207 @@
           "range": "string",
           "multivalued": true,
           "@type": "SlotDefinition"
+        },
+        {
+          "name": "database_cross_references",
+          "description": "Records for this study in other archives: the PDB entry and its DOI, the EMDB map, the BMRB chemical shifts, a SASBDB entry, an entry this one supersedes",
+          "range": "DatabaseCrossReference",
+          "multivalued": true,
+          "inlined_as_list": true,
+          "@type": "SlotDefinition"
         }
       ],
       "class_uri": "http://w3id.org/lambda/Study",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "Publication",
+      "definition_uri": "http://w3id.org/lambda/Publication",
+      "description": "A journal article, book chapter or preprint describing a study. Identified by DOI (doi:10.1038/s41422-022-00680-4) where one exists, else by PubMed id (pmid:35726088), else by an id local to the source. The inherited title is the article title.",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "schema:ScholarlyArticle"
+      ],
+      "related_mappings": [
+        "mmCIF:_citation"
+      ],
+      "is_a": "NamedThing",
+      "slots": [
+        "namedThing__id",
+        "namedThing__title",
+        "namedThing__description",
+        "publication__doi",
+        "publication__pubmed_id",
+        "publication__authors",
+        "publication__journal",
+        "publication__journal_abbreviation",
+        "publication__journal_issn",
+        "publication__journal_country",
+        "publication__volume",
+        "publication__issue",
+        "publication__page_first",
+        "publication__page_last",
+        "publication__year",
+        "publication__language",
+        "publication__book_title",
+        "publication__book_publisher",
+        "publication__book_publisher_city",
+        "publication__book_isbn",
+        "publication__unpublished"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "doi",
+          "description": "DOI as a CURIE (doi:10.1038/s41422-022-00680-4)",
+          "exact_mappings": [
+            "mmCIF:_citation.pdbx_database_id_DOI"
+          ],
+          "range": "uriorcurie",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "pubmed_id",
+          "description": "PubMed id as a CURIE (pmid:35726088)",
+          "exact_mappings": [
+            "mmCIF:_citation.pdbx_database_id_PubMed"
+          ],
+          "range": "uriorcurie",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "authors",
+          "description": "Author names in publication order, as the source writes them ('Liu, H.')",
+          "range": "string",
+          "multivalued": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "journal",
+          "description": "Full journal name",
+          "exact_mappings": [
+            "mmCIF:_citation.journal_full"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "journal_abbreviation",
+          "description": "Journal abbreviation as the source gives it ('Cell Res.')",
+          "exact_mappings": [
+            "mmCIF:_citation.journal_abbrev"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "journal_issn",
+          "description": "Journal ISSN",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "journal_country",
+          "description": "Country of the journal's publisher, as the source records it",
+          "comments": [
+            "This is where the journal is published, not where the authors work"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "volume",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "issue",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "page_first",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "page_last",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "year",
+          "range": "integer",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "language",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "book_title",
+          "description": "For a chapter, the title of the book",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "book_publisher",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "book_publisher_city",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "book_isbn",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "unpublished",
+          "description": "True when the source records the publication as not yet published ('To be published')",
+          "range": "boolean",
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/Publication",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "StudyPublicationAssociation",
+      "definition_uri": "http://w3id.org/lambda/StudyPublicationAssociation",
+      "description": "Links a study to a publication that describes it",
+      "from_schema": "http://w3id.org/lambda/",
+      "slots": [
+        "studyPublicationAssociation__study_id",
+        "studyPublicationAssociation__publication_id",
+        "studyPublicationAssociation__is_primary"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "study_id",
+          "range": "Study",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "publication_id",
+          "range": "Publication",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "is_primary",
+          "description": "Whether this is the study's primary citation",
+          "range": "boolean",
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/StudyPublicationAssociation",
       "@type": "ClassDefinition"
     },
     {
@@ -21331,6 +22690,8 @@
         "namedThing__id",
         "namedThing__title",
         "namedThing__description",
+        "additional_metrics",
+        "additional_properties",
         "sample__sample_code",
         "sample__sample_type",
         "sample__molecular_composition",
@@ -21654,6 +23015,8 @@
         "namedThing__id",
         "namedThing__title",
         "namedThing__description",
+        "additional_metrics",
+        "additional_properties",
         "protein__uniprot_id",
         "protein__protein_name",
         "protein__gene_name",
@@ -21870,6 +23233,8 @@
         "namedThing__id",
         "namedThing__title",
         "namedThing__description",
+        "additional_metrics",
+        "additional_properties",
         "proteinConstruct__construct_id",
         "proteinConstruct__protein_id",
         "proteinConstruct__uniprot_id",
@@ -21891,7 +23256,9 @@
         "proteinConstruct__insert_boundaries",
         "proteinConstruct__sequence_file_path",
         "proteinConstruct__sequence_verified_by",
-        "proteinConstruct__verification_notes"
+        "proteinConstruct__verification_notes",
+        "proteinConstruct__amino_acid_sequence",
+        "proteinConstruct__mutations"
       ],
       "slot_usage": {},
       "attributes": [
@@ -22009,6 +23376,24 @@
           "name": "verification_notes",
           "description": "Notes from sequence verification",
           "@type": "SlotDefinition"
+        },
+        {
+          "name": "amino_acid_sequence",
+          "description": "One-letter sequence of the expressed construct, tags, linkers and mutations included: the sequence of the molecule in the sample, which may differ from the canonical sequence on Protein",
+          "exact_mappings": [
+            "mmCIF:_entity_poly.pdbx_seq_one_letter_code_can"
+          ],
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWYBJOUXZ]+$",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "mutations",
+          "description": "Point mutations or other engineered changes relative to the canonical sequence, as the source states them ('C145A', 'E166Q, del 1-20')",
+          "exact_mappings": [
+            "mmCIF:_entity.pdbx_mutation"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
         }
       ],
       "class_uri": "http://w3id.org/lambda/ProteinConstruct",
@@ -22039,6 +23424,8 @@
         "namedThing__id",
         "namedThing__title",
         "namedThing__description",
+        "additional_metrics",
+        "additional_properties",
         "nucleicAcid__nucleic_acid_type",
         "nucleicAcid__nucleic_acid_name",
         "nucleicAcid__rnacentral_id",
@@ -22208,6 +23595,8 @@
         "namedThing__id",
         "namedThing__title",
         "namedThing__description",
+        "additional_metrics",
+        "additional_properties",
         "smallMolecule__small_molecule_name",
         "smallMolecule__chebi_id",
         "smallMolecule__pdb_ligand_id",
@@ -22319,6 +23708,8 @@
         "namedThing__id",
         "namedThing__title",
         "namedThing__description",
+        "additional_metrics",
+        "additional_properties",
         "sampleComponent__sample_id",
         "sampleComponent__component_type",
         "sampleComponent__protein_id",
@@ -22560,6 +23951,8 @@
         "namedThing__id",
         "namedThing__title",
         "namedThing__description",
+        "additional_metrics",
+        "additional_properties",
         "samplePreparation__preparation_type",
         "samplePreparation__sample_id",
         "samplePreparation__preparation_date",
@@ -22602,7 +23995,10 @@
         "samplePreparation__yield_mg",
         "samplePreparation__purity_by_sds_page_percent",
         "samplePreparation__aggregation_assessment",
-        "samplePreparation__aliquoting"
+        "samplePreparation__aliquoting",
+        "samplePreparation__cryoem_preparation",
+        "samplePreparation__xray_preparation",
+        "samplePreparation__saxs_preparation"
       ],
       "slot_usage": {},
       "attributes": [
@@ -22858,6 +24254,27 @@
           "name": "aliquoting",
           "description": "How the protein was aliquoted for storage",
           "@type": "SlotDefinition"
+        },
+        {
+          "name": "cryoem_preparation",
+          "description": "Grid, vitrification, staining and embedding detail, where preparation_type is cryo_em or negative_stain",
+          "range": "CryoEMPreparation",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "xray_preparation",
+          "description": "Crystallization, crystal and mounting detail, where preparation_type is xray_crystallography",
+          "range": "XRayPreparation",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "saxs_preparation",
+          "description": "Solution scattering sample detail, where preparation_type is saxs or sans",
+          "range": "SAXSPreparation",
+          "inlined": true,
+          "@type": "SlotDefinition"
         }
       ],
       "class_uri": "http://w3id.org/lambda/SamplePreparation",
@@ -22874,6 +24291,8 @@
         "namedThing__title",
         "namedThing__description",
         "instrument_type",
+        "additional_metrics",
+        "additional_properties",
         "instrument__instrument_code",
         "instrument__instrument_registry_id",
         "instrument__instrument_category",
@@ -23002,6 +24421,8 @@
         "namedThing__title",
         "namedThing__description",
         "instrument_type",
+        "additional_metrics",
+        "additional_properties",
         "instrument__instrument_code",
         "instrument__instrument_registry_id",
         "instrument__instrument_category",
@@ -23038,7 +24459,10 @@
         "cryoEMInstrument__spotsize",
         "cryoEMInstrument__gunlens",
         "cryoEMInstrument__imaging_mode",
-        "cryoEMInstrument__tem_beam_diameter"
+        "cryoEMInstrument__tem_beam_diameter",
+        "cryoEMInstrument__electron_source",
+        "cryoEMInstrument__illumination_mode",
+        "cryoEMInstrument__specimen_holder_model"
       ],
       "slot_usage": {},
       "attributes": [
@@ -23272,6 +24696,33 @@
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
+        },
+        {
+          "name": "electron_source",
+          "description": "Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN)",
+          "exact_mappings": [
+            "mmCIF:_em_imaging.electron_source"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "illumination_mode",
+          "description": "Illumination mode (FLOOD BEAM, SPOT SCAN)",
+          "exact_mappings": [
+            "mmCIF:_em_imaging.illumination_mode"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "specimen_holder_model",
+          "description": "Specimen holder model, or the autoloader for a microscope that has one",
+          "exact_mappings": [
+            "mmCIF:_em_imaging.specimen_holder_model"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
         }
       ],
       "class_uri": "http://w3id.org/lambda/CryoEMInstrument",
@@ -23288,6 +24739,8 @@
         "namedThing__title",
         "namedThing__description",
         "instrument_type",
+        "additional_metrics",
+        "additional_properties",
         "instrument__instrument_code",
         "instrument__instrument_registry_id",
         "instrument__instrument_category",
@@ -23704,6 +25157,8 @@
         "namedThing__title",
         "namedThing__description",
         "instrument_type",
+        "additional_metrics",
+        "additional_properties",
         "instrument__instrument_code",
         "instrument__instrument_registry_id",
         "instrument__instrument_category",
@@ -23777,6 +25232,58 @@
       "@type": "ClassDefinition"
     },
     {
+      "name": "NMRInstrument",
+      "definition_uri": "http://w3id.org/lambda/NMRInstrument",
+      "description": "An NMR spectrometer",
+      "from_schema": "http://w3id.org/lambda/",
+      "is_a": "Instrument",
+      "slots": [
+        "namedThing__id",
+        "namedThing__title",
+        "namedThing__description",
+        "instrument_type",
+        "additional_metrics",
+        "additional_properties",
+        "instrument__instrument_code",
+        "instrument__instrument_registry_id",
+        "instrument__instrument_category",
+        "instrument__facility_name",
+        "instrument__facility_ror",
+        "instrument__facility_organization_id",
+        "instrument__beamline_id",
+        "instrument__manufacturer",
+        "instrument__model",
+        "instrument__installation_date",
+        "instrument__current_status",
+        "nMRInstrument__field_strength",
+        "nMRInstrument__spectrometer_type"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "field_strength",
+          "description": "Magnetic field strength, as the proton frequency in MHz",
+          "exact_mappings": [
+            "mmCIF:_pdbx_nmr_spectrometer.field_strength"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "spectrometer_type",
+          "description": "Spectrometer type as the source records it",
+          "exact_mappings": [
+            "mmCIF:_pdbx_nmr_spectrometer.type"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/NMRInstrument",
+      "@type": "ClassDefinition"
+    },
+    {
       "name": "SAXSInstrument",
       "definition_uri": "http://w3id.org/lambda/SAXSInstrument",
       "description": "SAXS/WAXS instrument specifications",
@@ -23787,6 +25294,8 @@
         "namedThing__title",
         "namedThing__description",
         "instrument_type",
+        "additional_metrics",
+        "additional_properties",
         "instrument__instrument_code",
         "instrument__instrument_registry_id",
         "instrument__instrument_category",
@@ -23866,6 +25375,8 @@
         "namedThing__title",
         "namedThing__description",
         "instrument_type",
+        "additional_metrics",
+        "additional_properties",
         "instrument__instrument_code",
         "instrument__instrument_registry_id",
         "instrument__instrument_category",
@@ -23993,6 +25504,8 @@
         "namedThing__id",
         "namedThing__title",
         "namedThing__description",
+        "additional_metrics",
+        "additional_properties",
         "experimentRun__experiment_code",
         "experimentRun__experiment_date",
         "experimentRun__operator_id",
@@ -24849,6 +26362,8 @@
         "namedThing__id",
         "namedThing__title",
         "namedThing__description",
+        "additional_metrics",
+        "additional_properties",
         "workflowRun__workflow_code",
         "workflowRun__workflow_type",
         "workflowRun__processing_level",
@@ -24915,7 +26430,8 @@
         "workflowRun__refinement_params",
         "workflowRun__fsc_curve",
         "workflowRun__number_of_particles",
-        "workflowRun__output_files"
+        "workflowRun__output_files",
+        "workflowRun__resolution_shells"
       ],
       "slot_usage": {},
       "attributes": [
@@ -25443,6 +26959,14 @@
           "description": "Output files generated",
           "range": "DataFile",
           "multivalued": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "resolution_shells",
+          "description": "Statistics per resolution shell, as the data-reduction or scaling program reported them. The overall statistics stay on the run itself; a shell table adds the breakdown, of which the highest-resolution shell is the one most often quoted.",
+          "range": "ResolutionShell",
+          "multivalued": true,
+          "inlined_as_list": true,
           "@type": "SlotDefinition"
         }
       ],
@@ -26594,7 +28118,11 @@
         "cryoEMPreparation__blotter_setting",
         "cryoEMPreparation__sample_applied_volume",
         "cryoEMPreparation__ethane_temperature",
-        "cryoEMPreparation__plasma_treatment"
+        "cryoEMPreparation__plasma_treatment",
+        "cryoEMPreparation__cryogen",
+        "cryoEMPreparation__stain_material",
+        "cryoEMPreparation__stain_type",
+        "cryoEMPreparation__embedding_material"
       ],
       "slot_usage": {},
       "attributes": [
@@ -26781,6 +28309,42 @@
           "name": "plasma_treatment",
           "description": "Plasma treatment details",
           "@type": "SlotDefinition"
+        },
+        {
+          "name": "cryogen",
+          "description": "Cryogen the grid was plunged into (ETHANE, ETHANE-PROPANE, NITROGEN)",
+          "exact_mappings": [
+            "mmCIF:_em_vitrification.cryogen_name"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "stain_material",
+          "description": "Negative stain or other stain applied (uranyl acetate, ammonium molybdate)",
+          "exact_mappings": [
+            "mmCIF:_em_staining.material"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "stain_type",
+          "description": "Kind of staining: NEGATIVE or POSITIVE",
+          "exact_mappings": [
+            "mmCIF:_em_staining.type"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "embedding_material",
+          "description": "Embedding medium (trehalose, glucose, tannin, vitreous ice is not embedding)",
+          "exact_mappings": [
+            "mmCIF:_em_embedding.material"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
         }
       ],
       "class_uri": "http://w3id.org/lambda/CryoEMPreparation",
@@ -26944,7 +28508,10 @@
         "xRayPreparation__flash_cooling_method",
         "xRayPreparation__crystal_notes",
         "xRayPreparation__loop_size",
-        "xRayPreparation__mounting_temperature"
+        "xRayPreparation__mounting_temperature",
+        "xRayPreparation__crystallization_ph",
+        "xRayPreparation__matthews_coefficient",
+        "xRayPreparation__solvent_content_percent"
       ],
       "slot_usage": {},
       "attributes": [
@@ -27103,6 +28670,34 @@
           ],
           "range": "QuantityValue",
           "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "crystallization_ph",
+          "description": "pH of the crystallization condition",
+          "exact_mappings": [
+            "mmCIF:_exptl_crystal_grow.pH"
+          ],
+          "range": "float",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "matthews_coefficient",
+          "description": "Matthews coefficient V_M of the crystal, in cubic angstroms per dalton",
+          "exact_mappings": [
+            "mmCIF:_exptl_crystal.density_Matthews"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "solvent_content_percent",
+          "description": "Solvent content of the crystal, as a percentage of its volume",
+          "exact_mappings": [
+            "mmCIF:_exptl_crystal.density_percent_sol"
+          ],
+          "range": "float",
           "@type": "SlotDefinition"
         }
       ],
@@ -28117,7 +29712,8 @@
         "particlePickingParameters__ncc_score",
         "particlePickingParameters__model_name",
         "particlePickingParameters__model_file_path",
-        "particlePickingParameters__model_source"
+        "particlePickingParameters__model_source",
+        "particlePickingParameters__number_of_particles_selected"
       ],
       "slot_usage": {},
       "attributes": [
@@ -28172,6 +29768,15 @@
           "description": "Source or software associated with the model (e.g., 'topaz', 'cryolo', 'warp', 'custom', 'pretrained'). Helps track model provenance and should be provided alongside model_name or model_file_path to document which software/framework the model is for.",
           "range": "string",
           "@type": "SlotDefinition"
+        },
+        {
+          "name": "number_of_particles_selected",
+          "description": "Number of particles the picking step selected",
+          "exact_mappings": [
+            "mmCIF:_em_particle_selection.num_particles_selected"
+          ],
+          "range": "integer",
+          "@type": "SlotDefinition"
         }
       ],
       "class_uri": "http://w3id.org/lambda/ParticlePickingParameters",
@@ -28198,7 +29803,10 @@
         "refinementParameters__split_strategy",
         "refinementParameters__resolution_0_143",
         "refinementParameters__resolution_0_5",
-        "refinementParameters__map_sharpening_bfactor"
+        "refinementParameters__map_sharpening_bfactor",
+        "refinementParameters__helical_rise",
+        "refinementParameters__helical_twist",
+        "refinementParameters__axial_symmetry"
       ],
       "slot_usage": {},
       "attributes": [
@@ -28260,9 +29868,161 @@
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
+        },
+        {
+          "name": "helical_rise",
+          "description": "Axial rise per subunit for a helical reconstruction, in angstroms",
+          "exact_mappings": [
+            "mmCIF:_em_helical_entity.axial_rise_per_subunit"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "helical_twist",
+          "description": "Angular rotation per subunit for a helical reconstruction, in degrees",
+          "exact_mappings": [
+            "mmCIF:_em_helical_entity.angular_rotation_per_subunit"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "axial_symmetry",
+          "description": "Point symmetry about the helical axis (C1, C3, D2)",
+          "exact_mappings": [
+            "mmCIF:_em_helical_entity.axial_symmetry"
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
         }
       ],
       "class_uri": "http://w3id.org/lambda/RefinementParameters",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "ResolutionShell",
+      "definition_uri": "http://w3id.org/lambda/ResolutionShell",
+      "description": "Data statistics within one resolution shell",
+      "from_schema": "http://w3id.org/lambda/",
+      "related_mappings": [
+        "mmCIF:_reflns_shell"
+      ],
+      "is_a": "AttributeGroup",
+      "slots": [
+        "attributeGroup__description",
+        "additional_metrics",
+        "resolutionShell__resolution_high",
+        "resolutionShell__resolution_low",
+        "resolutionShell__completeness_percent",
+        "resolutionShell__multiplicity",
+        "resolutionShell__i_over_sigma",
+        "resolutionShell__rmerge",
+        "resolutionShell__rpim",
+        "resolutionShell__cc_half",
+        "resolutionShell__n_unique",
+        "resolutionShell__n_observations"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "resolution_high",
+          "description": "High-resolution limit of the shell",
+          "exact_mappings": [
+            "mmCIF:_reflns_shell.d_res_high"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "resolution_low",
+          "description": "Low-resolution limit of the shell",
+          "exact_mappings": [
+            "mmCIF:_reflns_shell.d_res_low"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "completeness_percent",
+          "exact_mappings": [
+            "mmCIF:_reflns_shell.percent_possible_all"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "multiplicity",
+          "exact_mappings": [
+            "mmCIF:_reflns_shell.pdbx_redundancy"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "i_over_sigma",
+          "exact_mappings": [
+            "mmCIF:_reflns_shell.meanI_over_sigI_obs"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "rmerge",
+          "exact_mappings": [
+            "mmCIF:_reflns_shell.Rmerge_I_obs"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "rpim",
+          "exact_mappings": [
+            "mmCIF:_reflns_shell.pdbx_Rpim_I_all"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "cc_half",
+          "exact_mappings": [
+            "mmCIF:_reflns_shell.pdbx_CC_half"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "n_unique",
+          "description": "Number of unique reflections in the shell",
+          "exact_mappings": [
+            "mmCIF:_reflns_shell.number_unique_obs"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "n_observations",
+          "description": "Number of observations in the shell before merging",
+          "exact_mappings": [
+            "mmCIF:_reflns_shell.number_measured_obs"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/ResolutionShell",
       "@type": "ClassDefinition"
     },
     {
@@ -30775,9 +32535,9 @@
   ],
   "metamodel_version": "1.7.0",
   "source_file": "lambda_ber_schema.yaml",
-  "source_file_date": "2026-12-09T10:30:25",
-  "source_file_size": 297067,
-  "generation_date": "2026-12-09T10:30:32",
+  "source_file_date": "2026-12-09T12:14:11",
+  "source_file_size": 311305,
+  "generation_date": "2026-12-09T12:14:18",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/jsonld/lambda_ber_schema.context.jsonld",

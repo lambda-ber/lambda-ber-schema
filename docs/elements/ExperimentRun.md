@@ -37,6 +37,28 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
         
       ExperimentRun : acquisition_software_version
         
+      ExperimentRun : additional_metrics
+        
+          
+    
+        
+        
+        ExperimentRun --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      ExperimentRun : additional_properties
+        
+          
+    
+        
+        
+        ExperimentRun --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
       ExperimentRun : astigmatism_target
         
           
@@ -817,6 +839,8 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | direct |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | direct |
 | [experiment_code](experiment_code.md) | 1 <br/> [String](String.md) | Human-friendly laboratory or facility identifier for the experiment (e | direct |
 | [experiment_date](experiment_date.md) | 0..1 <br/> [String](String.md) | Date of the experiment | direct |
 | [operator_id](operator_id.md) | 0..1 <br/> [String](String.md) | Identifier or name of the person who performed the experiment data collection... | direct |
@@ -965,6 +989,9 @@ related_mappings:
 - IHMCIF:_ihm_dataset_list
 - IHMCIF:_ihm_dataset_group
 is_a: NamedThing
+slots:
+- additional_metrics
+- additional_properties
 attributes:
   experiment_code:
     name: experiment_code
@@ -3052,6 +3079,57 @@ attributes:
     - ExperimentRun
     range: QuantityValue
     inlined: true
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: ExperimentRun
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: ExperimentRun
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   id:
     name: id
     description: Globally unique identifier as an IRI or CURIE for machine processing

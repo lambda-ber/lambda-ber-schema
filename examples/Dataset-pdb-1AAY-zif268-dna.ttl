@@ -6,92 +6,385 @@
 @prefix nmdc: <https://w3id.org/nmdc/> .
 @prefix ns1: <http://w3id.org/lambda/functional_annotation/> .
 @prefix pdb: <https://www.rcsb.org/structure/> .
+@prefix pdb.ligand: <https://www.rcsb.org/ligand/> .
 @prefix uniprot: <http://purl.uniprot.org/uniprot/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 pdb:1AAY a lambdaber:Dataset ;
     dcterms:title "ZIF268 ZINC FINGER-DNA COMPLEX" ;
     lambdaber:data_files <https://www.rcsb.org/structure/1AAY/file/mmcif>,
-        <https://www.rcsb.org/structure/1AAY/file/pdb> ;
+        <https://www.rcsb.org/structure/1AAY/file/pdb>,
+        <https://www.rcsb.org/structure/1AAY/file/validation> ;
+    lambdaber:deposition_date "1997-01-18" ;
     lambdaber:experiment_instrument_associations [ a lambdaber:ExperimentInstrumentAssociation ;
             lambdaber:experiment_id <https://www.rcsb.org/structure/1AAY/experiment> ;
-            lambdaber:instrument_id <https://www.rcsb.org/structure/instrument/PDB-1AAY> ] ;
+            lambdaber:instrument_id <https://www.rcsb.org/structure/1AAY/instrument/diffrn-1> ] ;
     lambdaber:experiment_runs <https://www.rcsb.org/structure/1AAY/experiment> ;
     lambdaber:experiment_sample_associations [ a lambdaber:ExperimentSampleAssociation ;
             lambdaber:experiment_id <https://www.rcsb.org/structure/1AAY/experiment> ;
-            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample/1> ],
-        [ a lambdaber:ExperimentSampleAssociation ;
-            lambdaber:experiment_id <https://www.rcsb.org/structure/1AAY/experiment> ;
-            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample/3> ],
-        [ a lambdaber:ExperimentSampleAssociation ;
-            lambdaber:experiment_id <https://www.rcsb.org/structure/1AAY/experiment> ;
-            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample/2> ] ;
-    lambdaber:instruments <https://www.rcsb.org/structure/instrument/PDB-1AAY> ;
+            lambdaber:preparation_id <https://www.rcsb.org/structure/1AAY/preparation/crystal-1> ;
+            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ] ;
+    lambdaber:instruments <https://www.rcsb.org/structure/1AAY/instrument/diffrn-1> ;
+    lambdaber:keywords "COMPLEX (ZINC FINGER-DNA)",
+        "DNA-BINDING PROTEIN",
+        "TRANSCRIPTION-DNA COMPLEX",
+        "TRANSCRIPTION/DNA",
+        "ZINC FINGER" ;
+    lambdaber:last_revision_date "2023-08-02" ;
     lambdaber:nucleic_acids <https://www.rcsb.org/structure/1AAY/nucleic_acid/1>,
         <https://www.rcsb.org/structure/1AAY/nucleic_acid/2> ;
+    lambdaber:persons <https://www.rcsb.org/structure/1AAY/person/1>,
+        <https://www.rcsb.org/structure/1AAY/person/2>,
+        <https://www.rcsb.org/structure/1AAY/person/3> ;
+    lambdaber:protein_constructs <https://www.rcsb.org/structure/1AAY/construct/3> ;
     lambdaber:proteins uniprot:P08046 ;
+    lambdaber:publications <https://doi.org/10.1016/S0969-2126(96)00125-6>,
+        <https://www.rcsb.org/structure/1AAY/citation/1> ;
+    lambdaber:release_date "1997-04-21" ;
+    lambdaber:revision "1.3" ;
+    lambdaber:sample_component_interactions [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Copy ZN A 203 (label chain F) in the deposited model; site residues are those within contact distance; bonded to C65, C68, H81, H85" ;
+            lambdaber:evidence "experimental" ;
+            lambdaber:interaction_status "observed" ;
+            lambdaber:interaction_type "is_coordinated_by" ;
+            lambdaber:object_id <https://www.rcsb.org/structure/1AAY/component/3> ;
+            lambdaber:object_site "C65,C68,H81,H85" ;
+            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ;
+            lambdaber:stoichiometry "1:1" ;
+            lambdaber:subject_id <https://www.rcsb.org/structure/1AAY/component/4> ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Copy ZN A 202 (label chain E) in the deposited model; site residues are those within contact distance; bonded to C37, C40, H53, H57" ;
+            lambdaber:evidence "experimental" ;
+            lambdaber:interaction_status "observed" ;
+            lambdaber:interaction_type "is_coordinated_by" ;
+            lambdaber:object_id <https://www.rcsb.org/structure/1AAY/component/3> ;
+            lambdaber:object_site "C37,C40,H53,H57" ;
+            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ;
+            lambdaber:stoichiometry "1:1" ;
+            lambdaber:subject_id <https://www.rcsb.org/structure/1AAY/component/4> ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Copy ZN A 201 (label chain D) in the deposited model; site residues are those within contact distance; bonded to C12, C7, H25, H29" ;
+            lambdaber:evidence "experimental" ;
+            lambdaber:interaction_status "observed" ;
+            lambdaber:interaction_type "is_coordinated_by" ;
+            lambdaber:object_id <https://www.rcsb.org/structure/1AAY/component/3> ;
+            lambdaber:object_site "C7,C12,H25,H29" ;
+            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ;
+            lambdaber:stoichiometry "1:1" ;
+            lambdaber:subject_id <https://www.rcsb.org/structure/1AAY/component/4> ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Contact in the first assembly: interface 1: 967 square angstroms buried, 40 interface residues (1 core)" ;
+            lambdaber:evidence "experimental" ;
+            lambdaber:interaction_status "observed" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id <https://www.rcsb.org/structure/1AAY/component/3> ;
+            lambdaber:object_site "R3,R14,F16,S17,R18,D20,E21,R24,H25,I28,K33,R42,N43,F44,S45,R46,H49,T52,H53,T56,K61,R70,F72,A73,R74,D76,E77,R80" ;
+            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ;
+            lambdaber:subject_id <https://www.rcsb.org/structure/1AAY/component/1> ;
+            lambdaber:subject_site "A1,G2,C3,G4,T5,G6,G7,G8,C9,G10,T11" ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Contact in the first assembly: interface 3: 484 square angstroms buried, 22 interface residues (0 core)" ;
+            lambdaber:evidence "experimental" ;
+            lambdaber:interaction_status "observed" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id <https://www.rcsb.org/structure/1AAY/component/1> ;
+            lambdaber:object_site "A1,G2,C3,G4,T5,G6,G7,G8,C9,G10,T11" ;
+            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ;
+            lambdaber:subject_id <https://www.rcsb.org/structure/1AAY/component/2> ;
+            lambdaber:subject_site "T1,A2,C3,G4,C5,C6,C7,A8,C9,G10,C11" ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "hydrogen bond between the chains in the deposited model" ;
+            lambdaber:evidence "experimental" ;
+            lambdaber:interaction_status "observed" ;
+            lambdaber:interaction_type "covalently_linked_to" ;
+            lambdaber:object_id <https://www.rcsb.org/structure/1AAY/component/1> ;
+            lambdaber:object_site "G2,C3,G4,T5,G6,G7,G8,C9,G10,T11" ;
+            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ;
+            lambdaber:subject_id <https://www.rcsb.org/structure/1AAY/component/2> ;
+            lambdaber:subject_site "A2,C3,G4,C5,C6,C7,A8,C9,G10,C11" ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Contact in the first assembly: interface 2: 519 square angstroms buried, 31 interface residues (0 core)" ;
+            lambdaber:evidence "experimental" ;
+            lambdaber:interaction_status "observed" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id <https://www.rcsb.org/structure/1AAY/component/3> ;
+            lambdaber:object_site "R18,S19,D20,T23,R24,R27,F35,R46,S47,D48,H49,T51,R55,F63,R74,S75,D76,R78,K79,R80" ;
+            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ;
+            lambdaber:subject_id <https://www.rcsb.org/structure/1AAY/component/2> ;
+            lambdaber:subject_site "T1,A2,C3,G4,C5,C6,C7,A8,C9,G10,C11" ] ;
+    lambdaber:sample_components <https://www.rcsb.org/structure/1AAY/component/1>,
+        <https://www.rcsb.org/structure/1AAY/component/2>,
+        <https://www.rcsb.org/structure/1AAY/component/3>,
+        <https://www.rcsb.org/structure/1AAY/component/4> ;
     lambdaber:sample_nucleic_acid_associations [ a lambdaber:SampleNucleicAcidAssociation ;
-            lambdaber:chain_ids "B" ;
-            lambdaber:copy_number 1 ;
-            lambdaber:nucleic_acid_id <https://www.rcsb.org/structure/1AAY/nucleic_acid/1> ;
-            lambdaber:role "binding_partner" ;
-            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample/1> ],
-        [ a lambdaber:SampleNucleicAcidAssociation ;
             lambdaber:chain_ids "C" ;
             lambdaber:copy_number 1 ;
             lambdaber:nucleic_acid_id <https://www.rcsb.org/structure/1AAY/nucleic_acid/2> ;
             lambdaber:role "binding_partner" ;
-            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample/2> ] ;
+            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ],
+        [ a lambdaber:SampleNucleicAcidAssociation ;
+            lambdaber:chain_ids "B" ;
+            lambdaber:copy_number 1 ;
+            lambdaber:nucleic_acid_id <https://www.rcsb.org/structure/1AAY/nucleic_acid/1> ;
+            lambdaber:role "binding_partner" ;
+            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ] ;
+    lambdaber:sample_preparations <https://www.rcsb.org/structure/1AAY/preparation/crystal-1>,
+        <https://www.rcsb.org/structure/1AAY/preparation/expression-3-1> ;
     lambdaber:sample_protein_associations [ a lambdaber:SampleProteinAssociation ;
             lambdaber:chain_ids "A" ;
+            lambdaber:construct_id <https://www.rcsb.org/structure/1AAY/construct/3> ;
             lambdaber:copy_number 1 ;
             lambdaber:protein_id uniprot:P08046 ;
             lambdaber:role "target" ;
-            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample/3> ;
-            lambdaber:sequence_coverage "0.167"^^xsd:float ] ;
-    lambdaber:samples <https://www.rcsb.org/structure/1AAY/sample/1>,
-        <https://www.rcsb.org/structure/1AAY/sample/2>,
-        <https://www.rcsb.org/structure/1AAY/sample/3> ;
+            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ;
+            lambdaber:sequence_coverage "0.1669793621013133"^^xsd:float ] ;
+    lambdaber:samples <https://www.rcsb.org/structure/1AAY/sample> ;
+    lambdaber:small_molecules pdb.ligand:ZN ;
     lambdaber:studies <https://www.rcsb.org/structure/1AAY/study> ;
     lambdaber:study_experiment_associations [ a lambdaber:StudyExperimentAssociation ;
             lambdaber:experiment_id <https://www.rcsb.org/structure/1AAY/experiment> ;
             lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ] ;
-    lambdaber:study_sample_associations [ a lambdaber:StudySampleAssociation ;
-            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample/3> ;
+    lambdaber:study_person_associations [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 1 ;
+            lambdaber:person_id <https://www.rcsb.org/structure/1AAY/person/1> ;
+            lambdaber:role "author" ;
             lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ],
-        [ a lambdaber:StudySampleAssociation ;
-            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample/1> ;
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 2 ;
+            lambdaber:person_id <https://www.rcsb.org/structure/1AAY/person/2> ;
+            lambdaber:role "author" ;
             lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ],
-        [ a lambdaber:StudySampleAssociation ;
-            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample/2> ;
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 3 ;
+            lambdaber:person_id <https://www.rcsb.org/structure/1AAY/person/3> ;
+            lambdaber:role "author" ;
             lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ] ;
+    lambdaber:study_publication_associations [ a lambdaber:StudyPublicationAssociation ;
+            lambdaber:is_primary false ;
+            lambdaber:publication_id <https://www.rcsb.org/structure/1AAY/citation/1> ;
+            lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ],
+        [ a lambdaber:StudyPublicationAssociation ;
+            lambdaber:is_primary true ;
+            lambdaber:publication_id <https://doi.org/10.1016/S0969-2126(96)00125-6> ;
+            lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ] ;
+    lambdaber:study_sample_associations [ a lambdaber:StudySampleAssociation ;
+            lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ;
+            lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ] ;
+    lambdaber:study_workflow_associations [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/scaling> ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/phasing> ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/model_building> ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/refinement> ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/validation> ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id <https://www.rcsb.org/structure/1AAY/study> ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/integration> ] ;
     lambdaber:workflow_experiment_associations [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id <https://www.rcsb.org/structure/1AAY/experiment> ;
-            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/refinement> ] ;
-    lambdaber:workflow_runs <https://www.rcsb.org/structure/1AAY/workflow/refinement> .
+            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/integration> ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id <https://www.rcsb.org/structure/1AAY/experiment> ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/model_building> ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id <https://www.rcsb.org/structure/1AAY/experiment> ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/refinement> ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id <https://www.rcsb.org/structure/1AAY/experiment> ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/scaling> ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id <https://www.rcsb.org/structure/1AAY/experiment> ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/phasing> ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id <https://www.rcsb.org/structure/1AAY/experiment> ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/1AAY/workflow/validation> ] ;
+    lambdaber:workflow_runs <https://www.rcsb.org/structure/1AAY/workflow/integration>,
+        <https://www.rcsb.org/structure/1AAY/workflow/model_building>,
+        <https://www.rcsb.org/structure/1AAY/workflow/phasing>,
+        <https://www.rcsb.org/structure/1AAY/workflow/refinement>,
+        <https://www.rcsb.org/structure/1AAY/workflow/scaling>,
+        <https://www.rcsb.org/structure/1AAY/workflow/validation> .
 
 <https://www.rcsb.org/structure/1AAY/file/mmcif> a lambdaber:DataFile ;
+    lambdaber:data_type "model" ;
     lambdaber:description "mmCIF format coordinates" ;
     lambdaber:file_format "mmcif" ;
     lambdaber:file_name "1aay.cif" ;
     lambdaber:file_path "https://files.rcsb.org/download/1AAY.cif" .
 
 <https://www.rcsb.org/structure/1AAY/file/pdb> a lambdaber:DataFile ;
+    lambdaber:data_type "model" ;
     lambdaber:description "PDB format coordinates" ;
     lambdaber:file_format "pdb" ;
     lambdaber:file_name "1aay.pdb" ;
     lambdaber:file_path "https://files.rcsb.org/download/1AAY.pdb" .
 
-uniprot:P08046 a lambdaber:Protein ;
-    dcterms:title "Early growth response protein 1" ;
-    lambdaber:organism NCBITaxon:10090 ;
-    lambdaber:organism_name "Mus musculus" ;
-    lambdaber:pdb_entries "pdb:1AAY"^^xsd:anyURI ;
-    lambdaber:protein_name "Early growth response protein 1" ;
-    lambdaber:uniprot_id "uniprot:P08046"^^xsd:anyURI .
+<https://www.rcsb.org/structure/1AAY/file/validation> a lambdaber:DataFile ;
+    lambdaber:data_type "validation_report" ;
+    lambdaber:description "wwPDB full validation report" ;
+    lambdaber:file_format "pdf" ;
+    lambdaber:file_name "1aay_full_validation.pdf.gz" ;
+    lambdaber:file_path "https://files.rcsb.org/pub/pdb/validation_reports/aa/1aay/1aay_full_validation.pdf.gz" .
+
+<https://www.rcsb.org/structure/1AAY/preparation/expression-3-1> a lambdaber:SamplePreparation ;
+    dcterms:title "Expression of PROTEIN (ZIF268 ZINC FINGER PEPTIDE)" ;
+    lambdaber:additional_properties [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_entity_src_gen.pdbx_host_org_ncbi_taxonomy_id" ;
+                    lambdaber:label "entity_src_gen.pdbx_host_org_ncbi_taxonomy_id" ] ;
+            lambdaber:value "NCBITaxon:469008" ] ;
+    lambdaber:description "Expressed in Escherichia coli BL21(DE3)" ;
+    lambdaber:expression_system "bacteria" ;
+    lambdaber:host_strain_or_cell_line "BL21 (DE3)" ;
+    lambdaber:preparation_type "protein_expression" ;
+    lambdaber:sample_id "pdb:1AAY/sample" .
+
+<https://doi.org/10.1016/S0969-2126(96)00125-6> a lambdaber:Publication ;
+    dcterms:title "Zif268 protein-DNA complex refined at 1.6 A: a model system for understanding zinc finger-DNA interactions." ;
+    lambdaber:authors "Elrod-Erickson, M.",
+        "Nekludova, L.",
+        "Pabo, C.O.",
+        "Rould, M.A." ;
+    lambdaber:doi "doi:10.1016/S0969-2126(96)00125-6"^^xsd:anyURI ;
+    lambdaber:journal_abbreviation "Structure" ;
+    lambdaber:journal_country "UK" ;
+    lambdaber:journal_issn "0969-2126" ;
+    lambdaber:page_first "1171" ;
+    lambdaber:page_last "1180" ;
+    lambdaber:pubmed_id "pmid:8939742"^^xsd:anyURI ;
+    lambdaber:volume "4" ;
+    lambdaber:year 1996 .
+
+pdb.ligand:ZN a lambdaber:SmallMolecule ;
+    dcterms:title "ZINC ION" ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_chem_comp.pdbx_formal_charge" ;
+                    lambdaber:label "chem_comp.pdbx_formal_charge" ] ;
+            lambdaber:numeric_value "2.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ] ;
+    lambdaber:additional_properties [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_chem_comp_identifier.identifier" ;
+                    lambdaber:label "pdbx_chem_comp_identifier[SYSTEMATIC NAME OpenEye OEToolkits].identifier" ] ;
+            lambdaber:value "zinc(+2) cation" ],
+        [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_chem_comp_identifier.identifier" ;
+                    lambdaber:label "pdbx_chem_comp_identifier[SYSTEMATIC NAME ACDLabs].identifier" ] ;
+            lambdaber:value "zinc" ] ;
+    lambdaber:chemical_class "ion" ;
+    lambdaber:inchi "InChI=1S/Zn/q+2" ;
+    lambdaber:inchikey "PTFCDOFLOPIGGS-UHFFFAOYSA-N" ;
+    lambdaber:molecular_formula "Zn" ;
+    lambdaber:molecular_weight_theoretical [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "65.409"^^xsd:float ;
+            lambdaber:unit "Da" ] ;
+    lambdaber:pdb_ligand_id "pdb.ligand:ZN"^^xsd:anyURI ;
+    lambdaber:small_molecule_name "ZINC ION" ;
+    lambdaber:smiles "[Zn+2]" .
+
+<https://www.rcsb.org/structure/1AAY/citation/1> a lambdaber:Publication ;
+    dcterms:title "Zinc Finger-DNA Recognition: Crystal Structure of a Zif268-DNA Complex at 2.1 A" ;
+    lambdaber:authors "Pabo, C.O.",
+        "Pavletich, N.P." ;
+    lambdaber:journal_abbreviation "Science" ;
+    lambdaber:journal_country "US" ;
+    lambdaber:journal_issn "0036-8075" ;
+    lambdaber:page_first "809" ;
+    lambdaber:volume "252" ;
+    lambdaber:year 1991 .
+
+<https://www.rcsb.org/structure/1AAY/construct/3> a lambdaber:ProteinConstruct ;
+    dcterms:title "PROTEIN (ZIF268 ZINC FINGER PEPTIDE)" ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.entity_sequence_coverage" ;
+                    lambdaber:label "rcsb_polymer_entity_container_identifiers[P08046].reference_sequence_identifiers.entity_sequence_coverage" ] ;
+            lambdaber:numeric_value "0.9888888888888889"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_polymer_entity.formula_weight" ;
+                    lambdaber:label "rcsb_polymer_entity.formula_weight" ] ;
+            lambdaber:numeric_value "10.853"^^xsd:float ;
+            lambdaber:unit "kDa" ] ;
+    lambdaber:additional_properties [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_entity_poly.pdbx_seq_one_letter_code" ;
+                    lambdaber:label "entity_poly.pdbx_seq_one_letter_code" ] ;
+            lambdaber:value "MERPYACPVESCDRRFSRSDELTRHIRIHTGQKPFQCRICMRNFSRSDHLTTHIRTHTGEKPFACDICGRKFARSDERKRHTKIHLRQKD" ] ;
+    lambdaber:amino_acid_sequence "MERPYACPVESCDRRFSRSDELTRHIRIHTGQKPFQCRICMRNFSRSDHLTTHIRTHTGEKPFACDICGRKFARSDERKRHTKIHLRQKD" ;
+    lambdaber:construct_id "pdb:1AAY/construct/3" ;
+    lambdaber:ncbi_taxid "10090" ;
+    lambdaber:protein_id uniprot:P08046 ;
+    lambdaber:sequence_length_aa [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "90.0"^^xsd:float ;
+            lambdaber:unit "residues" ] ;
+    lambdaber:uniprot_id "uniprot:P08046"^^xsd:anyURI ;
+    lambdaber:vector_name "PZIF89" .
+
+<https://www.rcsb.org/structure/1AAY/instrument/diffrn-1> dcterms:title "ROTATING ANODE" ;
+    lambdaber:description "Detector: IMAGE PLATE; YALE MIRRORS; ROTATING ANODE" ;
+    lambdaber:detector_model "RIGAKU RAXIS IIC" ;
+    lambdaber:detector_technology "imaging_plate" ;
+    lambdaber:instrument_code "PDB-1AAY-D1" ;
+    lambdaber:instrument_type "XRayInstrument" ;
+    lambdaber:model "RIGAKU RU200" ;
+    lambdaber:source_type "rotating_anode" .
+
+<https://www.rcsb.org/structure/1AAY/person/1> a lambdaber:Person ;
+    dcterms:title "Elrod-Erickson, M." ;
+    lambdaber:full_name "Elrod-Erickson, M." .
+
+<https://www.rcsb.org/structure/1AAY/person/2> a lambdaber:Person ;
+    dcterms:title "Rould, M.A." ;
+    lambdaber:full_name "Rould, M.A." .
+
+<https://www.rcsb.org/structure/1AAY/person/3> a lambdaber:Person ;
+    dcterms:title "Pabo, C.O." ;
+    lambdaber:full_name "Pabo, C.O." .
+
+<https://www.rcsb.org/structure/1AAY/preparation/crystal-1> a lambdaber:SamplePreparation ;
+    dcterms:title "Crystal 1" ;
+    lambdaber:preparation_type "xray_crystallography" ;
+    lambdaber:sample_id "pdb:1AAY/sample" ;
+    lambdaber:xray_preparation [ a lambdaber:XRayPreparation ;
+            lambdaber:crystallization_conditions [ a lambdaber:CrystallizationConditions ;
+                    lambdaber:crystal_id "1" ;
+                    lambdaber:crystallization_conditions "2.5-5% PEG 400; 500-700MM NACL; 25MM BIS-TRIS PROPANE, PH 8.0, VAPOR DIFFUSION, HANGING DROP" ] ;
+            lambdaber:crystallization_method "vapor_diffusion_hanging" ;
+            lambdaber:crystallization_ph "8.0"^^xsd:float ;
+            lambdaber:description "VAPOR DIFFUSION, HANGING DROP" ;
+            lambdaber:matthews_coefficient [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.4"^^xsd:float ;
+                    lambdaber:unit "Angstroms^3/Da" ] ;
+            lambdaber:solvent_content_percent "55.3"^^xsd:float ] .
 
 <https://www.rcsb.org/structure/1AAY/nucleic_acid/1> a lambdaber:NucleicAcid ;
     dcterms:title "DNA (5'-D(*AP*GP*CP*GP*TP*GP*GP*GP*CP*GP*T)-3')" ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_polymer_entity.formula_weight" ;
+                    lambdaber:label "rcsb_polymer_entity.formula_weight" ] ;
+            lambdaber:numeric_value "3.43"^^xsd:float ;
+            lambdaber:unit "kDa" ] ;
+    lambdaber:additional_properties [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_entity_poly.pdbx_seq_one_letter_code" ;
+                    lambdaber:label "entity_poly.pdbx_seq_one_letter_code" ] ;
+            lambdaber:value "(DA)(DG)(DC)(DG)(DT)(DG)(DG)(DG)(DC)(DG)(DT)" ] ;
+    lambdaber:molecular_weight_theoretical [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "3.43"^^xsd:float ;
+            lambdaber:unit "kDa" ] ;
     lambdaber:nucleic_acid_name "DNA (5'-D(*AP*GP*CP*GP*TP*GP*GP*GP*CP*GP*T)-3')" ;
     lambdaber:nucleic_acid_type "dna" ;
     lambdaber:nucleotide_sequence "AGCGTGGGCGT" ;
@@ -100,68 +393,773 @@ uniprot:P08046 a lambdaber:Protein ;
 
 <https://www.rcsb.org/structure/1AAY/nucleic_acid/2> a lambdaber:NucleicAcid ;
     dcterms:title "DNA (5'-D(*TP*AP*CP*GP*CP*CP*CP*AP*CP*GP*C)-3')" ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_polymer_entity.formula_weight" ;
+                    lambdaber:label "rcsb_polymer_entity.formula_weight" ] ;
+            lambdaber:numeric_value "3.279"^^xsd:float ;
+            lambdaber:unit "kDa" ] ;
+    lambdaber:additional_properties [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_entity_poly.pdbx_seq_one_letter_code" ;
+                    lambdaber:label "entity_poly.pdbx_seq_one_letter_code" ] ;
+            lambdaber:value "(DT)(DA)(DC)(DG)(DC)(DC)(DC)(DA)(DC)(DG)(DC)" ] ;
+    lambdaber:molecular_weight_theoretical [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "3.279"^^xsd:float ;
+            lambdaber:unit "kDa" ] ;
     lambdaber:nucleic_acid_name "DNA (5'-D(*TP*AP*CP*GP*CP*CP*CP*AP*CP*GP*C)-3')" ;
     lambdaber:nucleic_acid_type "dna" ;
     lambdaber:nucleotide_sequence "TACGCCCACGC" ;
     lambdaber:pdb_entries "pdb:1AAY"^^xsd:anyURI ;
     lambdaber:sequence_length 11 .
 
-<https://www.rcsb.org/structure/1AAY/workflow/refinement> a lambdaber:WorkflowRun ;
+<https://www.rcsb.org/structure/1AAY/workflow/integration> a lambdaber:WorkflowRun ;
+    dcterms:title "Data reduction" ;
+    lambdaber:software_name "DENZO" ;
+    lambdaber:workflow_code "PDB-1AAY-INTEGRATION" ;
+    lambdaber:workflow_type "integration" .
+
+<https://www.rcsb.org/structure/1AAY/workflow/model_building> a lambdaber:WorkflowRun ;
+    dcterms:title "Model building" ;
     lambdaber:software_name "X-PLOR" ;
-    lambdaber:workflow_code "PDB-1AAY-REFINE" ;
+    lambdaber:workflow_code "PDB-1AAY-MODEL_BUILDING" ;
+    lambdaber:workflow_type "model_building" .
+
+<https://www.rcsb.org/structure/1AAY/workflow/phasing> a lambdaber:WorkflowRun ;
+    dcterms:title "Phasing" ;
+    lambdaber:phasing_method "molecular_replacement" ;
+    lambdaber:software_name "X-PLOR" ;
+    lambdaber:workflow_code "PDB-1AAY-PHASING" ;
+    lambdaber:workflow_type "phasing" .
+
+<https://www.rcsb.org/structure/1AAY/workflow/refinement> a lambdaber:WorkflowRun ;
+    dcterms:title "Refinement against x-ray diffraction" ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal" ;
+                    lambdaber:label "refine_ls_restr[x_improper_angle_d].dev_ideal" ] ;
+            lambdaber:numeric_value "1.23"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.ls_percent_reflns_R_free" ;
+                    lambdaber:label "refine.ls_percent_reflns_R_free" ] ;
+            lambdaber:numeric_value "12.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.pdbx_data_cutoff_high_absF" ;
+                    lambdaber:label "refine.pdbx_data_cutoff_high_absF" ] ;
+            lambdaber:numeric_value "100000.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_hist.pdbx_number_atoms_nucleic_acid" ;
+                    lambdaber:label "refine_hist[LAST].pdbx_number_atoms_nucleic_acid" ] ;
+            lambdaber:numeric_value "445.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal" ;
+                    lambdaber:label "refine_ls_restr[x_dihedral_angle_d_na].dev_ideal" ] ;
+            lambdaber:numeric_value "29.8"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_hist.number_atoms_total" ;
+                    lambdaber:label "refine_hist[LAST].number_atoms_total" ] ;
+            lambdaber:numeric_value "1330.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_hist.d_res_high" ;
+                    lambdaber:label "refine_hist[LAST].d_res_high" ] ;
+            lambdaber:numeric_value "1.6"^^xsd:float ;
+            lambdaber:unit "Angstroms" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.ls_number_reflns_obs" ;
+                    lambdaber:label "refine.ls_number_reflns_obs" ] ;
+            lambdaber:numeric_value "19207.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_hist.d_res_low" ;
+                    lambdaber:label "refine_hist[LAST].d_res_low" ] ;
+            lambdaber:numeric_value "6.0"^^xsd:float ;
+            lambdaber:unit "Angstroms" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal" ;
+                    lambdaber:label "refine_ls_restr[x_bond_d_na].dev_ideal" ] ;
+            lambdaber:numeric_value "0.009"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.ls_percent_reflns_obs" ;
+                    lambdaber:label "refine.ls_percent_reflns_obs" ] ;
+            lambdaber:numeric_value "87.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.ls_R_factor_all" ;
+                    lambdaber:label "refine.ls_R_factor_all" ] ;
+            lambdaber:numeric_value "0.203"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal" ;
+                    lambdaber:label "refine_ls_restr[x_bond_d].dev_ideal" ] ;
+            lambdaber:numeric_value "0.007"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.ls_number_reflns_R_free" ;
+                    lambdaber:label "refine.ls_number_reflns_R_free" ] ;
+            lambdaber:numeric_value "2312.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.pdbx_data_cutoff_low_absF" ;
+                    lambdaber:label "refine.pdbx_data_cutoff_low_absF" ] ;
+            lambdaber:numeric_value "0.01"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal_target" ;
+                    lambdaber:label "refine_ls_restr[x_scangle_it].dev_ideal_target" ] ;
+            lambdaber:numeric_value "1.5"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.pdbx_ls_sigma_F" ;
+                    lambdaber:label "refine.pdbx_ls_sigma_F" ] ;
+            lambdaber:numeric_value "2.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal" ;
+                    lambdaber:label "refine_ls_restr[x_improper_angle_d_na].dev_ideal" ] ;
+            lambdaber:numeric_value "0.6"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_hist.pdbx_number_atoms_protein" ;
+                    lambdaber:label "refine_hist[LAST].pdbx_number_atoms_protein" ] ;
+            lambdaber:numeric_value "734.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal" ;
+                    lambdaber:label "refine_ls_restr[x_mcangle_it].dev_ideal" ] ;
+            lambdaber:numeric_value "2.38"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal" ;
+                    lambdaber:label "refine_ls_restr[x_dihedral_angle_d].dev_ideal" ] ;
+            lambdaber:numeric_value "22.8"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal_target" ;
+                    lambdaber:label "refine_ls_restr[x_mcangle_it].dev_ideal_target" ] ;
+            lambdaber:numeric_value "1.5"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.ls_R_factor_obs" ;
+                    lambdaber:label "refine.ls_R_factor_obs" ] ;
+            lambdaber:numeric_value "0.195"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal_target" ;
+                    lambdaber:label "refine_ls_restr[x_scbond_it].dev_ideal_target" ] ;
+            lambdaber:numeric_value "1.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal" ;
+                    lambdaber:label "refine_ls_restr[x_angle_deg_na].dev_ideal" ] ;
+            lambdaber:numeric_value "3.02"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal_target" ;
+                    lambdaber:label "refine_ls_restr[x_mcbond_it].dev_ideal_target" ] ;
+            lambdaber:numeric_value "1.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal" ;
+                    lambdaber:label "refine_ls_restr[x_mcbond_it].dev_ideal" ] ;
+            lambdaber:numeric_value "1.46"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal" ;
+                    lambdaber:label "refine_ls_restr[x_scbond_it].dev_ideal" ] ;
+            lambdaber:numeric_value "2.03"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_hist.pdbx_number_atoms_ligand" ;
+                    lambdaber:label "refine_hist[LAST].pdbx_number_atoms_ligand" ] ;
+            lambdaber:numeric_value "3.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal" ;
+                    lambdaber:label "refine_ls_restr[x_angle_deg].dev_ideal" ] ;
+            lambdaber:numeric_value "1.29"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine_ls_restr.dev_ideal" ;
+                    lambdaber:label "refine_ls_restr[x_scangle_it].dev_ideal" ] ;
+            lambdaber:numeric_value "3.3"^^xsd:float ;
+            lambdaber:unit "unspecified" ] ;
+    lambdaber:additional_properties [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.pdbx_R_Free_selection_details" ;
+                    lambdaber:label "refine.pdbx_R_Free_selection_details" ] ;
+            lambdaber:value "RANDOM" ],
+        [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_initial_refinement_model.type" ;
+                    lambdaber:label "pdbx_initial_refinement_model[1].type" ] ;
+            lambdaber:value "experimental model" ],
+        [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.pdbx_isotropic_thermal_model" ;
+                    lambdaber:label "refine.pdbx_isotropic_thermal_model" ] ;
+            lambdaber:value "RESTRAINED INDIVIDUAL" ],
+        [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.pdbx_starting_model" ;
+                    lambdaber:label "refine.pdbx_starting_model" ] ;
+            lambdaber:value "PDB ENTRY 1ZAA, WITHOUT WATERS" ],
+        [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_initial_refinement_model.source_name" ;
+                    lambdaber:label "pdbx_initial_refinement_model[1].source_name" ] ;
+            lambdaber:value "PDB" ],
+        [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_refine.pdbx_ls_cross_valid_method" ;
+                    lambdaber:label "refine.pdbx_ls_cross_valid_method" ] ;
+            lambdaber:value "THROUGOUT" ],
+        [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_initial_refinement_model.details" ;
+                    lambdaber:label "pdbx_initial_refinement_model[1].details" ] ;
+            lambdaber:value "PDB ENTRY 1ZAA, WITHOUT WATERS" ] ;
+    lambdaber:description "MOLECULAR REPLACEMENT" ;
+    lambdaber:number_of_waters [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "148.0"^^xsd:float ;
+            lambdaber:unit "molecules" ] ;
+    lambdaber:phasing_method "molecular_replacement" ;
+    lambdaber:refinement_resolution_a [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "1.6"^^xsd:float ;
+            lambdaber:unit "Angstroms" ] ;
+    lambdaber:resolution_high [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "1.6"^^xsd:float ;
+            lambdaber:unit "Angstroms" ] ;
+    lambdaber:resolution_low [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "6.0"^^xsd:float ;
+            lambdaber:unit "Angstroms" ] ;
+    lambdaber:rfree [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "0.242"^^xsd:float ;
+            lambdaber:unit "dimensionless" ] ;
+    lambdaber:rmsd_angles [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "1.29"^^xsd:float ;
+            lambdaber:unit "degrees" ] ;
+    lambdaber:rmsd_bonds [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "0.007"^^xsd:float ;
+            lambdaber:unit "Angstroms" ] ;
+    lambdaber:rwork [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "0.195"^^xsd:float ;
+            lambdaber:unit "dimensionless" ] ;
+    lambdaber:search_model_pdb_id "1ZAA" ;
+    lambdaber:software_name "X-PLOR" ;
+    lambdaber:workflow_code "PDB-1AAY-REFINEMENT" ;
     lambdaber:workflow_type "refinement" .
 
-<https://www.rcsb.org/structure/instrument/PDB-1AAY> dcterms:title "ROTATING ANODE" ;
-    lambdaber:description "Detector: RIGAKU RAXIS IIC" ;
-    lambdaber:instrument_code "PDB-1AAY" ;
-    lambdaber:instrument_type "Instrument" .
+<https://www.rcsb.org/structure/1AAY/workflow/scaling> a lambdaber:WorkflowRun ;
+    dcterms:title "Data scaling and merging" ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_reflns.observed_criterion_sigma_I" ;
+                    lambdaber:label "reflns.observed_criterion_sigma_I" ] ;
+            lambdaber:numeric_value "-2.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_reflns.observed_criterion_sigma_F" ;
+                    lambdaber:label "reflns.observed_criterion_sigma_F" ] ;
+            lambdaber:numeric_value "-2.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_reflns.pdbx_Rsym_value" ;
+                    lambdaber:label "reflns.pdbx_Rsym_value" ] ;
+            lambdaber:numeric_value "0.025"^^xsd:float ;
+            lambdaber:unit "unspecified" ] ;
+    lambdaber:completeness_percent [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "96.6"^^xsd:float ;
+            lambdaber:unit "percent" ] ;
+    lambdaber:i_over_sigma [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "34.5"^^xsd:float ;
+            lambdaber:unit "dimensionless" ] ;
+    lambdaber:multiplicity [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "6.5"^^xsd:float ;
+            lambdaber:unit "dimensionless" ] ;
+    lambdaber:n_total_unique [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "22749.0"^^xsd:float ;
+            lambdaber:unit "reflections" ] ;
+    lambdaber:resolution_high [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "1.6"^^xsd:float ;
+            lambdaber:unit "Angstroms" ] ;
+    lambdaber:resolution_low [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "20.0"^^xsd:float ;
+            lambdaber:unit "Angstroms" ] ;
+    lambdaber:resolution_shells [ a lambdaber:ResolutionShell ;
+            lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+                    lambdaber:attribute [ a lambdaber:Attribute ;
+                            lambdaber:id "mmCIF:_reflns_shell.pdbx_Rsym_value" ;
+                            lambdaber:label "reflns_shell.pdbx_Rsym_value" ] ;
+                    lambdaber:numeric_value "0.223"^^xsd:float ;
+                    lambdaber:unit "unspecified" ] ;
+            lambdaber:completeness_percent [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "92.8"^^xsd:float ;
+                    lambdaber:unit "percent" ] ;
+            lambdaber:i_over_sigma [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "dimensionless" ] ;
+            lambdaber:multiplicity [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "4.0"^^xsd:float ;
+                    lambdaber:unit "dimensionless" ] ;
+            lambdaber:resolution_high [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.6"^^xsd:float ;
+                    lambdaber:unit "Angstroms" ] ;
+            lambdaber:resolution_low [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.66"^^xsd:float ;
+                    lambdaber:unit "Angstroms" ] ;
+            lambdaber:rmerge [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.534"^^xsd:float ;
+                    lambdaber:unit "dimensionless" ] ] ;
+    lambdaber:rmerge [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "0.062"^^xsd:float ;
+            lambdaber:unit "dimensionless" ] ;
+    lambdaber:software_name "SCALEPACK" ;
+    lambdaber:workflow_code "PDB-1AAY-SCALING" ;
+    lambdaber:workflow_type "scaling" .
 
-<https://www.rcsb.org/structure/1AAY/sample/1> a lambdaber:Sample ;
-    dcterms:title "DNA (5'-D(*AP*GP*CP*GP*TP*GP*GP*GP*CP*GP*T)-3')" ;
-    lambdaber:description "Sequence length: 11" ;
-    lambdaber:molecular_weight [ a nmdc:QuantityValue ;
-            lambdaber:numeric_value "3.43"^^xsd:float ;
-            lambdaber:unit "kDa" ] ;
-    lambdaber:sample_code "PDB-1AAY-1" ;
-    lambdaber:sample_type "nucleic_acid" .
+<https://www.rcsb.org/structure/1AAY/workflow/validation> a lambdaber:WorkflowRun ;
+    dcterms:title "wwPDB validation report" ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_geometry.num_angles_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_geometry.num_angles_RMSZ" ] ;
+            lambdaber:numeric_value "1795.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_geometry.percent_rotamer_outliers" ;
+                    lambdaber:label "pdbx_vrpt_summary_geometry.percent_rotamer_outliers" ] ;
+            lambdaber:numeric_value "2.53"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_geometry.num_bonds_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_geometry.num_bonds_RMSZ" ] ;
+            lambdaber:numeric_value "1269.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_geometry.angles_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_geometry.angles_RMSZ" ] ;
+            lambdaber:numeric_value "1.18"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_geometry.bonds_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_geometry.bonds_RMSZ" ] ;
+            lambdaber:numeric_value "0.48"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_geometry.num_H_reduce" ;
+                    lambdaber:label "pdbx_vrpt_summary_geometry.num_H_reduce" ] ;
+            lambdaber:numeric_value "986.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ] ;
+    lambdaber:additional_properties [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary.ligands_for_buster_report" ;
+                    lambdaber:label "pdbx_vrpt_summary.ligands_for_buster_report" ] ;
+            lambdaber:value "N" ],
+        [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary.attempted_validation_steps" ;
+                    lambdaber:label "pdbx_vrpt_summary.attempted_validation_steps" ] ;
+            lambdaber:value "molprobity,validation-pack,mogul,validation_schema,percentiles,writexml,writecif,writepdf" ] ;
+    lambdaber:completed_at "2026-03-09T12:35:00.000+00:00" ;
+    lambdaber:software_name "wwPDB validation pipeline" ;
+    lambdaber:validation_report_path "https://files.rcsb.org/pub/pdb/validation_reports/aa/1aay/1aay_full_validation.pdf.gz" ;
+    lambdaber:workflow_code "PDB-1AAY-VALIDATION" ;
+    lambdaber:workflow_type "model_validation" .
 
-<https://www.rcsb.org/structure/1AAY/sample/2> a lambdaber:Sample ;
-    dcterms:title "DNA (5'-D(*TP*AP*CP*GP*CP*CP*CP*AP*CP*GP*C)-3')" ;
-    lambdaber:description "Sequence length: 11" ;
-    lambdaber:molecular_weight [ a nmdc:QuantityValue ;
-            lambdaber:numeric_value "3.28"^^xsd:float ;
-            lambdaber:unit "kDa" ] ;
-    lambdaber:sample_code "PDB-1AAY-2" ;
-    lambdaber:sample_type "nucleic_acid" .
-
-<https://www.rcsb.org/structure/1AAY/sample/3> a lambdaber:Sample ;
-    dcterms:title "PROTEIN (ZIF268 ZINC FINGER PEPTIDE)" ;
-    lambdaber:database_cross_references [ a ns1:DatabaseCrossReference ;
-            ns1:database_id "P08046" ;
-            ns1:database_name "uniprot" ;
-            ns1:database_url "https://www.uniprot.org/uniprotkb/P08046"^^xsd:anyURI ] ;
-    lambdaber:description "Organism: Mus musculus; Sequence length: 90" ;
-    lambdaber:molecular_weight [ a nmdc:QuantityValue ;
-            lambdaber:numeric_value "10.85"^^xsd:float ;
-            lambdaber:unit "kDa" ] ;
+uniprot:P08046 a lambdaber:Protein ;
+    dcterms:title "Early growth response protein 1" ;
+    lambdaber:cross_references [ a ns1:DatabaseCrossReference ;
+            lambdaber:description "Zinc finger C2H2-type" ;
+            ns1:database_id "IPR013087" ;
+            ns1:database_name "interpro" ],
+        [ a ns1:DatabaseCrossReference ;
+            lambdaber:description "Early growth response, N-terminal" ;
+            ns1:database_id "IPR021849" ;
+            ns1:database_name "interpro" ],
+        [ a ns1:DatabaseCrossReference ;
+            lambdaber:description "Zinc finger, C2H2 type (zf-C2H2)" ;
+            ns1:database_id "PF00096" ;
+            ns1:database_name "pfam" ],
+        [ a ns1:DatabaseCrossReference ;
+            lambdaber:description "Early growth response protein 1, C-terminal" ;
+            ns1:database_id "IPR021839" ;
+            ns1:database_name "interpro" ],
+        [ a ns1:DatabaseCrossReference ;
+            lambdaber:description "ChEMBL; target record" ;
+            ns1:database_id "CHEMBL3616355" ;
+            ns1:database_name "chembl" ],
+        [ a ns1:DatabaseCrossReference ;
+            lambdaber:description "Pharos; target record" ;
+            ns1:database_id "975" ;
+            ns1:database_name "other" ],
+        [ a ns1:DatabaseCrossReference ;
+            lambdaber:description "Zinc finger C2H2 superfamily" ;
+            ns1:database_id "IPR036236" ;
+            ns1:database_name "interpro" ] ;
+    lambdaber:go_terms "GO:0000122"^^xsd:anyURI,
+        "GO:0000785"^^xsd:anyURI,
+        "GO:0000976"^^xsd:anyURI,
+        "GO:0000977"^^xsd:anyURI,
+        "GO:0000978"^^xsd:anyURI,
+        "GO:0000979"^^xsd:anyURI,
+        "GO:0000981"^^xsd:anyURI,
+        "GO:0001228"^^xsd:anyURI,
+        "GO:0001666"^^xsd:anyURI,
+        "GO:0002931"^^xsd:anyURI,
+        "GO:0003677"^^xsd:anyURI,
+        "GO:0003690"^^xsd:anyURI,
+        "GO:0003700"^^xsd:anyURI,
+        "GO:0005634"^^xsd:anyURI,
+        "GO:0005654"^^xsd:anyURI,
+        "GO:0005737"^^xsd:anyURI,
+        "GO:0006355"^^xsd:anyURI,
+        "GO:0006357"^^xsd:anyURI,
+        "GO:0007611"^^xsd:anyURI,
+        "GO:0007616"^^xsd:anyURI,
+        "GO:0008270"^^xsd:anyURI,
+        "GO:0009749"^^xsd:anyURI,
+        "GO:0010385"^^xsd:anyURI,
+        "GO:0010628"^^xsd:anyURI,
+        "GO:0014911"^^xsd:anyURI,
+        "GO:0019899"^^xsd:anyURI,
+        "GO:0030217"^^xsd:anyURI,
+        "GO:0030509"^^xsd:anyURI,
+        "GO:0032722"^^xsd:anyURI,
+        "GO:0032731"^^xsd:anyURI,
+        "GO:0032868"^^xsd:anyURI,
+        "GO:0032922"^^xsd:anyURI,
+        "GO:0033233"^^xsd:anyURI,
+        "GO:0035035"^^xsd:anyURI,
+        "GO:0035914"^^xsd:anyURI,
+        "GO:0042981"^^xsd:anyURI,
+        "GO:0043523"^^xsd:anyURI,
+        "GO:0043525"^^xsd:anyURI,
+        "GO:0043565"^^xsd:anyURI,
+        "GO:0044029"^^xsd:anyURI,
+        "GO:0044729"^^xsd:anyURI,
+        "GO:0044849"^^xsd:anyURI,
+        "GO:0045475"^^xsd:anyURI,
+        "GO:0045893"^^xsd:anyURI,
+        "GO:0045944"^^xsd:anyURI,
+        "GO:0046886"^^xsd:anyURI,
+        "GO:0048169"^^xsd:anyURI,
+        "GO:0048661"^^xsd:anyURI,
+        "GO:0060086"^^xsd:anyURI,
+        "GO:0070498"^^xsd:anyURI,
+        "GO:0071480"^^xsd:anyURI,
+        "GO:0071504"^^xsd:anyURI,
+        "GO:0071506"^^xsd:anyURI,
+        "GO:0072110"^^xsd:anyURI,
+        "GO:0072303"^^xsd:anyURI,
+        "GO:0090090"^^xsd:anyURI,
+        "GO:0098759"^^xsd:anyURI,
+        "GO:1901875"^^xsd:anyURI,
+        "GO:1902895"^^xsd:anyURI,
+        "GO:1990837"^^xsd:anyURI,
+        "GO:1990841"^^xsd:anyURI,
+        "GO:2000182"^^xsd:anyURI ;
     lambdaber:organism NCBITaxon:10090 ;
-    lambdaber:protein_name "PROTEIN (ZIF268 ZINC FINGER PEPTIDE)" ;
-    lambdaber:sample_code "PDB-1AAY-3" ;
-    lambdaber:sample_type "protein" .
+    lambdaber:organism_name "Mus musculus" ;
+    lambdaber:pdb_entries "pdb:1AAY"^^xsd:anyURI ;
+    lambdaber:protein_name "Early growth response protein 1" ;
+    lambdaber:uniprot_id "uniprot:P08046"^^xsd:anyURI .
 
-<https://www.rcsb.org/structure/1AAY/study> a lambdaber:Study ;
-    dcterms:title "ZIF268 ZINC FINGER-DNA COMPLEX" .
+<https://www.rcsb.org/structure/1AAY/component/1> a lambdaber:SampleComponent ;
+    dcterms:title "DNA (5'-D(*AP*GP*CP*GP*TP*GP*GP*GP*CP*GP*T)-3')" ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_entity_geometry.num_angles_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_entity_geometry[A].num_angles_RMSZ" ] ;
+            lambdaber:numeric_value "395.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_entity_geometry.num_bonds_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_entity_geometry[A].num_bonds_RMSZ" ] ;
+            lambdaber:numeric_value "256.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_entity_geometry.bonds_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_entity_geometry[A].bonds_RMSZ" ] ;
+            lambdaber:numeric_value "0.53"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_entity_geometry.angles_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_entity_geometry[A].angles_RMSZ" ] ;
+            lambdaber:numeric_value "1.27"^^xsd:float ;
+            lambdaber:unit "unspecified" ] ;
+    lambdaber:component_type "nucleic_acid" ;
+    lambdaber:copy_number 1 ;
+    lambdaber:nucleic_acid_id <https://www.rcsb.org/structure/1AAY/nucleic_acid/1> ;
+    lambdaber:role "binding_partner" ;
+    lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> .
+
+<https://www.rcsb.org/structure/1AAY/component/2> a lambdaber:SampleComponent ;
+    dcterms:title "DNA (5'-D(*TP*AP*CP*GP*CP*CP*CP*AP*CP*GP*C)-3')" ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_entity_geometry.bonds_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_entity_geometry[B].bonds_RMSZ" ] ;
+            lambdaber:numeric_value "0.57"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_entity_geometry.num_bonds_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_entity_geometry[B].num_bonds_RMSZ" ] ;
+            lambdaber:numeric_value "242.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_entity_geometry.angles_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_entity_geometry[B].angles_RMSZ" ] ;
+            lambdaber:numeric_value "1.41"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_entity_geometry.num_angles_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_entity_geometry[B].num_angles_RMSZ" ] ;
+            lambdaber:numeric_value "370.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ] ;
+    lambdaber:component_type "nucleic_acid" ;
+    lambdaber:copy_number 1 ;
+    lambdaber:nucleic_acid_id <https://www.rcsb.org/structure/1AAY/nucleic_acid/2> ;
+    lambdaber:role "binding_partner" ;
+    lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> .
+
+<https://www.rcsb.org/structure/1AAY/component/4> a lambdaber:SampleComponent ;
+    dcterms:title "ZINC ION" ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.stereo_outliers" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[D].stereo_outliers" ] ;
+            lambdaber:numeric_value "0.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.completeness" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[F].completeness" ] ;
+            lambdaber:numeric_value "1.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.mogul_angle_outliers" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[E].mogul_angle_outliers" ] ;
+            lambdaber:numeric_value "0.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.mogul_bond_outliers" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[E].mogul_bond_outliers" ] ;
+            lambdaber:numeric_value "0.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.completeness" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[E].completeness" ] ;
+            lambdaber:numeric_value "1.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.stereo_outliers" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[F].stereo_outliers" ] ;
+            lambdaber:numeric_value "0.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.completeness" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[D].completeness" ] ;
+            lambdaber:numeric_value "1.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.mogul_bond_outliers" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[F].mogul_bond_outliers" ] ;
+            lambdaber:numeric_value "0.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.intermolecular_clashes" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[D].intermolecular_clashes" ] ;
+            lambdaber:numeric_value "0.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.mogul_angle_outliers" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[D].mogul_angle_outliers" ] ;
+            lambdaber:numeric_value "0.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.mogul_angle_outliers" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[F].mogul_angle_outliers" ] ;
+            lambdaber:numeric_value "0.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.mogul_bond_outliers" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[D].mogul_bond_outliers" ] ;
+            lambdaber:numeric_value "0.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.stereo_outliers" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[E].stereo_outliers" ] ;
+            lambdaber:numeric_value "0.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.intermolecular_clashes" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[E].intermolecular_clashes" ] ;
+            lambdaber:numeric_value "0.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.intermolecular_clashes" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[F].intermolecular_clashes" ] ;
+            lambdaber:numeric_value "0.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ] ;
+    lambdaber:additional_properties [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.is_best_instance" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[F].is_best_instance" ] ;
+            lambdaber:value "Y" ],
+        [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.is_best_instance" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[D].is_best_instance" ] ;
+            lambdaber:value "N" ],
+        [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_nonpolymer_instance_validation_score.is_best_instance" ;
+                    lambdaber:label "rcsb_nonpolymer_instance_validation_score[E].is_best_instance" ] ;
+            lambdaber:value "N" ] ;
+    lambdaber:component_type "small_molecule" ;
+    lambdaber:copy_number 3 ;
+    lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> ;
+    lambdaber:small_molecule_id pdb.ligand:ZN .
+
+<https://www.rcsb.org/structure/1AAY/component/3> a lambdaber:SampleComponent ;
+    dcterms:title "PROTEIN (ZIF268 ZINC FINGER PEPTIDE)" ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_entity_geometry.num_bonds_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_entity_geometry[C].num_bonds_RMSZ" ] ;
+            lambdaber:numeric_value "771.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_entity_geometry.num_angles_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_entity_geometry[C].num_angles_RMSZ" ] ;
+            lambdaber:numeric_value "1030.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_entity_geometry.angles_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_entity_geometry[C].angles_RMSZ" ] ;
+            lambdaber:numeric_value "1.05"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_vrpt_summary_entity_geometry.bonds_RMSZ" ;
+                    lambdaber:label "pdbx_vrpt_summary_entity_geometry[C].bonds_RMSZ" ] ;
+            lambdaber:numeric_value "0.43"^^xsd:float ;
+            lambdaber:unit "unspecified" ] ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 1 ;
+    lambdaber:protein_id uniprot:P08046 ;
+    lambdaber:role "target" ;
+    lambdaber:sample_id <https://www.rcsb.org/structure/1AAY/sample> .
 
 <https://www.rcsb.org/structure/1AAY/experiment> a lambdaber:ExperimentRun ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_cell.Z_PDB" ;
+                    lambdaber:label "cell.Z_PDB" ] ;
+            lambdaber:numeric_value "8.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ],
+        [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_exptl.crystals_number" ;
+                    lambdaber:label "exptl.crystals_number" ] ;
+            lambdaber:numeric_value "3.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ] ;
+    lambdaber:additional_properties [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_diffrn_radiation.pdbx_monochromatic_or_laue_m_l" ;
+                    lambdaber:label "diffrn_radiation.pdbx_monochromatic_or_laue_m_l" ] ;
+            lambdaber:value "M" ] ;
     lambdaber:experiment_code "PDB-1AAY-EXP" ;
-    lambdaber:experiment_date "1997-01-18" ;
+    lambdaber:experiment_date "1994-08-01" ;
+    lambdaber:experimental_conditions [ a lambdaber:ExperimentalConditions ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "295.0"^^xsd:float ;
+                    lambdaber:unit "K" ] ] ;
     lambdaber:quality_metrics [ a lambdaber:QualityMetrics ;
+            lambdaber:average_b_factor_a2 [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "30.0"^^xsd:float ;
+                    lambdaber:unit "Angstroms^2" ] ;
             lambdaber:clashscore [ a nmdc:QuantityValue ;
                     lambdaber:numeric_value "6.0"^^xsd:float ;
                     lambdaber:unit "dimensionless" ] ;
+            lambdaber:r_free [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.242"^^xsd:float ;
+                    lambdaber:unit "dimensionless" ] ;
+            lambdaber:r_work [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.195"^^xsd:float ;
+                    lambdaber:unit "dimensionless" ] ;
+            lambdaber:ramachandran_outliers_percent [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.0"^^xsd:float ;
+                    lambdaber:unit "percent" ] ;
             lambdaber:resolution [ a nmdc:QuantityValue ;
                     lambdaber:numeric_value "1.6"^^xsd:float ;
                     lambdaber:unit "Angstroms" ] ;
+            lambdaber:space_group "C 2 2 21" ;
             lambdaber:unit_cell_a [ a nmdc:QuantityValue ;
                     lambdaber:numeric_value "45.4"^^xsd:float ;
                     lambdaber:unit "Angstroms" ] ;
@@ -181,4 +1179,59 @@ uniprot:P08046 a lambdaber:Protein ;
                     lambdaber:numeric_value "90.0"^^xsd:float ;
                     lambdaber:unit "degrees" ] ] ;
     lambdaber:technique CHMO:0000156 .
+
+<https://www.rcsb.org/structure/1AAY/study> a lambdaber:Study ;
+    dcterms:title "ZIF268 ZINC FINGER-DNA COMPLEX" ;
+    lambdaber:database_cross_references [ a ns1:DatabaseCrossReference ;
+            lambdaber:description "WWPDB identifier" ;
+            ns1:database_id "D_1000170604" ;
+            ns1:database_name "other" ],
+        [ a ns1:DatabaseCrossReference ;
+            lambdaber:description "NAKB" ;
+            ns1:database_id "1AAY" ;
+            ns1:database_name "nakb" ;
+            ns1:database_url "https://nakb.org/atlas=1AAY"^^xsd:anyURI ],
+        [ a ns1:DatabaseCrossReference ;
+            lambdaber:description "RCSB identifier" ;
+            ns1:database_id "PDT039" ;
+            ns1:database_name "other" ],
+        [ a ns1:DatabaseCrossReference ;
+            ns1:database_id "1AAY" ;
+            ns1:database_name "pdb" ;
+            ns1:database_url "https://doi.org/10.2210/pdb1aay/pdb"^^xsd:anyURI ] ;
+    lambdaber:keywords "COMPLEX (ZINC FINGER-DNA)",
+        "DNA-BINDING PROTEIN",
+        "TRANSCRIPTION-DNA COMPLEX",
+        "TRANSCRIPTION/DNA",
+        "ZINC FINGER" .
+
+<https://www.rcsb.org/structure/1AAY/sample> a lambdaber:Sample ;
+    dcterms:title "ZIF268 ZINC FINGER-DNA COMPLEX" ;
+    lambdaber:additional_metrics [ a nmdc:QuantityValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_struct_assembly.oligomeric_count" ;
+                    lambdaber:label "pdbx_struct_assembly.oligomeric_count" ] ;
+            lambdaber:numeric_value "3.0"^^xsd:float ;
+            lambdaber:unit "unspecified" ] ;
+    lambdaber:additional_properties [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_struct_symmetry.symbol" ;
+                    lambdaber:label "rcsb_struct_symmetry[Global Symmetry].symbol" ] ;
+            lambdaber:value "C1" ],
+        [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "mmCIF:_pdbx_struct_assembly.details" ;
+                    lambdaber:label "pdbx_struct_assembly.details" ] ;
+            lambdaber:value "author_defined_assembly" ],
+        [ a nmdc:TextValue ;
+            lambdaber:attribute [ a lambdaber:Attribute ;
+                    lambdaber:id "rcsb:rcsb_struct_symmetry.stoichiometry" ;
+                    lambdaber:label "rcsb_struct_symmetry[Global Symmetry].stoichiometry" ] ;
+            lambdaber:value "A1" ] ;
+    lambdaber:molecular_weight [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "17.76"^^xsd:float ;
+            lambdaber:unit "kDa" ] ;
+    lambdaber:oligomeric_state "Monomer; trimeric" ;
+    lambdaber:sample_code "PDB-1AAY" ;
+    lambdaber:sample_type "complex" .
 

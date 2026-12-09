@@ -3,11 +3,6 @@
 # Slot: resolution_low 
 
 
-_Low resolution limit, typically specified in Angstroms (Å). Data providers may specify alternative units by including the unit in the QuantityValue._
-
-
-
-
 
 URI: [lambda:resolution_low](http://w3id.org/lambda/resolution_low)
 Alias: resolution_low
@@ -23,6 +18,7 @@ Alias: resolution_low
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [WorkflowRun](WorkflowRun.md) | A computational processing workflow execution |  no  |
+| [ResolutionShell](ResolutionShell.md) | Data statistics within one resolution shell |  no  |
 
 
 
@@ -31,7 +27,7 @@ Alias: resolution_low
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
@@ -43,13 +39,6 @@ Alias: resolution_low
 
 
 
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
-
-
-
 
 ## Mappings
 
@@ -57,7 +46,6 @@ Alias: resolution_low
 | ---  | ---  |
 | self | lambda:resolution_low |
 | native | lambda:resolution_low |
-| exact | nsls2:Resolution_Low_A, mmCIF:_reflns.d_resolution_low, ispyb:AutoProcScalingStatistics.resolutionLimitLow |
 
 
 
@@ -67,20 +55,11 @@ Alias: resolution_low
 <details>
 ```yaml
 name: resolution_low
-description: Low resolution limit, typically specified in Angstroms (Å). Data providers
-  may specify alternative units by including the unit in the QuantityValue.
-from_schema: http://w3id.org/lambda/
-exact_mappings:
-- nsls2:Resolution_Low_A
-- mmCIF:_reflns.d_resolution_low
-- ispyb:AutoProcScalingStatistics.resolutionLimitLow
-rank: 1000
 alias: resolution_low
-owner: WorkflowRun
 domain_of:
 - WorkflowRun
-range: QuantityValue
-inlined: true
+- ResolutionShell
+range: string
 
 ```
 </details>

@@ -65,6 +65,28 @@ URI: [nmdc:TextValue](https://w3id.org/nmdc/TextValue)
 
 
 
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [Sample](Sample.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [Protein](Protein.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [ProteinConstruct](ProteinConstruct.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [NucleicAcid](NucleicAcid.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [SmallMolecule](SmallMolecule.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [SampleComponent](SampleComponent.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [SamplePreparation](SamplePreparation.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [Instrument](Instrument.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [CryoEMInstrument](CryoEMInstrument.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [XRayInstrument](XRayInstrument.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [SANSInstrument](SANSInstrument.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [NMRInstrument](NMRInstrument.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [SAXSInstrument](SAXSInstrument.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [BeamlineInstrument](BeamlineInstrument.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [ExperimentRun](ExperimentRun.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [WorkflowRun](WorkflowRun.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+
+
 
 
 

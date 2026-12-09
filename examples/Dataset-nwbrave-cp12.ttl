@@ -61,20 +61,20 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-frontier ;
             lambdaber:role "primary" ],
         [ a lambdaber:ExperimentInstrumentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
             lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-perlmutter ;
             lambdaber:role "primary" ],
         [ a lambdaber:ExperimentInstrumentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
-            lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-perlmutter ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
+            lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-frontier ;
             lambdaber:role "primary" ],
         [ a lambdaber:ExperimentInstrumentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
             lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-perlmutter ;
             lambdaber:role "primary" ],
         [ a lambdaber:ExperimentInstrumentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
-            lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-frontier ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-perlmutter ;
             lambdaber:role "primary" ] ;
     lambdaber:experiment_runs lambdaber:nwbrave-cp12-exp-hm2-0000,
         lambdaber:nwbrave-cp12-exp-hm2-0003,
@@ -83,21 +83,9 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
         lambdaber:nwbrave-cp12-exp-med4-0003,
         lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
     lambdaber:experiment_sample_associations [ a lambdaber:ExperimentSampleAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
-            lambdaber:role "target" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ],
-        [ a lambdaber:ExperimentSampleAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
-            lambdaber:role "target" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ],
-        [ a lambdaber:ExperimentSampleAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
             lambdaber:role "target" ;
             lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ],
-        [ a lambdaber:ExperimentSampleAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
-            lambdaber:role "target" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ],
         [ a lambdaber:ExperimentSampleAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
             lambdaber:role "target" ;
@@ -105,7 +93,19 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
         [ a lambdaber:ExperimentSampleAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
             lambdaber:role "target" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ] ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ],
+        [ a lambdaber:ExperimentSampleAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ],
+        [ a lambdaber:ExperimentSampleAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ],
+        [ a lambdaber:ExperimentSampleAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ] ;
     lambdaber:instruments lambdaber:nwbrave-cp12-instrument-frontier,
         lambdaber:nwbrave-cp12-instrument-perlmutter ;
     lambdaber:keywords "CP12",
@@ -124,16 +124,24 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
         lambdaber:nwbrave-cp12-org-pnnl,
         lambdaber:nwbrave-cp12-org-tsu ;
     lambdaber:person_organization_associations [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-wu ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-nelson ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-emsl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-cheung ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
             lambdaber:organization_id lambdaber:nwbrave-cp12-org-tsu ;
             lambdaber:person_id lambdaber:nwbrave-cp12-person-widmann ;
             lambdaber:role "primary_affiliation" ],
         [ a lambdaber:PersonOrganizationAssociation ;
-            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-li ;
-            lambdaber:role "primary_affiliation" ],
-        [ a lambdaber:PersonOrganizationAssociation ;
-            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-wu ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-emsl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-george ;
             lambdaber:role "primary_affiliation" ],
         [ a lambdaber:PersonOrganizationAssociation ;
             lambdaber:organization_id lambdaber:nwbrave-cp12-org-emsl ;
@@ -144,24 +152,16 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:person_id lambdaber:nwbrave-cp12-person-idowu ;
             lambdaber:role "primary_affiliation" ],
         [ a lambdaber:PersonOrganizationAssociation ;
-            lambdaber:organization_id lambdaber:nwbrave-cp12-org-emsl ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-cheung ;
-            lambdaber:role "primary_affiliation" ],
-        [ a lambdaber:PersonOrganizationAssociation ;
             lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-nelson ;
-            lambdaber:role "primary_affiliation" ],
-        [ a lambdaber:PersonOrganizationAssociation ;
-            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-anderson ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-li ;
             lambdaber:role "primary_affiliation" ],
         [ a lambdaber:PersonOrganizationAssociation ;
             lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
             lambdaber:person_id lambdaber:nwbrave-cp12-person-feng ;
             lambdaber:role "primary_affiliation" ],
         [ a lambdaber:PersonOrganizationAssociation ;
-            lambdaber:organization_id lambdaber:nwbrave-cp12-org-emsl ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-george ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-anderson ;
             lambdaber:role "primary_affiliation" ] ;
     lambdaber:persons lambdaber:nwbrave-cp12-person-andersen,
         lambdaber:nwbrave-cp12-person-anderson,
@@ -178,13 +178,29 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
         uniprot:Q7V1S0,
         lambdaber:protein-med4-cp12-PMM0220 ;
     lambdaber:sample_component_interactions [ a lambdaber:SampleComponentInteraction ;
-            lambdaber:description "Mean CP12-GAP2 buried surface area 9438 A^2 over 3 x 100 ns (SASA-BSA). The schema has no slot for it." ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "is_cofactor_of" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0003-gap2 ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ;
+            lambdaber:stoichiometry "8:8" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0003-nad ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-GAP2 buried surface area 9200 A^2 over 3 x 100 ns (SASA-BSA). The schema has no slot for it." ;
             lambdaber:evidence "predicted" ;
             lambdaber:interaction_status "expected" ;
             lambdaber:interaction_type "binds" ;
-            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0003-gap2 ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0000-gap2 ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ;
             lambdaber:stoichiometry "4:8" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0000-cp12 ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-PRK buried surface area 12695 A^2 over 3 x 100 ns (SASA-BSA)." ;
+            lambdaber:evidence "predicted" ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0003-prk ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ;
+            lambdaber:stoichiometry "4:4" ;
             lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0003-cp12 ],
         [ a lambdaber:SampleComponentInteraction ;
             lambdaber:description "Mean CP12-PRK buried surface area 12670 A^2 over 3 x 100 ns (SASA-BSA)." ;
@@ -195,6 +211,33 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ;
             lambdaber:stoichiometry "4:4" ;
             lambdaber:subject_id lambdaber:nwbrave-cp12-component-hm2-0003-cp12 ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-PRK buried surface area 12617 A^2 over 3 x 100 ns (SASA-BSA)." ;
+            lambdaber:evidence "predicted" ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0000-prk ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ;
+            lambdaber:stoichiometry "4:4" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0000-cp12 ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-GAP2 buried surface area 9438 A^2 over 3 x 100 ns (SASA-BSA). The schema has no slot for it." ;
+            lambdaber:evidence "predicted" ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0003-gap2 ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ;
+            lambdaber:stoichiometry "4:8" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0003-cp12 ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-PRK buried surface area 12628 A^2 over 3 x 100 ns (SASA-BSA)." ;
+            lambdaber:evidence "predicted" ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-hm2-0000-prk ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ;
+            lambdaber:stoichiometry "4:4" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-hm2-0000-cp12 ],
         [ a lambdaber:SampleComponentInteraction ;
             lambdaber:interaction_status "expected" ;
             lambdaber:interaction_type "is_cofactor_of" ;
@@ -219,15 +262,6 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:stoichiometry "4:8" ;
             lambdaber:subject_id lambdaber:nwbrave-cp12-component-hm2-0000-cp12 ],
         [ a lambdaber:SampleComponentInteraction ;
-            lambdaber:description "Mean CP12-PRK buried surface area 12617 A^2 over 3 x 100 ns (SASA-BSA)." ;
-            lambdaber:evidence "predicted" ;
-            lambdaber:interaction_status "expected" ;
-            lambdaber:interaction_type "binds" ;
-            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0000-prk ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ;
-            lambdaber:stoichiometry "4:4" ;
-            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0000-cp12 ],
-        [ a lambdaber:SampleComponentInteraction ;
             lambdaber:description "Mean CP12-GAP2 buried surface area 8465 A^2 over 3 x 100 ns (SASA-BSA). The schema has no slot for it." ;
             lambdaber:evidence "predicted" ;
             lambdaber:interaction_status "expected" ;
@@ -242,41 +276,7 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0000-gap2 ;
             lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ;
             lambdaber:stoichiometry "8:8" ;
-            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0000-nad ],
-        [ a lambdaber:SampleComponentInteraction ;
-            lambdaber:description "Mean CP12-GAP2 buried surface area 9200 A^2 over 3 x 100 ns (SASA-BSA). The schema has no slot for it." ;
-            lambdaber:evidence "predicted" ;
-            lambdaber:interaction_status "expected" ;
-            lambdaber:interaction_type "binds" ;
-            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0000-gap2 ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ;
-            lambdaber:stoichiometry "4:8" ;
-            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0000-cp12 ],
-        [ a lambdaber:SampleComponentInteraction ;
-            lambdaber:interaction_status "expected" ;
-            lambdaber:interaction_type "is_cofactor_of" ;
-            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0003-gap2 ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ;
-            lambdaber:stoichiometry "8:8" ;
-            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0003-nad ],
-        [ a lambdaber:SampleComponentInteraction ;
-            lambdaber:description "Mean CP12-PRK buried surface area 12695 A^2 over 3 x 100 ns (SASA-BSA)." ;
-            lambdaber:evidence "predicted" ;
-            lambdaber:interaction_status "expected" ;
-            lambdaber:interaction_type "binds" ;
-            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0003-prk ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ;
-            lambdaber:stoichiometry "4:4" ;
-            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0003-cp12 ],
-        [ a lambdaber:SampleComponentInteraction ;
-            lambdaber:description "Mean CP12-PRK buried surface area 12628 A^2 over 3 x 100 ns (SASA-BSA)." ;
-            lambdaber:evidence "predicted" ;
-            lambdaber:interaction_status "expected" ;
-            lambdaber:interaction_type "binds" ;
-            lambdaber:object_id lambdaber:nwbrave-cp12-component-hm2-0000-prk ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ;
-            lambdaber:stoichiometry "4:4" ;
-            lambdaber:subject_id lambdaber:nwbrave-cp12-component-hm2-0000-cp12 ] ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0000-nad ] ;
     lambdaber:sample_components lambdaber:nwbrave-cp12-component-hm2-0000-cp12,
         lambdaber:nwbrave-cp12-component-hm2-0000-gap2,
         lambdaber:nwbrave-cp12-component-hm2-0000-nad,
@@ -294,16 +294,23 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
         lambdaber:nwbrave-cp12-component-med4-0003-nad,
         lambdaber:nwbrave-cp12-component-med4-0003-prk ;
     lambdaber:sample_protein_associations [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:chain_ids "A",
-                "D",
-                "E",
-                "F",
-                "I",
-                "K",
-                "N",
-                "O" ;
-            lambdaber:copy_number 8 ;
-            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:chain_ids "B",
+                "G",
+                "J",
+                "L" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys201-Cys225" ;
+            lambdaber:protein_id uniprot:Q7V1S0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-model ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "C",
+                "H",
+                "M",
+                "P" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys56-Cys65" ;
+            lambdaber:protein_id uniprot:E3ST77 ;
             lambdaber:role "subunit" ;
             lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ],
         [ a lambdaber:SampleProteinAssociation ;
@@ -318,7 +325,7 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:copy_number 8 ;
             lambdaber:protein_id uniprot:Q7TUI0 ;
             lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ],
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ],
         [ a lambdaber:SampleProteinAssociation ;
             lambdaber:chain_ids "B",
                 "G",
@@ -326,15 +333,6 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
                 "L" ;
             lambdaber:copy_number 4 ;
             lambdaber:protein_id uniprot:Q7V1S0 ;
-            lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ],
-        [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:chain_ids "C",
-                "H",
-                "M",
-                "P" ;
-            lambdaber:copy_number 4 ;
-            lambdaber:protein_id lambdaber:protein-med4-cp12-PMM0220 ;
             lambdaber:role "subunit" ;
             lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ],
         [ a lambdaber:SampleProteinAssociation ;
@@ -344,15 +342,6 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
                 "P" ;
             lambdaber:copy_number 4 ;
             lambdaber:protein_id uniprot:E3ST77 ;
-            lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-ptm-set ],
-        [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:chain_ids "B",
-                "G",
-                "J",
-                "L" ;
-            lambdaber:copy_number 4 ;
-            lambdaber:protein_id uniprot:Q7V1S0 ;
             lambdaber:role "subunit" ;
             lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-ptm-set ],
         [ a lambdaber:SampleProteinAssociation ;
@@ -377,95 +366,7 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:copy_number 8 ;
             lambdaber:protein_id uniprot:Q7TUI0 ;
             lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-ptm-set ],
-        [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:chain_ids "C",
-                "H",
-                "M",
-                "P" ;
-            lambdaber:copy_number 4 ;
-            lambdaber:modifications "disulfide Cys56-Cys65" ;
-            lambdaber:protein_id uniprot:E3ST77 ;
-            lambdaber:role "subunit" ;
             lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ],
-        [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:chain_ids "A",
-                "D",
-                "E",
-                "F",
-                "I",
-                "K",
-                "N",
-                "O" ;
-            lambdaber:copy_number 8 ;
-            lambdaber:protein_id uniprot:Q7TUI0 ;
-            lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ],
-        [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:chain_ids "C",
-                "H",
-                "M",
-                "P" ;
-            lambdaber:copy_number 4 ;
-            lambdaber:protein_id uniprot:E3ST77 ;
-            lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ],
-        [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:chain_ids "A",
-                "D",
-                "E",
-                "F",
-                "I",
-                "K",
-                "N",
-                "O" ;
-            lambdaber:copy_number 8 ;
-            lambdaber:protein_id uniprot:Q7TUI0 ;
-            lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-model ],
-        [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:chain_ids "C",
-                "H",
-                "M",
-                "P" ;
-            lambdaber:copy_number 4 ;
-            lambdaber:modifications "disulfide Cys56-Cys65" ;
-            lambdaber:protein_id uniprot:E3ST77 ;
-            lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-model ],
-        [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:chain_ids "B",
-                "G",
-                "J",
-                "L" ;
-            lambdaber:copy_number 4 ;
-            lambdaber:modifications "disulfide Cys201-Cys225" ;
-            lambdaber:protein_id uniprot:Q7V1S0 ;
-            lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-model ],
-        [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:chain_ids "A",
-                "D",
-                "E",
-                "F",
-                "I",
-                "K",
-                "N",
-                "O" ;
-            lambdaber:copy_number 8 ;
-            lambdaber:protein_id uniprot:Q7TUI0 ;
-            lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ],
-        [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:chain_ids "B",
-                "G",
-                "J",
-                "L" ;
-            lambdaber:copy_number 4 ;
-            lambdaber:modifications "disulfide Cys201-Cys225" ;
-            lambdaber:protein_id uniprot:Q7V1S0 ;
-            lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-model ],
         [ a lambdaber:SampleProteinAssociation ;
             lambdaber:chain_ids "C",
                 "H",
@@ -474,16 +375,27 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:copy_number 4 ;
             lambdaber:protein_id lambdaber:protein-med4-cp12-PMM0220 ;
             lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ],
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ],
         [ a lambdaber:SampleProteinAssociation ;
             lambdaber:chain_ids "B",
                 "G",
                 "J",
                 "L" ;
             lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys201-Cys225" ;
             lambdaber:protein_id uniprot:Q7V1S0 ;
             lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ],
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "C",
+                "H",
+                "M",
+                "P" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys56-Cys65" ;
+            lambdaber:protein_id uniprot:E3ST77 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-model ],
         [ a lambdaber:SampleProteinAssociation ;
             lambdaber:chain_ids "C",
                 "H",
@@ -495,6 +407,34 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:role "subunit" ;
             lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ],
         [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "B",
+                "G",
+                "J",
+                "L" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:protein_id uniprot:Q7V1S0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "B",
+                "G",
+                "J",
+                "L" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys201-Cys225" ;
+            lambdaber:protein_id uniprot:Q7V1S0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-model ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "C",
+                "H",
+                "M",
+                "P" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:protein_id uniprot:E3ST77 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ],
+        [ a lambdaber:SampleProteinAssociation ;
             lambdaber:chain_ids "A",
                 "D",
                 "E",
@@ -506,7 +446,20 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:copy_number 8 ;
             lambdaber:protein_id uniprot:Q7TUI0 ;
             lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-model ],
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-model ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "A",
+                "D",
+                "E",
+                "F",
+                "I",
+                "K",
+                "N",
+                "O" ;
+            lambdaber:copy_number 8 ;
+            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-ptm-set ],
         [ a lambdaber:SampleProteinAssociation ;
             lambdaber:chain_ids "B",
                 "G",
@@ -515,7 +468,16 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:copy_number 4 ;
             lambdaber:protein_id uniprot:Q7V1S0 ;
             lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ],
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-ptm-set ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "C",
+                "H",
+                "M",
+                "P" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:protein_id lambdaber:protein-med4-cp12-PMM0220 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ],
         [ a lambdaber:SampleProteinAssociation ;
             lambdaber:chain_ids "A",
                 "D",
@@ -535,10 +497,9 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
                 "J",
                 "L" ;
             lambdaber:copy_number 4 ;
-            lambdaber:modifications "disulfide Cys201-Cys225" ;
             lambdaber:protein_id uniprot:Q7V1S0 ;
             lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ],
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ],
         [ a lambdaber:SampleProteinAssociation ;
             lambdaber:chain_ids "B",
                 "G",
@@ -548,7 +509,46 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:modifications "disulfide Cys201-Cys225" ;
             lambdaber:protein_id uniprot:Q7V1S0 ;
             lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ] ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "A",
+                "D",
+                "E",
+                "F",
+                "I",
+                "K",
+                "N",
+                "O" ;
+            lambdaber:copy_number 8 ;
+            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-model ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "A",
+                "D",
+                "E",
+                "F",
+                "I",
+                "K",
+                "N",
+                "O" ;
+            lambdaber:copy_number 8 ;
+            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "A",
+                "D",
+                "E",
+                "F",
+                "I",
+                "K",
+                "N",
+                "O" ;
+            lambdaber:copy_number 8 ;
+            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ] ;
     lambdaber:samples lambdaber:nwbrave-cp12-sample-hm2-0000,
         lambdaber:nwbrave-cp12-sample-hm2-0003,
         lambdaber:nwbrave-cp12-sample-hm2-model,
@@ -560,30 +560,27 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
     lambdaber:small_molecules chebi:15846 ;
     lambdaber:studies lambdaber:nwbrave-cp12-study ;
     lambdaber:study_experiment_associations [ a lambdaber:StudyExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
-        [ a lambdaber:StudyExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudyExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudyExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudyExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
-        [ a lambdaber:StudyExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ] ;
     lambdaber:study_organization_associations [ a lambdaber:StudyOrganizationAssociation ;
-            lambdaber:organization_id lambdaber:nwbrave-cp12-org-tsu ;
-            lambdaber:role "collaborating_institution" ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
-        [ a lambdaber:StudyOrganizationAssociation ;
-            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
-            lambdaber:role "host_institution" ;
+            lambdaber:award_number "doi:10.46936/staf.proj.2023.61054/60012367" ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-emsl ;
+            lambdaber:role "operating_institution" ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudyOrganizationAssociation ;
             lambdaber:award_number "FWP 81832" ;
@@ -591,34 +588,32 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:role "funder" ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudyOrganizationAssociation ;
-            lambdaber:award_number "doi:10.46936/staf.proj.2023.61054/60012367" ;
-            lambdaber:organization_id lambdaber:nwbrave-cp12-org-emsl ;
-            lambdaber:role "operating_institution" ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-tsu ;
+            lambdaber:role "collaborating_institution" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
+            lambdaber:role "host_institution" ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ] ;
     lambdaber:study_person_associations [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 10 ;
+            lambdaber:author_position 7 ;
             lambdaber:corresponding true ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-cheung ;
-            lambdaber:role "principal_investigator" ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
-        [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 8 ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-feng ;
-            lambdaber:role "author" ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
-        [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 1 ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-nelson ;
-            lambdaber:role "author" ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
-        [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 9 ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-li ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-idowu ;
             lambdaber:role "author" ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudyPersonAssociation ;
             lambdaber:author_position 4 ;
             lambdaber:person_id lambdaber:nwbrave-cp12-person-george ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 5 ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-widmann ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 3 ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-wu ;
             lambdaber:role "author" ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudyPersonAssociation ;
@@ -628,31 +623,32 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:role "author" ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 3 ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-wu ;
-            lambdaber:role "author" ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
-        [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 7 ;
+            lambdaber:author_position 10 ;
             lambdaber:corresponding true ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-idowu ;
-            lambdaber:role "author" ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
-        [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 5 ;
-            lambdaber:person_id lambdaber:nwbrave-cp12-person-widmann ;
-            lambdaber:role "author" ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-cheung ;
+            lambdaber:role "principal_investigator" ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudyPersonAssociation ;
             lambdaber:author_position 2 ;
             lambdaber:person_id lambdaber:nwbrave-cp12-person-anderson ;
             lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 1 ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-nelson ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 8 ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-feng ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 9 ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-li ;
+            lambdaber:role "author" ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ] ;
     lambdaber:study_sample_associations [ a lambdaber:StudySampleAssociation ;
-            lambdaber:role "target" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-model ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
-        [ a lambdaber:StudySampleAssociation ;
             lambdaber:role "target" ;
             lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-ptm-set ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
@@ -662,11 +658,15 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudySampleAssociation ;
             lambdaber:role "target" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudySampleAssociation ;
             lambdaber:role "target" ;
             lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudySampleAssociation ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudySampleAssociation ;
             lambdaber:role "target" ;
@@ -678,50 +678,38 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ],
         [ a lambdaber:StudySampleAssociation ;
             lambdaber:role "target" ;
-            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-model ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ] ;
     lambdaber:study_workflow_associations [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-min ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-min ],
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-ptm-set-prod ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 ],
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep1 ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-min ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-equil ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-equil ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3 ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 ],
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-min ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-min ],
@@ -730,31 +718,13 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-mmgbsa ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1 ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3 ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-equil ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 ],
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-equil ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 ],
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep2 ],
@@ -763,267 +733,297 @@ lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-ptm-set-prod ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:nwbrave-cp12-study ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ] ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-equil ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-min ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-equil ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-ptm-set-prod ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-equil ] ;
     lambdaber:workflow_experiment_associations [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-equil ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-min ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3 ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3 ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
         [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
         [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-mmgbsa ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-equil ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 ],
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-min ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-min ],
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3 ],
         [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-ptm-set-prod ],
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-min ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-equil ],
         [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-mmgbsa ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
         [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-mmgbsa ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-ptm-set-prod ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep1 ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ],
         [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
         [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep2 ],
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-ptm-set-prod ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ],
         [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-ptm-set-prod ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-equil ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-min ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ],
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep1 ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 ],
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-mmgbsa ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep2 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-equil ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-min ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ] ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-equil ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-equil ] ;
     lambdaber:workflow_input_associations [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb ;
-            lambdaber:input_type "reference" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
-        [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-model-pdb ;
-            lambdaber:input_type "structure_prior" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-ptm-set-prod ],
-        [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-model-pdb ;
             lambdaber:input_type "structure_prior" ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-ptm-set-prod ],
         [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb ;
             lambdaber:input_type "reference" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ] ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+        [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb ;
+            lambdaber:input_type "reference" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+        [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-model-pdb ;
+            lambdaber:input_type "structure_prior" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-ptm-set-prod ] ;
     lambdaber:workflow_output_associations [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-rep1-xtc ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-rep1-xtc ;
             lambdaber:output_type "processed_data" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-rep3-xtc ;
-            lambdaber:output_type "processed_data" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-ref-pdb ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-rep2-xtc ;
-            lambdaber:output_type "processed_data" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 ],
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1 ],
         [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-ref-pdb ;
             lambdaber:output_type "model" ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep1 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-ref-pdb ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-ref-pdb ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-ref-pdb ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-rep3-xtc ;
-            lambdaber:output_type "processed_data" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-contact-per-pair ;
-            lambdaber:output_type "statistics" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
         [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-rep3-xtc ;
             lambdaber:output_type "processed_data" ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3 ],
         [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-rep2-xtc ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-rep2-xtc ;
             lambdaber:output_type "processed_data" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-ref-pdb ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-static-interface-tsv ;
-            lambdaber:output_type "statistics" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-sasa-bsa-tsv ;
-            lambdaber:output_type "statistics" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-rep1-xtc ;
-            lambdaber:output_type "processed_data" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep1 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-rep2-xtc ;
-            lambdaber:output_type "processed_data" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-rep3-xtc ;
-            lambdaber:output_type "processed_data" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-contact-condition-summary ;
-            lambdaber:output_type "statistics" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-rep1-xtc ;
-            lambdaber:output_type "processed_data" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-rep1-xtc ;
-            lambdaber:output_type "processed_data" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 ],
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep2 ],
         [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb ;
             lambdaber:output_type "model" ;
             lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep2 ],
         [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-rep2-xtc ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-rep2-xtc ;
             lambdaber:output_type "processed_data" ;
-            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep2 ] ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-contact-condition-summary ;
+            lambdaber:output_type "statistics" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-rep3-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-sasa-bsa-tsv ;
+            lambdaber:output_type "statistics" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-rep1-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-rep2-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-rep1-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-rep1-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-rep3-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-contact-per-pair ;
+            lambdaber:output_type "statistics" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-rep3-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-rep2-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-static-interface-tsv ;
+            lambdaber:output_type "statistics" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ] ;
     lambdaber:workflow_runs lambdaber:nwbrave-cp12-wf-analysis-contacts,
         lambdaber:nwbrave-cp12-wf-analysis-mmgbsa,
         lambdaber:nwbrave-cp12-wf-analysis-pca,

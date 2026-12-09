@@ -17,8 +17,8 @@ Alias: modifications
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | M:N link between Sample and NucleicAcid |  no  |
 | [MolecularComposition](MolecularComposition.md) | Molecular composition of a sample |  no  |
+| [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | M:N link between Sample and NucleicAcid |  no  |
 | [SampleProteinAssociation](SampleProteinAssociation.md) | M:N link between Sample and Protein |  no  |
 
 

@@ -3,11 +3,6 @@
 # Slot: completeness_percent 
 
 
-_Data completeness as a percentage (0-100). Data providers may specify as a decimal fraction or percentage by including the unit in the QuantityValue._
-
-
-
-
 
 URI: [lambda:completeness_percent](http://w3id.org/lambda/completeness_percent)
 Alias: completeness_percent
@@ -23,6 +18,7 @@ Alias: completeness_percent
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [WorkflowRun](WorkflowRun.md) | A computational processing workflow execution |  no  |
+| [ResolutionShell](ResolutionShell.md) | Data statistics within one resolution shell |  no  |
 
 
 
@@ -31,7 +27,7 @@ Alias: completeness_percent
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
@@ -43,13 +39,6 @@ Alias: completeness_percent
 
 
 
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
-
-
-
 
 ## Mappings
 
@@ -57,7 +46,6 @@ Alias: completeness_percent
 | ---  | ---  |
 | self | lambda:completeness_percent |
 | native | lambda:completeness_percent |
-| exact | nsls2:Completeness, mmCIF:_reflns.percent_possible_obs, ispyb:AutoProcScalingStatistics.completeness |
 
 
 
@@ -67,20 +55,11 @@ Alias: completeness_percent
 <details>
 ```yaml
 name: completeness_percent
-description: Data completeness as a percentage (0-100). Data providers may specify
-  as a decimal fraction or percentage by including the unit in the QuantityValue.
-from_schema: http://w3id.org/lambda/
-exact_mappings:
-- nsls2:Completeness
-- mmCIF:_reflns.percent_possible_obs
-- ispyb:AutoProcScalingStatistics.completeness
-rank: 1000
 alias: completeness_percent
-owner: WorkflowRun
 domain_of:
 - WorkflowRun
-range: QuantityValue
-inlined: true
+- ResolutionShell
+range: string
 
 ```
 </details>

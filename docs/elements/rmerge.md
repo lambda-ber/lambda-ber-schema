@@ -3,11 +3,6 @@
 # Slot: rmerge 
 
 
-_Rmerge - merge R-factor_
-
-
-
-
 
 URI: [lambda:rmerge](http://w3id.org/lambda/rmerge)
 Alias: rmerge
@@ -23,6 +18,7 @@ Alias: rmerge
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [WorkflowRun](WorkflowRun.md) | A computational processing workflow execution |  no  |
+| [ResolutionShell](ResolutionShell.md) | Data statistics within one resolution shell |  no  |
 
 
 
@@ -31,7 +27,7 @@ Alias: rmerge
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
@@ -40,13 +36,6 @@ Alias: rmerge
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -66,15 +55,11 @@ Alias: rmerge
 <details>
 ```yaml
 name: rmerge
-description: Rmerge - merge R-factor
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: rmerge
-owner: WorkflowRun
 domain_of:
 - WorkflowRun
-range: QuantityValue
-inlined: true
+- ResolutionShell
+range: string
 
 ```
 </details>

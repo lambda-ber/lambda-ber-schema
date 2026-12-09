@@ -22,6 +22,28 @@ URI: [lambda:Protein](http://w3id.org/lambda/Protein)
       NamedThing <|-- Protein
         click NamedThing href "../NamedThing/"
       
+      Protein : additional_metrics
+        
+          
+    
+        
+        
+        Protein --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      Protein : additional_properties
+        
+          
+    
+        
+        
+        Protein --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
       Protein : amino_acid_sequence
         
       Protein : biophysical_properties
@@ -197,6 +219,8 @@ URI: [lambda:Protein](http://w3id.org/lambda/Protein)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | direct |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | direct |
 | [uniprot_id](uniprot_id.md) | 0..1 _recommended_ <br/> [Uriorcurie](Uriorcurie.md) | UniProt accession as a Bioregistry CURIE (e | direct |
 | [protein_name](protein_name.md) | 0..1 _recommended_ <br/> [String](String.md) | Recommended protein name, as UniProt or the depositor gives it | direct |
 | [gene_name](gene_name.md) | 0..1 <br/> [String](String.md) | Primary gene symbol (e | direct |
@@ -314,6 +338,9 @@ related_mappings:
 - mmCIF:_entity
 - mmCIF:_struct_ref
 is_a: NamedThing
+slots:
+- additional_metrics
+- additional_properties
 attributes:
   uniprot_id:
     name: uniprot_id
@@ -387,6 +414,7 @@ attributes:
     rank: 1000
     domain_of:
     - Protein
+    - ProteinConstruct
     pattern: ^[ACDEFGHIKLMNPQRSTVWYBJOUXZ]+$
   sequence_length:
     name: sequence_length
@@ -690,6 +718,7 @@ attributes:
     owner: Protein
     domain_of:
     - Protein
+    - ProteinConstruct
     range: string
     pattern: ^[ACDEFGHIKLMNPQRSTVWYBJOUXZ]+$
   sequence_length:
@@ -908,6 +937,57 @@ attributes:
     - SmallMolecule
     - AggregatedProteinView
     range: DatabaseCrossReference
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: Protein
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: Protein
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
     multivalued: true
     inlined: true
     inlined_as_list: true

@@ -33,6 +33,28 @@ URI: [lambda:CryoEMInstrument](http://w3id.org/lambda/CryoEMInstrument)
     
 
         
+      CryoEMInstrument : additional_metrics
+        
+          
+    
+        
+        
+        CryoEMInstrument --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      CryoEMInstrument : additional_properties
+        
+          
+    
+        
+        
+        CryoEMInstrument --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
       CryoEMInstrument : autoloader_capacity
         
           
@@ -113,6 +135,8 @@ URI: [lambda:CryoEMInstrument](http://w3id.org/lambda/CryoEMInstrument)
     
 
         
+      CryoEMInstrument : electron_source
+        
       CryoEMInstrument : energy_filter_make
         
       CryoEMInstrument : energy_filter_model
@@ -166,6 +190,8 @@ URI: [lambda:CryoEMInstrument](http://w3id.org/lambda/CryoEMInstrument)
 
         
       CryoEMInstrument : id
+        
+      CryoEMInstrument : illumination_mode
         
       CryoEMInstrument : imaging_mode
         
@@ -242,6 +268,8 @@ URI: [lambda:CryoEMInstrument](http://w3id.org/lambda/CryoEMInstrument)
     
 
         
+      CryoEMInstrument : specimen_holder_model
+        
       CryoEMInstrument : spotsize
         
           
@@ -310,7 +338,12 @@ URI: [lambda:CryoEMInstrument](http://w3id.org/lambda/CryoEMInstrument)
 | [gunlens](gunlens.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Gun lens setting | direct |
 | [imaging_mode](imaging_mode.md) | 0..1 <br/> [ImagingModeEnum](ImagingModeEnum.md) | Imaging mode for electron microscopy | direct |
 | [tem_beam_diameter](tem_beam_diameter.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | TEM beam diameter in micrometers | direct |
+| [electron_source](electron_source.md) | 0..1 <br/> [String](String.md) | Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN) | direct |
+| [illumination_mode](illumination_mode.md) | 0..1 <br/> [String](String.md) | Illumination mode (FLOOD BEAM, SPOT SCAN) | direct |
+| [specimen_holder_model](specimen_holder_model.md) | 0..1 <br/> [String](String.md) | Specimen holder model, or the autoloader for a microscope that has one | direct |
 | [instrument_type](instrument_type.md) | 0..1 <br/> [String](String.md) | Which Instrument class this record is: `Instrument` or the name of one of its... | [Instrument](Instrument.md) |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | [Instrument](Instrument.md) |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | [Instrument](Instrument.md) |
 | [instrument_code](instrument_code.md) | 1 <br/> [String](String.md) | Human-friendly facility or laboratory identifier for the instrument (e | [Instrument](Instrument.md) |
 | [instrument_registry_id](instrument_registry_id.md) | 0..1 <br/> [String](String.md)&nbsp;or&nbsp;<br />[BeamlineEnum](BeamlineEnum.md) | Controlled-vocabulary identifier linking this instrument to its canonical ent... | [Instrument](Instrument.md) |
 | [instrument_category](instrument_category.md) | 0..1 <br/> [InstrumentCategoryEnum](InstrumentCategoryEnum.md) | Category distinguishing beamlines from laboratory equipment | [Instrument](Instrument.md) |
@@ -654,6 +687,37 @@ attributes:
     - CryoEMInstrument
     range: QuantityValue
     inlined: true
+  electron_source:
+    name: electron_source
+    description: Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.electron_source
+    rank: 1000
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  illumination_mode:
+    name: illumination_mode
+    description: Illumination mode (FLOOD BEAM, SPOT SCAN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.illumination_mode
+    rank: 1000
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  specimen_holder_model:
+    name: specimen_holder_model
+    description: Specimen holder model, or the autoloader for a microscope that has
+      one
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.specimen_holder_model
+    rank: 1000
+    domain_of:
+    - CryoEMInstrument
+    range: string
 
 ```
 </details>
@@ -998,11 +1062,48 @@ attributes:
     - CryoEMInstrument
     range: QuantityValue
     inlined: true
+  electron_source:
+    name: electron_source
+    description: Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.electron_source
+    rank: 1000
+    alias: electron_source
+    owner: CryoEMInstrument
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  illumination_mode:
+    name: illumination_mode
+    description: Illumination mode (FLOOD BEAM, SPOT SCAN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.illumination_mode
+    rank: 1000
+    alias: illumination_mode
+    owner: CryoEMInstrument
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  specimen_holder_model:
+    name: specimen_holder_model
+    description: Specimen holder model, or the autoloader for a microscope that has
+      one
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.specimen_holder_model
+    rank: 1000
+    alias: specimen_holder_model
+    owner: CryoEMInstrument
+    domain_of:
+    - CryoEMInstrument
+    range: string
   instrument_type:
     name: instrument_type
     description: 'Which Instrument class this record is: `Instrument` or the name
-      of one of its subclasses, such as `CryoEMInstrument`. A loader uses it to pick
-      the class, so an entry in a collection typed Instrument (Dataset.instruments)
+      of one of its subclasses, such as `CryoEMInstrument` or `NMRInstrument`. A loader
+      uses it to pick the class, so an entry in a collection typed Instrument (Dataset.instruments)
       can carry the subclass''s fields.'
     comments:
     - 'Write it whenever an instrument record uses fields of an Instrument subclass,
@@ -1025,6 +1126,57 @@ attributes:
     domain_of:
     - Instrument
     range: string
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: CryoEMInstrument
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: CryoEMInstrument
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   instrument_code:
     name: instrument_code
     description: Human-friendly facility or laboratory identifier for the instrument

@@ -17,8 +17,8 @@ Alias: conformational_state
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [StructuralFeature](StructuralFeature.md) | Structural features and properties of protein regions |  no  |
 | [WorkflowOutputAssociation](WorkflowOutputAssociation.md) | Links output DataFiles to WorkflowRun |  no  |
+| [StructuralFeature](StructuralFeature.md) | Structural features and properties of protein regions |  no  |
 
 
 

@@ -17,6 +17,11 @@ URI: [lambda:ExperimentalMethodEnum](http://w3id.org/lambda/ExperimentalMethodEn
 | neutron_diffraction | None | Neutron diffraction |
 | electron_diffraction | None | Electron diffraction (e |
 | fiber_diffraction | None | Fiber diffraction |
+| single_particle_analysis | None | Single-particle cryo-EM reconstruction |
+| helical_reconstruction | None | Helical reconstruction of filaments |
+| subtomogram_averaging | None | Averaging of subvolumes extracted from electron tomograms |
+| electron_tomography | None | Electron tomography of a unique object, without averaging |
+| electron_crystallography | None | Structure from 2D or 3D crystals by electron diffraction or imaging |
 
 
 
@@ -70,6 +75,23 @@ permissible_values:
   fiber_diffraction:
     text: fiber_diffraction
     description: Fiber diffraction
+  single_particle_analysis:
+    text: single_particle_analysis
+    description: Single-particle cryo-EM reconstruction
+    exact_mappings:
+    - mmCIF:_em_experiment.reconstruction_method
+  helical_reconstruction:
+    text: helical_reconstruction
+    description: Helical reconstruction of filaments
+  subtomogram_averaging:
+    text: subtomogram_averaging
+    description: Averaging of subvolumes extracted from electron tomograms
+  electron_tomography:
+    text: electron_tomography
+    description: Electron tomography of a unique object, without averaging
+  electron_crystallography:
+    text: electron_crystallography
+    description: Structure from 2D or 3D crystals by electron diffraction or imaging
 
 ```
 </details>

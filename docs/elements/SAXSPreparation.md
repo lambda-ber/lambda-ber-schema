@@ -81,6 +81,13 @@ URI: [lambda:SAXSPreparation](http://w3id.org/lambda/SAXSPreparation)
 
 
 
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [SamplePreparation](SamplePreparation.md) | [saxs_preparation](saxs_preparation.md) | range | [SAXSPreparation](SAXSPreparation.md) |
+
+
 
 
 

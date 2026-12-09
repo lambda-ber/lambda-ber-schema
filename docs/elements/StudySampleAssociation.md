@@ -131,8 +131,8 @@ attributes:
     name: study_id
     description: Reference to the study
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     domain_of:
+    - StudyPublicationAssociation
     - StudySampleAssociation
     - StudyExperimentAssociation
     - StudyWorkflowAssociation
@@ -195,10 +195,10 @@ attributes:
     name: study_id
     description: Reference to the study
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: study_id
     owner: StudySampleAssociation
     domain_of:
+    - StudyPublicationAssociation
     - StudySampleAssociation
     - StudyExperimentAssociation
     - StudyWorkflowAssociation

@@ -29,12 +29,36 @@ URI: [lambda:Instrument](http://w3id.org/lambda/Instrument)
         click XRayInstrument href "../XRayInstrument/"
       Instrument <|-- SANSInstrument
         click SANSInstrument href "../SANSInstrument/"
+      Instrument <|-- NMRInstrument
+        click NMRInstrument href "../NMRInstrument/"
       Instrument <|-- SAXSInstrument
         click SAXSInstrument href "../SAXSInstrument/"
       Instrument <|-- BeamlineInstrument
         click BeamlineInstrument href "../BeamlineInstrument/"
       
 
+      Instrument : additional_metrics
+        
+          
+    
+        
+        
+        Instrument --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      Instrument : additional_properties
+        
+          
+    
+        
+        
+        Instrument --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
       Instrument : beamline_id
         
       Instrument : current_status
@@ -114,6 +138,7 @@ URI: [lambda:Instrument](http://w3id.org/lambda/Instrument)
         * [CryoEMInstrument](CryoEMInstrument.md)
         * [XRayInstrument](XRayInstrument.md)
         * [SANSInstrument](SANSInstrument.md)
+        * [NMRInstrument](NMRInstrument.md)
         * [SAXSInstrument](SAXSInstrument.md)
         * [BeamlineInstrument](BeamlineInstrument.md)
 
@@ -124,6 +149,8 @@ URI: [lambda:Instrument](http://w3id.org/lambda/Instrument)
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
 | [instrument_type](instrument_type.md) | 0..1 <br/> [String](String.md) | Which Instrument class this record is: `Instrument` or the name of one of its... | direct |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | direct |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | direct |
 | [instrument_code](instrument_code.md) | 1 <br/> [String](String.md) | Human-friendly facility or laboratory identifier for the instrument (e | direct |
 | [instrument_registry_id](instrument_registry_id.md) | 0..1 <br/> [String](String.md)&nbsp;or&nbsp;<br />[BeamlineEnum](BeamlineEnum.md) | Controlled-vocabulary identifier linking this instrument to its canonical ent... | direct |
 | [instrument_category](instrument_category.md) | 0..1 <br/> [InstrumentCategoryEnum](InstrumentCategoryEnum.md) | Category distinguishing beamlines from laboratory equipment | direct |
@@ -197,6 +224,8 @@ from_schema: http://w3id.org/lambda/
 is_a: NamedThing
 slots:
 - instrument_type
+- additional_metrics
+- additional_properties
 attributes:
   instrument_code:
     name: instrument_code
@@ -490,8 +519,8 @@ attributes:
   instrument_type:
     name: instrument_type
     description: 'Which Instrument class this record is: `Instrument` or the name
-      of one of its subclasses, such as `CryoEMInstrument`. A loader uses it to pick
-      the class, so an entry in a collection typed Instrument (Dataset.instruments)
+      of one of its subclasses, such as `CryoEMInstrument` or `NMRInstrument`. A loader
+      uses it to pick the class, so an entry in a collection typed Instrument (Dataset.instruments)
       can carry the subclass''s fields.'
     comments:
     - 'Write it whenever an instrument record uses fields of an Instrument subclass,
@@ -514,6 +543,57 @@ attributes:
     domain_of:
     - Instrument
     range: string
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: Instrument
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: Instrument
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   id:
     name: id
     description: Globally unique identifier as an IRI or CURIE for machine processing

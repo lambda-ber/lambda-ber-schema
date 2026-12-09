@@ -41,6 +41,28 @@ URI: [lambda:DatabaseNameEnum](http://w3id.org/lambda/DatabaseNameEnum)
 | gtrnadb | None | GtRNAdb |
 | ndb | None | Nucleic Acid Database |
 | modomics | None | MODOMICS, modified RNA nucleosides |
+| emdb | None | Electron Microscopy Data Bank |
+| empiar | None | Electron Microscopy Public Image Archive |
+| bmrb | None | Biological Magnetic Resonance Data Bank |
+| sasbdb | None | Small Angle Scattering Biological Data Bank |
+| pdb_ihm | None | PDB-IHM, the archive of integrative structures |
+| nakb | None | Nucleic Acid Knowledgebase |
+| sbgrid | None | SBGrid Data Bank |
+| proteindiffraction | None | Integrated Resource for Reproducibility in Macromolecular Crystallography (pr... |
+| olderado | None | OLDERADO, representative models of NMR ensembles |
+| ecod | None | ECOD, Evolutionary Classification of Protein Domains |
+| scop2 | None | SCOP2 |
+| mpstruc | None | Membrane Proteins of Known 3D Structure |
+| opm | None | Orientations of Proteins in Membranes |
+| pdbtm | None | Protein Data Bank of Transmembrane Proteins |
+| memprotmd | None | MemProtMD |
+| glytoucan | None | GlyTouCan glycan structure repository |
+| glygen | None | GlyGen |
+| bindingdb | None | BindingDB |
+| binding_moad | None | Binding MOAD |
+| pdbbind | None | PDBbind-CN |
+| atc | None | WHO Anatomical Therapeutic Chemical classification |
+| other | None | A database with no value of its own here; DatabaseCrossReference |
 
 
 
@@ -165,6 +187,74 @@ permissible_values:
   modomics:
     text: modomics
     description: MODOMICS, modified RNA nucleosides
+  emdb:
+    text: emdb
+    description: Electron Microscopy Data Bank
+  empiar:
+    text: empiar
+    description: Electron Microscopy Public Image Archive
+  bmrb:
+    text: bmrb
+    description: Biological Magnetic Resonance Data Bank
+  sasbdb:
+    text: sasbdb
+    description: Small Angle Scattering Biological Data Bank
+  pdb_ihm:
+    text: pdb_ihm
+    description: PDB-IHM, the archive of integrative structures
+  nakb:
+    text: nakb
+    description: Nucleic Acid Knowledgebase
+  sbgrid:
+    text: sbgrid
+    description: SBGrid Data Bank
+  proteindiffraction:
+    text: proteindiffraction
+    description: Integrated Resource for Reproducibility in Macromolecular Crystallography
+      (proteindiffraction.org)
+  olderado:
+    text: olderado
+    description: OLDERADO, representative models of NMR ensembles
+  ecod:
+    text: ecod
+    description: ECOD, Evolutionary Classification of Protein Domains
+  scop2:
+    text: scop2
+    description: SCOP2
+  mpstruc:
+    text: mpstruc
+    description: Membrane Proteins of Known 3D Structure
+  opm:
+    text: opm
+    description: Orientations of Proteins in Membranes
+  pdbtm:
+    text: pdbtm
+    description: Protein Data Bank of Transmembrane Proteins
+  memprotmd:
+    text: memprotmd
+    description: MemProtMD
+  glytoucan:
+    text: glytoucan
+    description: GlyTouCan glycan structure repository
+  glygen:
+    text: glygen
+    description: GlyGen
+  bindingdb:
+    text: bindingdb
+    description: BindingDB
+  binding_moad:
+    text: binding_moad
+    description: Binding MOAD
+  pdbbind:
+    text: pdbbind
+    description: PDBbind-CN
+  atc:
+    text: atc
+    description: WHO Anatomical Therapeutic Chemical classification
+  other:
+    text: other
+    description: A database with no value of its own here; DatabaseCrossReference.description
+      names it
 
 ```
 </details>

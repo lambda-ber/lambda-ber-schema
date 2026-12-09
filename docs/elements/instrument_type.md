@@ -3,7 +3,7 @@
 # Slot: instrument_type 
 
 
-_Which Instrument class this record is: `Instrument` or the name of one of its subclasses, such as `CryoEMInstrument`. A loader uses it to pick the class, so an entry in a collection typed Instrument (Dataset.instruments) can carry the subclass's fields._
+_Which Instrument class this record is: `Instrument` or the name of one of its subclasses, such as `CryoEMInstrument` or `NMRInstrument`. A loader uses it to pick the class, so an entry in a collection typed Instrument (Dataset.instruments) can carry the subclass's fields._
 
 
 
@@ -22,10 +22,11 @@ Alias: instrument_type
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [BeamlineInstrument](BeamlineInstrument.md) | Multi-technique synchrotron beamline that supports multiple experimental meth... |  no  |
-| [CryoEMInstrument](CryoEMInstrument.md) | Cryo-EM microscope specifications |  no  |
 | [SANSInstrument](SANSInstrument.md) | Small-angle neutron scattering (SANS) instrument specifications |  no  |
 | [XRayInstrument](XRayInstrument.md) | X-ray diffractometer or synchrotron beamline specifications |  no  |
+| [NMRInstrument](NMRInstrument.md) | An NMR spectrometer |  no  |
+| [BeamlineInstrument](BeamlineInstrument.md) | Multi-technique synchrotron beamline that supports multiple experimental meth... |  no  |
+| [CryoEMInstrument](CryoEMInstrument.md) | Cryo-EM microscope specifications |  no  |
 | [Instrument](Instrument.md) | An instrument used to collect data |  no  |
 | [SAXSInstrument](SAXSInstrument.md) | SAXS/WAXS instrument specifications |  no  |
 
@@ -79,9 +80,9 @@ Alias: instrument_type
 ```yaml
 name: instrument_type
 description: 'Which Instrument class this record is: `Instrument` or the name of one
-  of its subclasses, such as `CryoEMInstrument`. A loader uses it to pick the class,
-  so an entry in a collection typed Instrument (Dataset.instruments) can carry the
-  subclass''s fields.'
+  of its subclasses, such as `CryoEMInstrument` or `NMRInstrument`. A loader uses
+  it to pick the class, so an entry in a collection typed Instrument (Dataset.instruments)
+  can carry the subclass''s fields.'
 comments:
 - 'Write it whenever an instrument record uses fields of an Instrument subclass, e.g.
   `instrument_type: CryoEMInstrument` for an instrument with `cs` or `detector_model`.
