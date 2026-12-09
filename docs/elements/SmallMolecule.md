@@ -22,6 +22,28 @@ URI: [lambda:SmallMolecule](http://w3id.org/lambda/SmallMolecule)
       NamedThing <|-- SmallMolecule
         click NamedThing href "../NamedThing/"
       
+      SmallMolecule : additional_metrics
+        
+          
+    
+        
+        
+        SmallMolecule --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      SmallMolecule : additional_properties
+        
+          
+    
+        
+        
+        SmallMolecule --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
       SmallMolecule : chebi_id
         
       SmallMolecule : chemical_class
@@ -92,6 +114,8 @@ URI: [lambda:SmallMolecule](http://w3id.org/lambda/SmallMolecule)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | direct |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | direct |
 | [small_molecule_name](small_molecule_name.md) | 0..1 _recommended_ <br/> [String](String.md) | Name as ChEBI, the depositor or the supplier gives it (e | direct |
 | [chebi_id](chebi_id.md) | 0..1 <br/> [Uriorcurie](Uriorcurie.md) | ChEBI identifier as a CURIE (CHEBI:30616) | direct |
 | [pdb_ligand_id](pdb_ligand_id.md) | 0..1 <br/> [Uriorcurie](Uriorcurie.md) | wwPDB Chemical Component Dictionary code as a CURIE (pdb | direct |
@@ -211,6 +235,9 @@ related_mappings:
 - mmCIF:_chem_comp
 - mmCIF:_pdbx_entity_nonpoly
 is_a: NamedThing
+slots:
+- additional_metrics
+- additional_properties
 attributes:
   small_molecule_name:
     name: small_molecule_name
@@ -481,6 +508,57 @@ attributes:
     - SmallMolecule
     - AggregatedProteinView
     range: DatabaseCrossReference
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: SmallMolecule
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: SmallMolecule
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
     multivalued: true
     inlined: true
     inlined_as_list: true

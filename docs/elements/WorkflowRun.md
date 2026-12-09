@@ -22,6 +22,28 @@ URI: [lambda:WorkflowRun](http://w3id.org/lambda/WorkflowRun)
       NamedThing <|-- WorkflowRun
         click NamedThing href "../NamedThing/"
       
+      WorkflowRun : additional_metrics
+        
+          
+    
+        
+        
+        WorkflowRun --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      WorkflowRun : additional_properties
+        
+          
+    
+        
+        
+        WorkflowRun --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
       WorkflowRun : additional_software
         
       WorkflowRun : anomalous_completeness
@@ -371,6 +393,17 @@ URI: [lambda:WorkflowRun](http://w3id.org/lambda/WorkflowRun)
     
 
         
+      WorkflowRun : resolution_shells
+        
+          
+    
+        
+        
+        WorkflowRun --> "*" ResolutionShell : resolution_shells
+        click ResolutionShell href "../ResolutionShell/"
+    
+
+        
       WorkflowRun : restraints_other
         
       WorkflowRun : rfree
@@ -575,6 +608,8 @@ URI: [lambda:WorkflowRun](http://w3id.org/lambda/WorkflowRun)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | direct |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | direct |
 | [workflow_code](workflow_code.md) | 1 <br/> [String](String.md) | Human-friendly identifier for the computational workflow run (e | direct |
 | [workflow_type](workflow_type.md) | 1 <br/> [WorkflowTypeEnum](WorkflowTypeEnum.md) | Type of processing workflow | direct |
 | [processing_level](processing_level.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Processing level (0=raw, 1=corrected, 2=derived, 3=model) | direct |
@@ -642,6 +677,7 @@ URI: [lambda:WorkflowRun](http://w3id.org/lambda/WorkflowRun)
 | [fsc_curve](fsc_curve.md) | 0..1 <br/> [FSCCurve](FSCCurve.md) | Fourier Shell Correlation curve data | direct |
 | [number_of_particles](number_of_particles.md) | 0..1 <br/> [Integer](Integer.md) | Number of particle images the workflow used | direct |
 | [output_files](output_files.md) | * <br/> [DataFile](DataFile.md) | Output files generated | direct |
+| [resolution_shells](resolution_shells.md) | * <br/> [ResolutionShell](ResolutionShell.md) | Statistics per resolution shell, as the data-reduction or scaling program rep... | direct |
 | [id](id.md) | 1 <br/> [Uriorcurie](Uriorcurie.md) | Globally unique identifier as an IRI or CURIE for machine processing and exte... | [NamedThing](NamedThing.md) |
 | [title](title.md) | 0..1 <br/> [String](String.md) | A human-readable name or title for this entity | [NamedThing](NamedThing.md) |
 | [description](description.md) | 0..1 <br/> [String](String.md) | A detailed textual description of this entity | [NamedThing](NamedThing.md) |
@@ -713,6 +749,9 @@ close_mappings:
 related_mappings:
 - IHMCIF:_ihm_modeling_post_process
 is_a: NamedThing
+slots:
+- additional_metrics
+- additional_properties
 attributes:
   workflow_code:
     name: workflow_code
@@ -1009,6 +1048,7 @@ attributes:
     rank: 1000
     domain_of:
     - WorkflowRun
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   resolution_low:
@@ -1023,6 +1063,7 @@ attributes:
     rank: 1000
     domain_of:
     - WorkflowRun
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   rmerge:
@@ -1032,6 +1073,7 @@ attributes:
     rank: 1000
     domain_of:
     - WorkflowRun
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   rpim:
@@ -1041,6 +1083,7 @@ attributes:
     rank: 1000
     domain_of:
     - WorkflowRun
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   cc_half:
@@ -1051,6 +1094,7 @@ attributes:
     domain_of:
     - WorkflowRun
     - QualityMetrics
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   completeness_percent:
@@ -1065,6 +1109,7 @@ attributes:
     rank: 1000
     domain_of:
     - WorkflowRun
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   i_over_sigma:
@@ -1074,6 +1119,7 @@ attributes:
     rank: 1000
     domain_of:
     - WorkflowRun
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   wilson_b_factor:
@@ -1097,6 +1143,7 @@ attributes:
     domain_of:
     - WorkflowRun
     - QualityMetrics
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   anomalous_completeness:
@@ -1382,6 +1429,20 @@ attributes:
     - WorkflowRun
     range: DataFile
     multivalued: true
+  resolution_shells:
+    name: resolution_shells
+    description: Statistics per resolution shell, as the data-reduction or scaling
+      program reported them. The overall statistics stay on the run itself; a shell
+      table adds the breakdown, of which the highest-resolution shell is the one most
+      often quoted.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - WorkflowRun
+    range: ResolutionShell
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
 
 ```
 </details>
@@ -1772,6 +1833,7 @@ attributes:
     owner: WorkflowRun
     domain_of:
     - WorkflowRun
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   resolution_low:
@@ -1788,6 +1850,7 @@ attributes:
     owner: WorkflowRun
     domain_of:
     - WorkflowRun
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   rmerge:
@@ -1799,6 +1862,7 @@ attributes:
     owner: WorkflowRun
     domain_of:
     - WorkflowRun
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   rpim:
@@ -1810,6 +1874,7 @@ attributes:
     owner: WorkflowRun
     domain_of:
     - WorkflowRun
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   cc_half:
@@ -1822,6 +1887,7 @@ attributes:
     domain_of:
     - WorkflowRun
     - QualityMetrics
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   completeness_percent:
@@ -1838,6 +1904,7 @@ attributes:
     owner: WorkflowRun
     domain_of:
     - WorkflowRun
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   i_over_sigma:
@@ -1849,6 +1916,7 @@ attributes:
     owner: WorkflowRun
     domain_of:
     - WorkflowRun
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   wilson_b_factor:
@@ -1876,6 +1944,7 @@ attributes:
     domain_of:
     - WorkflowRun
     - QualityMetrics
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   anomalous_completeness:
@@ -2218,6 +2287,73 @@ attributes:
     - WorkflowRun
     range: DataFile
     multivalued: true
+  resolution_shells:
+    name: resolution_shells
+    description: Statistics per resolution shell, as the data-reduction or scaling
+      program reported them. The overall statistics stay on the run itself; a shell
+      table adds the breakdown, of which the highest-resolution shell is the one most
+      often quoted.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: resolution_shells
+    owner: WorkflowRun
+    domain_of:
+    - WorkflowRun
+    range: ResolutionShell
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: WorkflowRun
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: WorkflowRun
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   id:
     name: id
     description: Globally unique identifier as an IRI or CURIE for machine processing

@@ -35,7 +35,9 @@ URI: [lambda:FileFormatEnum](http://w3id.org/lambda/FileFormatEnum)
 | csv | None | Comma-separated values format |
 | ccp4 | None | CCP4 map format |
 | gz | None | Gzip compressed format |
+| pdf | None | Portable Document Format, as for a validation report |
 | nmr_star | None | NMR-STAR format for NMR data (chemical shifts, restraints, sample conditions)... |
+| other | None | A format with no value of its own here; DataFile |
 | yaml | None | YAML text format (e |
 | mdoc | None | SerialEM autodoc metadata sidecar ( |
 | nav | None | SerialEM navigator file ( |
@@ -177,10 +179,17 @@ permissible_values:
   gz:
     text: gz
     description: Gzip compressed format
+  pdf:
+    text: pdf
+    description: Portable Document Format, as for a validation report
   nmr_star:
     text: nmr_star
     description: NMR-STAR format for NMR data (chemical shifts, restraints, sample
       conditions), as distributed by BMRB
+  other:
+    text: other
+    description: A format with no value of its own here; DataFile.description names
+      it
   yaml:
     text: yaml
     description: YAML text format (e.g., a facility acquisition protocol sheet)

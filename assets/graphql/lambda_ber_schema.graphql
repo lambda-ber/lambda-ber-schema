@@ -290,6 +290,28 @@ enum DatabaseNameEnum
     gtrnadb
     ndb
     modomics
+    emdb
+    empiar
+    bmrb
+    sasbdb
+    pdb_ihm
+    nakb
+    sbgrid
+    proteindiffraction
+    olderado
+    ecod
+    scop2
+    mpstruc
+    opm
+    pdbtm
+    memprotmd
+    glytoucan
+    glygen
+    bindingdb
+    binding_moad
+    pdbbind
+    atc
+    other
   }
 
 enum DataTypeEnum
@@ -387,6 +409,11 @@ enum ExperimentalMethodEnum
     neutron_diffraction
     electron_diffraction
     fiber_diffraction
+    single_particle_analysis
+    helical_reconstruction
+    subtomogram_averaging
+    electron_tomography
+    electron_crystallography
   }
 
 enum ExperimentSampleRoleEnum
@@ -462,7 +489,9 @@ enum FileFormatEnum
     csv
     ccp4
     gz
+    pdf
     nmr_star
+    other
     yaml
     mdoc
     nav
@@ -1051,6 +1080,12 @@ enum TechniqueEnum
     xray_tomography
     microed
     solution_nmr
+    solid_state_nmr
+    powder_diffraction
+    epr
+    fluorescence_transfer
+    infrared_spectroscopy
+    integrative_modeling
     molecular_dynamics
   }
 
@@ -1192,6 +1227,8 @@ type BeamlineInstrument
     title: String
     description: String
     instrumentType: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     instrumentCode: String!
     instrumentRegistryId: String
     instrumentCategory: InstrumentCategoryEnum
@@ -1277,6 +1314,8 @@ type CryoEMInstrument
     title: String
     description: String
     instrumentType: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     instrumentCode: String!
     instrumentRegistryId: String
     instrumentCategory: InstrumentCategoryEnum
@@ -1314,6 +1353,9 @@ type CryoEMInstrument
     gunlens: QuantityValue
     imagingMode: ImagingModeEnum
     temBeamDiameter: QuantityValue
+    electronSource: String
+    illuminationMode: String
+    specimenHolderModel: String
   }
 
 type CryoEMPreparation
@@ -1341,6 +1383,10 @@ type CryoEMPreparation
     sampleAppliedVolume: QuantityValue
     ethaneTemperature: QuantityValue
     plasmaTreatment: String
+    cryogen: String
+    stainMaterial: String
+    stainType: String
+    embeddingMaterial: String
   }
 
 type CryoEMQualityMetrics
@@ -1441,9 +1487,14 @@ type Dataset
     title: String
     description: String
     keywords: [String]
+    depositionDate: String
+    releaseDate: String
+    lastRevisionDate: String
+    revision: String
     studies: [Study]
     persons: [Person]
     organizations: [Organization]
+    publications: [Publication]
     instruments: [Instrument]
     proteins: [Protein]
     proteinConstructs: [ProteinConstruct]
@@ -1473,6 +1524,7 @@ type Dataset
     experimentPersonAssociations: [ExperimentPersonAssociation]
     workflowPersonAssociations: [WorkflowPersonAssociation]
     studyOrganizationAssociations: [StudyOrganizationAssociation]
+    studyPublicationAssociations: [StudyPublicationAssociation]
     personOrganizationAssociations: [PersonOrganizationAssociation]
   }
 
@@ -1537,6 +1589,8 @@ type ExperimentRun
     id: Uriorcurie!
     title: String
     description: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     experimentCode: String!
     experimentDate: String
     operatorId: String
@@ -1779,6 +1833,8 @@ type Instrument
     title: String
     description: String
     instrumentType: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     instrumentCode: String!
     instrumentRegistryId: String
     instrumentCategory: InstrumentCategoryEnum
@@ -1981,11 +2037,36 @@ interface NamedThing
     description: String
   }
 
+type NMRInstrument
+  {
+    id: Uriorcurie!
+    title: String
+    description: String
+    instrumentType: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
+    instrumentCode: String!
+    instrumentRegistryId: String
+    instrumentCategory: InstrumentCategoryEnum
+    facilityName: FacilityEnum
+    facilityRor: Uriorcurie
+    facilityOrganizationId: Organization
+    beamlineId: String
+    manufacturer: String
+    model: String
+    installationDate: String
+    currentStatus: InstrumentStatusEnum
+    fieldStrength: QuantityValue
+    spectrometerType: String
+  }
+
 type NucleicAcid
   {
     id: Uriorcurie!
     title: String
     description: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     nucleicAcidType: NucleicAcidTypeEnum!
     nucleicAcidName: String
     rnacentralId: Uriorcurie
@@ -2072,6 +2153,7 @@ type ParticlePickingParameters
     modelName: String
     modelFilePath: String
     modelSource: String
+    numberOfParticlesSelected: Integer
   }
 
 type Person
@@ -2128,6 +2210,8 @@ type Protein
     id: Uriorcurie!
     title: String
     description: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     uniprotId: Uriorcurie
     proteinName: String
     geneName: String
@@ -2174,6 +2258,8 @@ type ProteinConstruct
     id: Uriorcurie!
     title: String
     description: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     constructId: String!
     proteinId: Protein
     uniprotId: Uriorcurie
@@ -2196,6 +2282,8 @@ type ProteinConstruct
     sequenceFilePath: String
     sequenceVerifiedBy: String
     verificationNotes: String
+    aminoAcidSequence: String
+    mutations: String
   }
 
 type ProteinProteinInteraction
@@ -2223,6 +2311,31 @@ type ProteinProteinInteraction
     complexStability: ComplexStabilityEnum
     biologicalAssembly: Boolean
     interactionEvidence: [InteractionEvidenceEnum]
+  }
+
+type Publication
+  {
+    id: Uriorcurie!
+    title: String
+    description: String
+    doi: Uriorcurie
+    pubmedId: Uriorcurie
+    authors: [String]
+    journal: String
+    journalAbbreviation: String
+    journalIssn: String
+    journalCountry: String
+    volume: String
+    issue: String
+    pageFirst: String
+    pageLast: String
+    year: Integer
+    language: String
+    bookTitle: String
+    bookPublisher: String
+    bookPublisherCity: String
+    bookIsbn: String
+    unpublished: Boolean
   }
 
 type QualityMetrics
@@ -2285,6 +2398,25 @@ type RefinementParameters
     resolution0143: QuantityValue
     resolution05: QuantityValue
     mapSharpeningBfactor: QuantityValue
+    helicalRise: QuantityValue
+    helicalTwist: QuantityValue
+    axialSymmetry: String
+  }
+
+type ResolutionShell
+  {
+    description: String
+    additionalMetrics: [QuantityValue]
+    resolutionHigh: QuantityValue
+    resolutionLow: QuantityValue
+    completenessPercent: QuantityValue
+    multiplicity: QuantityValue
+    iOverSigma: QuantityValue
+    rmerge: QuantityValue
+    rpim: QuantityValue
+    ccHalf: QuantityValue
+    nUnique: QuantityValue
+    nObservations: QuantityValue
   }
 
 type Sample
@@ -2292,6 +2424,8 @@ type Sample
     id: Uriorcurie!
     title: String
     description: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     sampleCode: String!
     sampleType: SampleTypeEnum!
     molecularComposition: MolecularComposition
@@ -2334,6 +2468,8 @@ type SampleComponent
     id: Uriorcurie!
     title: String
     description: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     sampleId: Sample!
     componentType: SampleComponentTypeEnum!
     proteinId: Protein
@@ -2381,6 +2517,8 @@ type SamplePreparation
     id: Uriorcurie!
     title: String
     description: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     preparationType: PreparationTypeEnum!
     sampleId: String!
     preparationDate: String
@@ -2424,6 +2562,9 @@ type SamplePreparation
     purityBySdsPagePercent: QuantityValue
     aggregationAssessment: String
     aliquoting: String
+    cryoemPreparation: CryoEMPreparation
+    xrayPreparation: XRayPreparation
+    saxsPreparation: SAXSPreparation
   }
 
 type SampleProteinAssociation
@@ -2478,6 +2619,8 @@ type SANSInstrument
     title: String
     description: String
     instrumentType: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     instrumentCode: String!
     instrumentRegistryId: String
     instrumentCategory: InstrumentCategoryEnum
@@ -2516,6 +2659,8 @@ type SAXSInstrument
     title: String
     description: String
     instrumentType: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     instrumentCode: String!
     instrumentRegistryId: String
     instrumentCategory: InstrumentCategoryEnum
@@ -2550,6 +2695,8 @@ type SmallMolecule
     id: Uriorcurie!
     title: String
     description: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     smallMoleculeName: String
     chebiId: Uriorcurie
     pdbLigandId: Uriorcurie
@@ -2603,6 +2750,7 @@ type Study
     description: String
     proposalId: String
     keywords: [String]
+    databaseCrossReferences: [DatabaseCrossReference]
   }
 
 type StudyExperimentAssociation
@@ -2626,6 +2774,13 @@ type StudyPersonAssociation
     role: PersonRoleEnum
     authorPosition: Integer
     corresponding: Boolean
+  }
+
+type StudyPublicationAssociation
+  {
+    studyId: Study!
+    publicationId: Publication!
+    isPrimary: Boolean
   }
 
 type StudySampleAssociation
@@ -2766,6 +2921,8 @@ type WorkflowRun
     id: Uriorcurie!
     title: String
     description: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     workflowCode: String!
     workflowType: WorkflowTypeEnum!
     processingLevel: QuantityValue
@@ -2833,6 +2990,7 @@ type WorkflowRun
     fscCurve: FSCCurve
     numberOfParticles: Integer
     outputFiles: [DataFile]
+    resolutionShells: [ResolutionShell]
   }
 
 type XRayInstrument
@@ -2841,6 +2999,8 @@ type XRayInstrument
     title: String
     description: String
     instrumentType: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     instrumentCode: String!
     instrumentRegistryId: String
     instrumentCategory: InstrumentCategoryEnum
@@ -2894,6 +3054,9 @@ type XRayPreparation
     crystalNotes: String
     loopSize: QuantityValue
     mountingTemperature: QuantityValue
+    crystallizationPh: Float
+    matthewsCoefficient: QuantityValue
+    solventContentPercent: Float
   }
 
 type XRFImage

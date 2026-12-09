@@ -641,6 +641,7 @@ attributes:
     domain_of:
     - WorkflowRun
     - QualityMetrics
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   cc_half:
@@ -652,6 +653,7 @@ attributes:
     domain_of:
     - WorkflowRun
     - QualityMetrics
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   r_merge:
@@ -1037,6 +1039,7 @@ attributes:
     domain_of:
     - WorkflowRun
     - QualityMetrics
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   cc_half:
@@ -1050,6 +1053,7 @@ attributes:
     domain_of:
     - WorkflowRun
     - QualityMetrics
+    - ResolutionShell
     range: QuantityValue
     inlined: true
   r_merge:

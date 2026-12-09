@@ -35,11 +35,6 @@ lambdaber:dataset-foldem-integrin-fab a lambdaber:Dataset ;
             lambdaber:sample_id lambdaber:sample-integrin-a5b1-biig2 ],
         [ a lambdaber:SampleProteinAssociation ;
             lambdaber:copy_number 1 ;
-            lambdaber:protein_id uniprot:P08648 ;
-            lambdaber:role "subunit" ;
-            lambdaber:sample_id lambdaber:sample-integrin-a5b1-biig2 ],
-        [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:copy_number 1 ;
             lambdaber:protein_id lambdaber:protein-biig2-fab-heavy ;
             lambdaber:role "binding_partner" ;
             lambdaber:sample_id lambdaber:sample-integrin-a5b1-biig2 ],
@@ -47,6 +42,11 @@ lambdaber:dataset-foldem-integrin-fab a lambdaber:Dataset ;
             lambdaber:copy_number 1 ;
             lambdaber:protein_id lambdaber:protein-biig2-fab-light ;
             lambdaber:role "binding_partner" ;
+            lambdaber:sample_id lambdaber:sample-integrin-a5b1-biig2 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:copy_number 1 ;
+            lambdaber:protein_id uniprot:P08648 ;
+            lambdaber:role "subunit" ;
             lambdaber:sample_id lambdaber:sample-integrin-a5b1-biig2 ] ;
     lambdaber:samples lambdaber:sample-integrin-a5b1-biig2 ;
     lambdaber:studies lambdaber:study-foldem-integrin ;
@@ -59,19 +59,19 @@ lambdaber:dataset-foldem-integrin-fab a lambdaber:Dataset ;
             lambdaber:study_id lambdaber:study-foldem-integrin ] ;
     lambdaber:study_workflow_associations [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:study-foldem-integrin ;
+            lambdaber:workflow_id lambdaber:workflow-foldem-integrin-abinitio ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:study-foldem-integrin ;
             lambdaber:workflow_id lambdaber:workflow-9b9j-deposited-refinement ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:study-foldem-integrin ;
-            lambdaber:workflow_id lambdaber:workflow-af3-integrin-fab ],
-        [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id lambdaber:study-foldem-integrin ;
-            lambdaber:workflow_id lambdaber:workflow-foldem-integrin-abinitio ] ;
+            lambdaber:workflow_id lambdaber:workflow-af3-integrin-fab ] ;
     lambdaber:workflow_experiment_associations [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:exp-empiar-12552 ;
-            lambdaber:workflow_id lambdaber:workflow-9b9j-deposited-refinement ],
+            lambdaber:workflow_id lambdaber:workflow-foldem-integrin-abinitio ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:exp-empiar-12552 ;
-            lambdaber:workflow_id lambdaber:workflow-foldem-integrin-abinitio ] ;
+            lambdaber:workflow_id lambdaber:workflow-9b9j-deposited-refinement ] ;
     lambdaber:workflow_input_associations [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id lambdaber:file-af3-integrin-fab-job ;
             lambdaber:input_type "parameters" ;
@@ -81,29 +81,29 @@ lambdaber:dataset-foldem-integrin-fab a lambdaber:Dataset ;
             lambdaber:input_type "particles" ;
             lambdaber:workflow_id lambdaber:workflow-foldem-integrin-abinitio ],
         [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id lambdaber:file-af3-integrin-fab-model ;
-            lambdaber:input_type "structure_prior" ;
-            lambdaber:workflow_id lambdaber:workflow-foldem-integrin-abinitio ],
-        [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id lambdaber:file-empiar-12552-particles ;
             lambdaber:input_type "particles" ;
-            lambdaber:workflow_id lambdaber:workflow-9b9j-deposited-refinement ] ;
+            lambdaber:workflow_id lambdaber:workflow-9b9j-deposited-refinement ],
+        [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id lambdaber:file-af3-integrin-fab-model ;
+            lambdaber:input_type "structure_prior" ;
+            lambdaber:workflow_id lambdaber:workflow-foldem-integrin-abinitio ] ;
     lambdaber:workflow_output_associations [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:file-foldem-integrin-fab-model ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id lambdaber:workflow-foldem-integrin-abinitio ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:file-foldem-integrin-fab-poses ;
-            lambdaber:output_type "particle_assignments" ;
-            lambdaber:workflow_id lambdaber:workflow-foldem-integrin-abinitio ],
-        [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:file-af3-integrin-fab-model ;
             lambdaber:output_type "model" ;
             lambdaber:workflow_id lambdaber:workflow-af3-integrin-fab ],
         [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:file-9b9j-map ;
             lambdaber:output_type "map" ;
-            lambdaber:workflow_id lambdaber:workflow-9b9j-deposited-refinement ] ;
+            lambdaber:workflow_id lambdaber:workflow-9b9j-deposited-refinement ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:file-foldem-integrin-fab-poses ;
+            lambdaber:output_type "particle_assignments" ;
+            lambdaber:workflow_id lambdaber:workflow-foldem-integrin-abinitio ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:file-foldem-integrin-fab-model ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:workflow-foldem-integrin-abinitio ] ;
     lambdaber:workflow_runs lambdaber:workflow-9b9j-deposited-refinement,
         lambdaber:workflow-af3-integrin-fab,
         lambdaber:workflow-foldem-integrin-abinitio .

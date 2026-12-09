@@ -3,11 +3,6 @@
 # Slot: i_over_sigma 
 
 
-_Mean I/sigma(I) - signal to noise ratio_
-
-
-
-
 
 URI: [lambda:i_over_sigma](http://w3id.org/lambda/i_over_sigma)
 Alias: i_over_sigma
@@ -23,6 +18,7 @@ Alias: i_over_sigma
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [WorkflowRun](WorkflowRun.md) | A computational processing workflow execution |  no  |
+| [ResolutionShell](ResolutionShell.md) | Data statistics within one resolution shell |  no  |
 
 
 
@@ -31,7 +27,7 @@ Alias: i_over_sigma
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
@@ -40,13 +36,6 @@ Alias: i_over_sigma
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -66,15 +55,11 @@ Alias: i_over_sigma
 <details>
 ```yaml
 name: i_over_sigma
-description: Mean I/sigma(I) - signal to noise ratio
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: i_over_sigma
-owner: WorkflowRun
 domain_of:
 - WorkflowRun
-range: QuantityValue
-inlined: true
+- ResolutionShell
+range: string
 
 ```
 </details>

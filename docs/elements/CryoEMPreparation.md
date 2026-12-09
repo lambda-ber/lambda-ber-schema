@@ -88,7 +88,11 @@ URI: [lambda:CryoEMPreparation](http://w3id.org/lambda/CryoEMPreparation)
     
 
         
+      CryoEMPreparation : cryogen
+        
       CryoEMPreparation : description
+        
+      CryoEMPreparation : embedding_material
         
       CryoEMPreparation : ethane_temperature
         
@@ -195,6 +199,10 @@ URI: [lambda:CryoEMPreparation](http://w3id.org/lambda/CryoEMPreparation)
     
 
         
+      CryoEMPreparation : stain_material
+        
+      CryoEMPreparation : stain_type
+        
       CryoEMPreparation : support_film
         
       CryoEMPreparation : vitrification_instrument
@@ -261,10 +269,21 @@ URI: [lambda:CryoEMPreparation](http://w3id.org/lambda/CryoEMPreparation)
 | [sample_applied_volume](sample_applied_volume.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Volume of sample applied, typically specified in microliters | direct |
 | [ethane_temperature](ethane_temperature.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Ethane temperature, typically specified in degrees Celsius | direct |
 | [plasma_treatment](plasma_treatment.md) | 0..1 <br/> [String](String.md) | Plasma treatment details | direct |
+| [cryogen](cryogen.md) | 0..1 <br/> [String](String.md) | Cryogen the grid was plunged into (ETHANE, ETHANE-PROPANE, NITROGEN) | direct |
+| [stain_material](stain_material.md) | 0..1 <br/> [String](String.md) | Negative stain or other stain applied (uranyl acetate, ammonium molybdate) | direct |
+| [stain_type](stain_type.md) | 0..1 <br/> [String](String.md) | Kind of staining: NEGATIVE or POSITIVE | direct |
+| [embedding_material](embedding_material.md) | 0..1 <br/> [String](String.md) | Embedding medium (trehalose, glucose, tannin, vitreous ice is not embedding) | direct |
 | [description](description.md) | 0..1 <br/> [String](String.md) |  | [AttributeGroup](AttributeGroup.md) |
 
 
 
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [SamplePreparation](SamplePreparation.md) | [cryoem_preparation](cryoem_preparation.md) | range | [CryoEMPreparation](CryoEMPreparation.md) |
 
 
 
@@ -540,6 +559,47 @@ attributes:
     rank: 1000
     domain_of:
     - CryoEMPreparation
+  cryogen:
+    name: cryogen
+    description: Cryogen the grid was plunged into (ETHANE, ETHANE-PROPANE, NITROGEN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_vitrification.cryogen_name
+    rank: 1000
+    domain_of:
+    - CryoEMPreparation
+    range: string
+  stain_material:
+    name: stain_material
+    description: Negative stain or other stain applied (uranyl acetate, ammonium molybdate)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_staining.material
+    rank: 1000
+    domain_of:
+    - CryoEMPreparation
+    range: string
+  stain_type:
+    name: stain_type
+    description: 'Kind of staining: NEGATIVE or POSITIVE'
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_staining.type
+    rank: 1000
+    domain_of:
+    - CryoEMPreparation
+    range: string
+  embedding_material:
+    name: embedding_material
+    description: Embedding medium (trehalose, glucose, tannin, vitreous ice is not
+      embedding)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_embedding.material
+    rank: 1000
+    domain_of:
+    - CryoEMPreparation
+    range: string
 
 ```
 </details>
@@ -822,6 +882,55 @@ attributes:
     from_schema: http://w3id.org/lambda/
     rank: 1000
     alias: plasma_treatment
+    owner: CryoEMPreparation
+    domain_of:
+    - CryoEMPreparation
+    range: string
+  cryogen:
+    name: cryogen
+    description: Cryogen the grid was plunged into (ETHANE, ETHANE-PROPANE, NITROGEN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_vitrification.cryogen_name
+    rank: 1000
+    alias: cryogen
+    owner: CryoEMPreparation
+    domain_of:
+    - CryoEMPreparation
+    range: string
+  stain_material:
+    name: stain_material
+    description: Negative stain or other stain applied (uranyl acetate, ammonium molybdate)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_staining.material
+    rank: 1000
+    alias: stain_material
+    owner: CryoEMPreparation
+    domain_of:
+    - CryoEMPreparation
+    range: string
+  stain_type:
+    name: stain_type
+    description: 'Kind of staining: NEGATIVE or POSITIVE'
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_staining.type
+    rank: 1000
+    alias: stain_type
+    owner: CryoEMPreparation
+    domain_of:
+    - CryoEMPreparation
+    range: string
+  embedding_material:
+    name: embedding_material
+    description: Embedding medium (trehalose, glucose, tannin, vitreous ice is not
+      embedding)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_embedding.material
+    rank: 1000
+    alias: embedding_material
     owner: CryoEMPreparation
     domain_of:
     - CryoEMPreparation

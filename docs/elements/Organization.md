@@ -137,6 +137,7 @@ URI: [lambda:Organization](http://w3id.org/lambda/Organization)
 | [CryoEMInstrument](CryoEMInstrument.md) | [facility_organization_id](facility_organization_id.md) | range | [Organization](Organization.md) |
 | [XRayInstrument](XRayInstrument.md) | [facility_organization_id](facility_organization_id.md) | range | [Organization](Organization.md) |
 | [SANSInstrument](SANSInstrument.md) | [facility_organization_id](facility_organization_id.md) | range | [Organization](Organization.md) |
+| [NMRInstrument](NMRInstrument.md) | [facility_organization_id](facility_organization_id.md) | range | [Organization](Organization.md) |
 | [SAXSInstrument](SAXSInstrument.md) | [facility_organization_id](facility_organization_id.md) | range | [Organization](Organization.md) |
 | [BeamlineInstrument](BeamlineInstrument.md) | [facility_organization_id](facility_organization_id.md) | range | [Organization](Organization.md) |
 | [StudyOrganizationAssociation](StudyOrganizationAssociation.md) | [organization_id](organization_id.md) | range | [Organization](Organization.md) |

@@ -3,11 +3,6 @@
 # Slot: rpim 
 
 
-_Rpim - precision-indicating merging R-factor_
-
-
-
-
 
 URI: [lambda:rpim](http://w3id.org/lambda/rpim)
 Alias: rpim
@@ -23,6 +18,7 @@ Alias: rpim
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [WorkflowRun](WorkflowRun.md) | A computational processing workflow execution |  no  |
+| [ResolutionShell](ResolutionShell.md) | Data statistics within one resolution shell |  no  |
 
 
 
@@ -31,7 +27,7 @@ Alias: rpim
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
@@ -40,13 +36,6 @@ Alias: rpim
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -66,15 +55,11 @@ Alias: rpim
 <details>
 ```yaml
 name: rpim
-description: Rpim - precision-indicating merging R-factor
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: rpim
-owner: WorkflowRun
 domain_of:
 - WorkflowRun
-range: QuantityValue
-inlined: true
+- ResolutionShell
+range: string
 
 ```
 </details>

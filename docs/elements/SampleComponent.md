@@ -22,6 +22,28 @@ URI: [lambda:SampleComponent](http://w3id.org/lambda/SampleComponent)
       NamedThing <|-- SampleComponent
         click NamedThing href "../NamedThing/"
       
+      SampleComponent : additional_metrics
+        
+          
+    
+        
+        
+        SampleComponent --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      SampleComponent : additional_properties
+        
+          
+    
+        
+        
+        SampleComponent --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
       SampleComponent : component_type
         
           
@@ -135,6 +157,8 @@ URI: [lambda:SampleComponent](http://w3id.org/lambda/SampleComponent)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | direct |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | direct |
 | [sample_id](sample_id.md) | 1 <br/> [Sample](Sample.md) | The sample this component is part of | direct |
 | [component_type](component_type.md) | 1 <br/> [SampleComponentTypeEnum](SampleComponentTypeEnum.md) | What kind of thing this component is | direct |
 | [protein_id](protein_id.md) | 0..1 <br/> [Protein](Protein.md) | The Protein record, where component_type is protein | direct |
@@ -285,6 +309,9 @@ related_mappings:
 - IHMCIF:_ihm_struct_assembly_details
 - mmCIF:_entity
 is_a: NamedThing
+slots:
+- additional_metrics
+- additional_properties
 attributes:
   sample_id:
     name: sample_id
@@ -618,6 +645,57 @@ attributes:
     - SampleComponent
     range: QuantityValue
     inlined: true
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: SampleComponent
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: SampleComponent
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   id:
     name: id
     description: Globally unique identifier as an IRI or CURIE for machine processing

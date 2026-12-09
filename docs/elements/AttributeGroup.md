@@ -59,6 +59,8 @@ URI: [lambda:AttributeGroup](http://w3id.org/lambda/AttributeGroup)
         click ParticlePickingParameters href "../ParticlePickingParameters/"
       AttributeGroup <|-- RefinementParameters
         click RefinementParameters href "../RefinementParameters/"
+      AttributeGroup <|-- ResolutionShell
+        click ResolutionShell href "../ResolutionShell/"
       AttributeGroup <|-- MDSimulationParameters
         click MDSimulationParameters href "../MDSimulationParameters/"
       AttributeGroup <|-- FSCCurve
@@ -102,6 +104,7 @@ URI: [lambda:AttributeGroup](http://w3id.org/lambda/AttributeGroup)
     * [CTFEstimationParameters](CTFEstimationParameters.md)
     * [ParticlePickingParameters](ParticlePickingParameters.md)
     * [RefinementParameters](RefinementParameters.md)
+    * [ResolutionShell](ResolutionShell.md)
     * [MDSimulationParameters](MDSimulationParameters.md)
     * [FSCCurve](FSCCurve.md)
     * [LigandInteraction](LigandInteraction.md)
