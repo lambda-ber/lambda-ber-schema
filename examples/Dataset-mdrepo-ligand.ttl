@@ -76,16 +76,16 @@ This is part of a collection containing molecular dynamics simulations of 59 kin
             lambdaber:experiment_id <http://w3id.org/lambda/mdrepo/MDR00021021/experiment> ;
             lambdaber:workflow_id <http://w3id.org/lambda/mdrepo/MDR00021021/workflow> ] ;
     lambdaber:workflow_input_associations [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id <http://w3id.org/lambda/mdrepo/MDR00021021/uploaded_files/215931> ;
-            lambdaber:workflow_id <http://w3id.org/lambda/mdrepo/MDR00021021/workflow> ],
-        [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id <http://w3id.org/lambda/mdrepo/MDR00021021/uploaded_files/215933> ;
             lambdaber:workflow_id <http://w3id.org/lambda/mdrepo/MDR00021021/workflow> ],
         [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id <http://w3id.org/lambda/mdrepo/MDR00021021/uploaded_files/215936> ;
+            lambdaber:file_id <http://w3id.org/lambda/mdrepo/MDR00021021/uploaded_files/215932> ;
             lambdaber:workflow_id <http://w3id.org/lambda/mdrepo/MDR00021021/workflow> ],
         [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id <http://w3id.org/lambda/mdrepo/MDR00021021/uploaded_files/215932> ;
+            lambdaber:file_id <http://w3id.org/lambda/mdrepo/MDR00021021/uploaded_files/215931> ;
+            lambdaber:workflow_id <http://w3id.org/lambda/mdrepo/MDR00021021/workflow> ],
+        [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id <http://w3id.org/lambda/mdrepo/MDR00021021/uploaded_files/215936> ;
             lambdaber:workflow_id <http://w3id.org/lambda/mdrepo/MDR00021021/workflow> ] ;
     lambdaber:workflow_output_associations [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id <http://w3id.org/lambda/mdrepo/MDR00021021/uploaded_files/215929> ;

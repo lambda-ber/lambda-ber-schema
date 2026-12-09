@@ -133,6 +133,7 @@ attributes:
     description: Reference to the study
     from_schema: http://w3id.org/lambda/
     domain_of:
+    - StudyPublicationAssociation
     - StudySampleAssociation
     - StudyExperimentAssociation
     - StudyWorkflowAssociation
@@ -197,6 +198,7 @@ attributes:
     alias: study_id
     owner: StudyOrganizationAssociation
     domain_of:
+    - StudyPublicationAssociation
     - StudySampleAssociation
     - StudyExperimentAssociation
     - StudyWorkflowAssociation

@@ -17,8 +17,9 @@ Alias: mutations
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [AggregatedProteinView](AggregatedProteinView.md) | Aggregated view of all structural and functional data for a protein |  no  |
+| [ProteinConstruct](ProteinConstruct.md) | Detailed information about a protein construct including cloning and sequence... |  no  |
 | [Sample](Sample.md) | A physical biological sample used in structural biology experiments |  no  |
+| [AggregatedProteinView](AggregatedProteinView.md) | Aggregated view of all structural and functional data for a protein |  no  |
 
 
 
@@ -58,6 +59,7 @@ name: mutations
 alias: mutations
 domain_of:
 - Sample
+- ProteinConstruct
 - AggregatedProteinView
 range: string
 

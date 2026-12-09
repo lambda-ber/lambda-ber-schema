@@ -155,6 +155,7 @@ def _errors(validator, instance) -> list[str]:
 INSTRUMENT_KINDS: tuple[str, ...] = (
     "lambda:BeamlineInstrument",
     "lambda:CryoEMInstrument",
+    "lambda:NMRInstrument",
     "lambda:SANSInstrument",
     "lambda:SAXSInstrument",
     "lambda:XRayInstrument",

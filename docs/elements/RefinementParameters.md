@@ -22,6 +22,8 @@ URI: [lambda:RefinementParameters](http://w3id.org/lambda/RefinementParameters)
       AttributeGroup <|-- RefinementParameters
         click AttributeGroup href "../AttributeGroup/"
       
+      RefinementParameters : axial_symmetry
+        
       RefinementParameters : box_size
         
           
@@ -36,6 +38,28 @@ URI: [lambda:RefinementParameters](http://w3id.org/lambda/RefinementParameters)
       RefinementParameters : description
         
       RefinementParameters : gold_standard
+        
+      RefinementParameters : helical_rise
+        
+          
+    
+        
+        
+        RefinementParameters --> "0..1" QuantityValue : helical_rise
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      RefinementParameters : helical_twist
+        
+          
+    
+        
+        
+        RefinementParameters --> "0..1" QuantityValue : helical_twist
+        click QuantityValue href "../QuantityValue/"
+    
+
         
       RefinementParameters : map_sharpening_bfactor
         
@@ -119,6 +143,9 @@ URI: [lambda:RefinementParameters](http://w3id.org/lambda/RefinementParameters)
 | [resolution_0_143](resolution_0_143.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Resolution at FSC=0 | direct |
 | [resolution_0_5](resolution_0_5.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Resolution at FSC=0 | direct |
 | [map_sharpening_bfactor](map_sharpening_bfactor.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | B-factor used for map sharpening, typically specified in Angstroms squared (Å... | direct |
+| [helical_rise](helical_rise.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Axial rise per subunit for a helical reconstruction, in angstroms | direct |
+| [helical_twist](helical_twist.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Angular rotation per subunit for a helical reconstruction, in degrees | direct |
+| [axial_symmetry](axial_symmetry.md) | 0..1 <br/> [String](String.md) | Point symmetry about the helical axis (C1, C3, D2) | direct |
 | [description](description.md) | 0..1 <br/> [String](String.md) |  | [AttributeGroup](AttributeGroup.md) |
 
 
@@ -261,6 +288,38 @@ attributes:
     - RefinementParameters
     range: QuantityValue
     inlined: true
+  helical_rise:
+    name: helical_rise
+    description: Axial rise per subunit for a helical reconstruction, in angstroms
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_helical_entity.axial_rise_per_subunit
+    rank: 1000
+    domain_of:
+    - RefinementParameters
+    range: QuantityValue
+    inlined: true
+  helical_twist:
+    name: helical_twist
+    description: Angular rotation per subunit for a helical reconstruction, in degrees
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_helical_entity.angular_rotation_per_subunit
+    rank: 1000
+    domain_of:
+    - RefinementParameters
+    range: QuantityValue
+    inlined: true
+  axial_symmetry:
+    name: axial_symmetry
+    description: Point symmetry about the helical axis (C1, C3, D2)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_helical_entity.axial_symmetry
+    rank: 1000
+    domain_of:
+    - RefinementParameters
+    range: string
 
 ```
 </details>
@@ -373,6 +432,44 @@ attributes:
     - RefinementParameters
     range: QuantityValue
     inlined: true
+  helical_rise:
+    name: helical_rise
+    description: Axial rise per subunit for a helical reconstruction, in angstroms
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_helical_entity.axial_rise_per_subunit
+    rank: 1000
+    alias: helical_rise
+    owner: RefinementParameters
+    domain_of:
+    - RefinementParameters
+    range: QuantityValue
+    inlined: true
+  helical_twist:
+    name: helical_twist
+    description: Angular rotation per subunit for a helical reconstruction, in degrees
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_helical_entity.angular_rotation_per_subunit
+    rank: 1000
+    alias: helical_twist
+    owner: RefinementParameters
+    domain_of:
+    - RefinementParameters
+    range: QuantityValue
+    inlined: true
+  axial_symmetry:
+    name: axial_symmetry
+    description: Point symmetry about the helical axis (C1, C3, D2)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_helical_entity.axial_symmetry
+    rank: 1000
+    alias: axial_symmetry
+    owner: RefinementParameters
+    domain_of:
+    - RefinementParameters
+    range: string
   description:
     name: description
     from_schema: http://w3id.org/lambda/

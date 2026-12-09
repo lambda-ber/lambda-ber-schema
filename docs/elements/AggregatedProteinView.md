@@ -337,6 +337,7 @@ attributes:
     from_schema: http://w3id.org/lambda/functional_annotation
     domain_of:
     - Sample
+    - ProteinConstruct
     - AggregatedProteinView
     range: MutationEffect
     multivalued: true
@@ -539,6 +540,7 @@ attributes:
     owner: AggregatedProteinView
     domain_of:
     - Sample
+    - ProteinConstruct
     - AggregatedProteinView
     range: MutationEffect
     multivalued: true

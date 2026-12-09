@@ -44,39 +44,39 @@ lambdaber:ds-md-001 a lambdaber:Dataset ;
             lambdaber:study_id lambdaber:md-study-001 ] ;
     lambdaber:workflow_experiment_associations [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:md-exp-001 ;
-            lambdaber:workflow_id lambdaber:wf-md-heat-001 ],
-        [ a lambdaber:WorkflowExperimentAssociation ;
-            lambdaber:experiment_id lambdaber:md-exp-001 ;
             lambdaber:workflow_id lambdaber:wf-md-prod-001 ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:md-exp-001 ;
-            lambdaber:workflow_id lambdaber:wf-md-equil-001 ],
+            lambdaber:workflow_id lambdaber:wf-md-heat-001 ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:md-exp-001 ;
             lambdaber:workflow_id lambdaber:wf-md-setup-001 ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id lambdaber:md-exp-001 ;
-            lambdaber:workflow_id lambdaber:wf-md-min-001 ] ;
+            lambdaber:workflow_id lambdaber:wf-md-min-001 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:md-exp-001 ;
+            lambdaber:workflow_id lambdaber:wf-md-equil-001 ] ;
     lambdaber:workflow_input_associations [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id lambdaber:df-md-rec-001 ;
+            lambdaber:file_id lambdaber:df-md-lig-001 ;
             lambdaber:workflow_id lambdaber:wf-md-setup-001 ],
         [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id lambdaber:df-md-lig-001 ;
+            lambdaber:file_id lambdaber:df-md-rec-001 ;
             lambdaber:workflow_id lambdaber:wf-md-setup-001 ] ;
     lambdaber:workflow_output_associations [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:df-md-ligmol2-001 ;
+            lambdaber:workflow_id lambdaber:wf-md-setup-001 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:df-md-prmtop-001 ;
+            lambdaber:workflow_id lambdaber:wf-md-setup-001 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:df-md-hmass-001 ;
             lambdaber:workflow_id lambdaber:wf-md-setup-001 ],
         [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:df-md-traj-001 ;
             lambdaber:workflow_id lambdaber:wf-md-prod-001 ],
         [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:df-md-ligmol2-001 ;
-            lambdaber:workflow_id lambdaber:wf-md-setup-001 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id lambdaber:df-md-solv-001 ;
-            lambdaber:workflow_id lambdaber:wf-md-setup-001 ],
-        [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:df-md-prmtop-001 ;
             lambdaber:workflow_id lambdaber:wf-md-setup-001 ] ;
     lambdaber:workflow_runs lambdaber:wf-md-equil-001,
         lambdaber:wf-md-heat-001,

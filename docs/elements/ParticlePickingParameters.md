@@ -52,6 +52,8 @@ URI: [lambda:ParticlePickingParameters](http://w3id.org/lambda/ParticlePickingPa
     
 
         
+      ParticlePickingParameters : number_of_particles_selected
+        
       ParticlePickingParameters : picking_method
         
       ParticlePickingParameters : power_score
@@ -101,6 +103,7 @@ URI: [lambda:ParticlePickingParameters](http://w3id.org/lambda/ParticlePickingPa
 | [model_name](model_name.md) | 0..1 <br/> [String](String.md) | Name or identifier of the deep learning model (e | direct |
 | [model_file_path](model_file_path.md) | 0..1 <br/> [String](String.md) | Path to deep learning model file if using a local or custom trained model fil... | direct |
 | [model_source](model_source.md) | 0..1 <br/> [String](String.md) | Source or software associated with the model (e | direct |
+| [number_of_particles_selected](number_of_particles_selected.md) | 0..1 <br/> [Integer](Integer.md) | Number of particles the picking step selected | direct |
 | [description](description.md) | 0..1 <br/> [String](String.md) |  | [AttributeGroup](AttributeGroup.md) |
 
 
@@ -237,6 +240,16 @@ attributes:
     domain_of:
     - ParticlePickingParameters
     range: string
+  number_of_particles_selected:
+    name: number_of_particles_selected
+    description: Number of particles the picking step selected
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_particle_selection.num_particles_selected
+    rank: 1000
+    domain_of:
+    - ParticlePickingParameters
+    range: integer
 
 ```
 </details>
@@ -344,6 +357,18 @@ attributes:
     domain_of:
     - ParticlePickingParameters
     range: string
+  number_of_particles_selected:
+    name: number_of_particles_selected
+    description: Number of particles the picking step selected
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_particle_selection.num_particles_selected
+    rank: 1000
+    alias: number_of_particles_selected
+    owner: ParticlePickingParameters
+    domain_of:
+    - ParticlePickingParameters
+    range: integer
   description:
     name: description
     from_schema: http://w3id.org/lambda/
