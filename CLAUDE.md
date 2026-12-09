@@ -28,9 +28,11 @@ The main schema definition is located at `src/lambda_ber_schema/schema/lambda_be
 - **SamplePreparation**: Technique-specific preparation protocols
 - **Instrument**: Equipment specifications for CryoEM, XRay, SAXS instruments
 - **ExperimentRun**: Data collection sessions with quality metrics
+- **TiltSeries**: One cryo-ET tilt series, pointing at its ExperimentRun (`experiment_id`); a session can hold several. Tilt range, scheme, axis and dose go in its inlined `acquisition` (TiltSeriesAcquisition). Tilt images point at it with `Image2D.tilt_series_id`
+- **TiltSeriesAlignment**: One alignment of a tilt series (type, method, software, producing workflow, files); offsets, matrix and per-tilt parameters are #152
 - **WorkflowRun**: Computational processing workflows
 - **DataFile**: File metadata with checksums
-- **Image/Image2D/Image3D**: Image acquisition data
+- **Image/Image2D/Image3D**: Image acquisition data. **Tomogram** (`is_a: Image3D`) is a reconstruction from a tilt series, with `tilt_series_id`, `alignment_id`, `processing` and an enum `reconstruction_method`
 
 **Association Tables** (M:N relationships):
 - **StudySampleAssociation**, **StudyExperimentAssociation**, **StudyWorkflowAssociation**
@@ -124,9 +126,11 @@ Each major class has minimal required fields to ensure data integrity:
 - **SamplePreparation**: `preparation_type`, `sample_id`
 - **Instrument**: `instrument_code`
 - **ExperimentRun**: `experiment_code`, `technique`
+- **TiltSeries**: `id`, `experiment_id`
+- **TiltSeriesAlignment**: `id`, `tilt_series_id`
 - **WorkflowRun**: `workflow_code`, `workflow_type`, `software_name`
 - **DataFile**: `file_name`, `file_format`
-- **Image**: `file_name`
+- **Image** (and Tomogram): `file_name`
 
 Note: Relationships (sample↔experiment, experiment↔instrument, etc.) are handled via association tables, not direct FK fields on entities.
 
@@ -164,3 +168,5 @@ The `tests/data/valid/` directory contains comprehensive examples covering all s
 8. **SampleComponent and the biopolymer associations coexist**: a protein or strand in a sample may have both a SampleComponent row (the inventory entry and the handle an interaction points at) and an association row (the per-preparation detail). Where `role` or `copy_number` is set on both, they must agree. A dataset with no interactions may carry the associations alone
 9. **Ligands are SmallMolecule rows, not strings**: `Sample.ligand` and `MolecularComposition.ligands` remain as facility display text; the structured form is a SampleComponent of type `small_molecule` pointing at a SmallMolecule, with a SampleComponentInteraction saying what it binds
 10. **Name an instrument's class when it uses subclass fields**: an entry in `Dataset.instruments` with `CryoEMInstrument`, `XRayInstrument`, `SAXSInstrument`, `SANSInstrument` or `BeamlineInstrument` fields needs `instrument_type: <ClassName>`, or it loads as a plain `Instrument` and `make test` rejects the fields. Code building the objects need not set it. Keep `instrument_type` a schema-wide slot, not an attribute: LinkML's Python generator mishandles attribute type designators (linkml/linkml#2107). After adding an Instrument subclass, regenerate `src/lambda_ber_schema/pydantic.py`: `Dataset.instruments` is a union of the subclasses generated from the schema, and `tests/test_instrument_subclasses.py` fails until the committed copy includes the new one. The RO-Crate profile accepts each subclass as an instrument `@type` (`lambda:CryoEMInstrument`): add the new one to `INSTRUMENT_KINDS` in `src/lambda_ber_schema/rocrate/validation.py`, or `tests/test_rocrate_profile.py` fails
+11. **Name an image's class when it uses subclass fields**: an entry in `Dataset.images` with `Micrograph`, `Movie`, `Tomogram` or other subclass fields needs `image_type: <ClassName>`, the same rule and the same reasons as `instrument_type` in pitfall 10. After adding an Image subclass, regenerate `src/lambda_ber_schema/pydantic.py` (`make gen-pydantic`); `tests/test_image_subclasses.py` fails until `Dataset.images` admits it
+12. **Tilt values live in one place**: for a run with TiltSeries rows, put tilt range, scheme, axis and dose on `TiltSeries.acquisition`, not on the ExperimentRun as well. The flat ExperimentRun tilt fields are for a run described without TiltSeries rows; where both are set they must agree
