@@ -330,6 +330,11 @@ classes:
         range: ExperimentRun
         multivalued: true
         inlined_as_list: true
+      tilt_series:
+        description: "All tilt series, each acquired during one experiment run"
+        range: TiltSeries
+        multivalued: true
+        inlined_as_list: true
       workflow_runs:
         description: "All workflow runs (computational processing)"
         range: WorkflowRun
@@ -1997,6 +2002,8 @@ classes:
         inlined: true
         exact_mappings:
           - mmCIF:_em_image_recording.avg_electron_dose_per_image
+        comments:
+          - "For a tilt series described with a TiltSeries row, record its total dose on TiltSeries.acquisition instead; where both are set they must agree."
       dose_rate:
         description: "Dose rate, typically specified in e-/pixel/s or e-/Angstrom^2/s. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -2061,6 +2068,8 @@ classes:
       tilting_scheme:
         description: "Stage tilting scheme used during data collection. Use `none` for untilted acquisitions such as single-particle collection; the other values describe tomographic and continuous-rotation (MicroED) collection."
         range: TiltingSchemeEnum
+        comments:
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
       tilt_angle_min:
         description: "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -2068,6 +2077,8 @@ classes:
         exact_mappings:
           - mmCIF:_em_imaging.tilt_angle_min
           - mmCIF:_em_tomography.axis1_min_angle
+        comments:
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
       tilt_angle_max:
         description: "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -2075,28 +2086,36 @@ classes:
         exact_mappings:
           - mmCIF:_em_imaging.tilt_angle_max
           - mmCIF:_em_tomography.axis1_max_angle
+        comments:
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
       tilt_angle_increment:
         description: "Tilt angle increment between successive tilt steps. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         exact_mappings:
           - mmCIF:_em_tomography.axis1_angle_increment
+        comments:
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
       tilt_axis_angle:
         description: "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction."
         range: QuantityValue
         inlined: true
+        comments:
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
       number_of_tilt_images:
         description: "Number of images collected in the tilt series"
         range: QuantityValue
         inlined: true
         comments:
           - "For a symmetric series this is usually (tilt_angle_max - tilt_angle_min) / tilt_angle_increment + 1, but record the actual count since tilts are often skipped or discarded."
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
       dose_per_tilt:
         description: "Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         comments:
           - "Use total_dose for the accumulated dose across the whole tilt series."
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
         close_mappings:
           - mmCIF:_em_image_recording.avg_electron_dose_per_image
       dual_tilt_axis_rotation:
@@ -2105,6 +2124,8 @@ classes:
         inlined: true
         exact_mappings:
           - mmCIF:_em_tomography.dual_tilt_axis_rotation
+        comments:
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
       fiducial_size:
         description: "Size of fiducial markers used for tomographic alignment. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -2733,6 +2754,138 @@ classes:
         related_mappings:
           - IHMCIF:_ihm_external_files.content_type
 
+  TiltSeries:
+    is_a: NamedThing
+    description: >-
+      One tilt series: the stack of images of one specimen area recorded over a range of stage tilts,
+      from which a tomogram is reconstructed. An experiment run (a session) can hold several. The
+      images in it point back with Image2D.tilt_series_id.
+    comments:
+      - "Corresponds to a Biohub CryoET Data Portal Tiltseries; the portal Run it belongs to (one imaging location) is recorded in run_name."
+    attributes:
+      experiment_id:
+        description: "The experiment run (data collection session) during which this tilt series was acquired"
+        range: ExperimentRun
+        required: true
+      run_name:
+        description: "Name the source gives the imaging location or run this tilt series belongs to, such as a portal run name (e.g., TS_026)"
+        range: string
+      acquisition:
+        description: "How the tilt series was collected: tilt range, increment, scheme, axis and dose"
+        range: TiltSeriesAcquisition
+        inlined: true
+        comments:
+          - "ExperimentRun carries the same fields for a run described without TiltSeries rows. Where a run has TiltSeries rows, record the values here; where both are set they must agree."
+      file_id:
+        description: "The file holding the image stack of this tilt series"
+        range: DataFile
+      pixel_size:
+        description: "Pixel size of the tilt series stack, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "Corresponds to pixel_spacing on a portal Tiltseries."
+      dimensions_x:
+        description: "Width of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      dimensions_y:
+        description: "Height of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      dimensions_z:
+        description: "Number of images in the stack file, typically specified in images. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "Counts what the file holds, which can be fewer than acquisition.number_of_tilt_images when tilts were discarded before deposition."
+      binning_from_frames:
+        description: "Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)"
+        range: float
+        minimum_value: 0
+      aligned_tilt_series_binning:
+        description: "Binning factor of the aligned tilt series derived from this one, where the source reports it"
+        range: integer
+        minimum_value: 1
+      is_aligned:
+        description: "Whether the images in this stack have already been aligned to one another"
+        range: boolean
+      tilt_series_quality:
+        description: "The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)"
+        range: integer
+        minimum_value: 1
+        maximum_value: 5
+      microscope_image_corrector:
+        description: "Image corrector setup used for this tilt series, where there was one"
+        range: string
+      related_empiar_entry:
+        description: "EMPIAR entry the raw data for this tilt series was deposited in (e.g., EMPIAR-10988)"
+        range: string
+        pattern: "^EMPIAR-\\d+$"
+
+  TiltSeriesAcquisition:
+    is_a: AttributeGroup
+    description: >-
+      How one electron tilt series was collected: the tilt range, increment, scheme and axis, and the
+      dose. The same fields sit on ExperimentRun for a run described without TiltSeries rows.
+    comments:
+      - "EM-specific. A probe-neutral group shared with X-ray micro-CT is proposed in #146; this class can become its electron specialization."
+      - "Corresponds to the portal Tiltseries fields tilt_min, tilt_max, tilt_step, tilting_scheme (free text there), tilt_axis and total_flux."
+    attributes:
+      tilting_scheme:
+        description: "Stage tilting scheme used to collect the tilt series"
+        range: TiltingSchemeEnum
+      tilt_angle_min:
+        description: "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        exact_mappings:
+          - mmCIF:_em_imaging.tilt_angle_min
+          - mmCIF:_em_tomography.axis1_min_angle
+      tilt_angle_max:
+        description: "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        exact_mappings:
+          - mmCIF:_em_imaging.tilt_angle_max
+          - mmCIF:_em_tomography.axis1_max_angle
+      tilt_angle_increment:
+        description: "Tilt angle increment between successive tilt steps, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        exact_mappings:
+          - mmCIF:_em_tomography.axis1_angle_increment
+      tilt_axis_angle:
+        description: "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction."
+        range: QuantityValue
+        inlined: true
+      number_of_tilt_images:
+        description: "Number of images collected in the tilt series"
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "Record the actual count, since tilts are often skipped or discarded."
+      dose_per_tilt:
+        description: "Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "Use total_dose for the dose across the whole tilt series."
+        close_mappings:
+          - mmCIF:_em_image_recording.avg_electron_dose_per_image
+      total_dose:
+        description: "Total electron dose over the whole tilt series, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "Corresponds to total_flux on a portal Tiltseries."
+      dual_tilt_axis_rotation:
+        description: "Rotation between the two tilt axes in a dual-axis acquisition, typically specified in degrees. Omit for the far more common single-axis case."
+        range: QuantityValue
+        inlined: true
+        exact_mappings:
+          - mmCIF:_em_tomography.dual_tilt_axis_rotation
+
   Image:
     is_a: NamedThing
     description: "An image file from structural biology experiments"
@@ -2779,6 +2932,9 @@ classes:
         range: QuantityValue
         inlined: true
       # Tilt-series position, for an image that is one tilt of a tomographic acquisition
+      tilt_series_id:
+        description: "The tilt series this image is one tilt of"
+        range: TiltSeries
       tilt_angle:
         description: "Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue

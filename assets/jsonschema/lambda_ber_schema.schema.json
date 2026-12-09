@@ -2613,6 +2613,16 @@
                         "null"
                     ]
                 },
+                "tilt_series": {
+                    "description": "All tilt series, each acquired during one experiment run",
+                    "items": {
+                        "$ref": "#/$defs/TiltSeries"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "title": {
                     "description": "A human-readable name or title for this entity",
                     "type": [
@@ -4481,6 +4491,13 @@
                         "null"
                     ]
                 },
+                "tilt_series_id": {
+                    "description": "The tilt series this image is one tilt of",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "title": {
                     "description": "A human-readable name or title for this entity",
                     "type": [
@@ -5014,6 +5031,13 @@
                     "minimum": 0,
                     "type": [
                         "integer",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this image is one tilt of",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
@@ -6168,6 +6192,13 @@
                         "null"
                     ]
                 },
+                "tilt_series_id": {
+                    "description": "The tilt series this image is one tilt of",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "title": {
                     "description": "A human-readable name or title for this entity",
                     "type": [
@@ -6607,6 +6638,13 @@
                     "minimum": 0,
                     "type": [
                         "integer",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this image is one tilt of",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
@@ -7250,6 +7288,13 @@
                     "minimum": 0,
                     "type": [
                         "integer",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this image is one tilt of",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
@@ -11776,6 +11821,262 @@
             "title": "TextValue",
             "type": "object"
         },
+        "TiltSeries": {
+            "additionalProperties": false,
+            "description": "One tilt series: the stack of images of one specimen area recorded over a range of stage tilts, from which a tomogram is reconstructed. An experiment run (a session) can hold several. The images in it point back with Image2D.tilt_series_id.",
+            "properties": {
+                "acquisition": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/TiltSeriesAcquisition"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "How the tilt series was collected: tilt range, increment, scheme, axis and dose"
+                },
+                "aligned_tilt_series_binning": {
+                    "description": "Binning factor of the aligned tilt series derived from this one, where the source reports it",
+                    "minimum": 1,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "binning_from_frames": {
+                    "description": "Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)",
+                    "minimum": 0,
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "A detailed textual description of this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "dimensions_x": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Width of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "dimensions_y": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Height of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "dimensions_z": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Number of images in the stack file, typically specified in images. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "experiment_id": {
+                    "description": "The experiment run (data collection session) during which this tilt series was acquired",
+                    "type": "string"
+                },
+                "file_id": {
+                    "description": "The file holding the image stack of this tilt series",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
+                    "type": "string"
+                },
+                "is_aligned": {
+                    "description": "Whether the images in this stack have already been aligned to one another",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "microscope_image_corrector": {
+                    "description": "Image corrector setup used for this tilt series, where there was one",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "pixel_size": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Pixel size of the tilt series stack, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "related_empiar_entry": {
+                    "description": "EMPIAR entry the raw data for this tilt series was deposited in (e.g., EMPIAR-10988)",
+                    "pattern": "^EMPIAR-\\d+$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "run_name": {
+                    "description": "Name the source gives the imaging location or run this tilt series belongs to, such as a portal run name (e.g., TS_026)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "tilt_series_quality": {
+                    "description": "The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)",
+                    "maximum": 5,
+                    "minimum": 1,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "description": "A human-readable name or title for this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "experiment_id",
+                "id"
+            ],
+            "title": "TiltSeries",
+            "type": "object"
+        },
+        "TiltSeriesAcquisition": {
+            "additionalProperties": false,
+            "description": "How one electron tilt series was collected: the tilt range, increment, scheme and axis, and the dose. The same fields sit on ExperimentRun for a run described without TiltSeries rows.",
+            "properties": {
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "dose_per_tilt": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "dual_tilt_axis_rotation": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Rotation between the two tilt axes in a dual-axis acquisition, typically specified in degrees. Omit for the far more common single-axis case."
+                },
+                "number_of_tilt_images": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Number of images collected in the tilt series"
+                },
+                "tilt_angle_increment": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Tilt angle increment between successive tilt steps, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "tilt_angle_max": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "tilt_angle_min": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "tilt_axis_angle": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction."
+                },
+                "tilting_scheme": {
+                    "$ref": "#/$defs/TiltingSchemeEnum",
+                    "description": "Stage tilting scheme used to collect the tilt series"
+                },
+                "total_dose": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Total electron dose over the whole tilt series, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue."
+                }
+            },
+            "title": "TiltSeriesAcquisition",
+            "type": "object"
+        },
         "TiltingSchemeEnum": {
             "description": "Stage tilting scheme used during data collection, including `none` for untilted acquisitions",
             "enum": [
@@ -12832,6 +13133,13 @@
                         "null"
                     ]
                 },
+                "tilt_series_id": {
+                    "description": "The tilt series this image is one tilt of",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "title": {
                     "description": "A human-readable name or title for this entity",
                     "type": [
@@ -13614,6 +13922,16 @@
             "description": "Links between studies and workflows (M:N)",
             "items": {
                 "$ref": "#/$defs/StudyWorkflowAssociation"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "tilt_series": {
+            "description": "All tilt series, each acquired during one experiment run",
+            "items": {
+                "$ref": "#/$defs/TiltSeries"
             },
             "type": [
                 "array",

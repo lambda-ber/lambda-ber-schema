@@ -5127,6 +5127,7 @@ class Dataset(NamedThing):
     sample_components: Optional[list[SampleComponent]] = Field(default=None, description="""What each sample contains, one row per constituent: the inventory behind sample_type""", json_schema_extra = { "linkml_meta": {'alias': 'sample_components', 'domain_of': ['Dataset']} })
     sample_preparations: Optional[list[SamplePreparation]] = Field(default=None, description="""All sample preparations""", json_schema_extra = { "linkml_meta": {'alias': 'sample_preparations', 'domain_of': ['Dataset']} })
     experiment_runs: Optional[list[ExperimentRun]] = Field(default=None, description="""All experiment runs (data collection sessions)""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_runs', 'domain_of': ['Dataset']} })
+    tilt_series: Optional[list[TiltSeries]] = Field(default=None, description="""All tilt series, each acquired during one experiment run""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series', 'domain_of': ['Dataset']} })
     workflow_runs: Optional[list[WorkflowRun]] = Field(default=None, description="""All workflow runs (computational processing)""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_runs', 'domain_of': ['Dataset']} })
     data_files: Optional[list[DataFile]] = Field(default=None, description="""All data files""", json_schema_extra = { "linkml_meta": {'alias': 'data_files', 'domain_of': ['Dataset']} })
     images: Optional[list[Union[Image,Image2D,Image3D,FTIRImage,Movie,Micrograph,FluorescenceImage,OpticalImage,XRFImage]]] = Field(default=None, description="""All images""", json_schema_extra = { "linkml_meta": {'alias': 'images', 'domain_of': ['Dataset']} })
@@ -6743,7 +6744,12 @@ class ExperimentRun(NamedThing):
          'exact_mappings': ['mmCIF:_em_image_recording.num_frames_per_image']} })
     total_exposure_time: Optional[QuantityValue] = Field(default=None, description="""Total exposure time. Data providers may specify alternative units (e.g., seconds, milliseconds) by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'total_exposure_time', 'domain_of': ['ExperimentRun']} })
     total_dose: Optional[QuantityValue] = Field(default=None, description="""Total electron dose, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'total_dose',
-         'domain_of': ['ExperimentRun', 'DataCollectionStrategy'],
+         'comments': ['For a tilt series described with a TiltSeries row, record its '
+                      'total dose on TiltSeries.acquisition instead; where both are '
+                      'set they must agree.'],
+         'domain_of': ['ExperimentRun',
+                       'TiltSeriesAcquisition',
+                       'DataCollectionStrategy'],
          'exact_mappings': ['mmCIF:_em_image_recording.avg_electron_dose_per_image']} })
     dose_rate: Optional[QuantityValue] = Field(default=None, description="""Dose rate, typically specified in e-/pixel/s or e-/Angstrom^2/s. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dose_rate', 'domain_of': ['ExperimentRun']} })
     spot_size: Optional[QuantityValue] = Field(default=None, description="""Condenser spot size setting used for this session (a dimensionless index on the microscope, e.g. 4)""", json_schema_extra = { "linkml_meta": {'alias': 'spot_size', 'domain_of': ['ExperimentRun']} })
@@ -6769,31 +6775,57 @@ class ExperimentRun(NamedThing):
          'comments': ['For a tilt series, use tilt_angle_min, tilt_angle_max, and '
                       'tilt_angle_increment rather than this slot.'],
          'domain_of': ['ExperimentRun']} })
-    tilting_scheme: Optional[TiltingSchemeEnum] = Field(default=None, description="""Stage tilting scheme used during data collection. Use `none` for untilted acquisitions such as single-particle collection; the other values describe tomographic and continuous-rotation (MicroED) collection.""", json_schema_extra = { "linkml_meta": {'alias': 'tilting_scheme', 'domain_of': ['ExperimentRun']} })
+    tilting_scheme: Optional[TiltingSchemeEnum] = Field(default=None, description="""Stage tilting scheme used during data collection. Use `none` for untilted acquisitions such as single-particle collection; the other values describe tomographic and continuous-rotation (MicroED) collection.""", json_schema_extra = { "linkml_meta": {'alias': 'tilting_scheme',
+         'comments': ['For a run described with TiltSeries rows, record this on '
+                      'TiltSeries.acquisition instead; where both are set they must '
+                      'agree.'],
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
     tilt_angle_min: Optional[QuantityValue] = Field(default=None, description="""Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle_min',
-         'domain_of': ['ExperimentRun'],
+         'comments': ['For a run described with TiltSeries rows, record this on '
+                      'TiltSeries.acquisition instead; where both are set they must '
+                      'agree.'],
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
          'exact_mappings': ['mmCIF:_em_imaging.tilt_angle_min',
                             'mmCIF:_em_tomography.axis1_min_angle']} })
     tilt_angle_max: Optional[QuantityValue] = Field(default=None, description="""Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle_max',
-         'domain_of': ['ExperimentRun'],
+         'comments': ['For a run described with TiltSeries rows, record this on '
+                      'TiltSeries.acquisition instead; where both are set they must '
+                      'agree.'],
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
          'exact_mappings': ['mmCIF:_em_imaging.tilt_angle_max',
                             'mmCIF:_em_tomography.axis1_max_angle']} })
     tilt_angle_increment: Optional[QuantityValue] = Field(default=None, description="""Tilt angle increment between successive tilt steps. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle_increment',
-         'domain_of': ['ExperimentRun'],
+         'comments': ['For a run described with TiltSeries rows, record this on '
+                      'TiltSeries.acquisition instead; where both are set they must '
+                      'agree.'],
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
          'exact_mappings': ['mmCIF:_em_tomography.axis1_angle_increment']} })
-    tilt_axis_angle: Optional[QuantityValue] = Field(default=None, description="""In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_axis_angle', 'domain_of': ['ExperimentRun']} })
+    tilt_axis_angle: Optional[QuantityValue] = Field(default=None, description="""In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_axis_angle',
+         'comments': ['For a run described with TiltSeries rows, record this on '
+                      'TiltSeries.acquisition instead; where both are set they must '
+                      'agree.'],
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
     number_of_tilt_images: Optional[QuantityValue] = Field(default=None, description="""Number of images collected in the tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'number_of_tilt_images',
          'comments': ['For a symmetric series this is usually (tilt_angle_max - '
                       'tilt_angle_min) / tilt_angle_increment + 1, but record the '
-                      'actual count since tilts are often skipped or discarded.'],
-         'domain_of': ['ExperimentRun']} })
+                      'actual count since tilts are often skipped or discarded.',
+                      'For a run described with TiltSeries rows, record this on '
+                      'TiltSeries.acquisition instead; where both are set they must '
+                      'agree.'],
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
     dose_per_tilt: Optional[QuantityValue] = Field(default=None, description="""Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dose_per_tilt',
          'close_mappings': ['mmCIF:_em_image_recording.avg_electron_dose_per_image'],
          'comments': ['Use total_dose for the accumulated dose across the whole tilt '
-                      'series.'],
-         'domain_of': ['ExperimentRun']} })
+                      'series.',
+                      'For a run described with TiltSeries rows, record this on '
+                      'TiltSeries.acquisition instead; where both are set they must '
+                      'agree.'],
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
     dual_tilt_axis_rotation: Optional[QuantityValue] = Field(default=None, description="""Rotation between the two tilt axes in a dual-axis tomography acquisition, typically specified in degrees. Omit for the far more common single-axis case.""", json_schema_extra = { "linkml_meta": {'alias': 'dual_tilt_axis_rotation',
-         'domain_of': ['ExperimentRun'],
+         'comments': ['For a run described with TiltSeries rows, record this on '
+                      'TiltSeries.acquisition instead; where both are set they must '
+                      'agree.'],
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
          'exact_mappings': ['mmCIF:_em_tomography.dual_tilt_axis_rotation']} })
     fiducial_size: Optional[QuantityValue] = Field(default=None, description="""Size of fiducial markers used for tomographic alignment. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'fiducial_size', 'domain_of': ['ExperimentRun']} })
     rotation_rate: Optional[QuantityValue] = Field(default=None, description="""Continuous rotation rate during data collection (e.g., for MicroED). Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'rotation_rate',
@@ -7119,6 +7151,114 @@ class DataFile(NamedThing):
          'domain_of': ['NamedThing', 'AttributeGroup', 'SampleComponentInteraction']} })
 
 
+class TiltSeries(NamedThing):
+    """
+    One tilt series: the stack of images of one specimen area recorded over a range of stage tilts, from which a tomogram is reconstructed. An experiment run (a session) can hold several. The images in it point back with Image2D.tilt_series_id.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Corresponds to a Biohub CryoET Data Portal Tiltseries; the '
+                      'portal Run it belongs to (one imaging location) is recorded in '
+                      'run_name.'],
+         'from_schema': 'http://w3id.org/lambda/'})
+
+    experiment_id: str = Field(default=..., description="""The experiment run (data collection session) during which this tilt series was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_id',
+         'domain_of': ['TiltSeries',
+                       'StudyExperimentAssociation',
+                       'ExperimentSampleAssociation',
+                       'ExperimentInstrumentAssociation',
+                       'WorkflowExperimentAssociation',
+                       'ExperimentPersonAssociation']} })
+    run_name: Optional[str] = Field(default=None, description="""Name the source gives the imaging location or run this tilt series belongs to, such as a portal run name (e.g., TS_026)""", json_schema_extra = { "linkml_meta": {'alias': 'run_name', 'domain_of': ['TiltSeries']} })
+    acquisition: Optional[TiltSeriesAcquisition] = Field(default=None, description="""How the tilt series was collected: tilt range, increment, scheme, axis and dose""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition',
+         'comments': ['ExperimentRun carries the same fields for a run described '
+                      'without TiltSeries rows. Where a run has TiltSeries rows, '
+                      'record the values here; where both are set they must agree.'],
+         'domain_of': ['TiltSeries']} })
+    file_id: Optional[str] = Field(default=None, description="""The file holding the image stack of this tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'file_id',
+         'domain_of': ['TiltSeries',
+                       'WorkflowInputAssociation',
+                       'WorkflowOutputAssociation']} })
+    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size of the tilt series stack, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
+         'comments': ['Corresponds to pixel_spacing on a portal Tiltseries.'],
+         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
+    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Width of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['TiltSeries', 'Image']} })
+    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Height of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['TiltSeries', 'Image']} })
+    dimensions_z: Optional[QuantityValue] = Field(default=None, description="""Number of images in the stack file, typically specified in images. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_z',
+         'comments': ['Counts what the file holds, which can be fewer than '
+                      'acquisition.number_of_tilt_images when tilts were discarded '
+                      'before deposition.'],
+         'domain_of': ['TiltSeries', 'Image3D']} })
+    binning_from_frames: Optional[float] = Field(default=None, description="""Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'binning_from_frames', 'domain_of': ['TiltSeries']} })
+    aligned_tilt_series_binning: Optional[int] = Field(default=None, description="""Binning factor of the aligned tilt series derived from this one, where the source reports it""", ge=1, json_schema_extra = { "linkml_meta": {'alias': 'aligned_tilt_series_binning', 'domain_of': ['TiltSeries']} })
+    is_aligned: Optional[bool] = Field(default=None, description="""Whether the images in this stack have already been aligned to one another""", json_schema_extra = { "linkml_meta": {'alias': 'is_aligned', 'domain_of': ['TiltSeries']} })
+    tilt_series_quality: Optional[int] = Field(default=None, description="""The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)""", ge=1, le=5, json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_quality', 'domain_of': ['TiltSeries']} })
+    microscope_image_corrector: Optional[str] = Field(default=None, description="""Image corrector setup used for this tilt series, where there was one""", json_schema_extra = { "linkml_meta": {'alias': 'microscope_image_corrector', 'domain_of': ['TiltSeries']} })
+    related_empiar_entry: Optional[str] = Field(default=None, description="""EMPIAR entry the raw data for this tilt series was deposited in (e.g., EMPIAR-10988)""", json_schema_extra = { "linkml_meta": {'alias': 'related_empiar_entry', 'domain_of': ['TiltSeries']} })
+    id: str = Field(default=..., description="""Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.""", json_schema_extra = { "linkml_meta": {'alias': 'id', 'domain_of': ['Attribute', 'NamedThing']} })
+    title: Optional[str] = Field(default=None, description="""A human-readable name or title for this entity""", json_schema_extra = { "linkml_meta": {'alias': 'title', 'domain_of': ['NamedThing'], 'slot_uri': 'dcterms:title'} })
+    description: Optional[str] = Field(default=None, description="""A detailed textual description of this entity""", json_schema_extra = { "linkml_meta": {'alias': 'description',
+         'domain_of': ['NamedThing', 'AttributeGroup', 'SampleComponentInteraction']} })
+
+    @field_validator('related_empiar_entry')
+    def pattern_related_empiar_entry(cls, v):
+        pattern=re.compile(r"^EMPIAR-\d+$")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.match(element):
+                    err_msg = f"Invalid related_empiar_entry format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.match(v):
+            err_msg = f"Invalid related_empiar_entry format: {v}"
+            raise ValueError(err_msg)
+        return v
+
+
+class TiltSeriesAcquisition(AttributeGroup):
+    """
+    How one electron tilt series was collected: the tilt range, increment, scheme and axis, and the dose. The same fields sit on ExperimentRun for a run described without TiltSeries rows.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['EM-specific. A probe-neutral group shared with X-ray micro-CT '
+                      'is proposed in #146; this class can become its electron '
+                      'specialization.',
+                      'Corresponds to the portal Tiltseries fields tilt_min, tilt_max, '
+                      'tilt_step, tilting_scheme (free text there), tilt_axis and '
+                      'total_flux.'],
+         'from_schema': 'http://w3id.org/lambda/'})
+
+    tilting_scheme: Optional[TiltingSchemeEnum] = Field(default=None, description="""Stage tilting scheme used to collect the tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'tilting_scheme',
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
+    tilt_angle_min: Optional[QuantityValue] = Field(default=None, description="""Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle_min',
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
+         'exact_mappings': ['mmCIF:_em_imaging.tilt_angle_min',
+                            'mmCIF:_em_tomography.axis1_min_angle']} })
+    tilt_angle_max: Optional[QuantityValue] = Field(default=None, description="""Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle_max',
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
+         'exact_mappings': ['mmCIF:_em_imaging.tilt_angle_max',
+                            'mmCIF:_em_tomography.axis1_max_angle']} })
+    tilt_angle_increment: Optional[QuantityValue] = Field(default=None, description="""Tilt angle increment between successive tilt steps, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle_increment',
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
+         'exact_mappings': ['mmCIF:_em_tomography.axis1_angle_increment']} })
+    tilt_axis_angle: Optional[QuantityValue] = Field(default=None, description="""In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_axis_angle',
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
+    number_of_tilt_images: Optional[QuantityValue] = Field(default=None, description="""Number of images collected in the tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'number_of_tilt_images',
+         'comments': ['Record the actual count, since tilts are often skipped or '
+                      'discarded.'],
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
+    dose_per_tilt: Optional[QuantityValue] = Field(default=None, description="""Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dose_per_tilt',
+         'close_mappings': ['mmCIF:_em_image_recording.avg_electron_dose_per_image'],
+         'comments': ['Use total_dose for the dose across the whole tilt series.'],
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
+    total_dose: Optional[QuantityValue] = Field(default=None, description="""Total electron dose over the whole tilt series, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'total_dose',
+         'comments': ['Corresponds to total_flux on a portal Tiltseries.'],
+         'domain_of': ['ExperimentRun',
+                       'TiltSeriesAcquisition',
+                       'DataCollectionStrategy']} })
+    dual_tilt_axis_rotation: Optional[QuantityValue] = Field(default=None, description="""Rotation between the two tilt axes in a dual-axis acquisition, typically specified in degrees. Omit for the far more common single-axis case.""", json_schema_extra = { "linkml_meta": {'alias': 'dual_tilt_axis_rotation',
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
+         'exact_mappings': ['mmCIF:_em_tomography.dual_tilt_axis_rotation']} })
+    description: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'alias': 'description',
+         'domain_of': ['NamedThing', 'AttributeGroup', 'SampleComponentInteraction']} })
+
+
 class Image(NamedThing):
     """
     An image file from structural biology experiments
@@ -7140,9 +7280,10 @@ class Image(NamedThing):
          'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
-    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
-    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['Image']} })
-    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['Image']} })
+    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
+         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
+    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['TiltSeries', 'Image']} })
+    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['TiltSeries', 'Image']} })
     exposure_time: Optional[QuantityValue] = Field(default=None, description="""Exposure time, typically specified in seconds. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'exposure_time',
          'domain_of': ['ExperimentRun',
                        'Image',
@@ -7163,6 +7304,7 @@ class Image2D(Image):
 
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
+    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['Image2D']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
                       'angle from tilt-series alignment belongs with the alignment, '
@@ -7198,9 +7340,10 @@ class Image2D(Image):
          'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
-    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
-    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['Image']} })
-    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['Image']} })
+    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
+         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
+    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['TiltSeries', 'Image']} })
+    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['TiltSeries', 'Image']} })
     exposure_time: Optional[QuantityValue] = Field(default=None, description="""Exposure time, typically specified in seconds. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'exposure_time',
          'domain_of': ['ExperimentRun',
                        'Image',
@@ -7221,7 +7364,7 @@ class Image3D(Image):
          'related_mappings': ['IHMCIF:_ihm_3dem_restraint',
                               'IHMCIF:_ihm_localization_density_files']})
 
-    dimensions_z: Optional[QuantityValue] = Field(default=None, description="""Image depth, typically specified in pixels or slices. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_z', 'domain_of': ['Image3D']} })
+    dimensions_z: Optional[QuantityValue] = Field(default=None, description="""Image depth, typically specified in pixels or slices. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_z', 'domain_of': ['TiltSeries', 'Image3D']} })
     voxel_size: Optional[QuantityValue] = Field(default=None, description="""Voxel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'voxel_size', 'domain_of': ['Image3D']} })
     reconstruction_method: Optional[str] = Field(default=None, description="""Method used for 3D reconstruction""", json_schema_extra = { "linkml_meta": {'alias': 'reconstruction_method', 'domain_of': ['Image3D']} })
     image_type: Literal["Image3D"] = Field(default="Image3D", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
@@ -7239,9 +7382,10 @@ class Image3D(Image):
          'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
-    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
-    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['Image']} })
-    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['Image']} })
+    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
+         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
+    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['TiltSeries', 'Image']} })
+    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['TiltSeries', 'Image']} })
     exposure_time: Optional[QuantityValue] = Field(default=None, description="""Exposure time, typically specified in seconds. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'exposure_time',
          'domain_of': ['ExperimentRun',
                        'Image',
@@ -7277,6 +7421,7 @@ class Movie(Image2D):
     acquisition_group: Optional[str] = Field(default=None, description="""Acquisition group identifier (e.g., template or area)""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_group', 'domain_of': ['Movie']} })
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
+    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['Image2D']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
                       'angle from tilt-series alignment belongs with the alignment, '
@@ -7312,9 +7457,10 @@ class Movie(Image2D):
          'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
-    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
-    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['Image']} })
-    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['Image']} })
+    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
+         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
+    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['TiltSeries', 'Image']} })
+    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['TiltSeries', 'Image']} })
     exposure_time: Optional[QuantityValue] = Field(default=None, description="""Exposure time, typically specified in seconds. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'exposure_time',
          'domain_of': ['ExperimentRun',
                        'Image',
@@ -7346,6 +7492,7 @@ class Micrograph(Image2D):
          'domain_of': ['Micrograph']} })
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
+    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['Image2D']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
                       'angle from tilt-series alignment belongs with the alignment, '
@@ -7381,9 +7528,10 @@ class Micrograph(Image2D):
          'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
-    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
-    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['Image']} })
-    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['Image']} })
+    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
+         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
+    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['TiltSeries', 'Image']} })
+    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['TiltSeries', 'Image']} })
     exposure_time: Optional[QuantityValue] = Field(default=None, description="""Exposure time, typically specified in seconds. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'exposure_time',
          'domain_of': ['ExperimentRun',
                        'Image',
@@ -7423,9 +7571,10 @@ class FTIRImage(Image):
          'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
-    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
-    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['Image']} })
-    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['Image']} })
+    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
+         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
+    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['TiltSeries', 'Image']} })
+    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['TiltSeries', 'Image']} })
     exposure_time: Optional[QuantityValue] = Field(default=None, description="""Exposure time, typically specified in seconds. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'exposure_time',
          'domain_of': ['ExperimentRun',
                        'Image',
@@ -7455,6 +7604,7 @@ class FluorescenceImage(Image2D):
     quantum_yield: Optional[QuantityValue] = Field(default=None, description="""Quantum yield of the fluorophore""", json_schema_extra = { "linkml_meta": {'alias': 'quantum_yield', 'domain_of': ['FluorescenceImage']} })
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
+    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['Image2D']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
                       'angle from tilt-series alignment belongs with the alignment, '
@@ -7490,9 +7640,10 @@ class FluorescenceImage(Image2D):
          'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
-    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
-    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['Image']} })
-    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['Image']} })
+    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
+         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
+    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['TiltSeries', 'Image']} })
+    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['TiltSeries', 'Image']} })
     exposure_time: Optional[QuantityValue] = Field(default=None, description="""Exposure time, typically specified in seconds. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'exposure_time',
          'domain_of': ['ExperimentRun',
                        'Image',
@@ -7519,6 +7670,7 @@ class OpticalImage(Image2D):
     contrast_method: Optional[str] = Field(default=None, description="""Contrast enhancement method used""", json_schema_extra = { "linkml_meta": {'alias': 'contrast_method', 'domain_of': ['OpticalImage']} })
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
+    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['Image2D']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
                       'angle from tilt-series alignment belongs with the alignment, '
@@ -7554,9 +7706,10 @@ class OpticalImage(Image2D):
          'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
-    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
-    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['Image']} })
-    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['Image']} })
+    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
+         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
+    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['TiltSeries', 'Image']} })
+    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['TiltSeries', 'Image']} })
     exposure_time: Optional[QuantityValue] = Field(default=None, description="""Exposure time, typically specified in seconds. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'exposure_time',
          'domain_of': ['ExperimentRun',
                        'Image',
@@ -7594,6 +7747,7 @@ class XRFImage(Image2D):
     calibration_standard: Optional[str] = Field(default=None, description="""Reference standard used for calibration""", json_schema_extra = { "linkml_meta": {'alias': 'calibration_standard', 'domain_of': ['XRFImage']} })
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
+    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['Image2D']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
                       'angle from tilt-series alignment belongs with the alignment, '
@@ -7629,9 +7783,10 @@ class XRFImage(Image2D):
          'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
-    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
-    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['Image']} })
-    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['Image']} })
+    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
+         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
+    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['TiltSeries', 'Image']} })
+    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['TiltSeries', 'Image']} })
     exposure_time: Optional[QuantityValue] = Field(default=None, description="""Exposure time, typically specified in seconds. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'exposure_time',
          'domain_of': ['ExperimentRun',
                        'Image',
@@ -7934,7 +8089,9 @@ class DataCollectionStrategy(AttributeGroup):
     total_frames: Optional[QuantityValue] = Field(default=None, description="""Total number of frames/images""", json_schema_extra = { "linkml_meta": {'alias': 'total_frames', 'domain_of': ['DataCollectionStrategy']} })
     frame_rate: Optional[QuantityValue] = Field(default=None, description="""Frame rate, typically specified in frames per second. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'frame_rate', 'domain_of': ['DataCollectionStrategy']} })
     total_dose: Optional[QuantityValue] = Field(default=None, description="""Total electron dose for cryo-EM, typically specified in electrons per Angstrom squared (e⁻/Å²). Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'total_dose',
-         'domain_of': ['ExperimentRun', 'DataCollectionStrategy']} })
+         'domain_of': ['ExperimentRun',
+                       'TiltSeriesAcquisition',
+                       'DataCollectionStrategy']} })
     dose_per_frame: Optional[QuantityValue] = Field(default=None, description="""Dose per frame, typically specified in electrons per Angstrom squared (e⁻/Å²). Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dose_per_frame', 'domain_of': ['Movie', 'DataCollectionStrategy']} })
     wavelength_a: Optional[QuantityValue] = Field(default=None, description="""X-ray wavelength, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'wavelength_a',
          'aliases': ['wavelength'],
@@ -8207,7 +8364,8 @@ class RefinementParameters(AttributeGroup):
     symmetry: Optional[SymmetryEnum] = Field(default=None, description="""Symmetry applied (C1, Cn, Dn, T, O, I)""", json_schema_extra = { "linkml_meta": {'alias': 'symmetry',
          'domain_of': ['RefinementParameters'],
          'exact_mappings': ['mmCIF:_em_3d_reconstruction.symmetry_type']} })
-    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms per pixel. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
+    pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms per pixel. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
+         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
     box_size: Optional[QuantityValue] = Field(default=None, description="""Box size in pixels""", json_schema_extra = { "linkml_meta": {'alias': 'box_size',
          'domain_of': ['ParticlePickingParameters', 'RefinementParameters']} })
     gold_standard: Optional[bool] = Field(default=None, description="""Whether gold-standard refinement was used""", json_schema_extra = { "linkml_meta": {'alias': 'gold_standard', 'domain_of': ['RefinementParameters']} })
@@ -8340,7 +8498,8 @@ class StudyExperimentAssociation(ConfiguredBaseModel):
                        'StudyPersonAssociation',
                        'StudyOrganizationAssociation']} })
     experiment_id: str = Field(default=..., description="""Reference to the experiment run""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_id',
-         'domain_of': ['StudyExperimentAssociation',
+         'domain_of': ['TiltSeries',
+                       'StudyExperimentAssociation',
                        'ExperimentSampleAssociation',
                        'ExperimentInstrumentAssociation',
                        'WorkflowExperimentAssociation',
@@ -8374,7 +8533,8 @@ class ExperimentSampleAssociation(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://w3id.org/lambda/'})
 
     experiment_id: str = Field(default=..., description="""Reference to the experiment run""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_id',
-         'domain_of': ['StudyExperimentAssociation',
+         'domain_of': ['TiltSeries',
+                       'StudyExperimentAssociation',
                        'ExperimentSampleAssociation',
                        'ExperimentInstrumentAssociation',
                        'WorkflowExperimentAssociation',
@@ -8613,7 +8773,8 @@ class ExperimentInstrumentAssociation(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://w3id.org/lambda/'})
 
     experiment_id: str = Field(default=..., description="""Reference to the experiment run""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_id',
-         'domain_of': ['StudyExperimentAssociation',
+         'domain_of': ['TiltSeries',
+                       'StudyExperimentAssociation',
                        'ExperimentSampleAssociation',
                        'ExperimentInstrumentAssociation',
                        'WorkflowExperimentAssociation',
@@ -8647,7 +8808,8 @@ class WorkflowExperimentAssociation(ConfiguredBaseModel):
                        'WorkflowOutputAssociation',
                        'WorkflowPersonAssociation']} })
     experiment_id: str = Field(default=..., description="""Reference to the source experiment run""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_id',
-         'domain_of': ['StudyExperimentAssociation',
+         'domain_of': ['TiltSeries',
+                       'StudyExperimentAssociation',
                        'ExperimentSampleAssociation',
                        'ExperimentInstrumentAssociation',
                        'WorkflowExperimentAssociation',
@@ -8669,7 +8831,9 @@ class WorkflowInputAssociation(ConfiguredBaseModel):
                        'WorkflowOutputAssociation',
                        'WorkflowPersonAssociation']} })
     file_id: str = Field(default=..., description="""Reference to the input data file""", json_schema_extra = { "linkml_meta": {'alias': 'file_id',
-         'domain_of': ['WorkflowInputAssociation', 'WorkflowOutputAssociation']} })
+         'domain_of': ['TiltSeries',
+                       'WorkflowInputAssociation',
+                       'WorkflowOutputAssociation']} })
     input_type: Optional[InputTypeEnum] = Field(default=None, description="""Type of input for the workflow""", json_schema_extra = { "linkml_meta": {'alias': 'input_type', 'domain_of': ['WorkflowInputAssociation']} })
 
 
@@ -8689,7 +8853,9 @@ class WorkflowOutputAssociation(ConfiguredBaseModel):
                        'WorkflowOutputAssociation',
                        'WorkflowPersonAssociation']} })
     file_id: str = Field(default=..., description="""Reference to the output data file""", json_schema_extra = { "linkml_meta": {'alias': 'file_id',
-         'domain_of': ['WorkflowInputAssociation', 'WorkflowOutputAssociation']} })
+         'domain_of': ['TiltSeries',
+                       'WorkflowInputAssociation',
+                       'WorkflowOutputAssociation']} })
     output_type: Optional[OutputTypeEnum] = Field(default=None, description="""Type of output from the workflow""", json_schema_extra = { "linkml_meta": {'alias': 'output_type', 'domain_of': ['WorkflowOutputAssociation']} })
     conformational_state: Optional[str] = Field(default=None, description="""Label of the conformational state or class this output describes, for a workflow that resolves more than one (e.g., 'state A', 'activated E2P', 'class 3'). Outputs of one run that share a label describe the same state, so a state's map, model and particle subset can be read together.""", json_schema_extra = { "linkml_meta": {'alias': 'conformational_state',
          'comments': ['Free text, because state labels are specific to each study. Not '
@@ -8747,7 +8913,8 @@ class ExperimentPersonAssociation(ConfiguredBaseModel):
          'from_schema': 'http://w3id.org/lambda/'})
 
     experiment_id: str = Field(default=..., description="""Reference to the experiment run""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_id',
-         'domain_of': ['StudyExperimentAssociation',
+         'domain_of': ['TiltSeries',
+                       'StudyExperimentAssociation',
                        'ExperimentSampleAssociation',
                        'ExperimentInstrumentAssociation',
                        'WorkflowExperimentAssociation',
@@ -8906,6 +9073,8 @@ BeamlineInstrument.model_rebuild()
 ExperimentRun.model_rebuild()
 WorkflowRun.model_rebuild()
 DataFile.model_rebuild()
+TiltSeries.model_rebuild()
+TiltSeriesAcquisition.model_rebuild()
 Image.model_rebuild()
 Image2D.model_rebuild()
 Image3D.model_rebuild()

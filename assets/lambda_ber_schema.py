@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-09T13:20:45
+# Generation date: 2026-12-09T13:22:39
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -357,6 +357,10 @@ class DataFileId(NamedThingId):
     pass
 
 
+class TiltSeriesId(NamedThingId):
+    pass
+
+
 class ImageId(NamedThingId):
     pass
 
@@ -516,6 +520,7 @@ class Dataset(NamedThing):
     sample_components: Optional[Union[dict[Union[str, SampleComponentId], Union[dict, "SampleComponent"]], list[Union[dict, "SampleComponent"]]]] = empty_dict()
     sample_preparations: Optional[Union[dict[Union[str, SamplePreparationId], Union[dict, "SamplePreparation"]], list[Union[dict, "SamplePreparation"]]]] = empty_dict()
     experiment_runs: Optional[Union[dict[Union[str, ExperimentRunId], Union[dict, "ExperimentRun"]], list[Union[dict, "ExperimentRun"]]]] = empty_dict()
+    tilt_series: Optional[Union[dict[Union[str, TiltSeriesId], Union[dict, "TiltSeries"]], list[Union[dict, "TiltSeries"]]]] = empty_dict()
     workflow_runs: Optional[Union[dict[Union[str, WorkflowRunId], Union[dict, "WorkflowRun"]], list[Union[dict, "WorkflowRun"]]]] = empty_dict()
     data_files: Optional[Union[dict[Union[str, DataFileId], Union[dict, "DataFile"]], list[Union[dict, "DataFile"]]]] = empty_dict()
     images: Optional[Union[dict[Union[str, ImageId], Union[dict, "Image"]], list[Union[dict, "Image"]]]] = empty_dict()
@@ -569,6 +574,8 @@ class Dataset(NamedThing):
         self._normalize_inlined_as_list(slot_name="sample_preparations", slot_type=SamplePreparation, key_name="id", keyed=True)
 
         self._normalize_inlined_as_list(slot_name="experiment_runs", slot_type=ExperimentRun, key_name="id", keyed=True)
+
+        self._normalize_inlined_as_list(slot_name="tilt_series", slot_type=TiltSeries, key_name="id", keyed=True)
 
         self._normalize_inlined_as_list(slot_name="workflow_runs", slot_type=WorkflowRun, key_name="id", keyed=True)
 
@@ -2992,6 +2999,143 @@ class DataFile(NamedThing):
 
 
 @dataclass(repr=False)
+class TiltSeries(NamedThing):
+    """
+    One tilt series: the stack of images of one specimen area recorded over a range of stage tilts, from which a
+    tomogram is reconstructed. An experiment run (a session) can hold several. The images in it point back with
+    Image2D.tilt_series_id.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["TiltSeries"]
+    class_class_curie: ClassVar[str] = "lambda:TiltSeries"
+    class_name: ClassVar[str] = "TiltSeries"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.TiltSeries
+
+    id: Union[str, TiltSeriesId] = None
+    experiment_id: Union[str, ExperimentRunId] = None
+    run_name: Optional[str] = None
+    acquisition: Optional[Union[dict, "TiltSeriesAcquisition"]] = None
+    file_id: Optional[Union[str, DataFileId]] = None
+    pixel_size: Optional[Union[dict, "QuantityValue"]] = None
+    dimensions_x: Optional[Union[dict, "QuantityValue"]] = None
+    dimensions_y: Optional[Union[dict, "QuantityValue"]] = None
+    dimensions_z: Optional[Union[dict, "QuantityValue"]] = None
+    binning_from_frames: Optional[float] = None
+    aligned_tilt_series_binning: Optional[int] = None
+    is_aligned: Optional[Union[bool, Bool]] = None
+    tilt_series_quality: Optional[int] = None
+    microscope_image_corrector: Optional[str] = None
+    related_empiar_entry: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, TiltSeriesId):
+            self.id = TiltSeriesId(self.id)
+
+        if self._is_empty(self.experiment_id):
+            self.MissingRequiredField("experiment_id")
+        if not isinstance(self.experiment_id, ExperimentRunId):
+            self.experiment_id = ExperimentRunId(self.experiment_id)
+
+        if self.run_name is not None and not isinstance(self.run_name, str):
+            self.run_name = str(self.run_name)
+
+        if self.acquisition is not None and not isinstance(self.acquisition, TiltSeriesAcquisition):
+            self.acquisition = TiltSeriesAcquisition(**as_dict(self.acquisition))
+
+        if self.file_id is not None and not isinstance(self.file_id, DataFileId):
+            self.file_id = DataFileId(self.file_id)
+
+        if self.pixel_size is not None and not isinstance(self.pixel_size, QuantityValue):
+            self.pixel_size = QuantityValue(**as_dict(self.pixel_size))
+
+        if self.dimensions_x is not None and not isinstance(self.dimensions_x, QuantityValue):
+            self.dimensions_x = QuantityValue(**as_dict(self.dimensions_x))
+
+        if self.dimensions_y is not None and not isinstance(self.dimensions_y, QuantityValue):
+            self.dimensions_y = QuantityValue(**as_dict(self.dimensions_y))
+
+        if self.dimensions_z is not None and not isinstance(self.dimensions_z, QuantityValue):
+            self.dimensions_z = QuantityValue(**as_dict(self.dimensions_z))
+
+        if self.binning_from_frames is not None and not isinstance(self.binning_from_frames, float):
+            self.binning_from_frames = float(self.binning_from_frames)
+
+        if self.aligned_tilt_series_binning is not None and not isinstance(self.aligned_tilt_series_binning, int):
+            self.aligned_tilt_series_binning = int(self.aligned_tilt_series_binning)
+
+        if self.is_aligned is not None and not isinstance(self.is_aligned, Bool):
+            self.is_aligned = Bool(self.is_aligned)
+
+        if self.tilt_series_quality is not None and not isinstance(self.tilt_series_quality, int):
+            self.tilt_series_quality = int(self.tilt_series_quality)
+
+        if self.microscope_image_corrector is not None and not isinstance(self.microscope_image_corrector, str):
+            self.microscope_image_corrector = str(self.microscope_image_corrector)
+
+        if self.related_empiar_entry is not None and not isinstance(self.related_empiar_entry, str):
+            self.related_empiar_entry = str(self.related_empiar_entry)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class TiltSeriesAcquisition(AttributeGroup):
+    """
+    How one electron tilt series was collected: the tilt range, increment, scheme and axis, and the dose. The same
+    fields sit on ExperimentRun for a run described without TiltSeries rows.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["TiltSeriesAcquisition"]
+    class_class_curie: ClassVar[str] = "lambda:TiltSeriesAcquisition"
+    class_name: ClassVar[str] = "TiltSeriesAcquisition"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.TiltSeriesAcquisition
+
+    tilting_scheme: Optional[Union[str, "TiltingSchemeEnum"]] = None
+    tilt_angle_min: Optional[Union[dict, "QuantityValue"]] = None
+    tilt_angle_max: Optional[Union[dict, "QuantityValue"]] = None
+    tilt_angle_increment: Optional[Union[dict, "QuantityValue"]] = None
+    tilt_axis_angle: Optional[Union[dict, "QuantityValue"]] = None
+    number_of_tilt_images: Optional[Union[dict, "QuantityValue"]] = None
+    dose_per_tilt: Optional[Union[dict, "QuantityValue"]] = None
+    total_dose: Optional[Union[dict, "QuantityValue"]] = None
+    dual_tilt_axis_rotation: Optional[Union[dict, "QuantityValue"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.tilting_scheme is not None and not isinstance(self.tilting_scheme, TiltingSchemeEnum):
+            self.tilting_scheme = TiltingSchemeEnum(self.tilting_scheme)
+
+        if self.tilt_angle_min is not None and not isinstance(self.tilt_angle_min, QuantityValue):
+            self.tilt_angle_min = QuantityValue(**as_dict(self.tilt_angle_min))
+
+        if self.tilt_angle_max is not None and not isinstance(self.tilt_angle_max, QuantityValue):
+            self.tilt_angle_max = QuantityValue(**as_dict(self.tilt_angle_max))
+
+        if self.tilt_angle_increment is not None and not isinstance(self.tilt_angle_increment, QuantityValue):
+            self.tilt_angle_increment = QuantityValue(**as_dict(self.tilt_angle_increment))
+
+        if self.tilt_axis_angle is not None and not isinstance(self.tilt_axis_angle, QuantityValue):
+            self.tilt_axis_angle = QuantityValue(**as_dict(self.tilt_axis_angle))
+
+        if self.number_of_tilt_images is not None and not isinstance(self.number_of_tilt_images, QuantityValue):
+            self.number_of_tilt_images = QuantityValue(**as_dict(self.number_of_tilt_images))
+
+        if self.dose_per_tilt is not None and not isinstance(self.dose_per_tilt, QuantityValue):
+            self.dose_per_tilt = QuantityValue(**as_dict(self.dose_per_tilt))
+
+        if self.total_dose is not None and not isinstance(self.total_dose, QuantityValue):
+            self.total_dose = QuantityValue(**as_dict(self.total_dose))
+
+        if self.dual_tilt_axis_rotation is not None and not isinstance(self.dual_tilt_axis_rotation, QuantityValue):
+            self.dual_tilt_axis_rotation = QuantityValue(**as_dict(self.dual_tilt_axis_rotation))
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class Image(NamedThing):
     """
     An image file from structural biology experiments
@@ -3080,6 +3224,7 @@ class Image2D(Image):
     file_name: str = None
     defocus: Optional[Union[dict, "QuantityValue"]] = None
     astigmatism: Optional[Union[dict, "QuantityValue"]] = None
+    tilt_series_id: Optional[Union[str, TiltSeriesId]] = None
     tilt_angle: Optional[Union[dict, "QuantityValue"]] = None
     tilt_index: Optional[int] = None
     acquisition_order: Optional[int] = None
@@ -3096,6 +3241,9 @@ class Image2D(Image):
 
         if self.astigmatism is not None and not isinstance(self.astigmatism, QuantityValue):
             self.astigmatism = QuantityValue(**as_dict(self.astigmatism))
+
+        if self.tilt_series_id is not None and not isinstance(self.tilt_series_id, TiltSeriesId):
+            self.tilt_series_id = TiltSeriesId(self.tilt_series_id)
 
         if self.tilt_angle is not None and not isinstance(self.tilt_angle, QuantityValue):
             self.tilt_angle = QuantityValue(**as_dict(self.tilt_angle))
@@ -9809,6 +9957,9 @@ slots.dataset__sample_preparations = Slot(uri=LAMBDA.sample_preparations, name="
 slots.dataset__experiment_runs = Slot(uri=LAMBDA.experiment_runs, name="dataset__experiment_runs", curie=LAMBDA.curie('experiment_runs'),
                    model_uri=LAMBDA.dataset__experiment_runs, domain=None, range=Optional[Union[dict[Union[str, ExperimentRunId], Union[dict, ExperimentRun]], list[Union[dict, ExperimentRun]]]])
 
+slots.dataset__tilt_series = Slot(uri=LAMBDA.tilt_series, name="dataset__tilt_series", curie=LAMBDA.curie('tilt_series'),
+                   model_uri=LAMBDA.dataset__tilt_series, domain=None, range=Optional[Union[dict[Union[str, TiltSeriesId], Union[dict, TiltSeries]], list[Union[dict, TiltSeries]]]])
+
 slots.dataset__workflow_runs = Slot(uri=LAMBDA.workflow_runs, name="dataset__workflow_runs", curie=LAMBDA.curie('workflow_runs'),
                    model_uri=LAMBDA.dataset__workflow_runs, domain=None, range=Optional[Union[dict[Union[str, WorkflowRunId], Union[dict, WorkflowRun]], list[Union[dict, WorkflowRun]]]])
 
@@ -11195,6 +11346,76 @@ slots.dataFile__related_entity = Slot(uri=LAMBDA.related_entity, name="dataFile_
 slots.dataFile__file_role = Slot(uri=LAMBDA.file_role, name="dataFile__file_role", curie=LAMBDA.curie('file_role'),
                    model_uri=LAMBDA.dataFile__file_role, domain=None, range=Optional[str])
 
+slots.tiltSeries__experiment_id = Slot(uri=LAMBDA.experiment_id, name="tiltSeries__experiment_id", curie=LAMBDA.curie('experiment_id'),
+                   model_uri=LAMBDA.tiltSeries__experiment_id, domain=None, range=Union[str, ExperimentRunId])
+
+slots.tiltSeries__run_name = Slot(uri=LAMBDA.run_name, name="tiltSeries__run_name", curie=LAMBDA.curie('run_name'),
+                   model_uri=LAMBDA.tiltSeries__run_name, domain=None, range=Optional[str])
+
+slots.tiltSeries__acquisition = Slot(uri=LAMBDA.acquisition, name="tiltSeries__acquisition", curie=LAMBDA.curie('acquisition'),
+                   model_uri=LAMBDA.tiltSeries__acquisition, domain=None, range=Optional[Union[dict, TiltSeriesAcquisition]])
+
+slots.tiltSeries__file_id = Slot(uri=LAMBDA.file_id, name="tiltSeries__file_id", curie=LAMBDA.curie('file_id'),
+                   model_uri=LAMBDA.tiltSeries__file_id, domain=None, range=Optional[Union[str, DataFileId]])
+
+slots.tiltSeries__pixel_size = Slot(uri=LAMBDA.pixel_size, name="tiltSeries__pixel_size", curie=LAMBDA.curie('pixel_size'),
+                   model_uri=LAMBDA.tiltSeries__pixel_size, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeries__dimensions_x = Slot(uri=LAMBDA.dimensions_x, name="tiltSeries__dimensions_x", curie=LAMBDA.curie('dimensions_x'),
+                   model_uri=LAMBDA.tiltSeries__dimensions_x, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeries__dimensions_y = Slot(uri=LAMBDA.dimensions_y, name="tiltSeries__dimensions_y", curie=LAMBDA.curie('dimensions_y'),
+                   model_uri=LAMBDA.tiltSeries__dimensions_y, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeries__dimensions_z = Slot(uri=LAMBDA.dimensions_z, name="tiltSeries__dimensions_z", curie=LAMBDA.curie('dimensions_z'),
+                   model_uri=LAMBDA.tiltSeries__dimensions_z, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeries__binning_from_frames = Slot(uri=LAMBDA.binning_from_frames, name="tiltSeries__binning_from_frames", curie=LAMBDA.curie('binning_from_frames'),
+                   model_uri=LAMBDA.tiltSeries__binning_from_frames, domain=None, range=Optional[float])
+
+slots.tiltSeries__aligned_tilt_series_binning = Slot(uri=LAMBDA.aligned_tilt_series_binning, name="tiltSeries__aligned_tilt_series_binning", curie=LAMBDA.curie('aligned_tilt_series_binning'),
+                   model_uri=LAMBDA.tiltSeries__aligned_tilt_series_binning, domain=None, range=Optional[int])
+
+slots.tiltSeries__is_aligned = Slot(uri=LAMBDA.is_aligned, name="tiltSeries__is_aligned", curie=LAMBDA.curie('is_aligned'),
+                   model_uri=LAMBDA.tiltSeries__is_aligned, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.tiltSeries__tilt_series_quality = Slot(uri=LAMBDA.tilt_series_quality, name="tiltSeries__tilt_series_quality", curie=LAMBDA.curie('tilt_series_quality'),
+                   model_uri=LAMBDA.tiltSeries__tilt_series_quality, domain=None, range=Optional[int])
+
+slots.tiltSeries__microscope_image_corrector = Slot(uri=LAMBDA.microscope_image_corrector, name="tiltSeries__microscope_image_corrector", curie=LAMBDA.curie('microscope_image_corrector'),
+                   model_uri=LAMBDA.tiltSeries__microscope_image_corrector, domain=None, range=Optional[str])
+
+slots.tiltSeries__related_empiar_entry = Slot(uri=LAMBDA.related_empiar_entry, name="tiltSeries__related_empiar_entry", curie=LAMBDA.curie('related_empiar_entry'),
+                   model_uri=LAMBDA.tiltSeries__related_empiar_entry, domain=None, range=Optional[str],
+                   pattern=re.compile(r'^EMPIAR-\d+$'))
+
+slots.tiltSeriesAcquisition__tilting_scheme = Slot(uri=LAMBDA.tilting_scheme, name="tiltSeriesAcquisition__tilting_scheme", curie=LAMBDA.curie('tilting_scheme'),
+                   model_uri=LAMBDA.tiltSeriesAcquisition__tilting_scheme, domain=None, range=Optional[Union[str, "TiltingSchemeEnum"]])
+
+slots.tiltSeriesAcquisition__tilt_angle_min = Slot(uri=LAMBDA.tilt_angle_min, name="tiltSeriesAcquisition__tilt_angle_min", curie=LAMBDA.curie('tilt_angle_min'),
+                   model_uri=LAMBDA.tiltSeriesAcquisition__tilt_angle_min, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAcquisition__tilt_angle_max = Slot(uri=LAMBDA.tilt_angle_max, name="tiltSeriesAcquisition__tilt_angle_max", curie=LAMBDA.curie('tilt_angle_max'),
+                   model_uri=LAMBDA.tiltSeriesAcquisition__tilt_angle_max, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAcquisition__tilt_angle_increment = Slot(uri=LAMBDA.tilt_angle_increment, name="tiltSeriesAcquisition__tilt_angle_increment", curie=LAMBDA.curie('tilt_angle_increment'),
+                   model_uri=LAMBDA.tiltSeriesAcquisition__tilt_angle_increment, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAcquisition__tilt_axis_angle = Slot(uri=LAMBDA.tilt_axis_angle, name="tiltSeriesAcquisition__tilt_axis_angle", curie=LAMBDA.curie('tilt_axis_angle'),
+                   model_uri=LAMBDA.tiltSeriesAcquisition__tilt_axis_angle, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAcquisition__number_of_tilt_images = Slot(uri=LAMBDA.number_of_tilt_images, name="tiltSeriesAcquisition__number_of_tilt_images", curie=LAMBDA.curie('number_of_tilt_images'),
+                   model_uri=LAMBDA.tiltSeriesAcquisition__number_of_tilt_images, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAcquisition__dose_per_tilt = Slot(uri=LAMBDA.dose_per_tilt, name="tiltSeriesAcquisition__dose_per_tilt", curie=LAMBDA.curie('dose_per_tilt'),
+                   model_uri=LAMBDA.tiltSeriesAcquisition__dose_per_tilt, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAcquisition__total_dose = Slot(uri=LAMBDA.total_dose, name="tiltSeriesAcquisition__total_dose", curie=LAMBDA.curie('total_dose'),
+                   model_uri=LAMBDA.tiltSeriesAcquisition__total_dose, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAcquisition__dual_tilt_axis_rotation = Slot(uri=LAMBDA.dual_tilt_axis_rotation, name="tiltSeriesAcquisition__dual_tilt_axis_rotation", curie=LAMBDA.curie('dual_tilt_axis_rotation'),
+                   model_uri=LAMBDA.tiltSeriesAcquisition__dual_tilt_axis_rotation, domain=None, range=Optional[Union[dict, QuantityValue]])
+
 slots.image__file_name = Slot(uri=LAMBDA.file_name, name="image__file_name", curie=LAMBDA.curie('file_name'),
                    model_uri=LAMBDA.image__file_name, domain=None, range=str)
 
@@ -11221,6 +11442,9 @@ slots.image2D__defocus = Slot(uri=LAMBDA.defocus, name="image2D__defocus", curie
 
 slots.image2D__astigmatism = Slot(uri=LAMBDA.astigmatism, name="image2D__astigmatism", curie=LAMBDA.curie('astigmatism'),
                    model_uri=LAMBDA.image2D__astigmatism, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.image2D__tilt_series_id = Slot(uri=LAMBDA.tilt_series_id, name="image2D__tilt_series_id", curie=LAMBDA.curie('tilt_series_id'),
+                   model_uri=LAMBDA.image2D__tilt_series_id, domain=None, range=Optional[Union[str, TiltSeriesId]])
 
 slots.image2D__tilt_angle = Slot(uri=LAMBDA.tilt_angle, name="image2D__tilt_angle", curie=LAMBDA.curie('tilt_angle'),
                    model_uri=LAMBDA.image2D__tilt_angle, domain=None, range=Optional[Union[dict, QuantityValue]])

@@ -347,6 +347,12 @@
    "TextValue": {
       "@id": "nmdc:TextValue"
    },
+   "TiltSeries": {
+      "@id": "lambda:TiltSeries"
+   },
+   "TiltSeriesAcquisition": {
+      "@id": "lambda:TiltSeriesAcquisition"
+   },
    "WorkflowExperimentAssociation": {
       "@id": "lambda:WorkflowExperimentAssociation"
    },

@@ -10683,6 +10683,22 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "dataset__tilt_series",
+      "description": "All tilt series, each acquired during one experiment run",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/tilt_series",
+      "alias": "tilt_series",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "TiltSeries",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "dataset__workflow_runs",
       "description": "All workflow runs (computational processing)",
       "from_schema": "http://w3id.org/lambda/",
@@ -15371,6 +15387,9 @@
     {
       "name": "experimentRun__total_dose",
       "description": "Total electron dose, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "comments": [
+        "For a tilt series described with a TiltSeries row, record its total dose on TiltSeries.acquisition instead; where both are set they must agree."
+      ],
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
         "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_image_recording.avg_electron_dose_per_image"
@@ -15584,6 +15603,9 @@
     {
       "name": "experimentRun__tilting_scheme",
       "description": "Stage tilting scheme used during data collection. Use `none` for untilted acquisitions such as single-particle collection; the other values describe tomographic and continuous-rotation (MicroED) collection.",
+      "comments": [
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+      ],
       "from_schema": "http://w3id.org/lambda/",
       "slot_uri": "http://w3id.org/lambda/tilting_scheme",
       "alias": "tilting_scheme",
@@ -15597,6 +15619,9 @@
     {
       "name": "experimentRun__tilt_angle_min",
       "description": "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "comments": [
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+      ],
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
         "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_imaging.tilt_angle_min",
@@ -15615,6 +15640,9 @@
     {
       "name": "experimentRun__tilt_angle_max",
       "description": "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "comments": [
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+      ],
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
         "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_imaging.tilt_angle_max",
@@ -15633,6 +15661,9 @@
     {
       "name": "experimentRun__tilt_angle_increment",
       "description": "Tilt angle increment between successive tilt steps. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "comments": [
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+      ],
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
         "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_tomography.axis1_angle_increment"
@@ -15650,6 +15681,9 @@
     {
       "name": "experimentRun__tilt_axis_angle",
       "description": "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.",
+      "comments": [
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+      ],
       "from_schema": "http://w3id.org/lambda/",
       "slot_uri": "http://w3id.org/lambda/tilt_axis_angle",
       "alias": "tilt_axis_angle",
@@ -15665,7 +15699,8 @@
       "name": "experimentRun__number_of_tilt_images",
       "description": "Number of images collected in the tilt series",
       "comments": [
-        "For a symmetric series this is usually (tilt_angle_max - tilt_angle_min) / tilt_angle_increment + 1, but record the actual count since tilts are often skipped or discarded."
+        "For a symmetric series this is usually (tilt_angle_max - tilt_angle_min) / tilt_angle_increment + 1, but record the actual count since tilts are often skipped or discarded.",
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "slot_uri": "http://w3id.org/lambda/number_of_tilt_images",
@@ -15682,7 +15717,8 @@
       "name": "experimentRun__dose_per_tilt",
       "description": "Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "comments": [
-        "Use total_dose for the accumulated dose across the whole tilt series."
+        "Use total_dose for the accumulated dose across the whole tilt series.",
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "close_mappings": [
@@ -15701,6 +15737,9 @@
     {
       "name": "experimentRun__dual_tilt_axis_rotation",
       "description": "Rotation between the two tilt axes in a dual-axis tomography acquisition, typically specified in degrees. Omit for the far more common single-axis case.",
+      "comments": [
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+      ],
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
         "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_tomography.dual_tilt_axis_rotation"
@@ -17555,6 +17594,359 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "tiltSeries__experiment_id",
+      "description": "The experiment run (data collection session) during which this tilt series was acquired",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/experiment_id",
+      "alias": "experiment_id",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "ExperimentRun",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__run_name",
+      "description": "Name the source gives the imaging location or run this tilt series belongs to, such as a portal run name (e.g., TS_026)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/run_name",
+      "alias": "run_name",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__acquisition",
+      "description": "How the tilt series was collected: tilt range, increment, scheme, axis and dose",
+      "comments": [
+        "ExperimentRun carries the same fields for a run described without TiltSeries rows. Where a run has TiltSeries rows, record the values here; where both are set they must agree."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/acquisition",
+      "alias": "acquisition",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "TiltSeriesAcquisition",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__file_id",
+      "description": "The file holding the image stack of this tilt series",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/file_id",
+      "alias": "file_id",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "DataFile",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__pixel_size",
+      "description": "Pixel size of the tilt series stack, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "comments": [
+        "Corresponds to pixel_spacing on a portal Tiltseries."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/pixel_size",
+      "alias": "pixel_size",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__dimensions_x",
+      "description": "Width of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/dimensions_x",
+      "alias": "dimensions_x",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__dimensions_y",
+      "description": "Height of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/dimensions_y",
+      "alias": "dimensions_y",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__dimensions_z",
+      "description": "Number of images in the stack file, typically specified in images. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "comments": [
+        "Counts what the file holds, which can be fewer than acquisition.number_of_tilt_images when tilts were discarded before deposition."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/dimensions_z",
+      "alias": "dimensions_z",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__binning_from_frames",
+      "description": "Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/binning_from_frames",
+      "alias": "binning_from_frames",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "float",
+      "minimum_value": 0,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__aligned_tilt_series_binning",
+      "description": "Binning factor of the aligned tilt series derived from this one, where the source reports it",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/aligned_tilt_series_binning",
+      "alias": "aligned_tilt_series_binning",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "integer",
+      "minimum_value": 1,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__is_aligned",
+      "description": "Whether the images in this stack have already been aligned to one another",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/is_aligned",
+      "alias": "is_aligned",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "boolean",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__tilt_series_quality",
+      "description": "The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/tilt_series_quality",
+      "alias": "tilt_series_quality",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "integer",
+      "minimum_value": 1,
+      "maximum_value": 5,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__microscope_image_corrector",
+      "description": "Image corrector setup used for this tilt series, where there was one",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/microscope_image_corrector",
+      "alias": "microscope_image_corrector",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeries__related_empiar_entry",
+      "description": "EMPIAR entry the raw data for this tilt series was deposited in (e.g., EMPIAR-10988)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/related_empiar_entry",
+      "alias": "related_empiar_entry",
+      "owner": "TiltSeries",
+      "domain_of": [
+        "TiltSeries"
+      ],
+      "range": "string",
+      "pattern": "^EMPIAR-\\d+$",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAcquisition__tilting_scheme",
+      "description": "Stage tilting scheme used to collect the tilt series",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/tilting_scheme",
+      "alias": "tilting_scheme",
+      "owner": "TiltSeriesAcquisition",
+      "domain_of": [
+        "TiltSeriesAcquisition"
+      ],
+      "range": "TiltingSchemeEnum",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAcquisition__tilt_angle_min",
+      "description": "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_imaging.tilt_angle_min",
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_tomography.axis1_min_angle"
+      ],
+      "slot_uri": "http://w3id.org/lambda/tilt_angle_min",
+      "alias": "tilt_angle_min",
+      "owner": "TiltSeriesAcquisition",
+      "domain_of": [
+        "TiltSeriesAcquisition"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAcquisition__tilt_angle_max",
+      "description": "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_imaging.tilt_angle_max",
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_tomography.axis1_max_angle"
+      ],
+      "slot_uri": "http://w3id.org/lambda/tilt_angle_max",
+      "alias": "tilt_angle_max",
+      "owner": "TiltSeriesAcquisition",
+      "domain_of": [
+        "TiltSeriesAcquisition"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAcquisition__tilt_angle_increment",
+      "description": "Tilt angle increment between successive tilt steps, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_tomography.axis1_angle_increment"
+      ],
+      "slot_uri": "http://w3id.org/lambda/tilt_angle_increment",
+      "alias": "tilt_angle_increment",
+      "owner": "TiltSeriesAcquisition",
+      "domain_of": [
+        "TiltSeriesAcquisition"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAcquisition__tilt_axis_angle",
+      "description": "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/tilt_axis_angle",
+      "alias": "tilt_axis_angle",
+      "owner": "TiltSeriesAcquisition",
+      "domain_of": [
+        "TiltSeriesAcquisition"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAcquisition__number_of_tilt_images",
+      "description": "Number of images collected in the tilt series",
+      "comments": [
+        "Record the actual count, since tilts are often skipped or discarded."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/number_of_tilt_images",
+      "alias": "number_of_tilt_images",
+      "owner": "TiltSeriesAcquisition",
+      "domain_of": [
+        "TiltSeriesAcquisition"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAcquisition__dose_per_tilt",
+      "description": "Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "comments": [
+        "Use total_dose for the dose across the whole tilt series."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_image_recording.avg_electron_dose_per_image"
+      ],
+      "slot_uri": "http://w3id.org/lambda/dose_per_tilt",
+      "alias": "dose_per_tilt",
+      "owner": "TiltSeriesAcquisition",
+      "domain_of": [
+        "TiltSeriesAcquisition"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAcquisition__total_dose",
+      "description": "Total electron dose over the whole tilt series, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "comments": [
+        "Corresponds to total_flux on a portal Tiltseries."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/total_dose",
+      "alias": "total_dose",
+      "owner": "TiltSeriesAcquisition",
+      "domain_of": [
+        "TiltSeriesAcquisition"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAcquisition__dual_tilt_axis_rotation",
+      "description": "Rotation between the two tilt axes in a dual-axis acquisition, typically specified in degrees. Omit for the far more common single-axis case.",
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_tomography.dual_tilt_axis_rotation"
+      ],
+      "slot_uri": "http://w3id.org/lambda/dual_tilt_axis_rotation",
+      "alias": "dual_tilt_axis_rotation",
+      "owner": "TiltSeriesAcquisition",
+      "domain_of": [
+        "TiltSeriesAcquisition"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "image__file_name",
       "description": "Image file name",
       "from_schema": "http://w3id.org/lambda/",
@@ -17677,6 +18069,19 @@
       ],
       "range": "QuantityValue",
       "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "image2D__tilt_series_id",
+      "description": "The tilt series this image is one tilt of",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/tilt_series_id",
+      "alias": "tilt_series_id",
+      "owner": "Image2D",
+      "domain_of": [
+        "Image2D"
+      ],
+      "range": "TiltSeries",
       "@type": "SlotDefinition"
     },
     {
@@ -26867,6 +27272,7 @@
         "dataset__sample_components",
         "dataset__sample_preparations",
         "dataset__experiment_runs",
+        "dataset__tilt_series",
         "dataset__workflow_runs",
         "dataset__data_files",
         "dataset__images",
@@ -26988,6 +27394,14 @@
           "name": "experiment_runs",
           "description": "All experiment runs (data collection sessions)",
           "range": "ExperimentRun",
+          "multivalued": true,
+          "inlined_as_list": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "tilt_series",
+          "description": "All tilt series, each acquired during one experiment run",
+          "range": "TiltSeries",
           "multivalued": true,
           "inlined_as_list": true,
           "@type": "SlotDefinition"
@@ -30318,6 +30732,9 @@
         {
           "name": "total_dose",
           "description": "Total electron dose, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "comments": [
+            "For a tilt series described with a TiltSeries row, record its total dose on TiltSeries.acquisition instead; where both are set they must agree."
+          ],
           "exact_mappings": [
             "mmCIF:_em_image_recording.avg_electron_dose_per_image"
           ],
@@ -30433,12 +30850,18 @@
         {
           "name": "tilting_scheme",
           "description": "Stage tilting scheme used during data collection. Use `none` for untilted acquisitions such as single-particle collection; the other values describe tomographic and continuous-rotation (MicroED) collection.",
+          "comments": [
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          ],
           "range": "TiltingSchemeEnum",
           "@type": "SlotDefinition"
         },
         {
           "name": "tilt_angle_min",
           "description": "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "comments": [
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          ],
           "exact_mappings": [
             "mmCIF:_em_imaging.tilt_angle_min",
             "mmCIF:_em_tomography.axis1_min_angle"
@@ -30450,6 +30873,9 @@
         {
           "name": "tilt_angle_max",
           "description": "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "comments": [
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          ],
           "exact_mappings": [
             "mmCIF:_em_imaging.tilt_angle_max",
             "mmCIF:_em_tomography.axis1_max_angle"
@@ -30461,6 +30887,9 @@
         {
           "name": "tilt_angle_increment",
           "description": "Tilt angle increment between successive tilt steps. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "comments": [
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          ],
           "exact_mappings": [
             "mmCIF:_em_tomography.axis1_angle_increment"
           ],
@@ -30471,6 +30900,9 @@
         {
           "name": "tilt_axis_angle",
           "description": "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.",
+          "comments": [
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -30479,7 +30911,8 @@
           "name": "number_of_tilt_images",
           "description": "Number of images collected in the tilt series",
           "comments": [
-            "For a symmetric series this is usually (tilt_angle_max - tilt_angle_min) / tilt_angle_increment + 1, but record the actual count since tilts are often skipped or discarded."
+            "For a symmetric series this is usually (tilt_angle_max - tilt_angle_min) / tilt_angle_increment + 1, but record the actual count since tilts are often skipped or discarded.",
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
           ],
           "range": "QuantityValue",
           "inlined": true,
@@ -30489,7 +30922,8 @@
           "name": "dose_per_tilt",
           "description": "Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "comments": [
-            "Use total_dose for the accumulated dose across the whole tilt series."
+            "Use total_dose for the accumulated dose across the whole tilt series.",
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
           ],
           "close_mappings": [
             "mmCIF:_em_image_recording.avg_electron_dose_per_image"
@@ -30501,6 +30935,9 @@
         {
           "name": "dual_tilt_axis_rotation",
           "description": "Rotation between the two tilt axes in a dual-axis tomography acquisition, typically specified in degrees. Omit for the far more common single-axis case.",
+          "comments": [
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          ],
           "exact_mappings": [
             "mmCIF:_em_tomography.dual_tilt_axis_rotation"
           ],
@@ -31646,6 +32083,260 @@
       "@type": "ClassDefinition"
     },
     {
+      "name": "TiltSeries",
+      "definition_uri": "http://w3id.org/lambda/TiltSeries",
+      "description": "One tilt series: the stack of images of one specimen area recorded over a range of stage tilts, from which a tomogram is reconstructed. An experiment run (a session) can hold several. The images in it point back with Image2D.tilt_series_id.",
+      "comments": [
+        "Corresponds to a Biohub CryoET Data Portal Tiltseries; the portal Run it belongs to (one imaging location) is recorded in run_name."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "is_a": "NamedThing",
+      "slots": [
+        "namedThing__id",
+        "namedThing__title",
+        "namedThing__description",
+        "tiltSeries__experiment_id",
+        "tiltSeries__run_name",
+        "tiltSeries__acquisition",
+        "tiltSeries__file_id",
+        "tiltSeries__pixel_size",
+        "tiltSeries__dimensions_x",
+        "tiltSeries__dimensions_y",
+        "tiltSeries__dimensions_z",
+        "tiltSeries__binning_from_frames",
+        "tiltSeries__aligned_tilt_series_binning",
+        "tiltSeries__is_aligned",
+        "tiltSeries__tilt_series_quality",
+        "tiltSeries__microscope_image_corrector",
+        "tiltSeries__related_empiar_entry"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "experiment_id",
+          "description": "The experiment run (data collection session) during which this tilt series was acquired",
+          "range": "ExperimentRun",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "run_name",
+          "description": "Name the source gives the imaging location or run this tilt series belongs to, such as a portal run name (e.g., TS_026)",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "acquisition",
+          "description": "How the tilt series was collected: tilt range, increment, scheme, axis and dose",
+          "comments": [
+            "ExperimentRun carries the same fields for a run described without TiltSeries rows. Where a run has TiltSeries rows, record the values here; where both are set they must agree."
+          ],
+          "range": "TiltSeriesAcquisition",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "file_id",
+          "description": "The file holding the image stack of this tilt series",
+          "range": "DataFile",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "pixel_size",
+          "description": "Pixel size of the tilt series stack, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "comments": [
+            "Corresponds to pixel_spacing on a portal Tiltseries."
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "dimensions_x",
+          "description": "Width of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "dimensions_y",
+          "description": "Height of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "dimensions_z",
+          "description": "Number of images in the stack file, typically specified in images. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "comments": [
+            "Counts what the file holds, which can be fewer than acquisition.number_of_tilt_images when tilts were discarded before deposition."
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "binning_from_frames",
+          "description": "Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)",
+          "range": "float",
+          "minimum_value": 0,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "aligned_tilt_series_binning",
+          "description": "Binning factor of the aligned tilt series derived from this one, where the source reports it",
+          "range": "integer",
+          "minimum_value": 1,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "is_aligned",
+          "description": "Whether the images in this stack have already been aligned to one another",
+          "range": "boolean",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "tilt_series_quality",
+          "description": "The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)",
+          "range": "integer",
+          "minimum_value": 1,
+          "maximum_value": 5,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "microscope_image_corrector",
+          "description": "Image corrector setup used for this tilt series, where there was one",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "related_empiar_entry",
+          "description": "EMPIAR entry the raw data for this tilt series was deposited in (e.g., EMPIAR-10988)",
+          "range": "string",
+          "pattern": "^EMPIAR-\\d+$",
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/TiltSeries",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "TiltSeriesAcquisition",
+      "definition_uri": "http://w3id.org/lambda/TiltSeriesAcquisition",
+      "description": "How one electron tilt series was collected: the tilt range, increment, scheme and axis, and the dose. The same fields sit on ExperimentRun for a run described without TiltSeries rows.",
+      "comments": [
+        "EM-specific. A probe-neutral group shared with X-ray micro-CT is proposed in #146; this class can become its electron specialization.",
+        "Corresponds to the portal Tiltseries fields tilt_min, tilt_max, tilt_step, tilting_scheme (free text there), tilt_axis and total_flux."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "is_a": "AttributeGroup",
+      "slots": [
+        "attributeGroup__description",
+        "tiltSeriesAcquisition__tilting_scheme",
+        "tiltSeriesAcquisition__tilt_angle_min",
+        "tiltSeriesAcquisition__tilt_angle_max",
+        "tiltSeriesAcquisition__tilt_angle_increment",
+        "tiltSeriesAcquisition__tilt_axis_angle",
+        "tiltSeriesAcquisition__number_of_tilt_images",
+        "tiltSeriesAcquisition__dose_per_tilt",
+        "tiltSeriesAcquisition__total_dose",
+        "tiltSeriesAcquisition__dual_tilt_axis_rotation"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "tilting_scheme",
+          "description": "Stage tilting scheme used to collect the tilt series",
+          "range": "TiltingSchemeEnum",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "tilt_angle_min",
+          "description": "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "mmCIF:_em_imaging.tilt_angle_min",
+            "mmCIF:_em_tomography.axis1_min_angle"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "tilt_angle_max",
+          "description": "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "mmCIF:_em_imaging.tilt_angle_max",
+            "mmCIF:_em_tomography.axis1_max_angle"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "tilt_angle_increment",
+          "description": "Tilt angle increment between successive tilt steps, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "mmCIF:_em_tomography.axis1_angle_increment"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "tilt_axis_angle",
+          "description": "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "number_of_tilt_images",
+          "description": "Number of images collected in the tilt series",
+          "comments": [
+            "Record the actual count, since tilts are often skipped or discarded."
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "dose_per_tilt",
+          "description": "Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "comments": [
+            "Use total_dose for the dose across the whole tilt series."
+          ],
+          "close_mappings": [
+            "mmCIF:_em_image_recording.avg_electron_dose_per_image"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "total_dose",
+          "description": "Total electron dose over the whole tilt series, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "comments": [
+            "Corresponds to total_flux on a portal Tiltseries."
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "dual_tilt_axis_rotation",
+          "description": "Rotation between the two tilt axes in a dual-axis acquisition, typically specified in degrees. Omit for the far more common single-axis case.",
+          "exact_mappings": [
+            "mmCIF:_em_tomography.dual_tilt_axis_rotation"
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/TiltSeriesAcquisition",
+      "@type": "ClassDefinition"
+    },
+    {
       "name": "Image",
       "definition_uri": "http://w3id.org/lambda/Image",
       "description": "An image file from structural biology experiments",
@@ -31737,6 +32428,7 @@
         "image__dose",
         "image2D__defocus",
         "image2D__astigmatism",
+        "image2D__tilt_series_id",
         "image2D__tilt_angle",
         "image2D__tilt_index",
         "image2D__acquisition_order",
@@ -31756,6 +32448,12 @@
           "description": "Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "range": "QuantityValue",
           "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "tilt_series_id",
+          "description": "The tilt series this image is one tilt of",
+          "range": "TiltSeries",
           "@type": "SlotDefinition"
         },
         {
@@ -31872,6 +32570,7 @@
         "image__dose",
         "image2D__defocus",
         "image2D__astigmatism",
+        "image2D__tilt_series_id",
         "image2D__tilt_angle",
         "image2D__tilt_index",
         "image2D__acquisition_order",
@@ -32017,6 +32716,7 @@
         "image__exposure_time",
         "image2D__defocus",
         "image2D__astigmatism",
+        "image2D__tilt_series_id",
         "image2D__tilt_angle",
         "image2D__tilt_index",
         "image2D__acquisition_order",
@@ -32193,6 +32893,7 @@
         "image__dose",
         "image2D__defocus",
         "image2D__astigmatism",
+        "image2D__tilt_series_id",
         "image2D__tilt_angle",
         "image2D__tilt_index",
         "image2D__acquisition_order",
@@ -32292,6 +32993,7 @@
         "image__dose",
         "image2D__defocus",
         "image2D__astigmatism",
+        "image2D__tilt_series_id",
         "image2D__tilt_angle",
         "image2D__tilt_index",
         "image2D__acquisition_order",
@@ -32368,6 +33070,7 @@
         "image__dose",
         "image2D__defocus",
         "image2D__astigmatism",
+        "image2D__tilt_series_id",
         "image2D__tilt_angle",
         "image2D__tilt_index",
         "image2D__acquisition_order",
@@ -36866,7 +37569,7 @@
   "source_file": "lambda_rocrate_core.yaml",
   "source_file_date": "2026-12-09T10:11:22",
   "source_file_size": 94945,
-  "generation_date": "2026-12-09T13:21:50",
+  "generation_date": "2026-12-09T13:23:48",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/rocrate/jsonld/lambda_rocrate_core.context.jsonld",
