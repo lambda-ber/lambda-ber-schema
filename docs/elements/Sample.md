@@ -3,7 +3,7 @@
 # Class: Sample 
 
 
-_A physical biological sample used in structural biology experiments. Records what is true of this preparation - buffer, concentration, storage, purity, the construct and tags used. The identity of the protein(s) it contains belongs on Protein, linked through SampleProteinAssociation, so a protein studied in ten preparations is described once. The nucleic acid(s) it contains belong on NucleicAcid in the same way, linked through SampleNucleicAcidAssociation; a protein-DNA complex is one sample with one row in each._
+_A physical biological sample used in structural biology experiments. Records what is true of this preparation - buffer, concentration, storage, purity, the construct and tags used. The identity of the protein(s) it contains belongs on Protein, linked through SampleProteinAssociation, so a protein studied in ten preparations is described once. The nucleic acid(s) it contains belong on NucleicAcid in the same way, linked through SampleNucleicAcidAssociation; a protein-DNA complex is one sample with one row in each. Everything else it contains - ligands, ions, lipids, detergents, virus particles, organelles - and the full inventory of what is in it, one row per constituent with its role, lives in SampleComponent; what acts on what within the sample lives in SampleComponentInteraction._
 
 
 
@@ -22,6 +22,28 @@ URI: [lambda:Sample](http://w3id.org/lambda/Sample)
       NamedThing <|-- Sample
         click NamedThing href "../NamedThing/"
       
+      Sample : additional_metrics
+        
+          
+    
+        
+        
+        Sample --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      Sample : additional_properties
+        
+          
+    
+        
+        
+        Sample --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
       Sample : anatomy
         
           
@@ -66,6 +88,17 @@ URI: [lambda:Sample](http://w3id.org/lambda/Sample)
     
 
         
+      Sample : cellular_component
+        
+          
+    
+        
+        
+        Sample --> "0..1" OntologyTerm : cellular_component
+        click OntologyTerm href "../OntologyTerm/"
+    
+
+        
       Sample : concentration
         
           
@@ -102,6 +135,28 @@ URI: [lambda:Sample](http://w3id.org/lambda/Sample)
 
         
       Sample : description
+        
+      Sample : development_stage
+        
+          
+    
+        
+        
+        Sample --> "0..1" OntologyTerm : development_stage
+        click OntologyTerm href "../OntologyTerm/"
+    
+
+        
+      Sample : disease
+        
+          
+    
+        
+        
+        Sample --> "0..1" OntologyTerm : disease
+        click OntologyTerm href "../OntologyTerm/"
+    
+
         
       Sample : evolutionary_conservation
         
@@ -264,6 +319,17 @@ URI: [lambda:Sample](http://w3id.org/lambda/Sample)
     
 
         
+      Sample : strain_or_cell_line
+        
+          
+    
+        
+        
+        Sample --> "0..1" OntologyTerm : strain_or_cell_line
+        click OntologyTerm href "../OntologyTerm/"
+    
+
+        
       Sample : structural_features
         
           
@@ -296,9 +362,11 @@ URI: [lambda:Sample](http://w3id.org/lambda/Sample)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | direct |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | direct |
 | [sample_code](sample_code.md) | 1 <br/> [String](String.md) | Human-friendly laboratory identifier or facility code for the sample (e | direct |
-| [sample_type](sample_type.md) | 1 <br/> [SampleTypeEnum](SampleTypeEnum.md) | Type of biological sample | direct |
-| [molecular_composition](molecular_composition.md) | 0..1 <br/> [MolecularComposition](MolecularComposition.md) | Description of molecular composition including sequences, modifications, liga... | direct |
+| [sample_type](sample_type.md) | 1 <br/> [SampleTypeEnum](SampleTypeEnum.md) | Coarse kind of sample, a one-word summary | direct |
+| [molecular_composition](molecular_composition.md) | 0..1 <br/> [MolecularComposition](MolecularComposition.md) | Free-text description of molecular composition including sequences, modificat... | direct |
 | [molecular_weight](molecular_weight.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Molecular weight, typically specified in kilodaltons (kDa) | direct |
 | [concentration](concentration.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Sample concentration, typically specified in mg/mL or µM | direct |
 | [buffer_composition](buffer_composition.md) | 0..1 <br/> [BufferComposition](BufferComposition.md) | Buffer composition including pH, salts, additives | direct |
@@ -307,6 +375,10 @@ URI: [lambda:Sample](http://w3id.org/lambda/Sample)
 | [organism](organism.md) | 0..1 <br/> [OntologyTerm](OntologyTerm.md) | Source organism for the sample (e | direct |
 | [anatomy](anatomy.md) | 0..1 <br/> [OntologyTerm](OntologyTerm.md) | Anatomical part or tissue (e | direct |
 | [cell_type](cell_type.md) | 0..1 <br/> [OntologyTerm](OntologyTerm.md) | Cell type if applicable (e | direct |
+| [strain_or_cell_line](strain_or_cell_line.md) | 0..1 <br/> [OntologyTerm](OntologyTerm.md) | Strain or cell line the sample itself was taken from, for a cellular or tissu... | direct |
+| [cellular_component](cellular_component.md) | 0..1 <br/> [OntologyTerm](OntologyTerm.md) | The part of the cell this sample consists of or was prepared to target, as a ... | direct |
+| [development_stage](development_stage.md) | 0..1 <br/> [OntologyTerm](OntologyTerm.md) | Developmental stage of the organism the sample was taken from (e | direct |
+| [disease](disease.md) | 0..1 <br/> [OntologyTerm](OntologyTerm.md) | Disease or condition of the organism the sample was taken from, as a MONDO te... | direct |
 | [parent_sample_id](parent_sample_id.md) | 0..1 <br/> [Sample](Sample.md) | Reference to parent sample for derivation tracking | direct |
 | [purity_percentage](purity_percentage.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Sample purity, typically specified as a percentage (range: 0-100) | direct |
 | [quality_metrics](quality_metrics.md) | 0..1 <br/> [String](String.md) | Quality control metrics for the sample | direct |
@@ -325,7 +397,7 @@ URI: [lambda:Sample](http://w3id.org/lambda/Sample)
 | [tag](tag.md) | 0..1 <br/> [String](String.md) | Affinity tag (e | direct |
 | [mutations](mutations.md) | 0..1 <br/> [String](String.md) | Mutations present in the sample | direct |
 | [expression_system](expression_system.md) | 0..1 <br/> [String](String.md) | Expression system used | direct |
-| [ligand](ligand.md) | 0..1 <br/> [String](String.md) | Ligand or small molecule bound to sample | direct |
+| [ligand](ligand.md) | 0..1 <br/> [String](String.md) | Ligand or small molecule bound to sample, as the facility recorded it | direct |
 | [oligomeric_state](oligomeric_state.md) | 0..1 <br/> [String](String.md) | Oligomeric state of the sample (e | direct |
 | [id](id.md) | 1 <br/> [Uriorcurie](Uriorcurie.md) | Globally unique identifier as an IRI or CURIE for machine processing and exte... | [NamedThing](NamedThing.md) |
 | [title](title.md) | 0..1 <br/> [String](String.md) | A human-readable name or title for this entity | [NamedThing](NamedThing.md) |
@@ -341,10 +413,12 @@ URI: [lambda:Sample](http://w3id.org/lambda/Sample)
 | ---  | --- | --- | --- |
 | [Dataset](Dataset.md) | [samples](samples.md) | range | [Sample](Sample.md) |
 | [Sample](Sample.md) | [parent_sample_id](parent_sample_id.md) | range | [Sample](Sample.md) |
+| [SampleComponent](SampleComponent.md) | [sample_id](sample_id.md) | range | [Sample](Sample.md) |
 | [StudySampleAssociation](StudySampleAssociation.md) | [sample_id](sample_id.md) | range | [Sample](Sample.md) |
 | [ExperimentSampleAssociation](ExperimentSampleAssociation.md) | [sample_id](sample_id.md) | range | [Sample](Sample.md) |
 | [SampleProteinAssociation](SampleProteinAssociation.md) | [sample_id](sample_id.md) | range | [Sample](Sample.md) |
 | [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | [sample_id](sample_id.md) | range | [Sample](Sample.md) |
+| [SampleComponentInteraction](SampleComponentInteraction.md) | [sample_id](sample_id.md) | range | [Sample](Sample.md) |
 
 
 
@@ -399,7 +473,10 @@ description: A physical biological sample used in structural biology experiments
   on Protein, linked through SampleProteinAssociation, so a protein studied in ten
   preparations is described once. The nucleic acid(s) it contains belong on NucleicAcid
   in the same way, linked through SampleNucleicAcidAssociation; a protein-DNA complex
-  is one sample with one row in each.
+  is one sample with one row in each. Everything else it contains - ligands, ions,
+  lipids, detergents, virus particles, organelles - and the full inventory of what
+  is in it, one row per constituent with its role, lives in SampleComponent; what
+  acts on what within the sample lives in SampleComponentInteraction.
 comments:
 - protein_name, organism and the functional annotation collections remain here for
   data that arrives without a resolvable protein identity, and for search convenience.
@@ -411,6 +488,9 @@ related_mappings:
 - IHMCIF:_ihm_struct_assembly_details
 - IHMCIF:_ihm_entity_poly_segment
 is_a: NamedThing
+slots:
+- additional_metrics
+- additional_properties
 attributes:
   sample_code:
     name: sample_code
@@ -424,7 +504,7 @@ attributes:
     required: true
   sample_type:
     name: sample_type
-    description: Type of biological sample
+    description: Coarse kind of sample, a one-word summary. The detail is in SampleComponent.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     domain_of:
@@ -433,8 +513,9 @@ attributes:
     required: true
   molecular_composition:
     name: molecular_composition
-    description: Description of molecular composition including sequences, modifications,
-      ligands
+    description: Free-text description of molecular composition including sequences,
+      modifications, ligands. The structured form is the SampleComponent rows for
+      the sample.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     domain_of:
@@ -462,6 +543,7 @@ attributes:
     rank: 1000
     domain_of:
     - Sample
+    - SampleComponent
     range: QuantityValue
     inlined: true
   buffer_composition:
@@ -511,6 +593,57 @@ attributes:
   cell_type:
     name: cell_type
     description: Cell type if applicable (e.g., CL:0000057 for fibroblast)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Sample
+    range: OntologyTerm
+  strain_or_cell_line:
+    name: strain_or_cell_line
+    description: Strain or cell line the sample itself was taken from, for a cellular
+      or tissue sample (e.g., CVCL:0030 for HeLa, or a strain-level NCBITaxon term).
+      Use a Cellosaurus CURIE for a cell line where one exists.
+    comments:
+    - This is the imaged material. The host used to express a recombinant protein
+      is SamplePreparation.host_strain_or_cell_line.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Sample
+    range: OntologyTerm
+  cellular_component:
+    name: cellular_component
+    description: 'The part of the cell this sample consists of or was prepared to
+      target, as a GO cellular component term. Examples: GO:0005739 (mitochondrion)
+      for a preparation of purified mitochondria, or GO:0005634 (nucleus) for cells
+      milled so the lamellae pass through the nucleus.'
+    comments:
+    - 'A property of the whole sample, set when it is prepared. It does not identify
+      anything picked, segmented or otherwise located in an image: a picked ribosome
+      or a segmented membrane is a finding about one image, not a description of the
+      sample, and this schema does not yet model those.'
+    - 'Leave it unset for a purified protein or complex, and for whole cells or tissue
+      imaged without targeting a particular compartment; sample_type: cell or tissue
+      already says what the sample is.'
+    - Corresponds to cell_component on a Biohub CryoET Data Portal dataset.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Sample
+    range: OntologyTerm
+  development_stage:
+    name: development_stage
+    description: Developmental stage of the organism the sample was taken from (e.g.,
+      an HsapDv or UBERON stage term).
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Sample
+    range: OntologyTerm
+  disease:
+    name: disease
+    description: Disease or condition of the organism the sample was taken from, as
+      a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).
     from_schema: http://w3id.org/lambda/
     rank: 1000
     domain_of:
@@ -659,8 +792,8 @@ attributes:
     name: database_cross_references
     description: Cross-references to external databases
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     domain_of:
+    - Study
     - Sample
     range: DatabaseCrossReference
     multivalued: true
@@ -709,6 +842,7 @@ attributes:
     rank: 1000
     domain_of:
     - Sample
+    - ProteinConstruct
     - AggregatedProteinView
     range: string
   expression_system:
@@ -724,7 +858,10 @@ attributes:
     range: string
   ligand:
     name: ligand
-    description: Ligand or small molecule bound to sample
+    description: Ligand or small molecule bound to sample, as the facility recorded
+      it. A display and search field; the structured form is a SampleComponent of
+      type small_molecule pointing at a SmallMolecule record, with a SampleComponentInteraction
+      saying what it binds.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - nsls2:Ligand
@@ -755,7 +892,10 @@ description: A physical biological sample used in structural biology experiments
   on Protein, linked through SampleProteinAssociation, so a protein studied in ten
   preparations is described once. The nucleic acid(s) it contains belong on NucleicAcid
   in the same way, linked through SampleNucleicAcidAssociation; a protein-DNA complex
-  is one sample with one row in each.
+  is one sample with one row in each. Everything else it contains - ligands, ions,
+  lipids, detergents, virus particles, organelles - and the full inventory of what
+  is in it, one row per constituent with its role, lives in SampleComponent; what
+  acts on what within the sample lives in SampleComponentInteraction.
 comments:
 - protein_name, organism and the functional annotation collections remain here for
   data that arrives without a resolvable protein identity, and for search convenience.
@@ -783,7 +923,7 @@ attributes:
     required: true
   sample_type:
     name: sample_type
-    description: Type of biological sample
+    description: Coarse kind of sample, a one-word summary. The detail is in SampleComponent.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     alias: sample_type
@@ -794,8 +934,9 @@ attributes:
     required: true
   molecular_composition:
     name: molecular_composition
-    description: Description of molecular composition including sequences, modifications,
-      ligands
+    description: Free-text description of molecular composition including sequences,
+      modifications, ligands. The structured form is the SampleComponent rows for
+      the sample.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     alias: molecular_composition
@@ -829,6 +970,7 @@ attributes:
     owner: Sample
     domain_of:
     - Sample
+    - SampleComponent
     range: QuantityValue
     inlined: true
   buffer_composition:
@@ -892,6 +1034,65 @@ attributes:
     from_schema: http://w3id.org/lambda/
     rank: 1000
     alias: cell_type
+    owner: Sample
+    domain_of:
+    - Sample
+    range: OntologyTerm
+  strain_or_cell_line:
+    name: strain_or_cell_line
+    description: Strain or cell line the sample itself was taken from, for a cellular
+      or tissue sample (e.g., CVCL:0030 for HeLa, or a strain-level NCBITaxon term).
+      Use a Cellosaurus CURIE for a cell line where one exists.
+    comments:
+    - This is the imaged material. The host used to express a recombinant protein
+      is SamplePreparation.host_strain_or_cell_line.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: strain_or_cell_line
+    owner: Sample
+    domain_of:
+    - Sample
+    range: OntologyTerm
+  cellular_component:
+    name: cellular_component
+    description: 'The part of the cell this sample consists of or was prepared to
+      target, as a GO cellular component term. Examples: GO:0005739 (mitochondrion)
+      for a preparation of purified mitochondria, or GO:0005634 (nucleus) for cells
+      milled so the lamellae pass through the nucleus.'
+    comments:
+    - 'A property of the whole sample, set when it is prepared. It does not identify
+      anything picked, segmented or otherwise located in an image: a picked ribosome
+      or a segmented membrane is a finding about one image, not a description of the
+      sample, and this schema does not yet model those.'
+    - 'Leave it unset for a purified protein or complex, and for whole cells or tissue
+      imaged without targeting a particular compartment; sample_type: cell or tissue
+      already says what the sample is.'
+    - Corresponds to cell_component on a Biohub CryoET Data Portal dataset.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: cellular_component
+    owner: Sample
+    domain_of:
+    - Sample
+    range: OntologyTerm
+  development_stage:
+    name: development_stage
+    description: Developmental stage of the organism the sample was taken from (e.g.,
+      an HsapDv or UBERON stage term).
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: development_stage
+    owner: Sample
+    domain_of:
+    - Sample
+    range: OntologyTerm
+  disease:
+    name: disease
+    description: Disease or condition of the organism the sample was taken from, as
+      a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: disease
     owner: Sample
     domain_of:
     - Sample
@@ -1064,10 +1265,10 @@ attributes:
     name: database_cross_references
     description: Cross-references to external databases
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: database_cross_references
     owner: Sample
     domain_of:
+    - Study
     - Sample
     range: DatabaseCrossReference
     multivalued: true
@@ -1124,6 +1325,7 @@ attributes:
     owner: Sample
     domain_of:
     - Sample
+    - ProteinConstruct
     - AggregatedProteinView
     range: string
   expression_system:
@@ -1141,7 +1343,10 @@ attributes:
     range: string
   ligand:
     name: ligand
-    description: Ligand or small molecule bound to sample
+    description: Ligand or small molecule bound to sample, as the facility recorded
+      it. A display and search field; the structured form is a SampleComponent of
+      type small_molecule pointing at a SmallMolecule record, with a SampleComponentInteraction
+      saying what it binds.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - nsls2:Ligand
@@ -1161,6 +1366,57 @@ attributes:
     domain_of:
     - Sample
     range: string
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: Sample
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: Sample
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   id:
     name: id
     description: Globally unique identifier as an IRI or CURIE for machine processing
@@ -1197,6 +1453,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

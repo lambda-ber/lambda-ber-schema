@@ -31,6 +31,7 @@
       "title": "ALS SAXS Beamline",
       "description": "Advanced Light Source SAXS beamline for solution scattering",
       "instrument_code": "ALS-SAXS-12.3.1",
+      "instrument_type": "Instrument",
       "manufacturer": "Lawrence Berkeley National Laboratory",
       "model": "BL 12.3.1 SAXS",
       "current_status": "operational"
@@ -40,6 +41,7 @@
       "title": "Bio-SANS Instrument",
       "description": "Biological Small Angle Neutron Scattering instrument at ORNL",
       "instrument_code": "BIOSANS-CG3",
+      "instrument_type": "Instrument",
       "manufacturer": "Oak Ridge National Laboratory",
       "model": "Bio-SANS CG-3",
       "current_status": "operational"
@@ -49,6 +51,7 @@
       "title": "ALS Macromolecular Crystallography Beamline",
       "description": "Advanced Light Source beamline for protein crystallography",
       "instrument_code": "ALS-BL-8.2.1",
+      "instrument_type": "Instrument",
       "manufacturer": "Lawrence Berkeley National Laboratory",
       "model": "BL 8.2.1",
       "current_status": "operational"
@@ -58,6 +61,7 @@
       "title": "Titan Krios Cryo-EM",
       "description": "300kV Cryo-EM microscope for high-resolution structure determination",
       "instrument_code": "KRIOS-001",
+      "instrument_type": "Instrument",
       "manufacturer": "Thermo Fisher Scientific",
       "model": "Titan Krios G3i",
       "current_status": "operational"

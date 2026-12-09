@@ -153,11 +153,13 @@ attributes:
     description: Reference to the sample
     from_schema: http://w3id.org/lambda/
     domain_of:
+    - SampleComponent
     - SamplePreparation
     - StudySampleAssociation
     - ExperimentSampleAssociation
     - SampleProteinAssociation
     - SampleNucleicAcidAssociation
+    - SampleComponentInteraction
     range: Sample
     required: true
   role:
@@ -165,6 +167,7 @@ attributes:
     description: Role of sample in experiment
     from_schema: http://w3id.org/lambda/
     domain_of:
+    - SampleComponent
     - StudySampleAssociation
     - ExperimentSampleAssociation
     - SampleProteinAssociation
@@ -217,11 +220,13 @@ attributes:
     alias: sample_id
     owner: ExperimentSampleAssociation
     domain_of:
+    - SampleComponent
     - SamplePreparation
     - StudySampleAssociation
     - ExperimentSampleAssociation
     - SampleProteinAssociation
     - SampleNucleicAcidAssociation
+    - SampleComponentInteraction
     range: Sample
     required: true
   role:
@@ -231,6 +236,7 @@ attributes:
     alias: role
     owner: ExperimentSampleAssociation
     domain_of:
+    - SampleComponent
     - StudySampleAssociation
     - ExperimentSampleAssociation
     - SampleProteinAssociation

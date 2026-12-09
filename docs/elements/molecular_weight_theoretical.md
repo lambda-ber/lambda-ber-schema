@@ -17,6 +17,7 @@ Alias: molecular_weight_theoretical
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [SmallMolecule](SmallMolecule.md) | A small molecule as a chemical entity: a ligand, drug, substrate, cofactor, m... |  no  |
 | [NucleicAcid](NucleicAcid.md) | A nucleic acid as a molecular entity: one DNA, RNA or hybrid strand, with its... |  no  |
 | [Protein](Protein.md) | A protein as a biological entity: its sequence, source organism, gene, and th... |  no  |
 
@@ -59,6 +60,7 @@ alias: molecular_weight_theoretical
 domain_of:
 - Protein
 - NucleicAcid
+- SmallMolecule
 range: string
 
 ```

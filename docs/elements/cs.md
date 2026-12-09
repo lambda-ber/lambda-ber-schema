@@ -3,11 +3,6 @@
 # Slot: cs 
 
 
-_Spherical aberration (Cs) in millimeters_
-
-
-
-
 
 URI: [lambda:cs](http://w3id.org/lambda/cs)
 Alias: cs
@@ -22,6 +17,7 @@ Alias: cs
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [ExperimentRun](ExperimentRun.md) | An experimental data collection session |  no  |
 | [CryoEMInstrument](CryoEMInstrument.md) | Cryo-EM microscope specifications |  no  |
 
 
@@ -31,7 +27,7 @@ Alias: cs
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
@@ -43,13 +39,6 @@ Alias: cs
 
 
 
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
-
-
-
 
 ## Mappings
 
@@ -57,7 +46,6 @@ Alias: cs
 | ---  | ---  |
 | self | lambda:cs |
 | native | lambda:cs |
-| exact | mmCIF:_em_imaging.nominal_cs |
 
 
 
@@ -67,17 +55,11 @@ Alias: cs
 <details>
 ```yaml
 name: cs
-description: Spherical aberration (Cs) in millimeters
-from_schema: http://w3id.org/lambda/
-exact_mappings:
-- mmCIF:_em_imaging.nominal_cs
-rank: 1000
 alias: cs
-owner: CryoEMInstrument
 domain_of:
 - CryoEMInstrument
-range: QuantityValue
-inlined: true
+- ExperimentRun
+range: string
 
 ```
 </details>

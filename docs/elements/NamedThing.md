@@ -25,6 +25,8 @@ URI: [lambda:NamedThing](http://w3id.org/lambda/NamedThing)
         click Dataset href "../Dataset/"
       NamedThing <|-- Study
         click Study href "../Study/"
+      NamedThing <|-- Publication
+        click Publication href "../Publication/"
       NamedThing <|-- Person
         click Person href "../Person/"
       NamedThing <|-- Organization
@@ -37,6 +39,10 @@ URI: [lambda:NamedThing](http://w3id.org/lambda/NamedThing)
         click ProteinConstruct href "../ProteinConstruct/"
       NamedThing <|-- NucleicAcid
         click NucleicAcid href "../NucleicAcid/"
+      NamedThing <|-- SmallMolecule
+        click SmallMolecule href "../SmallMolecule/"
+      NamedThing <|-- SampleComponent
+        click SampleComponent href "../SampleComponent/"
       NamedThing <|-- SamplePreparation
         click SamplePreparation href "../SamplePreparation/"
       NamedThing <|-- Instrument
@@ -77,12 +83,15 @@ URI: [lambda:NamedThing](http://w3id.org/lambda/NamedThing)
 * **NamedThing**
     * [Dataset](Dataset.md)
     * [Study](Study.md)
+    * [Publication](Publication.md)
     * [Person](Person.md)
     * [Organization](Organization.md)
     * [Sample](Sample.md)
     * [Protein](Protein.md)
     * [ProteinConstruct](ProteinConstruct.md)
     * [NucleicAcid](NucleicAcid.md)
+    * [SmallMolecule](SmallMolecule.md)
+    * [SampleComponent](SampleComponent.md)
     * [SamplePreparation](SamplePreparation.md)
     * [Instrument](Instrument.md)
     * [ExperimentRun](ExperimentRun.md)
@@ -183,6 +192,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```
@@ -232,6 +242,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

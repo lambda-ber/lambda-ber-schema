@@ -259,8 +259,8 @@ attributes:
     name: conformational_state
     description: Conformational state descriptor
     from_schema: http://w3id.org/lambda/functional_annotation
-    rank: 1000
     domain_of:
+    - WorkflowOutputAssociation
     - StructuralFeature
     range: ConformationalStateEnum
   structural_motif:
@@ -356,10 +356,10 @@ attributes:
     name: conformational_state
     description: Conformational state descriptor
     from_schema: http://w3id.org/lambda/functional_annotation
-    rank: 1000
     alias: conformational_state
     owner: StructuralFeature
     domain_of:
+    - WorkflowOutputAssociation
     - StructuralFeature
     range: ConformationalStateEnum
   structural_motif:
@@ -402,6 +402,7 @@ attributes:
     owner: StructuralFeature
     domain_of:
     - ProteinConstruct
+    - SampleComponent
     - SampleProteinAssociation
     - ProteinAnnotation
     - ConformationalEnsemble
@@ -543,6 +544,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

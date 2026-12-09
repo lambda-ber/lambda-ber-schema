@@ -33,6 +33,28 @@ URI: [lambda:CryoEMInstrument](http://w3id.org/lambda/CryoEMInstrument)
     
 
         
+      CryoEMInstrument : additional_metrics
+        
+          
+    
+        
+        
+        CryoEMInstrument --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      CryoEMInstrument : additional_properties
+        
+          
+    
+        
+        
+        CryoEMInstrument --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
       CryoEMInstrument : autoloader_capacity
         
           
@@ -113,6 +135,8 @@ URI: [lambda:CryoEMInstrument](http://w3id.org/lambda/CryoEMInstrument)
     
 
         
+      CryoEMInstrument : electron_source
+        
       CryoEMInstrument : energy_filter_make
         
       CryoEMInstrument : energy_filter_model
@@ -167,6 +191,8 @@ URI: [lambda:CryoEMInstrument](http://w3id.org/lambda/CryoEMInstrument)
         
       CryoEMInstrument : id
         
+      CryoEMInstrument : illumination_mode
+        
       CryoEMInstrument : imaging_mode
         
           
@@ -194,6 +220,8 @@ URI: [lambda:CryoEMInstrument](http://w3id.org/lambda/CryoEMInstrument)
       CryoEMInstrument : instrument_code
         
       CryoEMInstrument : instrument_registry_id
+        
+      CryoEMInstrument : instrument_type
         
       CryoEMInstrument : manufacturer
         
@@ -239,6 +267,8 @@ URI: [lambda:CryoEMInstrument](http://w3id.org/lambda/CryoEMInstrument)
         click QuantityValue href "../QuantityValue/"
     
 
+        
+      CryoEMInstrument : specimen_holder_model
         
       CryoEMInstrument : spotsize
         
@@ -308,6 +338,12 @@ URI: [lambda:CryoEMInstrument](http://w3id.org/lambda/CryoEMInstrument)
 | [gunlens](gunlens.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Gun lens setting | direct |
 | [imaging_mode](imaging_mode.md) | 0..1 <br/> [ImagingModeEnum](ImagingModeEnum.md) | Imaging mode for electron microscopy | direct |
 | [tem_beam_diameter](tem_beam_diameter.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | TEM beam diameter in micrometers | direct |
+| [electron_source](electron_source.md) | 0..1 <br/> [String](String.md) | Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN) | direct |
+| [illumination_mode](illumination_mode.md) | 0..1 <br/> [String](String.md) | Illumination mode (FLOOD BEAM, SPOT SCAN) | direct |
+| [specimen_holder_model](specimen_holder_model.md) | 0..1 <br/> [String](String.md) | Specimen holder model, or the autoloader for a microscope that has one | direct |
+| [instrument_type](instrument_type.md) | 0..1 <br/> [String](String.md) | Which Instrument class this record is: `Instrument` or the name of one of its... | [Instrument](Instrument.md) |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | [Instrument](Instrument.md) |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | [Instrument](Instrument.md) |
 | [instrument_code](instrument_code.md) | 1 <br/> [String](String.md) | Human-friendly facility or laboratory identifier for the instrument (e | [Instrument](Instrument.md) |
 | [instrument_registry_id](instrument_registry_id.md) | 0..1 <br/> [String](String.md)&nbsp;or&nbsp;<br />[BeamlineEnum](BeamlineEnum.md) | Controlled-vocabulary identifier linking this instrument to its canonical ent... | [Instrument](Instrument.md) |
 | [instrument_category](instrument_category.md) | 0..1 <br/> [InstrumentCategoryEnum](InstrumentCategoryEnum.md) | Category distinguishing beamlines from laboratory equipment | [Instrument](Instrument.md) |
@@ -375,12 +411,16 @@ attributes:
   accelerating_voltage:
     name: accelerating_voltage
     description: Accelerating voltage in kV
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.accelerating_voltage.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.accelerating_voltage
     rank: 1000
     domain_of:
     - CryoEMInstrument
+    - ExperimentRun
     range: QuantityValue
     inlined: true
   cs_corrector:
@@ -396,6 +436,9 @@ attributes:
   phase_plate:
     name: phase_plate
     description: Phase plate available
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.phase_plate_used.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     domain_of:
@@ -491,23 +534,31 @@ attributes:
   cs:
     name: cs
     description: Spherical aberration (Cs) in millimeters
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.cs.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.nominal_cs
     rank: 1000
     domain_of:
     - CryoEMInstrument
+    - ExperimentRun
     range: QuantityValue
     inlined: true
   c2_aperture:
     name: c2_aperture
     description: C2 aperture size in micrometers
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.c2_aperture.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.c2_aperture_diameter
     rank: 1000
     domain_of:
     - CryoEMInstrument
+    - ExperimentRun
     range: QuantityValue
     inlined: true
   objective_aperture:
@@ -554,12 +605,16 @@ attributes:
   energy_filter_slit_width:
     name: energy_filter_slit_width
     description: Energy filter slit width in eV
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.energy_filter_slit_width.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.energy_filter_slit_width
     rank: 1000
     domain_of:
     - CryoEMInstrument
+    - ExperimentRun
     range: QuantityValue
     inlined: true
   pixel_size_physical:
@@ -590,6 +645,9 @@ attributes:
   spotsize:
     name: spotsize
     description: Electron beam spot size setting
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.spot_size.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.detector_spot_size
@@ -620,12 +678,46 @@ attributes:
   tem_beam_diameter:
     name: tem_beam_diameter
     description: TEM beam diameter in micrometers
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.beam_diameter.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     domain_of:
     - CryoEMInstrument
     range: QuantityValue
     inlined: true
+  electron_source:
+    name: electron_source
+    description: Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.electron_source
+    rank: 1000
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  illumination_mode:
+    name: illumination_mode
+    description: Illumination mode (FLOOD BEAM, SPOT SCAN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.illumination_mode
+    rank: 1000
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  specimen_holder_model:
+    name: specimen_holder_model
+    description: Specimen holder model, or the autoloader for a microscope that has
+      one
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.specimen_holder_model
+    rank: 1000
+    domain_of:
+    - CryoEMInstrument
+    range: string
 
 ```
 </details>
@@ -642,6 +734,9 @@ attributes:
   accelerating_voltage:
     name: accelerating_voltage
     description: Accelerating voltage in kV
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.accelerating_voltage.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.accelerating_voltage
@@ -650,6 +745,7 @@ attributes:
     owner: CryoEMInstrument
     domain_of:
     - CryoEMInstrument
+    - ExperimentRun
     range: QuantityValue
     inlined: true
   cs_corrector:
@@ -667,6 +763,9 @@ attributes:
   phase_plate:
     name: phase_plate
     description: Phase plate available
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.phase_plate_used.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     alias: phase_plate
@@ -780,6 +879,9 @@ attributes:
   cs:
     name: cs
     description: Spherical aberration (Cs) in millimeters
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.cs.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.nominal_cs
@@ -788,11 +890,15 @@ attributes:
     owner: CryoEMInstrument
     domain_of:
     - CryoEMInstrument
+    - ExperimentRun
     range: QuantityValue
     inlined: true
   c2_aperture:
     name: c2_aperture
     description: C2 aperture size in micrometers
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.c2_aperture.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.c2_aperture_diameter
@@ -801,6 +907,7 @@ attributes:
     owner: CryoEMInstrument
     domain_of:
     - CryoEMInstrument
+    - ExperimentRun
     range: QuantityValue
     inlined: true
   objective_aperture:
@@ -857,6 +964,9 @@ attributes:
   energy_filter_slit_width:
     name: energy_filter_slit_width
     description: Energy filter slit width in eV
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.energy_filter_slit_width.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.energy_filter_slit_width
@@ -865,6 +975,7 @@ attributes:
     owner: CryoEMInstrument
     domain_of:
     - CryoEMInstrument
+    - ExperimentRun
     range: QuantityValue
     inlined: true
   pixel_size_physical:
@@ -901,6 +1012,9 @@ attributes:
   spotsize:
     name: spotsize
     description: Electron beam spot size setting
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.spot_size.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.detector_spot_size
@@ -937,6 +1051,9 @@ attributes:
   tem_beam_diameter:
     name: tem_beam_diameter
     description: TEM beam diameter in micrometers
+    comments:
+    - This is the instrument's capability or default. Record the value actually used
+      in a session on ExperimentRun.beam_diameter.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     alias: tem_beam_diameter
@@ -945,6 +1062,121 @@ attributes:
     - CryoEMInstrument
     range: QuantityValue
     inlined: true
+  electron_source:
+    name: electron_source
+    description: Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.electron_source
+    rank: 1000
+    alias: electron_source
+    owner: CryoEMInstrument
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  illumination_mode:
+    name: illumination_mode
+    description: Illumination mode (FLOOD BEAM, SPOT SCAN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.illumination_mode
+    rank: 1000
+    alias: illumination_mode
+    owner: CryoEMInstrument
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  specimen_holder_model:
+    name: specimen_holder_model
+    description: Specimen holder model, or the autoloader for a microscope that has
+      one
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.specimen_holder_model
+    rank: 1000
+    alias: specimen_holder_model
+    owner: CryoEMInstrument
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  instrument_type:
+    name: instrument_type
+    description: 'Which Instrument class this record is: `Instrument` or the name
+      of one of its subclasses, such as `CryoEMInstrument` or `NMRInstrument`. A loader
+      uses it to pick the class, so an entry in a collection typed Instrument (Dataset.instruments)
+      can carry the subclass''s fields.'
+    comments:
+    - 'Write it whenever an instrument record uses fields of an Instrument subclass,
+      e.g. `instrument_type: CryoEMInstrument` for an instrument with `cs` or `detector_model`.
+      A record without it loads as a plain Instrument, and the Python loader then
+      rejects the subclass fields.'
+    - 'Code that builds an instrument object need not set it: the generated classes
+      fill it in from the class.'
+    - 'Defined here rather than as an Instrument attribute because LinkML''s Python
+      generator mishandles a type designator declared as an attribute: it emits a
+      stray `unknown_instrument_type` assignment, and the RDF dumper then fails (linkml/linkml#2107,
+      #3663; still present in linkml 1.12.1).'
+    - 'The value is the class name, not a CURIE: a `uriorcurie` designator does not
+      round-trip between the Pydantic and Python generators (linkml/linkml#3836).'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    designates_type: true
+    alias: instrument_type
+    owner: CryoEMInstrument
+    domain_of:
+    - Instrument
+    range: string
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: CryoEMInstrument
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: CryoEMInstrument
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   instrument_code:
     name: instrument_code
     description: Human-friendly facility or laboratory identifier for the instrument
@@ -1132,6 +1364,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

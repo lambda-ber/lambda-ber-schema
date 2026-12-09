@@ -22,6 +22,28 @@ URI: [lambda:SamplePreparation](http://w3id.org/lambda/SamplePreparation)
       NamedThing <|-- SamplePreparation
         click NamedThing href "../NamedThing/"
       
+      SamplePreparation : additional_metrics
+        
+          
+    
+        
+        
+        SamplePreparation --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      SamplePreparation : additional_properties
+        
+          
+    
+        
+        
+        SamplePreparation --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
       SamplePreparation : affinity_column
         
       SamplePreparation : affinity_type
@@ -55,6 +77,17 @@ URI: [lambda:SamplePreparation](http://w3id.org/lambda/SamplePreparation)
 
         
       SamplePreparation : concentration_method
+        
+      SamplePreparation : cryoem_preparation
+        
+          
+    
+        
+        
+        SamplePreparation --> "0..1" CryoEMPreparation : cryoem_preparation
+        click CryoEMPreparation href "../CryoEMPreparation/"
+    
+
         
       SamplePreparation : culture_volume_l
         
@@ -182,6 +215,8 @@ URI: [lambda:SamplePreparation](http://w3id.org/lambda/SamplePreparation)
         
       SamplePreparation : protocol_description
         
+      SamplePreparation : protocol_references
+        
       SamplePreparation : purification_steps
         
           
@@ -206,6 +241,17 @@ URI: [lambda:SamplePreparation](http://w3id.org/lambda/SamplePreparation)
         
       SamplePreparation : sample_id
         
+      SamplePreparation : saxs_preparation
+        
+          
+    
+        
+        
+        SamplePreparation --> "0..1" SAXSPreparation : saxs_preparation
+        click SAXSPreparation href "../SAXSPreparation/"
+    
+
+        
       SamplePreparation : sec_buffer
         
       SamplePreparation : sec_column
@@ -217,6 +263,17 @@ URI: [lambda:SamplePreparation](http://w3id.org/lambda/SamplePreparation)
       SamplePreparation : title
         
       SamplePreparation : wash_buffer
+        
+      SamplePreparation : xray_preparation
+        
+          
+    
+        
+        
+        SamplePreparation --> "0..1" XRayPreparation : xray_preparation
+        click XRayPreparation href "../XRayPreparation/"
+    
+
         
       SamplePreparation : yield_mg
         
@@ -246,11 +303,14 @@ URI: [lambda:SamplePreparation](http://w3id.org/lambda/SamplePreparation)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | direct |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | direct |
 | [preparation_type](preparation_type.md) | 1 <br/> [PreparationTypeEnum](PreparationTypeEnum.md) | Type of sample preparation | direct |
 | [sample_id](sample_id.md) | 1 <br/> [String](String.md) | Reference to the sample being prepared | direct |
 | [preparation_date](preparation_date.md) | 0..1 <br/> [String](String.md) | Date of sample preparation | direct |
 | [operator_id](operator_id.md) | 0..1 <br/> [String](String.md) | Identifier or name of the person who performed the sample preparation (e | direct |
 | [protocol_description](protocol_description.md) | 0..1 <br/> [String](String.md) | Detailed protocol description | direct |
+| [protocol_references](protocol_references.md) | * <br/> [Uriorcurie](Uriorcurie.md) | Where the protocol this preparation followed is published or hosted, as a DOI... | direct |
 | [expression_system](expression_system.md) | 0..1 <br/> [ExpressionSystemEnum](ExpressionSystemEnum.md) | Expression system used for recombinant protein production | direct |
 | [host_strain_or_cell_line](host_strain_or_cell_line.md) | 0..1 <br/> [String](String.md) | Specific strain or cell line used (e | direct |
 | [culture_volume_l](culture_volume_l.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Culture volume, typically specified in liters (L) | direct |
@@ -288,6 +348,9 @@ URI: [lambda:SamplePreparation](http://w3id.org/lambda/SamplePreparation)
 | [purity_by_sds_page_percent](purity_by_sds_page_percent.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Purity percentage by SDS-PAGE | direct |
 | [aggregation_assessment](aggregation_assessment.md) | 0..1 <br/> [String](String.md) | Assessment of protein aggregation state | direct |
 | [aliquoting](aliquoting.md) | 0..1 <br/> [String](String.md) | How the protein was aliquoted for storage | direct |
+| [cryoem_preparation](cryoem_preparation.md) | 0..1 <br/> [CryoEMPreparation](CryoEMPreparation.md) | Grid, vitrification, staining and embedding detail, where preparation_type is... | direct |
+| [xray_preparation](xray_preparation.md) | 0..1 <br/> [XRayPreparation](XRayPreparation.md) | Crystallization, crystal and mounting detail, where preparation_type is xray_... | direct |
+| [saxs_preparation](saxs_preparation.md) | 0..1 <br/> [SAXSPreparation](SAXSPreparation.md) | Solution scattering sample detail, where preparation_type is saxs or sans | direct |
 | [id](id.md) | 1 <br/> [Uriorcurie](Uriorcurie.md) | Globally unique identifier as an IRI or CURIE for machine processing and exte... | [NamedThing](NamedThing.md) |
 | [title](title.md) | 0..1 <br/> [String](String.md) | A human-readable name or title for this entity | [NamedThing](NamedThing.md) |
 | [description](description.md) | 0..1 <br/> [String](String.md) | A detailed textual description of this entity | [NamedThing](NamedThing.md) |
@@ -348,6 +411,9 @@ name: SamplePreparation
 description: A process that prepares a sample for imaging
 from_schema: http://w3id.org/lambda/
 is_a: NamedThing
+slots:
+- additional_metrics
+- additional_properties
 attributes:
   preparation_type:
     name: preparation_type
@@ -362,13 +428,14 @@ attributes:
     name: sample_id
     description: Reference to the sample being prepared
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     domain_of:
+    - SampleComponent
     - SamplePreparation
     - StudySampleAssociation
     - ExperimentSampleAssociation
     - SampleProteinAssociation
     - SampleNucleicAcidAssociation
+    - SampleComponentInteraction
     range: string
     required: true
   preparation_date:
@@ -395,6 +462,28 @@ attributes:
     rank: 1000
     domain_of:
     - SamplePreparation
+  protocol_references:
+    name: protocol_references
+    description: Where the protocol this preparation followed is published or hosted,
+      as a DOI CURIE (doi:10.17504/protocols.io.n2bvj3dexlk5/v1 for a protocols.io
+      protocol, doi:10.1038/nprot.2007.452 for a methods paper) or a URL (a lab wiki
+      page, a facility SOP). protocol_description says what was done; this says where
+      the authoritative version lives.
+    comments:
+    - 'Prefer the DOI CURIE when one exists: protocols.io, Nature Protocols, STAR
+      Protocols, Bio-protocol and MethodsX all issue DOIs, and a DOI outlives the
+      URL it resolves to'
+    - List each protocol the preparation followed, e.g. a protocols.io expression
+      protocol and the methods paper it adapts. Record departures from a cited protocol
+      in protocol_description
+    from_schema: http://w3id.org/lambda/
+    related_mappings:
+    - prov:hadPlan
+    rank: 1000
+    domain_of:
+    - SamplePreparation
+    range: uriorcurie
+    multivalued: true
   expression_system:
     name: expression_system
     description: Expression system used for recombinant protein production
@@ -527,6 +616,7 @@ attributes:
     rank: 1000
     domain_of:
     - SamplePreparation
+    - SampleComponentInteraction
   affinity_column:
     name: affinity_column
     description: Affinity column specifications
@@ -685,6 +775,36 @@ attributes:
     rank: 1000
     domain_of:
     - SamplePreparation
+  cryoem_preparation:
+    name: cryoem_preparation
+    description: Grid, vitrification, staining and embedding detail, where preparation_type
+      is cryo_em or negative_stain
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - SamplePreparation
+    range: CryoEMPreparation
+    inlined: true
+  xray_preparation:
+    name: xray_preparation
+    description: Crystallization, crystal and mounting detail, where preparation_type
+      is xray_crystallography
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - SamplePreparation
+    range: XRayPreparation
+    inlined: true
+  saxs_preparation:
+    name: saxs_preparation
+    description: Solution scattering sample detail, where preparation_type is saxs
+      or sans
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - SamplePreparation
+    range: SAXSPreparation
+    inlined: true
 
 ```
 </details>
@@ -713,15 +833,16 @@ attributes:
     name: sample_id
     description: Reference to the sample being prepared
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: sample_id
     owner: SamplePreparation
     domain_of:
+    - SampleComponent
     - SamplePreparation
     - StudySampleAssociation
     - ExperimentSampleAssociation
     - SampleProteinAssociation
     - SampleNucleicAcidAssociation
+    - SampleComponentInteraction
     range: string
     required: true
   preparation_date:
@@ -756,6 +877,30 @@ attributes:
     domain_of:
     - SamplePreparation
     range: string
+  protocol_references:
+    name: protocol_references
+    description: Where the protocol this preparation followed is published or hosted,
+      as a DOI CURIE (doi:10.17504/protocols.io.n2bvj3dexlk5/v1 for a protocols.io
+      protocol, doi:10.1038/nprot.2007.452 for a methods paper) or a URL (a lab wiki
+      page, a facility SOP). protocol_description says what was done; this says where
+      the authoritative version lives.
+    comments:
+    - 'Prefer the DOI CURIE when one exists: protocols.io, Nature Protocols, STAR
+      Protocols, Bio-protocol and MethodsX all issue DOIs, and a DOI outlives the
+      URL it resolves to'
+    - List each protocol the preparation followed, e.g. a protocols.io expression
+      protocol and the methods paper it adapts. Record departures from a cited protocol
+      in protocol_description
+    from_schema: http://w3id.org/lambda/
+    related_mappings:
+    - prov:hadPlan
+    rank: 1000
+    alias: protocol_references
+    owner: SamplePreparation
+    domain_of:
+    - SamplePreparation
+    range: uriorcurie
+    multivalued: true
   expression_system:
     name: expression_system
     description: Expression system used for recombinant protein production
@@ -928,6 +1073,7 @@ attributes:
     owner: SamplePreparation
     domain_of:
     - SamplePreparation
+    - SampleComponentInteraction
     range: string
   affinity_column:
     name: affinity_column
@@ -1144,6 +1290,93 @@ attributes:
     domain_of:
     - SamplePreparation
     range: string
+  cryoem_preparation:
+    name: cryoem_preparation
+    description: Grid, vitrification, staining and embedding detail, where preparation_type
+      is cryo_em or negative_stain
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: cryoem_preparation
+    owner: SamplePreparation
+    domain_of:
+    - SamplePreparation
+    range: CryoEMPreparation
+    inlined: true
+  xray_preparation:
+    name: xray_preparation
+    description: Crystallization, crystal and mounting detail, where preparation_type
+      is xray_crystallography
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: xray_preparation
+    owner: SamplePreparation
+    domain_of:
+    - SamplePreparation
+    range: XRayPreparation
+    inlined: true
+  saxs_preparation:
+    name: saxs_preparation
+    description: Solution scattering sample detail, where preparation_type is saxs
+      or sans
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: saxs_preparation
+    owner: SamplePreparation
+    domain_of:
+    - SamplePreparation
+    range: SAXSPreparation
+    inlined: true
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: SamplePreparation
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: SamplePreparation
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   id:
     name: id
     description: Globally unique identifier as an IRI or CURIE for machine processing
@@ -1180,6 +1413,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

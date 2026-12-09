@@ -30,12 +30,6 @@ URI: [lambda:ConformationalStateEnum](http://w3id.org/lambda/ConformationalState
 
 
 
-## Slots
-
-| Name | Description |
-| ---  | --- |
-| [conformational_state](conformational_state.md) | Conformational state descriptor |
-
 
 
 

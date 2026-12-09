@@ -1,18 +1,116 @@
 {
   "id": "pdb:1AAY",
   "title": "ZIF268 ZINC FINGER-DNA COMPLEX",
+  "keywords": [
+    "TRANSCRIPTION/DNA",
+    "ZINC FINGER",
+    "DNA-BINDING PROTEIN",
+    "COMPLEX (ZINC FINGER-DNA)",
+    "TRANSCRIPTION-DNA COMPLEX"
+  ],
+  "deposition_date": "1997-01-18",
+  "release_date": "1997-04-21",
+  "last_revision_date": "2023-08-02",
+  "revision": "1.3",
   "studies": [
     {
       "id": "pdb:1AAY/study",
-      "title": "ZIF268 ZINC FINGER-DNA COMPLEX"
+      "title": "ZIF268 ZINC FINGER-DNA COMPLEX",
+      "keywords": [
+        "TRANSCRIPTION/DNA",
+        "ZINC FINGER",
+        "DNA-BINDING PROTEIN",
+        "COMPLEX (ZINC FINGER-DNA)",
+        "TRANSCRIPTION-DNA COMPLEX"
+      ],
+      "database_cross_references": [
+        {
+          "database_name": "pdb",
+          "database_id": "1AAY",
+          "database_url": "https://doi.org/10.2210/pdb1aay/pdb"
+        },
+        {
+          "description": "RCSB identifier",
+          "database_name": "other",
+          "database_id": "PDT039"
+        },
+        {
+          "description": "WWPDB identifier",
+          "database_name": "other",
+          "database_id": "D_1000170604"
+        },
+        {
+          "description": "NAKB",
+          "database_name": "nakb",
+          "database_id": "1AAY",
+          "database_url": "https://nakb.org/atlas=1AAY"
+        }
+      ]
+    }
+  ],
+  "persons": [
+    {
+      "id": "pdb:1AAY/person/1",
+      "title": "Elrod-Erickson, M.",
+      "full_name": "Elrod-Erickson, M."
+    },
+    {
+      "id": "pdb:1AAY/person/2",
+      "title": "Rould, M.A.",
+      "full_name": "Rould, M.A."
+    },
+    {
+      "id": "pdb:1AAY/person/3",
+      "title": "Pabo, C.O.",
+      "full_name": "Pabo, C.O."
+    }
+  ],
+  "publications": [
+    {
+      "id": "doi:10.1016/S0969-2126(96)00125-6",
+      "title": "Zif268 protein-DNA complex refined at 1.6 A: a model system for understanding zinc finger-DNA interactions.",
+      "doi": "doi:10.1016/S0969-2126(96)00125-6",
+      "pubmed_id": "pmid:8939742",
+      "authors": [
+        "Elrod-Erickson, M.",
+        "Rould, M.A.",
+        "Nekludova, L.",
+        "Pabo, C.O."
+      ],
+      "journal_abbreviation": "Structure",
+      "journal_issn": "0969-2126",
+      "journal_country": "UK",
+      "volume": "4",
+      "page_first": "1171",
+      "page_last": "1180",
+      "year": 1996
+    },
+    {
+      "id": "pdb:1AAY/citation/1",
+      "title": "Zinc Finger-DNA Recognition: Crystal Structure of a Zif268-DNA Complex at 2.1 A",
+      "authors": [
+        "Pavletich, N.P.",
+        "Pabo, C.O."
+      ],
+      "journal_abbreviation": "Science",
+      "journal_issn": "0036-8075",
+      "journal_country": "US",
+      "volume": "252",
+      "page_first": "809",
+      "year": 1991
     }
   ],
   "instruments": [
     {
-      "id": "pdb:instrument/PDB-1AAY",
+      "id": "pdb:1AAY/instrument/diffrn-1",
       "title": "ROTATING ANODE",
-      "description": "Detector: RIGAKU RAXIS IIC",
-      "instrument_code": "PDB-1AAY"
+      "description": "Detector: IMAGE PLATE; YALE MIRRORS; ROTATING ANODE",
+      "instrument_code": "PDB-1AAY-D1",
+      "instrument_type": "XRayInstrument",
+      "model": "RIGAKU RU200",
+      "source_type": "rotating_anode",
+      "detector_technology": "imaging_plate",
+      "detector_model": "RIGAKU RAXIS IIC"
     }
   ],
   "proteins": [
@@ -23,9 +121,153 @@
       "protein_name": "Early growth response protein 1",
       "organism": "NCBITaxon:10090",
       "organism_name": "Mus musculus",
+      "go_terms": [
+        "GO:1901875",
+        "GO:0000976",
+        "GO:0044849",
+        "GO:0010628",
+        "GO:0002931",
+        "GO:0090090",
+        "GO:0043525",
+        "GO:0042981",
+        "GO:0046886",
+        "GO:0005737",
+        "GO:0072110",
+        "GO:0014911",
+        "GO:2000182",
+        "GO:0035914",
+        "GO:0043565",
+        "GO:0030217",
+        "GO:1902895",
+        "GO:0000785",
+        "GO:0032922",
+        "GO:0044029",
+        "GO:1990841",
+        "GO:0032731",
+        "GO:0003677",
+        "GO:0048169",
+        "GO:0000981",
+        "GO:0032722",
+        "GO:0006355",
+        "GO:0048661",
+        "GO:0001666",
+        "GO:0045475",
+        "GO:0071504",
+        "GO:0060086",
+        "GO:0000122",
+        "GO:0000979",
+        "GO:0044729",
+        "GO:0045944",
+        "GO:1990837",
+        "GO:0072303",
+        "GO:0001228",
+        "GO:0098759",
+        "GO:0030509",
+        "GO:0010385",
+        "GO:0071480",
+        "GO:0000978",
+        "GO:0043523",
+        "GO:0003700",
+        "GO:0009749",
+        "GO:0005654",
+        "GO:0000977",
+        "GO:0007616",
+        "GO:0003690",
+        "GO:0035035",
+        "GO:0032868",
+        "GO:0007611",
+        "GO:0045893",
+        "GO:0071506",
+        "GO:0070498",
+        "GO:0006357",
+        "GO:0008270",
+        "GO:0019899",
+        "GO:0033233",
+        "GO:0005634"
+      ],
       "pdb_entries": [
         "pdb:1AAY"
+      ],
+      "cross_references": [
+        {
+          "description": "Zinc finger, C2H2 type (zf-C2H2)",
+          "database_name": "pfam",
+          "database_id": "PF00096"
+        },
+        {
+          "description": "Zinc finger C2H2-type",
+          "database_name": "interpro",
+          "database_id": "IPR013087"
+        },
+        {
+          "description": "Early growth response, N-terminal",
+          "database_name": "interpro",
+          "database_id": "IPR021849"
+        },
+        {
+          "description": "Zinc finger C2H2 superfamily",
+          "database_name": "interpro",
+          "database_id": "IPR036236"
+        },
+        {
+          "description": "Early growth response protein 1, C-terminal",
+          "database_name": "interpro",
+          "database_id": "IPR021839"
+        },
+        {
+          "description": "ChEMBL; target record",
+          "database_name": "chembl",
+          "database_id": "CHEMBL3616355"
+        },
+        {
+          "description": "Pharos; target record",
+          "database_name": "other",
+          "database_id": "975"
+        }
       ]
+    }
+  ],
+  "protein_constructs": [
+    {
+      "id": "pdb:1AAY/construct/3",
+      "title": "PROTEIN (ZIF268 ZINC FINGER PEPTIDE)",
+      "construct_id": "pdb:1AAY/construct/3",
+      "additional_metrics": [
+        {
+          "attribute": {
+            "label": "rcsb_polymer_entity.formula_weight",
+            "id": "rcsb:rcsb_polymer_entity.formula_weight"
+          },
+          "unit": "kDa",
+          "numeric_value": 10.853
+        },
+        {
+          "attribute": {
+            "label": "rcsb_polymer_entity_container_identifiers[P08046].reference_sequence_identifiers.entity_sequence_coverage",
+            "id": "rcsb:rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.entity_sequence_coverage"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.9888888888888889
+        }
+      ],
+      "additional_properties": [
+        {
+          "attribute": {
+            "label": "entity_poly.pdbx_seq_one_letter_code",
+            "id": "mmCIF:_entity_poly.pdbx_seq_one_letter_code"
+          },
+          "value": "MERPYACPVESCDRRFSRSDELTRHIRIHTGQKPFQCRICMRNFSRSDHLTTHIRTHTGEKPFACDICGRKFARSDERKRHTKIHLRQKD"
+        }
+      ],
+      "protein_id": "uniprot:P08046",
+      "uniprot_id": "uniprot:P08046",
+      "ncbi_taxid": "10090",
+      "sequence_length_aa": {
+        "unit": "residues",
+        "numeric_value": 90.0
+      },
+      "vector_name": "PZIF89",
+      "amino_acid_sequence": "MERPYACPVESCDRRFSRSDELTRHIRIHTGQKPFQCRICMRNFSRSDHLTTHIRTHTGEKPFACDICGRKFARSDERKRHTKIHLRQKD"
     }
   ],
   "nucleic_acids": [
@@ -33,9 +275,32 @@
       "id": "pdb:1AAY/nucleic_acid/1",
       "title": "DNA (5'-D(*AP*GP*CP*GP*TP*GP*GP*GP*CP*GP*T)-3')",
       "nucleic_acid_type": "dna",
+      "additional_metrics": [
+        {
+          "attribute": {
+            "label": "rcsb_polymer_entity.formula_weight",
+            "id": "rcsb:rcsb_polymer_entity.formula_weight"
+          },
+          "unit": "kDa",
+          "numeric_value": 3.43
+        }
+      ],
+      "additional_properties": [
+        {
+          "attribute": {
+            "label": "entity_poly.pdbx_seq_one_letter_code",
+            "id": "mmCIF:_entity_poly.pdbx_seq_one_letter_code"
+          },
+          "value": "(DA)(DG)(DC)(DG)(DT)(DG)(DG)(DG)(DC)(DG)(DT)"
+        }
+      ],
       "nucleic_acid_name": "DNA (5'-D(*AP*GP*CP*GP*TP*GP*GP*GP*CP*GP*T)-3')",
       "nucleotide_sequence": "AGCGTGGGCGT",
       "sequence_length": 11,
+      "molecular_weight_theoretical": {
+        "unit": "kDa",
+        "numeric_value": 3.43
+      },
       "pdb_entries": [
         "pdb:1AAY"
       ]
@@ -44,56 +309,448 @@
       "id": "pdb:1AAY/nucleic_acid/2",
       "title": "DNA (5'-D(*TP*AP*CP*GP*CP*CP*CP*AP*CP*GP*C)-3')",
       "nucleic_acid_type": "dna",
+      "additional_metrics": [
+        {
+          "attribute": {
+            "label": "rcsb_polymer_entity.formula_weight",
+            "id": "rcsb:rcsb_polymer_entity.formula_weight"
+          },
+          "unit": "kDa",
+          "numeric_value": 3.279
+        }
+      ],
+      "additional_properties": [
+        {
+          "attribute": {
+            "label": "entity_poly.pdbx_seq_one_letter_code",
+            "id": "mmCIF:_entity_poly.pdbx_seq_one_letter_code"
+          },
+          "value": "(DT)(DA)(DC)(DG)(DC)(DC)(DC)(DA)(DC)(DG)(DC)"
+        }
+      ],
       "nucleic_acid_name": "DNA (5'-D(*TP*AP*CP*GP*CP*CP*CP*AP*CP*GP*C)-3')",
       "nucleotide_sequence": "TACGCCCACGC",
       "sequence_length": 11,
+      "molecular_weight_theoretical": {
+        "unit": "kDa",
+        "numeric_value": 3.279
+      },
       "pdb_entries": [
         "pdb:1AAY"
       ]
     }
   ],
-  "samples": [
+  "small_molecules": [
     {
-      "id": "pdb:1AAY/sample/1",
-      "title": "DNA (5'-D(*AP*GP*CP*GP*TP*GP*GP*GP*CP*GP*T)-3')",
-      "description": "Sequence length: 11",
-      "sample_code": "PDB-1AAY-1",
-      "sample_type": "nucleic_acid",
-      "molecular_weight": {
-        "unit": "kDa",
-        "numeric_value": 3.43
-      }
-    },
-    {
-      "id": "pdb:1AAY/sample/2",
-      "title": "DNA (5'-D(*TP*AP*CP*GP*CP*CP*CP*AP*CP*GP*C)-3')",
-      "description": "Sequence length: 11",
-      "sample_code": "PDB-1AAY-2",
-      "sample_type": "nucleic_acid",
-      "molecular_weight": {
-        "unit": "kDa",
-        "numeric_value": 3.28
-      }
-    },
-    {
-      "id": "pdb:1AAY/sample/3",
-      "title": "PROTEIN (ZIF268 ZINC FINGER PEPTIDE)",
-      "description": "Organism: Mus musculus; Sequence length: 90",
-      "sample_code": "PDB-1AAY-3",
-      "sample_type": "protein",
-      "molecular_weight": {
-        "unit": "kDa",
-        "numeric_value": 10.85
-      },
-      "organism": "NCBITaxon:10090",
-      "database_cross_references": [
+      "id": "pdb.ligand:ZN",
+      "title": "ZINC ION",
+      "additional_metrics": [
         {
-          "database_name": "uniprot",
-          "database_id": "P08046",
-          "database_url": "https://www.uniprot.org/uniprotkb/P08046"
+          "attribute": {
+            "label": "chem_comp.pdbx_formal_charge",
+            "id": "mmCIF:_chem_comp.pdbx_formal_charge"
+          },
+          "unit": "unspecified",
+          "numeric_value": 2.0
         }
       ],
-      "protein_name": "PROTEIN (ZIF268 ZINC FINGER PEPTIDE)"
+      "additional_properties": [
+        {
+          "attribute": {
+            "label": "pdbx_chem_comp_identifier[SYSTEMATIC NAME ACDLabs].identifier",
+            "id": "mmCIF:_pdbx_chem_comp_identifier.identifier"
+          },
+          "value": "zinc"
+        },
+        {
+          "attribute": {
+            "label": "pdbx_chem_comp_identifier[SYSTEMATIC NAME OpenEye OEToolkits].identifier",
+            "id": "mmCIF:_pdbx_chem_comp_identifier.identifier"
+          },
+          "value": "zinc(+2) cation"
+        }
+      ],
+      "small_molecule_name": "ZINC ION",
+      "pdb_ligand_id": "pdb.ligand:ZN",
+      "chemical_class": "ion",
+      "molecular_formula": "Zn",
+      "smiles": "[Zn+2]",
+      "inchi": "InChI=1S/Zn/q+2",
+      "inchikey": "PTFCDOFLOPIGGS-UHFFFAOYSA-N",
+      "molecular_weight_theoretical": {
+        "unit": "Da",
+        "numeric_value": 65.409
+      }
+    }
+  ],
+  "samples": [
+    {
+      "id": "pdb:1AAY/sample",
+      "title": "ZIF268 ZINC FINGER-DNA COMPLEX",
+      "sample_code": "PDB-1AAY",
+      "sample_type": "complex",
+      "additional_metrics": [
+        {
+          "attribute": {
+            "label": "pdbx_struct_assembly.oligomeric_count",
+            "id": "mmCIF:_pdbx_struct_assembly.oligomeric_count"
+          },
+          "unit": "unspecified",
+          "numeric_value": 3.0
+        }
+      ],
+      "additional_properties": [
+        {
+          "attribute": {
+            "label": "pdbx_struct_assembly.details",
+            "id": "mmCIF:_pdbx_struct_assembly.details"
+          },
+          "value": "author_defined_assembly"
+        },
+        {
+          "attribute": {
+            "label": "rcsb_struct_symmetry[Global Symmetry].stoichiometry",
+            "id": "rcsb:rcsb_struct_symmetry.stoichiometry"
+          },
+          "value": "A1"
+        },
+        {
+          "attribute": {
+            "label": "rcsb_struct_symmetry[Global Symmetry].symbol",
+            "id": "rcsb:rcsb_struct_symmetry.symbol"
+          },
+          "value": "C1"
+        }
+      ],
+      "molecular_weight": {
+        "unit": "kDa",
+        "numeric_value": 17.76
+      },
+      "oligomeric_state": "Monomer; trimeric"
+    }
+  ],
+  "sample_components": [
+    {
+      "id": "pdb:1AAY/component/1",
+      "title": "DNA (5'-D(*AP*GP*CP*GP*TP*GP*GP*GP*CP*GP*T)-3')",
+      "sample_id": "pdb:1AAY/sample",
+      "component_type": "nucleic_acid",
+      "additional_metrics": [
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_entity_geometry[A].angles_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_entity_geometry.angles_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.27
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_entity_geometry[A].bonds_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_entity_geometry.bonds_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.53
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_entity_geometry[A].num_angles_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_entity_geometry.num_angles_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 395.0
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_entity_geometry[A].num_bonds_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_entity_geometry.num_bonds_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 256.0
+        }
+      ],
+      "nucleic_acid_id": "pdb:1AAY/nucleic_acid/1",
+      "role": "binding_partner",
+      "copy_number": 1
+    },
+    {
+      "id": "pdb:1AAY/component/2",
+      "title": "DNA (5'-D(*TP*AP*CP*GP*CP*CP*CP*AP*CP*GP*C)-3')",
+      "sample_id": "pdb:1AAY/sample",
+      "component_type": "nucleic_acid",
+      "additional_metrics": [
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_entity_geometry[B].angles_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_entity_geometry.angles_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.41
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_entity_geometry[B].bonds_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_entity_geometry.bonds_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.57
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_entity_geometry[B].num_angles_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_entity_geometry.num_angles_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 370.0
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_entity_geometry[B].num_bonds_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_entity_geometry.num_bonds_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 242.0
+        }
+      ],
+      "nucleic_acid_id": "pdb:1AAY/nucleic_acid/2",
+      "role": "binding_partner",
+      "copy_number": 1
+    },
+    {
+      "id": "pdb:1AAY/component/3",
+      "title": "PROTEIN (ZIF268 ZINC FINGER PEPTIDE)",
+      "sample_id": "pdb:1AAY/sample",
+      "component_type": "protein",
+      "additional_metrics": [
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_entity_geometry[C].angles_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_entity_geometry.angles_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.05
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_entity_geometry[C].bonds_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_entity_geometry.bonds_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.43
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_entity_geometry[C].num_angles_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_entity_geometry.num_angles_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1030.0
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_entity_geometry[C].num_bonds_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_entity_geometry.num_bonds_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 771.0
+        }
+      ],
+      "protein_id": "uniprot:P08046",
+      "role": "target",
+      "copy_number": 1
+    },
+    {
+      "id": "pdb:1AAY/component/4",
+      "title": "ZINC ION",
+      "sample_id": "pdb:1AAY/sample",
+      "component_type": "small_molecule",
+      "additional_metrics": [
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[D].completeness",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.completeness"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[D].intermolecular_clashes",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.intermolecular_clashes"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[D].mogul_angle_outliers",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.mogul_angle_outliers"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[D].mogul_bond_outliers",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.mogul_bond_outliers"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[D].stereo_outliers",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.stereo_outliers"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[E].completeness",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.completeness"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[E].intermolecular_clashes",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.intermolecular_clashes"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[E].mogul_angle_outliers",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.mogul_angle_outliers"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[E].mogul_bond_outliers",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.mogul_bond_outliers"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[E].stereo_outliers",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.stereo_outliers"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[F].completeness",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.completeness"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[F].intermolecular_clashes",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.intermolecular_clashes"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[F].mogul_angle_outliers",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.mogul_angle_outliers"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[F].mogul_bond_outliers",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.mogul_bond_outliers"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.0
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[F].stereo_outliers",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.stereo_outliers"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.0
+        }
+      ],
+      "additional_properties": [
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[D].is_best_instance",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.is_best_instance"
+          },
+          "value": "N"
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[E].is_best_instance",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.is_best_instance"
+          },
+          "value": "N"
+        },
+        {
+          "attribute": {
+            "label": "rcsb_nonpolymer_instance_validation_score[F].is_best_instance",
+            "id": "rcsb:rcsb_nonpolymer_instance_validation_score.is_best_instance"
+          },
+          "value": "Y"
+        }
+      ],
+      "small_molecule_id": "pdb.ligand:ZN",
+      "copy_number": 3
+    }
+  ],
+  "sample_preparations": [
+    {
+      "id": "pdb:1AAY/preparation/expression-3-1",
+      "title": "Expression of PROTEIN (ZIF268 ZINC FINGER PEPTIDE)",
+      "description": "Expressed in Escherichia coli BL21(DE3)",
+      "preparation_type": "protein_expression",
+      "sample_id": "pdb:1AAY/sample",
+      "additional_properties": [
+        {
+          "attribute": {
+            "label": "entity_src_gen.pdbx_host_org_ncbi_taxonomy_id",
+            "id": "mmCIF:_entity_src_gen.pdbx_host_org_ncbi_taxonomy_id"
+          },
+          "value": "NCBITaxon:469008"
+        }
+      ],
+      "expression_system": "bacteria",
+      "host_strain_or_cell_line": "BL21 (DE3)"
+    },
+    {
+      "id": "pdb:1AAY/preparation/crystal-1",
+      "title": "Crystal 1",
+      "preparation_type": "xray_crystallography",
+      "sample_id": "pdb:1AAY/sample",
+      "xray_preparation": {
+        "description": "VAPOR DIFFUSION, HANGING DROP",
+        "crystallization_method": "vapor_diffusion_hanging",
+        "crystallization_conditions": {
+          "crystallization_conditions": "2.5-5% PEG 400; 500-700MM NACL; 25MM BIS-TRIS PROPANE, PH 8.0, VAPOR DIFFUSION, HANGING DROP",
+          "crystal_id": "1"
+        },
+        "crystallization_ph": 8.0,
+        "matthews_coefficient": {
+          "unit": "Angstroms^3/Da",
+          "numeric_value": 2.4
+        },
+        "solvent_content_percent": 55.3
+      }
     }
   ],
   "experiment_runs": [
@@ -101,12 +758,46 @@
       "id": "pdb:1AAY/experiment",
       "experiment_code": "PDB-1AAY-EXP",
       "technique": "xray_crystallography",
-      "experiment_date": "1997-01-18",
+      "additional_metrics": [
+        {
+          "attribute": {
+            "label": "exptl.crystals_number",
+            "id": "mmCIF:_exptl.crystals_number"
+          },
+          "unit": "unspecified",
+          "numeric_value": 3.0
+        },
+        {
+          "attribute": {
+            "label": "cell.Z_PDB",
+            "id": "mmCIF:_cell.Z_PDB"
+          },
+          "unit": "unspecified",
+          "numeric_value": 8.0
+        }
+      ],
+      "additional_properties": [
+        {
+          "attribute": {
+            "label": "diffrn_radiation.pdbx_monochromatic_or_laue_m_l",
+            "id": "mmCIF:_diffrn_radiation.pdbx_monochromatic_or_laue_m_l"
+          },
+          "value": "M"
+        }
+      ],
+      "experiment_date": "1994-08-01",
+      "experimental_conditions": {
+        "temperature": {
+          "unit": "K",
+          "numeric_value": 295.0
+        }
+      },
       "quality_metrics": {
         "resolution": {
           "unit": "Angstroms",
           "numeric_value": 1.6
         },
+        "space_group": "C 2 2 21",
         "unit_cell_a": {
           "unit": "Angstroms",
           "numeric_value": 45.4
@@ -131,9 +822,25 @@
           "unit": "degrees",
           "numeric_value": 90.0
         },
+        "r_work": {
+          "unit": "dimensionless",
+          "numeric_value": 0.195
+        },
+        "r_free": {
+          "unit": "dimensionless",
+          "numeric_value": 0.242
+        },
+        "ramachandran_outliers_percent": {
+          "unit": "percent",
+          "numeric_value": 0.0
+        },
         "clashscore": {
           "unit": "dimensionless",
           "numeric_value": 6.0
+        },
+        "average_b_factor_a2": {
+          "unit": "Angstroms^2",
+          "numeric_value": 30.0
         }
       }
     }
@@ -141,9 +848,542 @@
   "workflow_runs": [
     {
       "id": "pdb:1AAY/workflow/refinement",
-      "workflow_code": "PDB-1AAY-REFINE",
+      "title": "Refinement against x-ray diffraction",
+      "description": "MOLECULAR REPLACEMENT",
+      "workflow_code": "PDB-1AAY-REFINEMENT",
       "workflow_type": "refinement",
+      "software_name": "X-PLOR",
+      "additional_metrics": [
+        {
+          "attribute": {
+            "label": "refine.ls_R_factor_all",
+            "id": "mmCIF:_refine.ls_R_factor_all"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.203
+        },
+        {
+          "attribute": {
+            "label": "refine.ls_R_factor_obs",
+            "id": "mmCIF:_refine.ls_R_factor_obs"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.195
+        },
+        {
+          "attribute": {
+            "label": "refine.ls_number_reflns_R_free",
+            "id": "mmCIF:_refine.ls_number_reflns_R_free"
+          },
+          "unit": "unspecified",
+          "numeric_value": 2312.0
+        },
+        {
+          "attribute": {
+            "label": "refine.ls_number_reflns_obs",
+            "id": "mmCIF:_refine.ls_number_reflns_obs"
+          },
+          "unit": "unspecified",
+          "numeric_value": 19207.0
+        },
+        {
+          "attribute": {
+            "label": "refine.ls_percent_reflns_R_free",
+            "id": "mmCIF:_refine.ls_percent_reflns_R_free"
+          },
+          "unit": "unspecified",
+          "numeric_value": 12.0
+        },
+        {
+          "attribute": {
+            "label": "refine.ls_percent_reflns_obs",
+            "id": "mmCIF:_refine.ls_percent_reflns_obs"
+          },
+          "unit": "unspecified",
+          "numeric_value": 87.0
+        },
+        {
+          "attribute": {
+            "label": "refine.pdbx_data_cutoff_high_absF",
+            "id": "mmCIF:_refine.pdbx_data_cutoff_high_absF"
+          },
+          "unit": "unspecified",
+          "numeric_value": 100000.0
+        },
+        {
+          "attribute": {
+            "label": "refine.pdbx_data_cutoff_low_absF",
+            "id": "mmCIF:_refine.pdbx_data_cutoff_low_absF"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.01
+        },
+        {
+          "attribute": {
+            "label": "refine.pdbx_ls_sigma_F",
+            "id": "mmCIF:_refine.pdbx_ls_sigma_F"
+          },
+          "unit": "unspecified",
+          "numeric_value": 2.0
+        },
+        {
+          "attribute": {
+            "label": "refine_hist[LAST].d_res_high",
+            "id": "mmCIF:_refine_hist.d_res_high"
+          },
+          "unit": "Angstroms",
+          "numeric_value": 1.6
+        },
+        {
+          "attribute": {
+            "label": "refine_hist[LAST].d_res_low",
+            "id": "mmCIF:_refine_hist.d_res_low"
+          },
+          "unit": "Angstroms",
+          "numeric_value": 6.0
+        },
+        {
+          "attribute": {
+            "label": "refine_hist[LAST].number_atoms_total",
+            "id": "mmCIF:_refine_hist.number_atoms_total"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1330.0
+        },
+        {
+          "attribute": {
+            "label": "refine_hist[LAST].pdbx_number_atoms_ligand",
+            "id": "mmCIF:_refine_hist.pdbx_number_atoms_ligand"
+          },
+          "unit": "unspecified",
+          "numeric_value": 3.0
+        },
+        {
+          "attribute": {
+            "label": "refine_hist[LAST].pdbx_number_atoms_nucleic_acid",
+            "id": "mmCIF:_refine_hist.pdbx_number_atoms_nucleic_acid"
+          },
+          "unit": "unspecified",
+          "numeric_value": 445.0
+        },
+        {
+          "attribute": {
+            "label": "refine_hist[LAST].pdbx_number_atoms_protein",
+            "id": "mmCIF:_refine_hist.pdbx_number_atoms_protein"
+          },
+          "unit": "unspecified",
+          "numeric_value": 734.0
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_bond_d].dev_ideal",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.007
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_bond_d_na].dev_ideal",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.009
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_angle_deg].dev_ideal",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.29
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_angle_deg_na].dev_ideal",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal"
+          },
+          "unit": "unspecified",
+          "numeric_value": 3.02
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_dihedral_angle_d].dev_ideal",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal"
+          },
+          "unit": "unspecified",
+          "numeric_value": 22.8
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_dihedral_angle_d_na].dev_ideal",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal"
+          },
+          "unit": "unspecified",
+          "numeric_value": 29.8
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_improper_angle_d].dev_ideal",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.23
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_improper_angle_d_na].dev_ideal",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.6
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_mcbond_it].dev_ideal",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.46
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_mcbond_it].dev_ideal_target",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal_target"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.0
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_mcangle_it].dev_ideal",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal"
+          },
+          "unit": "unspecified",
+          "numeric_value": 2.38
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_mcangle_it].dev_ideal_target",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal_target"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.5
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_scbond_it].dev_ideal",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal"
+          },
+          "unit": "unspecified",
+          "numeric_value": 2.03
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_scbond_it].dev_ideal_target",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal_target"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.0
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_scangle_it].dev_ideal",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal"
+          },
+          "unit": "unspecified",
+          "numeric_value": 3.3
+        },
+        {
+          "attribute": {
+            "label": "refine_ls_restr[x_scangle_it].dev_ideal_target",
+            "id": "mmCIF:_refine_ls_restr.dev_ideal_target"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.5
+        }
+      ],
+      "additional_properties": [
+        {
+          "attribute": {
+            "label": "refine.pdbx_R_Free_selection_details",
+            "id": "mmCIF:_refine.pdbx_R_Free_selection_details"
+          },
+          "value": "RANDOM"
+        },
+        {
+          "attribute": {
+            "label": "refine.pdbx_isotropic_thermal_model",
+            "id": "mmCIF:_refine.pdbx_isotropic_thermal_model"
+          },
+          "value": "RESTRAINED INDIVIDUAL"
+        },
+        {
+          "attribute": {
+            "label": "refine.pdbx_ls_cross_valid_method",
+            "id": "mmCIF:_refine.pdbx_ls_cross_valid_method"
+          },
+          "value": "THROUGOUT"
+        },
+        {
+          "attribute": {
+            "label": "refine.pdbx_starting_model",
+            "id": "mmCIF:_refine.pdbx_starting_model"
+          },
+          "value": "PDB ENTRY 1ZAA, WITHOUT WATERS"
+        },
+        {
+          "attribute": {
+            "label": "pdbx_initial_refinement_model[1].details",
+            "id": "mmCIF:_pdbx_initial_refinement_model.details"
+          },
+          "value": "PDB ENTRY 1ZAA, WITHOUT WATERS"
+        },
+        {
+          "attribute": {
+            "label": "pdbx_initial_refinement_model[1].source_name",
+            "id": "mmCIF:_pdbx_initial_refinement_model.source_name"
+          },
+          "value": "PDB"
+        },
+        {
+          "attribute": {
+            "label": "pdbx_initial_refinement_model[1].type",
+            "id": "mmCIF:_pdbx_initial_refinement_model.type"
+          },
+          "value": "experimental model"
+        }
+      ],
+      "phasing_method": "molecular_replacement",
+      "search_model_pdb_id": "1ZAA",
+      "number_of_waters": {
+        "unit": "molecules",
+        "numeric_value": 148.0
+      },
+      "refinement_resolution_a": {
+        "unit": "Angstroms",
+        "numeric_value": 1.6
+      },
+      "resolution_high": {
+        "unit": "Angstroms",
+        "numeric_value": 1.6
+      },
+      "resolution_low": {
+        "unit": "Angstroms",
+        "numeric_value": 6.0
+      },
+      "rwork": {
+        "unit": "dimensionless",
+        "numeric_value": 0.195
+      },
+      "rfree": {
+        "unit": "dimensionless",
+        "numeric_value": 0.242
+      },
+      "rmsd_bonds": {
+        "unit": "Angstroms",
+        "numeric_value": 0.007
+      },
+      "rmsd_angles": {
+        "unit": "degrees",
+        "numeric_value": 1.29
+      }
+    },
+    {
+      "id": "pdb:1AAY/workflow/scaling",
+      "title": "Data scaling and merging",
+      "workflow_code": "PDB-1AAY-SCALING",
+      "workflow_type": "scaling",
+      "software_name": "SCALEPACK",
+      "additional_metrics": [
+        {
+          "attribute": {
+            "label": "reflns.observed_criterion_sigma_F",
+            "id": "mmCIF:_reflns.observed_criterion_sigma_F"
+          },
+          "unit": "unspecified",
+          "numeric_value": -2.0
+        },
+        {
+          "attribute": {
+            "label": "reflns.observed_criterion_sigma_I",
+            "id": "mmCIF:_reflns.observed_criterion_sigma_I"
+          },
+          "unit": "unspecified",
+          "numeric_value": -2.0
+        },
+        {
+          "attribute": {
+            "label": "reflns.pdbx_Rsym_value",
+            "id": "mmCIF:_reflns.pdbx_Rsym_value"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.025
+        }
+      ],
+      "resolution_high": {
+        "unit": "Angstroms",
+        "numeric_value": 1.6
+      },
+      "resolution_low": {
+        "unit": "Angstroms",
+        "numeric_value": 20.0
+      },
+      "rmerge": {
+        "unit": "dimensionless",
+        "numeric_value": 0.062
+      },
+      "completeness_percent": {
+        "unit": "percent",
+        "numeric_value": 96.6
+      },
+      "i_over_sigma": {
+        "unit": "dimensionless",
+        "numeric_value": 34.5
+      },
+      "multiplicity": {
+        "unit": "dimensionless",
+        "numeric_value": 6.5
+      },
+      "n_total_unique": {
+        "unit": "reflections",
+        "numeric_value": 22749.0
+      },
+      "resolution_shells": [
+        {
+          "additional_metrics": [
+            {
+              "attribute": {
+                "label": "reflns_shell.pdbx_Rsym_value",
+                "id": "mmCIF:_reflns_shell.pdbx_Rsym_value"
+              },
+              "unit": "unspecified",
+              "numeric_value": 0.223
+            }
+          ],
+          "resolution_high": {
+            "unit": "Angstroms",
+            "numeric_value": 1.6
+          },
+          "resolution_low": {
+            "unit": "Angstroms",
+            "numeric_value": 1.66
+          },
+          "completeness_percent": {
+            "unit": "percent",
+            "numeric_value": 92.8
+          },
+          "multiplicity": {
+            "unit": "dimensionless",
+            "numeric_value": 4.0
+          },
+          "i_over_sigma": {
+            "unit": "dimensionless",
+            "numeric_value": 2.0
+          },
+          "rmerge": {
+            "unit": "dimensionless",
+            "numeric_value": 0.534
+          }
+        }
+      ]
+    },
+    {
+      "id": "pdb:1AAY/workflow/model_building",
+      "title": "Model building",
+      "workflow_code": "PDB-1AAY-MODEL_BUILDING",
+      "workflow_type": "model_building",
       "software_name": "X-PLOR"
+    },
+    {
+      "id": "pdb:1AAY/workflow/integration",
+      "title": "Data reduction",
+      "workflow_code": "PDB-1AAY-INTEGRATION",
+      "workflow_type": "integration",
+      "software_name": "DENZO"
+    },
+    {
+      "id": "pdb:1AAY/workflow/phasing",
+      "title": "Phasing",
+      "workflow_code": "PDB-1AAY-PHASING",
+      "workflow_type": "phasing",
+      "software_name": "X-PLOR",
+      "phasing_method": "molecular_replacement"
+    },
+    {
+      "id": "pdb:1AAY/workflow/validation",
+      "title": "wwPDB validation report",
+      "workflow_code": "PDB-1AAY-VALIDATION",
+      "workflow_type": "model_validation",
+      "software_name": "wwPDB validation pipeline",
+      "additional_metrics": [
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_geometry.angles_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_geometry.angles_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1.18
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_geometry.bonds_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_geometry.bonds_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 0.48
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_geometry.num_H_reduce",
+            "id": "mmCIF:_pdbx_vrpt_summary_geometry.num_H_reduce"
+          },
+          "unit": "unspecified",
+          "numeric_value": 986.0
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_geometry.num_angles_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_geometry.num_angles_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1795.0
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_geometry.num_bonds_RMSZ",
+            "id": "mmCIF:_pdbx_vrpt_summary_geometry.num_bonds_RMSZ"
+          },
+          "unit": "unspecified",
+          "numeric_value": 1269.0
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary_geometry.percent_rotamer_outliers",
+            "id": "mmCIF:_pdbx_vrpt_summary_geometry.percent_rotamer_outliers"
+          },
+          "unit": "unspecified",
+          "numeric_value": 2.53
+        }
+      ],
+      "additional_properties": [
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary.attempted_validation_steps",
+            "id": "mmCIF:_pdbx_vrpt_summary.attempted_validation_steps"
+          },
+          "value": "molprobity,validation-pack,mogul,validation_schema,percentiles,writexml,writecif,writepdf"
+        },
+        {
+          "attribute": {
+            "label": "pdbx_vrpt_summary.ligands_for_buster_report",
+            "id": "mmCIF:_pdbx_vrpt_summary.ligands_for_buster_report"
+          },
+          "value": "N"
+        }
+      ],
+      "validation_report_path": "https://files.rcsb.org/pub/pdb/validation_reports/aa/1aay/1aay_full_validation.pdf.gz",
+      "completed_at": "2026-03-09T12:35:00.000+00:00"
     }
   ],
   "data_files": [
@@ -152,28 +1392,30 @@
       "description": "PDB format coordinates",
       "file_name": "1aay.pdb",
       "file_format": "pdb",
-      "file_path": "https://files.rcsb.org/download/1AAY.pdb"
+      "file_path": "https://files.rcsb.org/download/1AAY.pdb",
+      "data_type": "model"
     },
     {
       "id": "pdb:1AAY/file/mmcif",
       "description": "mmCIF format coordinates",
       "file_name": "1aay.cif",
       "file_format": "mmcif",
-      "file_path": "https://files.rcsb.org/download/1AAY.cif"
+      "file_path": "https://files.rcsb.org/download/1AAY.cif",
+      "data_type": "model"
+    },
+    {
+      "id": "pdb:1AAY/file/validation",
+      "description": "wwPDB full validation report",
+      "file_name": "1aay_full_validation.pdf.gz",
+      "file_format": "pdf",
+      "file_path": "https://files.rcsb.org/pub/pdb/validation_reports/aa/1aay/1aay_full_validation.pdf.gz",
+      "data_type": "validation_report"
     }
   ],
   "study_sample_associations": [
     {
       "study_id": "pdb:1AAY/study",
-      "sample_id": "pdb:1AAY/sample/1"
-    },
-    {
-      "study_id": "pdb:1AAY/study",
-      "sample_id": "pdb:1AAY/sample/2"
-    },
-    {
-      "study_id": "pdb:1AAY/study",
-      "sample_id": "pdb:1AAY/sample/3"
+      "sample_id": "pdb:1AAY/sample"
     }
   ],
   "study_experiment_associations": [
@@ -182,33 +1424,53 @@
       "experiment_id": "pdb:1AAY/experiment"
     }
   ],
+  "study_workflow_associations": [
+    {
+      "study_id": "pdb:1AAY/study",
+      "workflow_id": "pdb:1AAY/workflow/refinement"
+    },
+    {
+      "study_id": "pdb:1AAY/study",
+      "workflow_id": "pdb:1AAY/workflow/scaling"
+    },
+    {
+      "study_id": "pdb:1AAY/study",
+      "workflow_id": "pdb:1AAY/workflow/model_building"
+    },
+    {
+      "study_id": "pdb:1AAY/study",
+      "workflow_id": "pdb:1AAY/workflow/integration"
+    },
+    {
+      "study_id": "pdb:1AAY/study",
+      "workflow_id": "pdb:1AAY/workflow/phasing"
+    },
+    {
+      "study_id": "pdb:1AAY/study",
+      "workflow_id": "pdb:1AAY/workflow/validation"
+    }
+  ],
   "experiment_sample_associations": [
     {
       "experiment_id": "pdb:1AAY/experiment",
-      "sample_id": "pdb:1AAY/sample/1"
-    },
-    {
-      "experiment_id": "pdb:1AAY/experiment",
-      "sample_id": "pdb:1AAY/sample/2"
-    },
-    {
-      "experiment_id": "pdb:1AAY/experiment",
-      "sample_id": "pdb:1AAY/sample/3"
+      "sample_id": "pdb:1AAY/sample",
+      "preparation_id": "pdb:1AAY/preparation/crystal-1"
     }
   ],
   "experiment_instrument_associations": [
     {
       "experiment_id": "pdb:1AAY/experiment",
-      "instrument_id": "pdb:instrument/PDB-1AAY"
+      "instrument_id": "pdb:1AAY/instrument/diffrn-1"
     }
   ],
   "sample_protein_associations": [
     {
-      "sample_id": "pdb:1AAY/sample/3",
+      "sample_id": "pdb:1AAY/sample",
       "protein_id": "uniprot:P08046",
       "role": "target",
+      "construct_id": "pdb:1AAY/construct/3",
       "copy_number": 1,
-      "sequence_coverage": 0.167,
+      "sequence_coverage": 0.1669793621013133,
       "chain_ids": [
         "A"
       ]
@@ -216,7 +1478,7 @@
   ],
   "sample_nucleic_acid_associations": [
     {
-      "sample_id": "pdb:1AAY/sample/1",
+      "sample_id": "pdb:1AAY/sample",
       "nucleic_acid_id": "pdb:1AAY/nucleic_acid/1",
       "role": "binding_partner",
       "copy_number": 1,
@@ -225,7 +1487,7 @@
       ]
     },
     {
-      "sample_id": "pdb:1AAY/sample/2",
+      "sample_id": "pdb:1AAY/sample",
       "nucleic_acid_id": "pdb:1AAY/nucleic_acid/2",
       "role": "binding_partner",
       "copy_number": 1,
@@ -234,10 +1496,155 @@
       ]
     }
   ],
+  "sample_component_interactions": [
+    {
+      "sample_id": "pdb:1AAY/sample",
+      "subject_id": "pdb:1AAY/component/4",
+      "object_id": "pdb:1AAY/component/3",
+      "interaction_type": "is_coordinated_by",
+      "interaction_status": "observed",
+      "stoichiometry": "1:1",
+      "object_site": "C7,C12,H25,H29",
+      "evidence": [
+        "experimental"
+      ],
+      "description": "Copy ZN A 201 (label chain D) in the deposited model; site residues are those within contact distance; bonded to C12, C7, H25, H29"
+    },
+    {
+      "sample_id": "pdb:1AAY/sample",
+      "subject_id": "pdb:1AAY/component/4",
+      "object_id": "pdb:1AAY/component/3",
+      "interaction_type": "is_coordinated_by",
+      "interaction_status": "observed",
+      "stoichiometry": "1:1",
+      "object_site": "C37,C40,H53,H57",
+      "evidence": [
+        "experimental"
+      ],
+      "description": "Copy ZN A 202 (label chain E) in the deposited model; site residues are those within contact distance; bonded to C37, C40, H53, H57"
+    },
+    {
+      "sample_id": "pdb:1AAY/sample",
+      "subject_id": "pdb:1AAY/component/4",
+      "object_id": "pdb:1AAY/component/3",
+      "interaction_type": "is_coordinated_by",
+      "interaction_status": "observed",
+      "stoichiometry": "1:1",
+      "object_site": "C65,C68,H81,H85",
+      "evidence": [
+        "experimental"
+      ],
+      "description": "Copy ZN A 203 (label chain F) in the deposited model; site residues are those within contact distance; bonded to C65, C68, H81, H85"
+    },
+    {
+      "sample_id": "pdb:1AAY/sample",
+      "subject_id": "pdb:1AAY/component/2",
+      "object_id": "pdb:1AAY/component/1",
+      "interaction_type": "covalently_linked_to",
+      "interaction_status": "observed",
+      "subject_site": "A2,C3,G4,C5,C6,C7,A8,C9,G10,C11",
+      "object_site": "G2,C3,G4,T5,G6,G7,G8,C9,G10,T11",
+      "evidence": [
+        "experimental"
+      ],
+      "description": "hydrogen bond between the chains in the deposited model"
+    },
+    {
+      "sample_id": "pdb:1AAY/sample",
+      "subject_id": "pdb:1AAY/component/1",
+      "object_id": "pdb:1AAY/component/3",
+      "interaction_type": "binds",
+      "interaction_status": "observed",
+      "subject_site": "A1,G2,C3,G4,T5,G6,G7,G8,C9,G10,T11",
+      "object_site": "R3,R14,F16,S17,R18,D20,E21,R24,H25,I28,K33,R42,N43,F44,S45,R46,H49,T52,H53,T56,K61,R70,F72,A73,R74,D76,E77,R80",
+      "evidence": [
+        "experimental"
+      ],
+      "description": "Contact in the first assembly: interface 1: 967 square angstroms buried, 40 interface residues (1 core)"
+    },
+    {
+      "sample_id": "pdb:1AAY/sample",
+      "subject_id": "pdb:1AAY/component/2",
+      "object_id": "pdb:1AAY/component/3",
+      "interaction_type": "binds",
+      "interaction_status": "observed",
+      "subject_site": "T1,A2,C3,G4,C5,C6,C7,A8,C9,G10,C11",
+      "object_site": "R18,S19,D20,T23,R24,R27,F35,R46,S47,D48,H49,T51,R55,F63,R74,S75,D76,R78,K79,R80",
+      "evidence": [
+        "experimental"
+      ],
+      "description": "Contact in the first assembly: interface 2: 519 square angstroms buried, 31 interface residues (0 core)"
+    },
+    {
+      "sample_id": "pdb:1AAY/sample",
+      "subject_id": "pdb:1AAY/component/2",
+      "object_id": "pdb:1AAY/component/1",
+      "interaction_type": "binds",
+      "interaction_status": "observed",
+      "subject_site": "T1,A2,C3,G4,C5,C6,C7,A8,C9,G10,C11",
+      "object_site": "A1,G2,C3,G4,T5,G6,G7,G8,C9,G10,T11",
+      "evidence": [
+        "experimental"
+      ],
+      "description": "Contact in the first assembly: interface 3: 484 square angstroms buried, 22 interface residues (0 core)"
+    }
+  ],
   "workflow_experiment_associations": [
     {
       "workflow_id": "pdb:1AAY/workflow/refinement",
       "experiment_id": "pdb:1AAY/experiment"
+    },
+    {
+      "workflow_id": "pdb:1AAY/workflow/scaling",
+      "experiment_id": "pdb:1AAY/experiment"
+    },
+    {
+      "workflow_id": "pdb:1AAY/workflow/model_building",
+      "experiment_id": "pdb:1AAY/experiment"
+    },
+    {
+      "workflow_id": "pdb:1AAY/workflow/integration",
+      "experiment_id": "pdb:1AAY/experiment"
+    },
+    {
+      "workflow_id": "pdb:1AAY/workflow/phasing",
+      "experiment_id": "pdb:1AAY/experiment"
+    },
+    {
+      "workflow_id": "pdb:1AAY/workflow/validation",
+      "experiment_id": "pdb:1AAY/experiment"
+    }
+  ],
+  "study_person_associations": [
+    {
+      "study_id": "pdb:1AAY/study",
+      "person_id": "pdb:1AAY/person/1",
+      "role": "author",
+      "author_position": 1
+    },
+    {
+      "study_id": "pdb:1AAY/study",
+      "person_id": "pdb:1AAY/person/2",
+      "role": "author",
+      "author_position": 2
+    },
+    {
+      "study_id": "pdb:1AAY/study",
+      "person_id": "pdb:1AAY/person/3",
+      "role": "author",
+      "author_position": 3
+    }
+  ],
+  "study_publication_associations": [
+    {
+      "study_id": "pdb:1AAY/study",
+      "publication_id": "doi:10.1016/S0969-2126(96)00125-6",
+      "is_primary": true
+    },
+    {
+      "study_id": "pdb:1AAY/study",
+      "publication_id": "pdb:1AAY/citation/1",
+      "is_primary": false
     }
   ],
   "@type": "Dataset"

@@ -33,6 +33,8 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
     
 
         
+      Dataset : deposition_date
+        
       Dataset : description
         
       Dataset : experiment_instrument_associations
@@ -105,6 +107,8 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
         
       Dataset : keywords
         
+      Dataset : last_revision_date
+        
       Dataset : nucleic_acids
         
           
@@ -171,6 +175,43 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
     
 
         
+      Dataset : publications
+        
+          
+    
+        
+        
+        Dataset --> "*" Publication : publications
+        click Publication href "../Publication/"
+    
+
+        
+      Dataset : release_date
+        
+      Dataset : revision
+        
+      Dataset : sample_component_interactions
+        
+          
+    
+        
+        
+        Dataset --> "*" SampleComponentInteraction : sample_component_interactions
+        click SampleComponentInteraction href "../SampleComponentInteraction/"
+    
+
+        
+      Dataset : sample_components
+        
+          
+    
+        
+        
+        Dataset --> "*" SampleComponent : sample_components
+        click SampleComponent href "../SampleComponent/"
+    
+
+        
       Dataset : sample_nucleic_acid_associations
         
           
@@ -215,6 +256,17 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
     
 
         
+      Dataset : small_molecules
+        
+          
+    
+        
+        
+        Dataset --> "*" SmallMolecule : small_molecules
+        click SmallMolecule href "../SmallMolecule/"
+    
+
+        
       Dataset : studies
         
           
@@ -256,6 +308,17 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
         
         Dataset --> "*" StudyPersonAssociation : study_person_associations
         click StudyPersonAssociation href "../StudyPersonAssociation/"
+    
+
+        
+      Dataset : study_publication_associations
+        
+          
+    
+        
+        
+        Dataset --> "*" StudyPublicationAssociation : study_publication_associations
+        click StudyPublicationAssociation href "../StudyPublicationAssociation/"
     
 
         
@@ -356,14 +419,21 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
 | [keywords](keywords.md) | * <br/> [String](String.md) | Keywords or tags describing the dataset for search and categorization | direct |
+| [deposition_date](deposition_date.md) | 0..1 <br/> [String](String.md) | Date the dataset was first deposited with the archive it was loaded from (YYY... | direct |
+| [release_date](release_date.md) | 0..1 <br/> [String](String.md) | Date the archive first made the dataset public (YYYY-MM-DD) | direct |
+| [last_revision_date](last_revision_date.md) | 0..1 <br/> [String](String.md) | Date of the archive's most recent revision of the dataset (YYYY-MM-DD) | direct |
+| [revision](revision.md) | 0..1 <br/> [String](String.md) | The archive's version label for the dataset as loaded, so a reload can tell w... | direct |
 | [studies](studies.md) | * <br/> [Study](Study.md) | All studies in this dataset | direct |
 | [persons](persons.md) | * <br/> [Person](Person.md) | All people referenced anywhere in this dataset | direct |
 | [organizations](organizations.md) | * <br/> [Organization](Organization.md) | All organizations referenced anywhere in this dataset | direct |
+| [publications](publications.md) | * <br/> [Publication](Publication.md) | All publications describing studies in this dataset | direct |
 | [instruments](instruments.md) | * <br/> [Instrument](Instrument.md) | All instruments used across studies | direct |
 | [proteins](proteins.md) | * <br/> [Protein](Protein.md) | All proteins referenced by samples in this dataset, one record per protein | direct |
 | [protein_constructs](protein_constructs.md) | * <br/> [ProteinConstruct](ProteinConstruct.md) | All protein constructs | direct |
 | [nucleic_acids](nucleic_acids.md) | * <br/> [NucleicAcid](NucleicAcid.md) | All nucleic acids referenced by samples in this dataset, one record per stran... | direct |
+| [small_molecules](small_molecules.md) | * <br/> [SmallMolecule](SmallMolecule.md) | All small molecules referenced by samples in this dataset, one record per com... | direct |
 | [samples](samples.md) | * <br/> [Sample](Sample.md) | All samples across all studies | direct |
+| [sample_components](sample_components.md) | * <br/> [SampleComponent](SampleComponent.md) | What each sample contains, one row per constituent: the inventory behind samp... | direct |
 | [sample_preparations](sample_preparations.md) | * <br/> [SamplePreparation](SamplePreparation.md) | All sample preparations | direct |
 | [experiment_runs](experiment_runs.md) | * <br/> [ExperimentRun](ExperimentRun.md) | All experiment runs (data collection sessions) | direct |
 | [workflow_runs](workflow_runs.md) | * <br/> [WorkflowRun](WorkflowRun.md) | All workflow runs (computational processing) | direct |
@@ -376,6 +446,7 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
 | [experiment_instrument_associations](experiment_instrument_associations.md) | * <br/> [ExperimentInstrumentAssociation](ExperimentInstrumentAssociation.md) | Links between experiments and instruments (M:N) | direct |
 | [sample_protein_associations](sample_protein_associations.md) | * <br/> [SampleProteinAssociation](SampleProteinAssociation.md) | Links between samples and the proteins they contain (M:N with role, copy numb... | direct |
 | [sample_nucleic_acid_associations](sample_nucleic_acid_associations.md) | * <br/> [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | Links between samples and the nucleic acids they contain (M:N with role, copy... | direct |
+| [sample_component_interactions](sample_component_interactions.md) | * <br/> [SampleComponentInteraction](SampleComponentInteraction.md) | Relationships between the components of a sample: which binds, inhibits, pair... | direct |
 | [workflow_experiment_associations](workflow_experiment_associations.md) | * <br/> [WorkflowExperimentAssociation](WorkflowExperimentAssociation.md) | Links between workflows and source experiments (M:N) | direct |
 | [workflow_input_associations](workflow_input_associations.md) | * <br/> [WorkflowInputAssociation](WorkflowInputAssociation.md) | Links between workflows and input files | direct |
 | [workflow_output_associations](workflow_output_associations.md) | * <br/> [WorkflowOutputAssociation](WorkflowOutputAssociation.md) | Links between workflows and output files | direct |
@@ -383,6 +454,7 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
 | [experiment_person_associations](experiment_person_associations.md) | * <br/> [ExperimentPersonAssociation](ExperimentPersonAssociation.md) | Links between experiment runs and people (M:N with role) | direct |
 | [workflow_person_associations](workflow_person_associations.md) | * <br/> [WorkflowPersonAssociation](WorkflowPersonAssociation.md) | Links between workflow runs and people (M:N with role) | direct |
 | [study_organization_associations](study_organization_associations.md) | * <br/> [StudyOrganizationAssociation](StudyOrganizationAssociation.md) | Links between studies and organizations (M:N with role, award number) | direct |
+| [study_publication_associations](study_publication_associations.md) | * <br/> [StudyPublicationAssociation](StudyPublicationAssociation.md) | Links between studies and the publications that describe them (M:N, marking t... | direct |
 | [person_organization_associations](person_organization_associations.md) | * <br/> [PersonOrganizationAssociation](PersonOrganizationAssociation.md) | Links between people and organizations (M:N with role and dates) | direct |
 | [id](id.md) | 1 <br/> [Uriorcurie](Uriorcurie.md) | Globally unique identifier as an IRI or CURIE for machine processing and exte... | [NamedThing](NamedThing.md) |
 | [title](title.md) | 0..1 <br/> [String](String.md) | A human-readable name or title for this entity | [NamedThing](NamedThing.md) |
@@ -452,6 +524,43 @@ attributes:
     - Study
     range: string
     multivalued: true
+  deposition_date:
+    name: deposition_date
+    description: Date the dataset was first deposited with the archive it was loaded
+      from (YYYY-MM-DD)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_pdbx_database_status.recvd_initial_deposition_date
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
+  release_date:
+    name: release_date
+    description: Date the archive first made the dataset public (YYYY-MM-DD)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
+  last_revision_date:
+    name: last_revision_date
+    description: Date of the archive's most recent revision of the dataset (YYYY-MM-DD)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
+  revision:
+    name: revision
+    description: 'The archive''s version label for the dataset as loaded, so a reload
+      can tell whether the source changed: ''1.4'' for a PDB entry at major revision
+      1, minor revision 4'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
   studies:
     name: studies
     description: All studies in this dataset
@@ -482,6 +591,17 @@ attributes:
     domain_of:
     - Dataset
     range: Organization
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  publications:
+    name: publications
+    description: All publications describing studies in this dataset
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: Publication
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -531,6 +651,18 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  small_molecules:
+    name: small_molecules
+    description: All small molecules referenced by samples in this dataset, one record
+      per compound
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: SmallMolecule
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   samples:
     name: samples
     description: All samples across all studies
@@ -539,6 +671,18 @@ attributes:
     domain_of:
     - Dataset
     range: Sample
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  sample_components:
+    name: sample_components
+    description: 'What each sample contains, one row per constituent: the inventory
+      behind sample_type'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: SampleComponent
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -676,6 +820,18 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  sample_component_interactions:
+    name: sample_component_interactions
+    description: 'Relationships between the components of a sample: which binds, inhibits,
+      pairs with or sits in which'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: SampleComponentInteraction
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   workflow_experiment_associations:
     name: workflow_experiment_associations
     description: Links between workflows and source experiments (M:N)
@@ -754,6 +910,18 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  study_publication_associations:
+    name: study_publication_associations
+    description: Links between studies and the publications that describe them (M:N,
+      marking the primary citation)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: StudyPublicationAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   person_organization_associations:
     name: person_organization_associations
     description: Links between people and organizations (M:N with role and dates)
@@ -795,6 +963,51 @@ attributes:
     - Study
     range: string
     multivalued: true
+  deposition_date:
+    name: deposition_date
+    description: Date the dataset was first deposited with the archive it was loaded
+      from (YYYY-MM-DD)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_pdbx_database_status.recvd_initial_deposition_date
+    rank: 1000
+    alias: deposition_date
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+  release_date:
+    name: release_date
+    description: Date the archive first made the dataset public (YYYY-MM-DD)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: release_date
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+  last_revision_date:
+    name: last_revision_date
+    description: Date of the archive's most recent revision of the dataset (YYYY-MM-DD)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: last_revision_date
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+  revision:
+    name: revision
+    description: 'The archive''s version label for the dataset as loaded, so a reload
+      can tell whether the source changed: ''1.4'' for a PDB entry at major revision
+      1, minor revision 4'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: revision
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
   studies:
     name: studies
     description: All studies in this dataset
@@ -831,6 +1044,19 @@ attributes:
     domain_of:
     - Dataset
     range: Organization
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  publications:
+    name: publications
+    description: All publications describing studies in this dataset
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: publications
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: Publication
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -888,6 +1114,20 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  small_molecules:
+    name: small_molecules
+    description: All small molecules referenced by samples in this dataset, one record
+      per compound
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: small_molecules
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: SmallMolecule
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   samples:
     name: samples
     description: All samples across all studies
@@ -898,6 +1138,20 @@ attributes:
     domain_of:
     - Dataset
     range: Sample
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  sample_components:
+    name: sample_components
+    description: 'What each sample contains, one row per constituent: the inventory
+      behind sample_type'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: sample_components
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: SampleComponent
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -1059,6 +1313,20 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  sample_component_interactions:
+    name: sample_component_interactions
+    description: 'Relationships between the components of a sample: which binds, inhibits,
+      pairs with or sits in which'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: sample_component_interactions
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: SampleComponentInteraction
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   workflow_experiment_associations:
     name: workflow_experiment_associations
     description: Links between workflows and source experiments (M:N)
@@ -1151,6 +1419,20 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  study_publication_associations:
+    name: study_publication_associations
+    description: Links between studies and the publications that describe them (M:N,
+      marking the primary citation)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: study_publication_associations
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: StudyPublicationAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   person_organization_associations:
     name: person_organization_associations
     description: Links between people and organizations (M:N with role and dates)
@@ -1200,6 +1482,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 tree_root: true
 

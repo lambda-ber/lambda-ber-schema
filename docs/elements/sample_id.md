@@ -17,11 +17,13 @@ Alias: sample_id
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [ExperimentSampleAssociation](ExperimentSampleAssociation.md) | M:N link between ExperimentRun and Sample with role metadata |  no  |
+| [SampleComponent](SampleComponent.md) | One constituent of one sample: a protein, a nucleic acid, a small molecule, a... |  no  |
 | [StudySampleAssociation](StudySampleAssociation.md) | M:N link between Study and Sample with role metadata |  no  |
-| [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | M:N link between Sample and NucleicAcid |  no  |
 | [SamplePreparation](SamplePreparation.md) | A process that prepares a sample for imaging |  no  |
+| [ExperimentSampleAssociation](ExperimentSampleAssociation.md) | M:N link between ExperimentRun and Sample with role metadata |  no  |
 | [SampleProteinAssociation](SampleProteinAssociation.md) | M:N link between Sample and Protein |  no  |
+| [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | M:N link between Sample and NucleicAcid |  no  |
+| [SampleComponentInteraction](SampleComponentInteraction.md) | A relationship between two components of one sample: this ligand binds that p... |  no  |
 
 
 
@@ -60,11 +62,13 @@ Alias: sample_id
 name: sample_id
 alias: sample_id
 domain_of:
+- SampleComponent
 - SamplePreparation
 - StudySampleAssociation
 - ExperimentSampleAssociation
 - SampleProteinAssociation
 - SampleNucleicAcidAssociation
+- SampleComponentInteraction
 range: string
 
 ```

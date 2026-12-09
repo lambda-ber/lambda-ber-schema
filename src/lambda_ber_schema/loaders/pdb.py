@@ -2641,8 +2641,15 @@ class _DatasetBuilder:
         for n, row in enumerate(self.rows("em_3d_reconstruction")):
             wf = stage("reconstruction")
             params = wf.setdefault("refinement_params", {})
-            if row.get("num_particles") is not None:
-                params["number_of_particles"] = row["num_particles"]
+            # The count that went into the map, not the picked stack (num_particles_selected)
+            count = row.get("num_particles")
+            if isinstance(count, int) and count >= 0:
+                wf["number_of_particles"] = count
+            elif count is not None:
+                self.warnings.append(
+                    f"{self.entry_id}: em_3d_reconstruction {row.get('id')} has num_particles "
+                    f"{count!r}, which is not a count; left unset"
+                )
             if row.get("actual_pixel_size") is not None:
                 params["pixel_size"] = _qv(row["actual_pixel_size"], "Angstroms")
             if row.get("resolution") is not None:

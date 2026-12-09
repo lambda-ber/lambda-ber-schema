@@ -22,6 +22,28 @@ URI: [lambda:NucleicAcid](http://w3id.org/lambda/NucleicAcid)
       NamedThing <|-- NucleicAcid
         click NamedThing href "../NamedThing/"
       
+      NucleicAcid : additional_metrics
+        
+          
+    
+        
+        
+        NucleicAcid --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      NucleicAcid : additional_properties
+        
+          
+    
+        
+        
+        NucleicAcid --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
       NucleicAcid : cross_references
         
           
@@ -111,6 +133,8 @@ URI: [lambda:NucleicAcid](http://w3id.org/lambda/NucleicAcid)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | direct |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | direct |
 | [nucleic_acid_type](nucleic_acid_type.md) | 1 <br/> [NucleicAcidTypeEnum](NucleicAcidTypeEnum.md) | Chemical type of the polymer: DNA, RNA, a DNA/RNA hybrid, or an analogue | direct |
 | [nucleic_acid_name](nucleic_acid_name.md) | 0..1 _recommended_ <br/> [String](String.md) | Name as the depositor or database gives it (e | direct |
 | [rnacentral_id](rnacentral_id.md) | 0..1 <br/> [Uriorcurie](Uriorcurie.md) | RNAcentral identifier as a Bioregistry CURIE (rnacentral:URS0000759CF4), opti... | direct |
@@ -139,6 +163,7 @@ URI: [lambda:NucleicAcid](http://w3id.org/lambda/NucleicAcid)
 | used by | used in | type | used |
 | ---  | --- | --- | --- |
 | [Dataset](Dataset.md) | [nucleic_acids](nucleic_acids.md) | range | [NucleicAcid](NucleicAcid.md) |
+| [SampleComponent](SampleComponent.md) | [nucleic_acid_id](nucleic_acid_id.md) | range | [NucleicAcid](NucleicAcid.md) |
 | [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | [nucleic_acid_id](nucleic_acid_id.md) | range | [NucleicAcid](NucleicAcid.md) |
 
 
@@ -234,6 +259,9 @@ related_mappings:
 - mmCIF:_entity
 - mmCIF:_entity_poly
 is_a: NamedThing
+slots:
+- additional_metrics
+- additional_properties
 attributes:
   nucleic_acid_type:
     name: nucleic_acid_type
@@ -361,6 +389,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     range: QuantityValue
     inlined: true
   function_description:
@@ -402,6 +431,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     - AggregatedProteinView
     range: DatabaseCrossReference
     multivalued: true
@@ -598,6 +628,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     range: QuantityValue
     inlined: true
   function_description:
@@ -648,8 +679,60 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     - AggregatedProteinView
     range: DatabaseCrossReference
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: NucleicAcid
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: NucleicAcid
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -689,6 +772,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

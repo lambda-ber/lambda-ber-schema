@@ -1,0 +1,73 @@
+
+
+# Slot: volume 
+
+
+
+URI: [lambda:volume](http://w3id.org/lambda/volume)
+Alias: volume
+
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [Publication](Publication.md) | A journal article, book chapter or preprint describing a study |  no  |
+
+
+
+
+
+
+## Properties
+
+* Range: [String](String.md)
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: http://w3id.org/lambda/
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | lambda:volume |
+| native | lambda:volume |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: volume
+from_schema: http://w3id.org/lambda/
+rank: 1000
+alias: volume
+owner: Publication
+domain_of:
+- Publication
+range: string
+
+```
+</details>

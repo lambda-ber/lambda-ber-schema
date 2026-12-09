@@ -3,11 +3,6 @@
 # Slot: database_cross_references 
 
 
-_Cross-references to external databases_
-
-
-
-
 
 URI: [lambda:database_cross_references](http://w3id.org/lambda/database_cross_references)
 Alias: database_cross_references
@@ -23,6 +18,7 @@ Alias: database_cross_references
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [Sample](Sample.md) | A physical biological sample used in structural biology experiments |  no  |
+| [Study](Study.md) | A logical grouping of related experiments investigating a research question |  no  |
 
 
 
@@ -31,9 +27,7 @@ Alias: database_cross_references
 
 ## Properties
 
-* Range: [DatabaseCrossReference](DatabaseCrossReference.md)
-
-* Multivalued: True
+* Range: [String](String.md)
 
 
 
@@ -42,13 +36,6 @@ Alias: database_cross_references
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -68,17 +55,11 @@ Alias: database_cross_references
 <details>
 ```yaml
 name: database_cross_references
-description: Cross-references to external databases
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: database_cross_references
-owner: Sample
 domain_of:
+- Study
 - Sample
-range: DatabaseCrossReference
-multivalued: true
-inlined: true
-inlined_as_list: true
+range: string
 
 ```
 </details>

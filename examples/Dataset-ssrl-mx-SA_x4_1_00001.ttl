@@ -66,12 +66,12 @@ uniprot:A0A101UQ08 a lambdaber:Protein ;
             lambdaber:unit "bytes" ] ;
     lambdaber:storage_uri "https://smb.slac.stanford.edu/dev/lims/lambda/experiment/3a1d5d30-559b-4074-8433-e13db2920b48/bundle/SA_x4.tar" .
 
-<https://smb.slac.stanford.edu/dev/lims/lambda/instrument/BL12-2> a lambdaber:Instrument ;
-    dcterms:title "SSRL BL12-2" ;
+<https://smb.slac.stanford.edu/dev/lims/lambda/instrument/BL12-2> dcterms:title "SSRL BL12-2" ;
     lambdaber:beamline_id "BL12-2" ;
     lambdaber:facility_name ROR:05gzmn429 ;
     lambdaber:instrument_category CHMO:0001084 ;
-    lambdaber:instrument_code "BL12-2" .
+    lambdaber:instrument_code "BL12-2" ;
+    lambdaber:instrument_type "Instrument" .
 
 <https://smb.slac.stanford.edu/dev/lims/lambda/BL12-2/SA_x4_1_00001/sample> a lambdaber:Sample ;
     dcterms:title "Crystal sample SA_x4 (Ss_EXLX1)" ;

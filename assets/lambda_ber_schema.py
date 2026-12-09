@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-10-04T22:07:53
+# Generation date: 2026-12-09T08:03:42
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -202,20 +202,24 @@ from linkml_runtime.linkml_model.types import Boolean, Curie, Date, Float, Integ
 from linkml_runtime.utils.metamodelcore import Bool, Curie, URI, URIorCURIE, XSDDate
 
 metamodel_version = "1.7.0"
-version = "0.1.2.post308.dev0+8a814589"
+version = "0.1.2.post323.dev0+88a7054e00"
 
 # Namespaces
 CHEBI = CurieNamespace('CHEBI', 'http://purl.obolibrary.org/obo/CHEBI_')
 CHMO = CurieNamespace('CHMO', 'http://purl.obolibrary.org/obo/CHMO_')
 CL = CurieNamespace('CL', 'http://purl.obolibrary.org/obo/CL_')
+CVCL = CurieNamespace('CVCL', 'https://www.cellosaurus.org/CVCL_')
 GO = CurieNamespace('GO', 'http://purl.obolibrary.org/obo/GO_')
+HSAPDV = CurieNamespace('HsapDv', 'http://purl.obolibrary.org/obo/HsapDv_')
 IHMCIF = CurieNamespace('IHMCIF', 'https://mmcif.wwpdb.org/dictionaries/mmcif_ihm_ext.dic/Items/')
+MONDO = CurieNamespace('MONDO', 'http://purl.obolibrary.org/obo/MONDO_')
 NCBITAXON = CurieNamespace('NCBITaxon', 'http://purl.obolibrary.org/obo/NCBITaxon_')
 PANET = CurieNamespace('PaNET', 'http://purl.org/pan-science/PaNET/PaNET')
 ROR = CurieNamespace('ROR', 'https://ror.org/')
 UBERON = CurieNamespace('UBERON', 'http://purl.obolibrary.org/obo/UBERON_')
 UO = CurieNamespace('UO', 'http://purl.obolibrary.org/obo/UO_')
 ANL_LAMBDA = CurieNamespace('anl-lambda', 'https://sg.bio.anl.gov/lambda/')
+BMRB = CurieNamespace('bmrb', 'https://bmrb.io/data_library/summary/index.php?bmrbId=')
 CHEMBL_COMPOUND = CurieNamespace('chembl_compound', 'https://www.ebi.ac.uk/chembl/compound_report_card/')
 DCTERMS = CurieNamespace('dcterms', 'http://purl.org/dc/terms/')
 DOI = CurieNamespace('doi', 'https://doi.org/')
@@ -1013,6 +1017,10 @@ class Sample(NamedThing):
     organism: Optional[Union[str, OntologyTermId]] = None
     anatomy: Optional[Union[str, OntologyTermId]] = None
     cell_type: Optional[Union[str, OntologyTermId]] = None
+    strain_or_cell_line: Optional[Union[str, OntologyTermId]] = None
+    cellular_component: Optional[Union[str, OntologyTermId]] = None
+    development_stage: Optional[Union[str, OntologyTermId]] = None
+    disease: Optional[Union[str, OntologyTermId]] = None
     parent_sample_id: Optional[Union[str, SampleId]] = None
     purity_percentage: Optional[Union[dict, "QuantityValue"]] = None
     quality_metrics: Optional[str] = None
@@ -1084,6 +1092,18 @@ class Sample(NamedThing):
 
         if self.cell_type is not None and not isinstance(self.cell_type, OntologyTermId):
             self.cell_type = OntologyTermId(self.cell_type)
+
+        if self.strain_or_cell_line is not None and not isinstance(self.strain_or_cell_line, OntologyTermId):
+            self.strain_or_cell_line = OntologyTermId(self.strain_or_cell_line)
+
+        if self.cellular_component is not None and not isinstance(self.cellular_component, OntologyTermId):
+            self.cellular_component = OntologyTermId(self.cellular_component)
+
+        if self.development_stage is not None and not isinstance(self.development_stage, OntologyTermId):
+            self.development_stage = OntologyTermId(self.development_stage)
+
+        if self.disease is not None and not isinstance(self.disease, OntologyTermId):
+            self.disease = OntologyTermId(self.disease)
 
         if self.parent_sample_id is not None and not isinstance(self.parent_sample_id, SampleId):
             self.parent_sample_id = SampleId(self.parent_sample_id)
@@ -1681,6 +1701,7 @@ class SamplePreparation(NamedThing):
     preparation_date: Optional[str] = None
     operator_id: Optional[str] = None
     protocol_description: Optional[str] = None
+    protocol_references: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
     expression_system: Optional[Union[str, "ExpressionSystemEnum"]] = None
     host_strain_or_cell_line: Optional[str] = None
     culture_volume_l: Optional[Union[dict, "QuantityValue"]] = None
@@ -1754,6 +1775,10 @@ class SamplePreparation(NamedThing):
 
         if self.protocol_description is not None and not isinstance(self.protocol_description, str):
             self.protocol_description = str(self.protocol_description)
+
+        if not isinstance(self.protocol_references, list):
+            self.protocol_references = [self.protocol_references] if self.protocol_references is not None else []
+        self.protocol_references = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.protocol_references]
 
         if self.expression_system is not None and not isinstance(self.expression_system, ExpressionSystemEnum):
             self.expression_system = ExpressionSystemEnum(self.expression_system)
@@ -2597,7 +2622,10 @@ class ExperimentRun(NamedThing):
     raw_data_location: Optional[str] = None
     processing_status: Optional[Union[str, "ProcessingStatusEnum"]] = None
     daq_system: Optional[Union[str, "DataAcquisitionSystemEnum"]] = None
+    accelerating_voltage: Optional[Union[dict, "QuantityValue"]] = None
+    cs: Optional[Union[dict, "QuantityValue"]] = None
     magnification: Optional[Union[dict, "QuantityValue"]] = None
+    nominal_pixel_size: Optional[Union[dict, "QuantityValue"]] = None
     calibrated_pixel_size: Optional[Union[dict, "QuantityValue"]] = None
     camera_binning: Optional[Union[dict, "QuantityValue"]] = None
     exposure_time_per_frame: Optional[Union[dict, "QuantityValue"]] = None
@@ -2605,6 +2633,11 @@ class ExperimentRun(NamedThing):
     total_exposure_time: Optional[Union[dict, "QuantityValue"]] = None
     total_dose: Optional[Union[dict, "QuantityValue"]] = None
     dose_rate: Optional[Union[dict, "QuantityValue"]] = None
+    spot_size: Optional[Union[dict, "QuantityValue"]] = None
+    c2_aperture: Optional[Union[dict, "QuantityValue"]] = None
+    beam_diameter: Optional[Union[dict, "QuantityValue"]] = None
+    energy_filter_slit_width: Optional[Union[dict, "QuantityValue"]] = None
+    phase_plate_used: Optional[Union[bool, Bool]] = None
     defocus_target: Optional[Union[dict, "QuantityValue"]] = None
     defocus_range_min: Optional[Union[dict, "QuantityValue"]] = None
     defocus_range_max: Optional[Union[dict, "QuantityValue"]] = None
@@ -2710,8 +2743,17 @@ class ExperimentRun(NamedThing):
         if self.daq_system is not None and not isinstance(self.daq_system, DataAcquisitionSystemEnum):
             self.daq_system = DataAcquisitionSystemEnum(self.daq_system)
 
+        if self.accelerating_voltage is not None and not isinstance(self.accelerating_voltage, QuantityValue):
+            self.accelerating_voltage = QuantityValue(**as_dict(self.accelerating_voltage))
+
+        if self.cs is not None and not isinstance(self.cs, QuantityValue):
+            self.cs = QuantityValue(**as_dict(self.cs))
+
         if self.magnification is not None and not isinstance(self.magnification, QuantityValue):
             self.magnification = QuantityValue(**as_dict(self.magnification))
+
+        if self.nominal_pixel_size is not None and not isinstance(self.nominal_pixel_size, QuantityValue):
+            self.nominal_pixel_size = QuantityValue(**as_dict(self.nominal_pixel_size))
 
         if self.calibrated_pixel_size is not None and not isinstance(self.calibrated_pixel_size, QuantityValue):
             self.calibrated_pixel_size = QuantityValue(**as_dict(self.calibrated_pixel_size))
@@ -2733,6 +2775,21 @@ class ExperimentRun(NamedThing):
 
         if self.dose_rate is not None and not isinstance(self.dose_rate, QuantityValue):
             self.dose_rate = QuantityValue(**as_dict(self.dose_rate))
+
+        if self.spot_size is not None and not isinstance(self.spot_size, QuantityValue):
+            self.spot_size = QuantityValue(**as_dict(self.spot_size))
+
+        if self.c2_aperture is not None and not isinstance(self.c2_aperture, QuantityValue):
+            self.c2_aperture = QuantityValue(**as_dict(self.c2_aperture))
+
+        if self.beam_diameter is not None and not isinstance(self.beam_diameter, QuantityValue):
+            self.beam_diameter = QuantityValue(**as_dict(self.beam_diameter))
+
+        if self.energy_filter_slit_width is not None and not isinstance(self.energy_filter_slit_width, QuantityValue):
+            self.energy_filter_slit_width = QuantityValue(**as_dict(self.energy_filter_slit_width))
+
+        if self.phase_plate_used is not None and not isinstance(self.phase_plate_used, Bool):
+            self.phase_plate_used = Bool(self.phase_plate_used)
 
         if self.defocus_target is not None and not isinstance(self.defocus_target, QuantityValue):
             self.defocus_target = QuantityValue(**as_dict(self.defocus_target))
@@ -2973,8 +3030,10 @@ class WorkflowRun(NamedThing):
     motion_correction_params: Optional[Union[dict, "MotionCorrectionParameters"]] = None
     ctf_estimation_params: Optional[Union[dict, "CTFEstimationParameters"]] = None
     particle_picking_params: Optional[Union[dict, "ParticlePickingParameters"]] = None
+    md_simulation_params: Optional[Union[dict, "MDSimulationParameters"]] = None
     refinement_params: Optional[Union[dict, "RefinementParameters"]] = None
     fsc_curve: Optional[Union[dict, "FSCCurve"]] = None
+    number_of_particles: Optional[int] = None
     output_files: Optional[Union[Union[str, DataFileId], list[Union[str, DataFileId]]]] = empty_list()
     resolution_shells: Optional[Union[Union[dict, "ResolutionShell"], list[Union[dict, "ResolutionShell"]]]] = empty_list()
 
@@ -3184,11 +3243,17 @@ class WorkflowRun(NamedThing):
         if self.particle_picking_params is not None and not isinstance(self.particle_picking_params, ParticlePickingParameters):
             self.particle_picking_params = ParticlePickingParameters(**as_dict(self.particle_picking_params))
 
+        if self.md_simulation_params is not None and not isinstance(self.md_simulation_params, MDSimulationParameters):
+            self.md_simulation_params = MDSimulationParameters(**as_dict(self.md_simulation_params))
+
         if self.refinement_params is not None and not isinstance(self.refinement_params, RefinementParameters):
             self.refinement_params = RefinementParameters(**as_dict(self.refinement_params))
 
         if self.fsc_curve is not None and not isinstance(self.fsc_curve, FSCCurve):
             self.fsc_curve = FSCCurve(**as_dict(self.fsc_curve))
+
+        if self.number_of_particles is not None and not isinstance(self.number_of_particles, int):
+            self.number_of_particles = int(self.number_of_particles)
 
         if not isinstance(self.output_files, list):
             self.output_files = [self.output_files] if self.output_files is not None else []
@@ -3337,6 +3402,10 @@ class Image2D(Image):
     file_name: str = None
     defocus: Optional[Union[dict, "QuantityValue"]] = None
     astigmatism: Optional[Union[dict, "QuantityValue"]] = None
+    tilt_angle: Optional[Union[dict, "QuantityValue"]] = None
+    tilt_index: Optional[int] = None
+    acquisition_order: Optional[int] = None
+    accumulated_dose: Optional[Union[dict, "QuantityValue"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -3349,6 +3418,18 @@ class Image2D(Image):
 
         if self.astigmatism is not None and not isinstance(self.astigmatism, QuantityValue):
             self.astigmatism = QuantityValue(**as_dict(self.astigmatism))
+
+        if self.tilt_angle is not None and not isinstance(self.tilt_angle, QuantityValue):
+            self.tilt_angle = QuantityValue(**as_dict(self.tilt_angle))
+
+        if self.tilt_index is not None and not isinstance(self.tilt_index, int):
+            self.tilt_index = int(self.tilt_index)
+
+        if self.acquisition_order is not None and not isinstance(self.acquisition_order, int):
+            self.acquisition_order = int(self.acquisition_order)
+
+        if self.accumulated_dose is not None and not isinstance(self.accumulated_dose, QuantityValue):
+            self.accumulated_dose = QuantityValue(**as_dict(self.accumulated_dose))
 
         super().__post_init__(**kwargs)
 
@@ -3494,6 +3575,7 @@ class Micrograph(Image2D):
     astigmatism_angle: Optional[Union[dict, "QuantityValue"]] = None
     resolution_fit_limit: Optional[Union[dict, "QuantityValue"]] = None
     ctf_quality_score: Optional[Union[dict, "QuantityValue"]] = None
+    phase_shift: Optional[Union[dict, "QuantityValue"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -3521,6 +3603,9 @@ class Micrograph(Image2D):
 
         if self.ctf_quality_score is not None and not isinstance(self.ctf_quality_score, QuantityValue):
             self.ctf_quality_score = QuantityValue(**as_dict(self.ctf_quality_score))
+
+        if self.phase_shift is not None and not isinstance(self.phase_shift, QuantityValue):
+            self.phase_shift = QuantityValue(**as_dict(self.phase_shift))
 
         super().__post_init__(**kwargs)
 
@@ -4820,7 +4905,6 @@ class RefinementParameters(AttributeGroup):
     resolution_0_143: Optional[Union[dict, "QuantityValue"]] = None
     resolution_0_5: Optional[Union[dict, "QuantityValue"]] = None
     map_sharpening_bfactor: Optional[Union[dict, "QuantityValue"]] = None
-    number_of_particles: Optional[int] = None
     helical_rise: Optional[Union[dict, "QuantityValue"]] = None
     helical_twist: Optional[Union[dict, "QuantityValue"]] = None
     axial_symmetry: Optional[str] = None
@@ -4849,9 +4933,6 @@ class RefinementParameters(AttributeGroup):
 
         if self.map_sharpening_bfactor is not None and not isinstance(self.map_sharpening_bfactor, QuantityValue):
             self.map_sharpening_bfactor = QuantityValue(**as_dict(self.map_sharpening_bfactor))
-
-        if self.number_of_particles is not None and not isinstance(self.number_of_particles, int):
-            self.number_of_particles = int(self.number_of_particles)
 
         if self.helical_rise is not None and not isinstance(self.helical_rise, QuantityValue):
             self.helical_rise = QuantityValue(**as_dict(self.helical_rise))
@@ -4923,6 +5004,166 @@ class ResolutionShell(AttributeGroup):
 
         if self.n_observations is not None and not isinstance(self.n_observations, QuantityValue):
             self.n_observations = QuantityValue(**as_dict(self.n_observations))
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class MDSimulationParameters(AttributeGroup):
+    """
+    Parameters for a molecular dynamics simulation workflow. Captures force field selection, simulation conditions,
+    integration settings, solvation setup, and the multi-stage pipeline (minimization, heating, equilibration,
+    production).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["MDSimulationParameters"]
+    class_class_curie: ClassVar[str] = "lambda:MDSimulationParameters"
+    class_name: ClassVar[str] = "MDSimulationParameters"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.MDSimulationParameters
+
+    simulation_engine: Optional[str] = None
+    simulation_engine_version: Optional[str] = None
+    protein_force_field: Optional[str] = None
+    ligand_force_field: Optional[str] = None
+    water_model: Optional[str] = None
+    charge_method: Optional[str] = None
+    box_padding: Optional[Union[dict, "QuantityValue"]] = None
+    box_shape: Optional[str] = None
+    ion_neutralization: Optional[Union[bool, Bool]] = None
+    ion_species: Optional[Union[str, list[str]]] = empty_list()
+    net_charge: Optional[Union[dict, "QuantityValue"]] = None
+    hydrogen_mass_repartitioning: Optional[Union[bool, Bool]] = None
+    ensemble: Optional[Union[str, "MDEnsembleEnum"]] = None
+    thermostat: Optional[str] = None
+    thermostat_coupling: Optional[Union[dict, "QuantityValue"]] = None
+    barostat: Optional[str] = None
+    barostat_coupling: Optional[Union[dict, "QuantityValue"]] = None
+    temperature: Optional[Union[dict, "QuantityValue"]] = None
+    pressure: Optional[Union[dict, "QuantityValue"]] = None
+    timestep: Optional[Union[dict, "QuantityValue"]] = None
+    constraint_algorithm: Optional[str] = None
+    nonbonded_cutoff: Optional[Union[dict, "QuantityValue"]] = None
+    simulation_stage: Optional[Union[str, "MDStageEnum"]] = None
+    duration_ns: Optional[Union[dict, "QuantityValue"]] = None
+    total_steps: Optional[Union[dict, "QuantityValue"]] = None
+    trajectory_output_interval: Optional[Union[dict, "QuantityValue"]] = None
+    restraint_mask: Optional[str] = None
+    restraint_force_constant: Optional[Union[dict, "QuantityValue"]] = None
+    minimization_max_cycles: Optional[Union[dict, "QuantityValue"]] = None
+    minimization_steepest_descent_cycles: Optional[Union[dict, "QuantityValue"]] = None
+    initial_temperature: Optional[Union[dict, "QuantityValue"]] = None
+    heat_duration_ns: Optional[Union[dict, "QuantityValue"]] = None
+    equil_restrained_duration_ns: Optional[Union[dict, "QuantityValue"]] = None
+    equil_free_duration_ns: Optional[Union[dict, "QuantityValue"]] = None
+    production_duration_ns: Optional[Union[dict, "QuantityValue"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.simulation_engine is not None and not isinstance(self.simulation_engine, str):
+            self.simulation_engine = str(self.simulation_engine)
+
+        if self.simulation_engine_version is not None and not isinstance(self.simulation_engine_version, str):
+            self.simulation_engine_version = str(self.simulation_engine_version)
+
+        if self.protein_force_field is not None and not isinstance(self.protein_force_field, str):
+            self.protein_force_field = str(self.protein_force_field)
+
+        if self.ligand_force_field is not None and not isinstance(self.ligand_force_field, str):
+            self.ligand_force_field = str(self.ligand_force_field)
+
+        if self.water_model is not None and not isinstance(self.water_model, str):
+            self.water_model = str(self.water_model)
+
+        if self.charge_method is not None and not isinstance(self.charge_method, str):
+            self.charge_method = str(self.charge_method)
+
+        if self.box_padding is not None and not isinstance(self.box_padding, QuantityValue):
+            self.box_padding = QuantityValue(**as_dict(self.box_padding))
+
+        if self.box_shape is not None and not isinstance(self.box_shape, str):
+            self.box_shape = str(self.box_shape)
+
+        if self.ion_neutralization is not None and not isinstance(self.ion_neutralization, Bool):
+            self.ion_neutralization = Bool(self.ion_neutralization)
+
+        if not isinstance(self.ion_species, list):
+            self.ion_species = [self.ion_species] if self.ion_species is not None else []
+        self.ion_species = [v if isinstance(v, str) else str(v) for v in self.ion_species]
+
+        if self.net_charge is not None and not isinstance(self.net_charge, QuantityValue):
+            self.net_charge = QuantityValue(**as_dict(self.net_charge))
+
+        if self.hydrogen_mass_repartitioning is not None and not isinstance(self.hydrogen_mass_repartitioning, Bool):
+            self.hydrogen_mass_repartitioning = Bool(self.hydrogen_mass_repartitioning)
+
+        if self.ensemble is not None and not isinstance(self.ensemble, MDEnsembleEnum):
+            self.ensemble = MDEnsembleEnum(self.ensemble)
+
+        if self.thermostat is not None and not isinstance(self.thermostat, str):
+            self.thermostat = str(self.thermostat)
+
+        if self.thermostat_coupling is not None and not isinstance(self.thermostat_coupling, QuantityValue):
+            self.thermostat_coupling = QuantityValue(**as_dict(self.thermostat_coupling))
+
+        if self.barostat is not None and not isinstance(self.barostat, str):
+            self.barostat = str(self.barostat)
+
+        if self.barostat_coupling is not None and not isinstance(self.barostat_coupling, QuantityValue):
+            self.barostat_coupling = QuantityValue(**as_dict(self.barostat_coupling))
+
+        if self.temperature is not None and not isinstance(self.temperature, QuantityValue):
+            self.temperature = QuantityValue(**as_dict(self.temperature))
+
+        if self.pressure is not None and not isinstance(self.pressure, QuantityValue):
+            self.pressure = QuantityValue(**as_dict(self.pressure))
+
+        if self.timestep is not None and not isinstance(self.timestep, QuantityValue):
+            self.timestep = QuantityValue(**as_dict(self.timestep))
+
+        if self.constraint_algorithm is not None and not isinstance(self.constraint_algorithm, str):
+            self.constraint_algorithm = str(self.constraint_algorithm)
+
+        if self.nonbonded_cutoff is not None and not isinstance(self.nonbonded_cutoff, QuantityValue):
+            self.nonbonded_cutoff = QuantityValue(**as_dict(self.nonbonded_cutoff))
+
+        if self.simulation_stage is not None and not isinstance(self.simulation_stage, MDStageEnum):
+            self.simulation_stage = MDStageEnum(self.simulation_stage)
+
+        if self.duration_ns is not None and not isinstance(self.duration_ns, QuantityValue):
+            self.duration_ns = QuantityValue(**as_dict(self.duration_ns))
+
+        if self.total_steps is not None and not isinstance(self.total_steps, QuantityValue):
+            self.total_steps = QuantityValue(**as_dict(self.total_steps))
+
+        if self.trajectory_output_interval is not None and not isinstance(self.trajectory_output_interval, QuantityValue):
+            self.trajectory_output_interval = QuantityValue(**as_dict(self.trajectory_output_interval))
+
+        if self.restraint_mask is not None and not isinstance(self.restraint_mask, str):
+            self.restraint_mask = str(self.restraint_mask)
+
+        if self.restraint_force_constant is not None and not isinstance(self.restraint_force_constant, QuantityValue):
+            self.restraint_force_constant = QuantityValue(**as_dict(self.restraint_force_constant))
+
+        if self.minimization_max_cycles is not None and not isinstance(self.minimization_max_cycles, QuantityValue):
+            self.minimization_max_cycles = QuantityValue(**as_dict(self.minimization_max_cycles))
+
+        if self.minimization_steepest_descent_cycles is not None and not isinstance(self.minimization_steepest_descent_cycles, QuantityValue):
+            self.minimization_steepest_descent_cycles = QuantityValue(**as_dict(self.minimization_steepest_descent_cycles))
+
+        if self.initial_temperature is not None and not isinstance(self.initial_temperature, QuantityValue):
+            self.initial_temperature = QuantityValue(**as_dict(self.initial_temperature))
+
+        if self.heat_duration_ns is not None and not isinstance(self.heat_duration_ns, QuantityValue):
+            self.heat_duration_ns = QuantityValue(**as_dict(self.heat_duration_ns))
+
+        if self.equil_restrained_duration_ns is not None and not isinstance(self.equil_restrained_duration_ns, QuantityValue):
+            self.equil_restrained_duration_ns = QuantityValue(**as_dict(self.equil_restrained_duration_ns))
+
+        if self.equil_free_duration_ns is not None and not isinstance(self.equil_free_duration_ns, QuantityValue):
+            self.equil_free_duration_ns = QuantityValue(**as_dict(self.equil_free_duration_ns))
+
+        if self.production_duration_ns is not None and not isinstance(self.production_duration_ns, QuantityValue):
+            self.production_duration_ns = QuantityValue(**as_dict(self.production_duration_ns))
 
         super().__post_init__(**kwargs)
 
@@ -5412,6 +5653,8 @@ class WorkflowOutputAssociation(YAMLRoot):
     workflow_id: Union[str, WorkflowRunId] = None
     file_id: Union[str, DataFileId] = None
     output_type: Optional[Union[str, "OutputTypeEnum"]] = None
+    conformational_state: Optional[str] = None
+    number_of_particles: Optional[int] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.workflow_id):
@@ -5426,6 +5669,12 @@ class WorkflowOutputAssociation(YAMLRoot):
 
         if self.output_type is not None and not isinstance(self.output_type, OutputTypeEnum):
             self.output_type = OutputTypeEnum(self.output_type)
+
+        if self.conformational_state is not None and not isinstance(self.conformational_state, str):
+            self.conformational_state = str(self.conformational_state)
+
+        if self.number_of_particles is not None and not isinstance(self.number_of_particles, int):
+            self.number_of_particles = int(self.number_of_particles)
 
         super().__post_init__(**kwargs)
 
@@ -7347,7 +7596,8 @@ class TechniqueEnum(EnumDefinitionImpl):
         description="Micro-electron diffraction for atomic-resolution structure determination from microcrystals")
     solution_nmr = PermissibleValue(
         text="solution_nmr",
-        description="Solution nuclear magnetic resonance spectroscopy")
+        description="""Solution-state nuclear magnetic resonance spectroscopy for structure determination of molecules in solution""",
+        meaning=CHMO["0002397"])
     solid_state_nmr = PermissibleValue(
         text="solid_state_nmr",
         description="Solid-state nuclear magnetic resonance spectroscopy")
@@ -7366,10 +7616,70 @@ class TechniqueEnum(EnumDefinitionImpl):
     integrative_modeling = PermissibleValue(
         text="integrative_modeling",
         description="Integrative or hybrid modelling from several kinds of data")
+    molecular_dynamics = PermissibleValue(
+        text="molecular_dynamics",
+        description="Molecular dynamics simulation",
+        meaning=SIO["000983"])
 
     _defn = EnumDefinition(
         name="TechniqueEnum",
         description="Structural biology techniques",
+    )
+
+class MDEnsembleEnum(EnumDefinitionImpl):
+    """
+    Thermodynamic ensemble for MD simulation
+    """
+    nve = PermissibleValue(
+        text="nve",
+        description="Microcanonical ensemble (constant energy, volume, particle number)")
+    nvt = PermissibleValue(
+        text="nvt",
+        description="Canonical ensemble (constant temperature, volume, particle number)")
+    npt = PermissibleValue(
+        text="npt",
+        description="Isothermal-isobaric ensemble (constant temperature, pressure, particle number)")
+
+    _defn = EnumDefinition(
+        name="MDEnsembleEnum",
+        description="Thermodynamic ensemble for MD simulation",
+    )
+
+class MDStageEnum(EnumDefinitionImpl):
+    """
+    Stage within a multi-step MD simulation pipeline
+    """
+    parameterization = PermissibleValue(
+        text="parameterization",
+        description="Ligand parameterization and charge assignment (e.g., antechamber, parmchk2)")
+    topology_building = PermissibleValue(
+        text="topology_building",
+        description="System topology construction and solvation (e.g., tleap, pdb2gmx)")
+    hydrogen_mass_repartitioning = PermissibleValue(
+        text="hydrogen_mass_repartitioning",
+        description="Hydrogen mass repartitioning for larger timesteps (parmed HMR)")
+    minimization_restrained = PermissibleValue(
+        text="minimization_restrained",
+        description="Energy minimization with positional restraints on solute")
+    minimization_unrestrained = PermissibleValue(
+        text="minimization_unrestrained",
+        description="Energy minimization without restraints")
+    heating = PermissibleValue(
+        text="heating",
+        description="Gradual heating from low temperature to target temperature (NVT)")
+    equilibration_restrained = PermissibleValue(
+        text="equilibration_restrained",
+        description="NPT equilibration with positional restraints")
+    equilibration_unrestrained = PermissibleValue(
+        text="equilibration_unrestrained",
+        description="NPT equilibration without restraints")
+    production = PermissibleValue(
+        text="production",
+        description="Production MD data collection")
+
+    _defn = EnumDefinition(
+        name="MDStageEnum",
+        description="Stage within a multi-step MD simulation pipeline",
     )
 
 class ProcessingStatusEnum(EnumDefinitionImpl):
@@ -7470,6 +7780,51 @@ class WorkflowTypeEnum(EnumDefinitionImpl):
     model_validation = PermissibleValue(
         text="model_validation",
         description="Model validation and quality assessment")
+    structure_prediction = PermissibleValue(
+        text="structure_prediction",
+        description="""Prediction of an atomic model from sequence, with no experimental data (e.g., AlphaFold, RoseTTAFold, Boltz)""")
+    heterogeneity_analysis = PermissibleValue(
+        text="heterogeneity_analysis",
+        description="""Analysis of conformational or compositional heterogeneity across particles, discrete or continuous, that assigns particles to states or places them on a latent space (e.g., cryoDRGN, RECOVAR, 3DVA)""")
+    particle_to_model_inference = PermissibleValue(
+        text="particle_to_model_inference",
+        description="""An atomic model inferred directly from particle images, with no reconstructed map in between, usually guided by a structure-prediction prior and refining particle poses as it goes (e.g., Fold'EM)""")
+    tilt_series_alignment = PermissibleValue(
+        text="tilt_series_alignment",
+        description="""Alignment of the images of a tilt series to a common tilt axis, by fiducial tracking, patch tracking or projection matching (e.g., IMOD etomo, AreTomo)""")
+    tomogram_reconstruction = PermissibleValue(
+        text="tomogram_reconstruction",
+        description="""Reconstruction of a tomogram from an aligned tilt series (e.g., weighted back-projection, SART, SIRT)""")
+    ctf_correction = PermissibleValue(
+        text="ctf_correction",
+        description="""Correction of images or a tomogram for the contrast transfer function, as distinct from estimating it (e.g., phase flipping, 3D CTF correction in novaCTF)""")
+    denoising = PermissibleValue(
+        text="denoising",
+        description="""Noise reduction of images or volumes, often by a trained network (e.g., cryoCARE, Topaz-Denoise, IsoNet)""")
+    segmentation = PermissibleValue(
+        text="segmentation",
+        description="""Labelling voxels of a tomogram or map as belonging to a structure such as a membrane, filament or organelle (e.g., MemBrain, Amira, membrain-seg)""")
+    template_matching = PermissibleValue(
+        text="template_matching",
+        description="""Locating copies of a known structure in a tomogram or micrograph by cross-correlation with a template (e.g., pytom-match-pick, GAPSTOP, 2DTM)""")
+    subtomogram_averaging = PermissibleValue(
+        text="subtomogram_averaging",
+        description="""Alignment and averaging of subvolumes extracted from tomograms to obtain a higher-resolution map of a repeated structure (e.g., RELION, Warp/M, Dynamo, emClarity)""")
+    md_system_setup = PermissibleValue(
+        text="md_system_setup",
+        description="MD system preparation - parameterization, solvation, topology building")
+    md_minimization = PermissibleValue(
+        text="md_minimization",
+        description="Energy minimization prior to MD simulation")
+    md_equilibration = PermissibleValue(
+        text="md_equilibration",
+        description="MD equilibration - heating and NPT/NVT equilibration phases")
+    md_production = PermissibleValue(
+        text="md_production",
+        description="Production molecular dynamics simulation")
+    md_analysis = PermissibleValue(
+        text="md_analysis",
+        description="Post-simulation trajectory analysis (RMSD, RMSF, clustering, etc.)")
 
     _defn = EnumDefinition(
         name="WorkflowTypeEnum",
@@ -7551,10 +7906,91 @@ class FileFormatEnum(EnumDefinitionImpl):
         description="Portable Document Format, as for a validation report")
     nmr_star = PermissibleValue(
         text="nmr_star",
-        description="NMR-STAR, the BMRB format for chemical shifts and restraints")
+        description="""NMR-STAR format for NMR data (chemical shifts, restraints, sample conditions), as distributed by BMRB""")
     other = PermissibleValue(
         text="other",
         description="A format with no value of its own here; DataFile.description names it")
+    yaml = PermissibleValue(
+        text="yaml",
+        description="YAML text format (e.g., a facility acquisition protocol sheet)")
+    mdoc = PermissibleValue(
+        text="mdoc",
+        description="""SerialEM autodoc metadata sidecar (.mdoc): per-image or per-tile acquisition parameters for an MRC or TIFF file""")
+    nav = PermissibleValue(
+        text="nav",
+        description="""SerialEM navigator file (.nav): acquisition targets with stage coordinates and the maps they were picked from""")
+    dm4 = PermissibleValue(
+        text="dm4",
+        description="Gatan DigitalMicrograph 4 image format (.dm4), commonly used for K2/K3 gain references")
+    mol2 = PermissibleValue(
+        text="mol2",
+        description="Tripos MOL2 format for parameterized small molecules")
+    sdf = PermissibleValue(
+        text="sdf",
+        description="Structure-Data File format for chemical structures")
+    frcmod = PermissibleValue(
+        text="frcmod",
+        description="Amber force field modification file")
+    prmtop = PermissibleValue(
+        text="prmtop",
+        description="Amber topology (parameter/topology) file")
+    inpcrd = PermissibleValue(
+        text="inpcrd",
+        description="Amber initial coordinates file")
+    rst7 = PermissibleValue(
+        text="rst7",
+        description="Amber restart file (ASCII coordinates/velocities)")
+    netcdf = PermissibleValue(
+        text="netcdf",
+        description="NetCDF trajectory format (Amber mdcrd binary)")
+    dcd = PermissibleValue(
+        text="dcd",
+        description="DCD trajectory format (CHARMM/NAMD)")
+    xtc = PermissibleValue(
+        text="xtc",
+        description="XTC compressed trajectory format (GROMACS)")
+    trr = PermissibleValue(
+        text="trr",
+        description="TRR full-precision trajectory format (GROMACS)")
+    gro = PermissibleValue(
+        text="gro",
+        description="GROMACS coordinate file format")
+    top = PermissibleValue(
+        text="top",
+        description="GROMACS topology file format")
+    lib = PermissibleValue(
+        text="lib",
+        description="Amber residue library file")
+    ome_zarr = PermissibleValue(
+        text="ome_zarr",
+        description="OME-Zarr (OME-NGFF) chunked, multiscale array, as used for tomograms and segmentation masks")
+    tlt = PermissibleValue(
+        text="tlt",
+        description="""Tilt angle list with one angle per line, as written by IMOD (.tlt for refined angles, .rawtlt for nominal)""")
+    xf = PermissibleValue(
+        text="xf",
+        description="IMOD linear transform file, one 2D transform per tilt image (.xf)")
+    aln = PermissibleValue(
+        text="aln",
+        description="AreTomo tilt-series alignment file (.aln)")
+    ndjson = PermissibleValue(
+        text="ndjson",
+        description="Newline-delimited JSON, one record per line, as used for point and oriented-point annotations")
+    imod_model = PermissibleValue(
+        text="imod_model",
+        description="IMOD model file (.mod), holding points, contours or meshes")
+    obj = PermissibleValue(
+        text="obj",
+        description="Wavefront OBJ mesh")
+    stl = PermissibleValue(
+        text="stl",
+        description="STL triangle mesh")
+    vtk = PermissibleValue(
+        text="vtk",
+        description="VTK mesh or data file")
+    glb = PermissibleValue(
+        text="glb",
+        description="glTF binary mesh (.glb)")
 
     _defn = EnumDefinition(
         name="FileFormatEnum",
@@ -7616,6 +8052,81 @@ class DataTypeEnum(EnumDefinitionImpl):
     validation_report = PermissibleValue(
         text="validation_report",
         description="Validation report")
+    predicted_model = PermissibleValue(
+        text="predicted_model",
+        description="Atomic model predicted from sequence and not fitted to experimental data")
+    particle_assignments = PermissibleValue(
+        text="particle_assignments",
+        description="Per-particle poses, state or class assignments, and confidence scores")
+    gain_reference = PermissibleValue(
+        text="gain_reference",
+        description="Detector gain reference image, used to normalise per-pixel sensitivity of raw movie frames")
+    defect_map = PermissibleValue(
+        text="defect_map",
+        description="Detector defect map listing bad pixels, columns or rows to exclude or interpolate over")
+    atlas = PermissibleValue(
+        text="atlas",
+        description="""Low-magnification grid or grid-square map (often a montage) used to navigate and choose targets, not for reconstruction""")
+    screening_image = PermissibleValue(
+        text="screening_image",
+        description="""Medium- or high-magnification image taken to choose targets or assess ice and particle quality, not for reconstruction""")
+    topology = PermissibleValue(
+        text="topology",
+        description="MD system topology (atom types, bonds, charges, force field parameters)")
+    trajectory = PermissibleValue(
+        text="trajectory",
+        description="MD trajectory (time series of atomic coordinates)")
+    restart = PermissibleValue(
+        text="restart",
+        description="MD restart/checkpoint file for resuming simulations")
+    force_field_params = PermissibleValue(
+        text="force_field_params",
+        description="Force field parameter or modification file")
+    solvated_structure = PermissibleValue(
+        text="solvated_structure",
+        description="Solvated system structure (protein + solvent + ions)")
+    parameterized_ligand = PermissibleValue(
+        text="parameterized_ligand",
+        description="Small molecule with assigned force field parameters")
+    md_rmsd = PermissibleValue(
+        text="md_rmsd",
+        description="Root mean square deviation time series")
+    md_rmsf = PermissibleValue(
+        text="md_rmsf",
+        description="Root mean square fluctuation per atom or residue")
+    md_clustering = PermissibleValue(
+        text="md_clustering",
+        description="Trajectory pose clustering results")
+    md_hbond = PermissibleValue(
+        text="md_hbond",
+        description="Hydrogen bond analysis results")
+    md_interaction_fingerprint = PermissibleValue(
+        text="md_interaction_fingerprint",
+        description="Protein-ligand interaction fingerprint (e.g. ProLIF)")
+    md_event_detection = PermissibleValue(
+        text="md_event_detection",
+        description="Change-point or event detection results from trajectory analysis")
+    md_dihedral_entropy = PermissibleValue(
+        text="md_dihedral_entropy",
+        description="Configurational (dihedral) entropy analysis")
+    md_energy = PermissibleValue(
+        text="md_energy",
+        description="Energy terms from MD simulation output")
+    tilt_series = PermissibleValue(
+        text="tilt_series",
+        description="Stack of images of one specimen area collected over a range of tilt angles")
+    tomogram = PermissibleValue(
+        text="tomogram",
+        description="3D volume reconstructed from a tilt series")
+    tilt_series_alignment = PermissibleValue(
+        text="tilt_series_alignment",
+        description="""Per-tilt shifts, rotations and refined angles that align a tilt series, as in IMOD .xf/.tlt or AreTomo .aln files""")
+    segmentation = PermissibleValue(
+        text="segmentation",
+        description="Voxel labels marking structures in a tomogram or map, as a mask or instance segmentation")
+    mesh = PermissibleValue(
+        text="mesh",
+        description="Surface mesh of a segmented structure")
 
     _defn = EnumDefinition(
         name="DataTypeEnum",
@@ -8517,6 +9028,24 @@ class InputTypeEnum(EnumDefinitionImpl):
     mask = PermissibleValue(
         text="mask",
         description="Mask or selection file")
+    particles = PermissibleValue(
+        text="particles",
+        description="Particle images, with or without poses, that the workflow fits or reconstructs from")
+    structure_prior = PermissibleValue(
+        text="structure_prior",
+        description="""A predicted or previously determined structure the workflow starts from and lets the data move, as opposed to a fixed reference it is compared or aligned against""")
+    particle_assignments = PermissibleValue(
+        text="particle_assignments",
+        description="""Per-particle poses, state or class assignments, or confidence scores produced by an earlier run, used to select or split particles""")
+    tilt_series = PermissibleValue(
+        text="tilt_series",
+        description="Tilt series to be aligned or reconstructed into a tomogram")
+    tilt_series_alignment = PermissibleValue(
+        text="tilt_series_alignment",
+        description="""Per-tilt shifts, rotations and refined angles from an earlier alignment, applied during reconstruction""")
+    tomogram = PermissibleValue(
+        text="tomogram",
+        description="Tomogram to be denoised, segmented, searched or averaged from")
 
     _defn = EnumDefinition(
         name="InputTypeEnum",
@@ -8554,6 +9083,21 @@ class OutputTypeEnum(EnumDefinitionImpl):
     log = PermissibleValue(
         text="log",
         description="Processing log files")
+    particle_assignments = PermissibleValue(
+        text="particle_assignments",
+        description="Per-particle poses, state or class assignments, and confidence scores")
+    tilt_series_alignment = PermissibleValue(
+        text="tilt_series_alignment",
+        description="Per-tilt shifts, rotations and refined angles that align a tilt series")
+    tomogram = PermissibleValue(
+        text="tomogram",
+        description="""Tomogram reconstructed from a tilt series, or a processed version of one (denoised, filtered, or an even or odd half)""")
+    segmentation = PermissibleValue(
+        text="segmentation",
+        description="Voxel labels marking structures in a tomogram or map, as a mask or instance segmentation")
+    mesh = PermissibleValue(
+        text="mesh",
+        description="Surface mesh of a segmented structure")
 
     _defn = EnumDefinition(
         name="OutputTypeEnum",
@@ -8619,7 +9163,7 @@ class ParticleConcentrationEnum(EnumDefinitionImpl):
 
 class TiltingSchemeEnum(EnumDefinitionImpl):
     """
-    Tilt scheme used during tomographic or continuous-rotation data collection
+    Stage tilting scheme used during data collection, including `none` for untilted acquisitions
     """
     none = PermissibleValue(
         text="none",
@@ -8636,7 +9180,7 @@ class TiltingSchemeEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="TiltingSchemeEnum",
-        description="Tilt scheme used during tomographic or continuous-rotation data collection",
+        description="Stage tilting scheme used during data collection, including `none` for untilted acquisitions",
     )
 
 class FunctionalSiteTypeEnum(EnumDefinitionImpl):
@@ -10012,6 +10556,18 @@ slots.sample__anatomy = Slot(uri=LAMBDA.anatomy, name="sample__anatomy", curie=L
 slots.sample__cell_type = Slot(uri=LAMBDA.cell_type, name="sample__cell_type", curie=LAMBDA.curie('cell_type'),
                    model_uri=LAMBDA.sample__cell_type, domain=None, range=Optional[Union[str, OntologyTermId]])
 
+slots.sample__strain_or_cell_line = Slot(uri=LAMBDA.strain_or_cell_line, name="sample__strain_or_cell_line", curie=LAMBDA.curie('strain_or_cell_line'),
+                   model_uri=LAMBDA.sample__strain_or_cell_line, domain=None, range=Optional[Union[str, OntologyTermId]])
+
+slots.sample__cellular_component = Slot(uri=LAMBDA.cellular_component, name="sample__cellular_component", curie=LAMBDA.curie('cellular_component'),
+                   model_uri=LAMBDA.sample__cellular_component, domain=None, range=Optional[Union[str, OntologyTermId]])
+
+slots.sample__development_stage = Slot(uri=LAMBDA.development_stage, name="sample__development_stage", curie=LAMBDA.curie('development_stage'),
+                   model_uri=LAMBDA.sample__development_stage, domain=None, range=Optional[Union[str, OntologyTermId]])
+
+slots.sample__disease = Slot(uri=LAMBDA.disease, name="sample__disease", curie=LAMBDA.curie('disease'),
+                   model_uri=LAMBDA.sample__disease, domain=None, range=Optional[Union[str, OntologyTermId]])
+
 slots.sample__parent_sample_id = Slot(uri=LAMBDA.parent_sample_id, name="sample__parent_sample_id", curie=LAMBDA.curie('parent_sample_id'),
                    model_uri=LAMBDA.sample__parent_sample_id, domain=None, range=Optional[Union[str, SampleId]])
 
@@ -10338,6 +10894,9 @@ slots.samplePreparation__operator_id = Slot(uri=LAMBDA.operator_id, name="sample
 
 slots.samplePreparation__protocol_description = Slot(uri=LAMBDA.protocol_description, name="samplePreparation__protocol_description", curie=LAMBDA.curie('protocol_description'),
                    model_uri=LAMBDA.samplePreparation__protocol_description, domain=None, range=Optional[str])
+
+slots.samplePreparation__protocol_references = Slot(uri=LAMBDA.protocol_references, name="samplePreparation__protocol_references", curie=LAMBDA.curie('protocol_references'),
+                   model_uri=LAMBDA.samplePreparation__protocol_references, domain=None, range=Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]])
 
 slots.samplePreparation__expression_system = Slot(uri=LAMBDA.expression_system, name="samplePreparation__expression_system", curie=LAMBDA.curie('expression_system'),
                    model_uri=LAMBDA.samplePreparation__expression_system, domain=None, range=Optional[Union[str, "ExpressionSystemEnum"]])
@@ -10817,8 +11376,17 @@ slots.experimentRun__processing_status = Slot(uri=LAMBDA.processing_status, name
 slots.experimentRun__daq_system = Slot(uri=LAMBDA.daq_system, name="experimentRun__daq_system", curie=LAMBDA.curie('daq_system'),
                    model_uri=LAMBDA.experimentRun__daq_system, domain=None, range=Optional[Union[str, "DataAcquisitionSystemEnum"]])
 
+slots.experimentRun__accelerating_voltage = Slot(uri=LAMBDA.accelerating_voltage, name="experimentRun__accelerating_voltage", curie=LAMBDA.curie('accelerating_voltage'),
+                   model_uri=LAMBDA.experimentRun__accelerating_voltage, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.experimentRun__cs = Slot(uri=LAMBDA.cs, name="experimentRun__cs", curie=LAMBDA.curie('cs'),
+                   model_uri=LAMBDA.experimentRun__cs, domain=None, range=Optional[Union[dict, QuantityValue]])
+
 slots.experimentRun__magnification = Slot(uri=LAMBDA.magnification, name="experimentRun__magnification", curie=LAMBDA.curie('magnification'),
                    model_uri=LAMBDA.experimentRun__magnification, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.experimentRun__nominal_pixel_size = Slot(uri=LAMBDA.nominal_pixel_size, name="experimentRun__nominal_pixel_size", curie=LAMBDA.curie('nominal_pixel_size'),
+                   model_uri=LAMBDA.experimentRun__nominal_pixel_size, domain=None, range=Optional[Union[dict, QuantityValue]])
 
 slots.experimentRun__calibrated_pixel_size = Slot(uri=LAMBDA.calibrated_pixel_size, name="experimentRun__calibrated_pixel_size", curie=LAMBDA.curie('calibrated_pixel_size'),
                    model_uri=LAMBDA.experimentRun__calibrated_pixel_size, domain=None, range=Optional[Union[dict, QuantityValue]])
@@ -10840,6 +11408,21 @@ slots.experimentRun__total_dose = Slot(uri=LAMBDA.total_dose, name="experimentRu
 
 slots.experimentRun__dose_rate = Slot(uri=LAMBDA.dose_rate, name="experimentRun__dose_rate", curie=LAMBDA.curie('dose_rate'),
                    model_uri=LAMBDA.experimentRun__dose_rate, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.experimentRun__spot_size = Slot(uri=LAMBDA.spot_size, name="experimentRun__spot_size", curie=LAMBDA.curie('spot_size'),
+                   model_uri=LAMBDA.experimentRun__spot_size, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.experimentRun__c2_aperture = Slot(uri=LAMBDA.c2_aperture, name="experimentRun__c2_aperture", curie=LAMBDA.curie('c2_aperture'),
+                   model_uri=LAMBDA.experimentRun__c2_aperture, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.experimentRun__beam_diameter = Slot(uri=LAMBDA.beam_diameter, name="experimentRun__beam_diameter", curie=LAMBDA.curie('beam_diameter'),
+                   model_uri=LAMBDA.experimentRun__beam_diameter, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.experimentRun__energy_filter_slit_width = Slot(uri=LAMBDA.energy_filter_slit_width, name="experimentRun__energy_filter_slit_width", curie=LAMBDA.curie('energy_filter_slit_width'),
+                   model_uri=LAMBDA.experimentRun__energy_filter_slit_width, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.experimentRun__phase_plate_used = Slot(uri=LAMBDA.phase_plate_used, name="experimentRun__phase_plate_used", curie=LAMBDA.curie('phase_plate_used'),
+                   model_uri=LAMBDA.experimentRun__phase_plate_used, domain=None, range=Optional[Union[bool, Bool]])
 
 slots.experimentRun__defocus_target = Slot(uri=LAMBDA.defocus_target, name="experimentRun__defocus_target", curie=LAMBDA.curie('defocus_target'),
                    model_uri=LAMBDA.experimentRun__defocus_target, domain=None, range=Optional[Union[dict, QuantityValue]])
@@ -11186,11 +11769,17 @@ slots.workflowRun__ctf_estimation_params = Slot(uri=LAMBDA.ctf_estimation_params
 slots.workflowRun__particle_picking_params = Slot(uri=LAMBDA.particle_picking_params, name="workflowRun__particle_picking_params", curie=LAMBDA.curie('particle_picking_params'),
                    model_uri=LAMBDA.workflowRun__particle_picking_params, domain=None, range=Optional[Union[dict, ParticlePickingParameters]])
 
+slots.workflowRun__md_simulation_params = Slot(uri=LAMBDA.md_simulation_params, name="workflowRun__md_simulation_params", curie=LAMBDA.curie('md_simulation_params'),
+                   model_uri=LAMBDA.workflowRun__md_simulation_params, domain=None, range=Optional[Union[dict, MDSimulationParameters]])
+
 slots.workflowRun__refinement_params = Slot(uri=LAMBDA.refinement_params, name="workflowRun__refinement_params", curie=LAMBDA.curie('refinement_params'),
                    model_uri=LAMBDA.workflowRun__refinement_params, domain=None, range=Optional[Union[dict, RefinementParameters]])
 
 slots.workflowRun__fsc_curve = Slot(uri=LAMBDA.fsc_curve, name="workflowRun__fsc_curve", curie=LAMBDA.curie('fsc_curve'),
                    model_uri=LAMBDA.workflowRun__fsc_curve, domain=None, range=Optional[Union[dict, FSCCurve]])
+
+slots.workflowRun__number_of_particles = Slot(uri=LAMBDA.number_of_particles, name="workflowRun__number_of_particles", curie=LAMBDA.curie('number_of_particles'),
+                   model_uri=LAMBDA.workflowRun__number_of_particles, domain=None, range=Optional[int])
 
 slots.workflowRun__output_files = Slot(uri=LAMBDA.output_files, name="workflowRun__output_files", curie=LAMBDA.curie('output_files'),
                    model_uri=LAMBDA.workflowRun__output_files, domain=None, range=Optional[Union[Union[str, DataFileId], list[Union[str, DataFileId]]]])
@@ -11254,6 +11843,18 @@ slots.image2D__defocus = Slot(uri=LAMBDA.defocus, name="image2D__defocus", curie
 
 slots.image2D__astigmatism = Slot(uri=LAMBDA.astigmatism, name="image2D__astigmatism", curie=LAMBDA.curie('astigmatism'),
                    model_uri=LAMBDA.image2D__astigmatism, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.image2D__tilt_angle = Slot(uri=LAMBDA.tilt_angle, name="image2D__tilt_angle", curie=LAMBDA.curie('tilt_angle'),
+                   model_uri=LAMBDA.image2D__tilt_angle, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.image2D__tilt_index = Slot(uri=LAMBDA.tilt_index, name="image2D__tilt_index", curie=LAMBDA.curie('tilt_index'),
+                   model_uri=LAMBDA.image2D__tilt_index, domain=None, range=Optional[int])
+
+slots.image2D__acquisition_order = Slot(uri=LAMBDA.acquisition_order, name="image2D__acquisition_order", curie=LAMBDA.curie('acquisition_order'),
+                   model_uri=LAMBDA.image2D__acquisition_order, domain=None, range=Optional[int])
+
+slots.image2D__accumulated_dose = Slot(uri=LAMBDA.accumulated_dose, name="image2D__accumulated_dose", curie=LAMBDA.curie('accumulated_dose'),
+                   model_uri=LAMBDA.image2D__accumulated_dose, domain=None, range=Optional[Union[dict, QuantityValue]])
 
 slots.image3D__dimensions_z = Slot(uri=LAMBDA.dimensions_z, name="image3D__dimensions_z", curie=LAMBDA.curie('dimensions_z'),
                    model_uri=LAMBDA.image3D__dimensions_z, domain=None, range=Optional[Union[dict, QuantityValue]])
@@ -11329,6 +11930,9 @@ slots.micrograph__resolution_fit_limit = Slot(uri=LAMBDA.resolution_fit_limit, n
 
 slots.micrograph__ctf_quality_score = Slot(uri=LAMBDA.ctf_quality_score, name="micrograph__ctf_quality_score", curie=LAMBDA.curie('ctf_quality_score'),
                    model_uri=LAMBDA.micrograph__ctf_quality_score, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.micrograph__phase_shift = Slot(uri=LAMBDA.phase_shift, name="micrograph__phase_shift", curie=LAMBDA.curie('phase_shift'),
+                   model_uri=LAMBDA.micrograph__phase_shift, domain=None, range=Optional[Union[dict, QuantityValue]])
 
 slots.fTIRImage__wavenumber_min = Slot(uri=LAMBDA.wavenumber_min, name="fTIRImage__wavenumber_min", curie=LAMBDA.curie('wavenumber_min'),
                    model_uri=LAMBDA.fTIRImage__wavenumber_min, domain=None, range=Optional[Union[dict, QuantityValue]])
@@ -11990,9 +12594,6 @@ slots.refinementParameters__resolution_0_5 = Slot(uri=LAMBDA.resolution_0_5, nam
 slots.refinementParameters__map_sharpening_bfactor = Slot(uri=LAMBDA.map_sharpening_bfactor, name="refinementParameters__map_sharpening_bfactor", curie=LAMBDA.curie('map_sharpening_bfactor'),
                    model_uri=LAMBDA.refinementParameters__map_sharpening_bfactor, domain=None, range=Optional[Union[dict, QuantityValue]])
 
-slots.refinementParameters__number_of_particles = Slot(uri=LAMBDA.number_of_particles, name="refinementParameters__number_of_particles", curie=LAMBDA.curie('number_of_particles'),
-                   model_uri=LAMBDA.refinementParameters__number_of_particles, domain=None, range=Optional[int])
-
 slots.refinementParameters__helical_rise = Slot(uri=LAMBDA.helical_rise, name="refinementParameters__helical_rise", curie=LAMBDA.curie('helical_rise'),
                    model_uri=LAMBDA.refinementParameters__helical_rise, domain=None, range=Optional[Union[dict, QuantityValue]])
 
@@ -12031,6 +12632,111 @@ slots.resolutionShell__n_unique = Slot(uri=LAMBDA.n_unique, name="resolutionShel
 
 slots.resolutionShell__n_observations = Slot(uri=LAMBDA.n_observations, name="resolutionShell__n_observations", curie=LAMBDA.curie('n_observations'),
                    model_uri=LAMBDA.resolutionShell__n_observations, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__simulation_engine = Slot(uri=LAMBDA.simulation_engine, name="mDSimulationParameters__simulation_engine", curie=LAMBDA.curie('simulation_engine'),
+                   model_uri=LAMBDA.mDSimulationParameters__simulation_engine, domain=None, range=Optional[str])
+
+slots.mDSimulationParameters__simulation_engine_version = Slot(uri=LAMBDA.simulation_engine_version, name="mDSimulationParameters__simulation_engine_version", curie=LAMBDA.curie('simulation_engine_version'),
+                   model_uri=LAMBDA.mDSimulationParameters__simulation_engine_version, domain=None, range=Optional[str])
+
+slots.mDSimulationParameters__protein_force_field = Slot(uri=LAMBDA.protein_force_field, name="mDSimulationParameters__protein_force_field", curie=LAMBDA.curie('protein_force_field'),
+                   model_uri=LAMBDA.mDSimulationParameters__protein_force_field, domain=None, range=Optional[str])
+
+slots.mDSimulationParameters__ligand_force_field = Slot(uri=LAMBDA.ligand_force_field, name="mDSimulationParameters__ligand_force_field", curie=LAMBDA.curie('ligand_force_field'),
+                   model_uri=LAMBDA.mDSimulationParameters__ligand_force_field, domain=None, range=Optional[str])
+
+slots.mDSimulationParameters__water_model = Slot(uri=LAMBDA.water_model, name="mDSimulationParameters__water_model", curie=LAMBDA.curie('water_model'),
+                   model_uri=LAMBDA.mDSimulationParameters__water_model, domain=None, range=Optional[str])
+
+slots.mDSimulationParameters__charge_method = Slot(uri=LAMBDA.charge_method, name="mDSimulationParameters__charge_method", curie=LAMBDA.curie('charge_method'),
+                   model_uri=LAMBDA.mDSimulationParameters__charge_method, domain=None, range=Optional[str])
+
+slots.mDSimulationParameters__box_padding = Slot(uri=LAMBDA.box_padding, name="mDSimulationParameters__box_padding", curie=LAMBDA.curie('box_padding'),
+                   model_uri=LAMBDA.mDSimulationParameters__box_padding, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__box_shape = Slot(uri=LAMBDA.box_shape, name="mDSimulationParameters__box_shape", curie=LAMBDA.curie('box_shape'),
+                   model_uri=LAMBDA.mDSimulationParameters__box_shape, domain=None, range=Optional[str])
+
+slots.mDSimulationParameters__ion_neutralization = Slot(uri=LAMBDA.ion_neutralization, name="mDSimulationParameters__ion_neutralization", curie=LAMBDA.curie('ion_neutralization'),
+                   model_uri=LAMBDA.mDSimulationParameters__ion_neutralization, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.mDSimulationParameters__ion_species = Slot(uri=LAMBDA.ion_species, name="mDSimulationParameters__ion_species", curie=LAMBDA.curie('ion_species'),
+                   model_uri=LAMBDA.mDSimulationParameters__ion_species, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.mDSimulationParameters__net_charge = Slot(uri=LAMBDA.net_charge, name="mDSimulationParameters__net_charge", curie=LAMBDA.curie('net_charge'),
+                   model_uri=LAMBDA.mDSimulationParameters__net_charge, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__hydrogen_mass_repartitioning = Slot(uri=LAMBDA.hydrogen_mass_repartitioning, name="mDSimulationParameters__hydrogen_mass_repartitioning", curie=LAMBDA.curie('hydrogen_mass_repartitioning'),
+                   model_uri=LAMBDA.mDSimulationParameters__hydrogen_mass_repartitioning, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.mDSimulationParameters__ensemble = Slot(uri=LAMBDA.ensemble, name="mDSimulationParameters__ensemble", curie=LAMBDA.curie('ensemble'),
+                   model_uri=LAMBDA.mDSimulationParameters__ensemble, domain=None, range=Optional[Union[str, "MDEnsembleEnum"]])
+
+slots.mDSimulationParameters__thermostat = Slot(uri=LAMBDA.thermostat, name="mDSimulationParameters__thermostat", curie=LAMBDA.curie('thermostat'),
+                   model_uri=LAMBDA.mDSimulationParameters__thermostat, domain=None, range=Optional[str])
+
+slots.mDSimulationParameters__thermostat_coupling = Slot(uri=LAMBDA.thermostat_coupling, name="mDSimulationParameters__thermostat_coupling", curie=LAMBDA.curie('thermostat_coupling'),
+                   model_uri=LAMBDA.mDSimulationParameters__thermostat_coupling, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__barostat = Slot(uri=LAMBDA.barostat, name="mDSimulationParameters__barostat", curie=LAMBDA.curie('barostat'),
+                   model_uri=LAMBDA.mDSimulationParameters__barostat, domain=None, range=Optional[str])
+
+slots.mDSimulationParameters__barostat_coupling = Slot(uri=LAMBDA.barostat_coupling, name="mDSimulationParameters__barostat_coupling", curie=LAMBDA.curie('barostat_coupling'),
+                   model_uri=LAMBDA.mDSimulationParameters__barostat_coupling, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__temperature = Slot(uri=LAMBDA.temperature, name="mDSimulationParameters__temperature", curie=LAMBDA.curie('temperature'),
+                   model_uri=LAMBDA.mDSimulationParameters__temperature, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__pressure = Slot(uri=LAMBDA.pressure, name="mDSimulationParameters__pressure", curie=LAMBDA.curie('pressure'),
+                   model_uri=LAMBDA.mDSimulationParameters__pressure, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__timestep = Slot(uri=LAMBDA.timestep, name="mDSimulationParameters__timestep", curie=LAMBDA.curie('timestep'),
+                   model_uri=LAMBDA.mDSimulationParameters__timestep, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__constraint_algorithm = Slot(uri=LAMBDA.constraint_algorithm, name="mDSimulationParameters__constraint_algorithm", curie=LAMBDA.curie('constraint_algorithm'),
+                   model_uri=LAMBDA.mDSimulationParameters__constraint_algorithm, domain=None, range=Optional[str])
+
+slots.mDSimulationParameters__nonbonded_cutoff = Slot(uri=LAMBDA.nonbonded_cutoff, name="mDSimulationParameters__nonbonded_cutoff", curie=LAMBDA.curie('nonbonded_cutoff'),
+                   model_uri=LAMBDA.mDSimulationParameters__nonbonded_cutoff, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__simulation_stage = Slot(uri=LAMBDA.simulation_stage, name="mDSimulationParameters__simulation_stage", curie=LAMBDA.curie('simulation_stage'),
+                   model_uri=LAMBDA.mDSimulationParameters__simulation_stage, domain=None, range=Optional[Union[str, "MDStageEnum"]])
+
+slots.mDSimulationParameters__duration_ns = Slot(uri=LAMBDA.duration_ns, name="mDSimulationParameters__duration_ns", curie=LAMBDA.curie('duration_ns'),
+                   model_uri=LAMBDA.mDSimulationParameters__duration_ns, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__total_steps = Slot(uri=LAMBDA.total_steps, name="mDSimulationParameters__total_steps", curie=LAMBDA.curie('total_steps'),
+                   model_uri=LAMBDA.mDSimulationParameters__total_steps, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__trajectory_output_interval = Slot(uri=LAMBDA.trajectory_output_interval, name="mDSimulationParameters__trajectory_output_interval", curie=LAMBDA.curie('trajectory_output_interval'),
+                   model_uri=LAMBDA.mDSimulationParameters__trajectory_output_interval, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__restraint_mask = Slot(uri=LAMBDA.restraint_mask, name="mDSimulationParameters__restraint_mask", curie=LAMBDA.curie('restraint_mask'),
+                   model_uri=LAMBDA.mDSimulationParameters__restraint_mask, domain=None, range=Optional[str])
+
+slots.mDSimulationParameters__restraint_force_constant = Slot(uri=LAMBDA.restraint_force_constant, name="mDSimulationParameters__restraint_force_constant", curie=LAMBDA.curie('restraint_force_constant'),
+                   model_uri=LAMBDA.mDSimulationParameters__restraint_force_constant, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__minimization_max_cycles = Slot(uri=LAMBDA.minimization_max_cycles, name="mDSimulationParameters__minimization_max_cycles", curie=LAMBDA.curie('minimization_max_cycles'),
+                   model_uri=LAMBDA.mDSimulationParameters__minimization_max_cycles, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__minimization_steepest_descent_cycles = Slot(uri=LAMBDA.minimization_steepest_descent_cycles, name="mDSimulationParameters__minimization_steepest_descent_cycles", curie=LAMBDA.curie('minimization_steepest_descent_cycles'),
+                   model_uri=LAMBDA.mDSimulationParameters__minimization_steepest_descent_cycles, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__initial_temperature = Slot(uri=LAMBDA.initial_temperature, name="mDSimulationParameters__initial_temperature", curie=LAMBDA.curie('initial_temperature'),
+                   model_uri=LAMBDA.mDSimulationParameters__initial_temperature, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__heat_duration_ns = Slot(uri=LAMBDA.heat_duration_ns, name="mDSimulationParameters__heat_duration_ns", curie=LAMBDA.curie('heat_duration_ns'),
+                   model_uri=LAMBDA.mDSimulationParameters__heat_duration_ns, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__equil_restrained_duration_ns = Slot(uri=LAMBDA.equil_restrained_duration_ns, name="mDSimulationParameters__equil_restrained_duration_ns", curie=LAMBDA.curie('equil_restrained_duration_ns'),
+                   model_uri=LAMBDA.mDSimulationParameters__equil_restrained_duration_ns, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__equil_free_duration_ns = Slot(uri=LAMBDA.equil_free_duration_ns, name="mDSimulationParameters__equil_free_duration_ns", curie=LAMBDA.curie('equil_free_duration_ns'),
+                   model_uri=LAMBDA.mDSimulationParameters__equil_free_duration_ns, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.mDSimulationParameters__production_duration_ns = Slot(uri=LAMBDA.production_duration_ns, name="mDSimulationParameters__production_duration_ns", curie=LAMBDA.curie('production_duration_ns'),
+                   model_uri=LAMBDA.mDSimulationParameters__production_duration_ns, domain=None, range=Optional[Union[dict, QuantityValue]])
 
 slots.fSCCurve__resolution_angstrom = Slot(uri=LAMBDA.resolution_angstrom, name="fSCCurve__resolution_angstrom", curie=LAMBDA.curie('resolution_angstrom'),
                    model_uri=LAMBDA.fSCCurve__resolution_angstrom, domain=None, range=Optional[Union[dict, QuantityValue]])
@@ -12208,6 +12914,12 @@ slots.workflowOutputAssociation__file_id = Slot(uri=LAMBDA.file_id, name="workfl
 
 slots.workflowOutputAssociation__output_type = Slot(uri=LAMBDA.output_type, name="workflowOutputAssociation__output_type", curie=LAMBDA.curie('output_type'),
                    model_uri=LAMBDA.workflowOutputAssociation__output_type, domain=None, range=Optional[Union[str, "OutputTypeEnum"]])
+
+slots.workflowOutputAssociation__conformational_state = Slot(uri=LAMBDA.conformational_state, name="workflowOutputAssociation__conformational_state", curie=LAMBDA.curie('conformational_state'),
+                   model_uri=LAMBDA.workflowOutputAssociation__conformational_state, domain=None, range=Optional[str])
+
+slots.workflowOutputAssociation__number_of_particles = Slot(uri=LAMBDA.number_of_particles, name="workflowOutputAssociation__number_of_particles", curie=LAMBDA.curie('number_of_particles'),
+                   model_uri=LAMBDA.workflowOutputAssociation__number_of_particles, domain=None, range=Optional[int])
 
 slots.studyPersonAssociation__study_id = Slot(uri=LAMBDA.study_id, name="studyPersonAssociation__study_id", curie=LAMBDA.curie('study_id'),
                    model_uri=LAMBDA.studyPersonAssociation__study_id, domain=None, range=Union[str, StudyId])

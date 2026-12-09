@@ -17,8 +17,9 @@ Alias: cc_half
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [QualityMetrics](QualityMetrics.md) | Quality metrics for experiments |  no  |
+| [ResolutionShell](ResolutionShell.md) | Data statistics within one resolution shell |  no  |
 | [WorkflowRun](WorkflowRun.md) | A computational processing workflow execution |  no  |
+| [QualityMetrics](QualityMetrics.md) | Quality metrics for experiments |  no  |
 
 
 
@@ -59,6 +60,7 @@ alias: cc_half
 domain_of:
 - WorkflowRun
 - QualityMetrics
+- ResolutionShell
 range: string
 
 ```

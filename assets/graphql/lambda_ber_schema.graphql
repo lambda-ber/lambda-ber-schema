@@ -1,5 +1,5 @@
 # metamodel_version: 1.7.0
-# version: 0.1.2.post308.dev0+8a814589
+# version: 0.1.2.post323.dev0+88a7054e00
 enum AffinityUnitEnum
   {
     molar
@@ -319,6 +319,31 @@ enum DataTypeEnum
     fsc_curve
     map_half
     validation_report
+    predicted_model
+    particle_assignments
+    gain_reference
+    defect_map
+    atlas
+    screening_image
+    topology
+    trajectory
+    restart
+    force_field_params
+    solvated_structure
+    parameterized_ligand
+    md_rmsd
+    md_rmsf
+    md_clustering
+    md_hbond
+    md_interaction_fingerprint
+    md_event_detection
+    md_dihedral_entropy
+    md_energy
+    tilt_series
+    tomogram
+    tilt_series_alignment
+    segmentation
+    mesh
   }
 
 enum DetectorModeEnum
@@ -447,6 +472,33 @@ enum FileFormatEnum
     pdf
     nmr_star
     other
+    yaml
+    mdoc
+    nav
+    dm4
+    mol2
+    sdf
+    frcmod
+    prmtop
+    inpcrd
+    rst7
+    netcdf
+    dcd
+    xtc
+    trr
+    gro
+    top
+    lib
+    ome_zarr
+    tlt
+    xf
+    aln
+    ndjson
+    imod_model
+    obj
+    stl
+    vtk
+    glb
   }
 
 enum FunctionalEffectEnum
@@ -538,6 +590,12 @@ enum InputTypeEnum
     reference
     parameters
     mask
+    particles
+    structure_prior
+    particle_assignments
+    tilt_series
+    tilt_series_alignment
+    tomogram
   }
 
 enum InstrumentCategoryEnum
@@ -608,6 +666,26 @@ enum LIMSSystemEnum
     mxlive
     mxcube_lims
     user_office
+  }
+
+enum MDEnsembleEnum
+  {
+    nve
+    nvt
+    npt
+  }
+
+enum MDStageEnum
+  {
+    parameterization
+    topology_building
+    hydrogen_mass_repartitioning
+    minimization_restrained
+    minimization_unrestrained
+    heating
+    equilibration_restrained
+    equilibration_unrestrained
+    production
   }
 
 enum MutationTypeEnum
@@ -688,6 +766,11 @@ enum OutputTypeEnum
     statistics
     processed_data
     log
+    particle_assignments
+    tilt_series_alignment
+    tomogram
+    segmentation
+    mesh
   }
 
 enum ParticleConcentrationEnum
@@ -975,6 +1058,7 @@ enum TechniqueEnum
     fluorescence_transfer
     infrared_spectroscopy
     integrative_modeling
+    molecular_dynamics
   }
 
 enum TiltingSchemeEnum
@@ -1016,6 +1100,21 @@ enum WorkflowTypeEnum
     map_validation
     model_refinement
     model_validation
+    structure_prediction
+    heterogeneity_analysis
+    particle_to_model_inference
+    tilt_series_alignment
+    tomogram_reconstruction
+    ctf_correction
+    denoising
+    segmentation
+    template_matching
+    subtomogram_averaging
+    md_system_setup
+    md_minimization
+    md_equilibration
+    md_production
+    md_analysis
   }
 
 enum XRaySourceTypeEnum
@@ -1455,7 +1554,10 @@ type ExperimentRun
     rawDataLocation: String
     processingStatus: ProcessingStatusEnum
     daqSystem: DataAcquisitionSystemEnum
+    acceleratingVoltage: QuantityValue
+    cs: QuantityValue
     magnification: QuantityValue
+    nominalPixelSize: QuantityValue
     calibratedPixelSize: QuantityValue
     cameraBinning: QuantityValue
     exposureTimePerFrame: QuantityValue
@@ -1463,6 +1565,11 @@ type ExperimentRun
     totalExposureTime: QuantityValue
     totalDose: QuantityValue
     doseRate: QuantityValue
+    spotSize: QuantityValue
+    c2Aperture: QuantityValue
+    beamDiameter: QuantityValue
+    energyFilterSlitWidth: QuantityValue
+    phasePlateUsed: Boolean
     defocusTarget: QuantityValue
     defocusRangeMin: QuantityValue
     defocusRangeMax: QuantityValue
@@ -1540,6 +1647,10 @@ type FluorescenceImage
     dose: QuantityValue
     defocus: QuantityValue
     astigmatism: QuantityValue
+    tiltAngle: QuantityValue
+    tiltIndex: Integer
+    acquisitionOrder: Integer
+    accumulatedDose: QuantityValue
     excitationWavelength: QuantityValue
     emissionWavelength: QuantityValue
     excitationFilter: String
@@ -1632,6 +1743,10 @@ type Image2D
     dose: QuantityValue
     defocus: QuantityValue
     astigmatism: QuantityValue
+    tiltAngle: QuantityValue
+    tiltIndex: Integer
+    acquisitionOrder: Integer
+    accumulatedDose: QuantityValue
   }
 
 type Image3D
@@ -1695,6 +1810,46 @@ type LigandInteraction
     interactionDistance: Float
   }
 
+type MDSimulationParameters
+  {
+    description: String
+    simulationEngine: String
+    simulationEngineVersion: String
+    proteinForceField: String
+    ligandForceField: String
+    waterModel: String
+    chargeMethod: String
+    boxPadding: QuantityValue
+    boxShape: String
+    ionNeutralization: Boolean
+    ionSpecies: [String]
+    netCharge: QuantityValue
+    hydrogenMassRepartitioning: Boolean
+    ensemble: MDEnsembleEnum
+    thermostat: String
+    thermostatCoupling: QuantityValue
+    barostat: String
+    barostatCoupling: QuantityValue
+    temperature: QuantityValue
+    pressure: QuantityValue
+    timestep: QuantityValue
+    constraintAlgorithm: String
+    nonbondedCutoff: QuantityValue
+    simulationStage: MDStageEnum
+    durationNs: QuantityValue
+    totalSteps: QuantityValue
+    trajectoryOutputInterval: QuantityValue
+    restraintMask: String
+    restraintForceConstant: QuantityValue
+    minimizationMaxCycles: QuantityValue
+    minimizationSteepestDescentCycles: QuantityValue
+    initialTemperature: QuantityValue
+    heatDurationNs: QuantityValue
+    equilRestrainedDurationNs: QuantityValue
+    equilFreeDurationNs: QuantityValue
+    productionDurationNs: QuantityValue
+  }
+
 type MeasurementConditions
   {
     id: Uriorcurie!
@@ -1719,6 +1874,10 @@ type Micrograph
     exposureTime: QuantityValue
     defocus: QuantityValue
     astigmatism: QuantityValue
+    tiltAngle: QuantityValue
+    tiltIndex: Integer
+    acquisitionOrder: Integer
+    accumulatedDose: QuantityValue
     dose: QuantityValue
     originMovieId: String
     defocusU: QuantityValue
@@ -1726,6 +1885,7 @@ type Micrograph
     astigmatismAngle: QuantityValue
     resolutionFitLimit: QuantityValue
     ctfQualityScore: QuantityValue
+    phaseShift: QuantityValue
   }
 
 type MolecularComposition
@@ -1763,6 +1923,10 @@ type Movie
     dose: QuantityValue
     defocus: QuantityValue
     astigmatism: QuantityValue
+    tiltAngle: QuantityValue
+    tiltIndex: Integer
+    acquisitionOrder: Integer
+    accumulatedDose: QuantityValue
     frames: QuantityValue
     superResolution: Boolean
     pixelSizeUnbinned: QuantityValue
@@ -1886,6 +2050,10 @@ type OpticalImage
     dose: QuantityValue
     defocus: QuantityValue
     astigmatism: QuantityValue
+    tiltAngle: QuantityValue
+    tiltIndex: Integer
+    acquisitionOrder: Integer
+    accumulatedDose: QuantityValue
     illuminationType: IlluminationTypeEnum
     magnification: QuantityValue
     numericalAperture: QuantityValue
@@ -2169,7 +2337,6 @@ type RefinementParameters
     resolution0143: QuantityValue
     resolution05: QuantityValue
     mapSharpeningBfactor: QuantityValue
-    numberOfParticles: Integer
     helicalRise: QuantityValue
     helicalTwist: QuantityValue
     axialSymmetry: String
@@ -2209,6 +2376,10 @@ type Sample
     organism: OntologyTerm
     anatomy: OntologyTerm
     cellType: OntologyTerm
+    strainOrCellLine: OntologyTerm
+    cellularComponent: OntologyTerm
+    developmentStage: OntologyTerm
+    disease: OntologyTerm
     parentSampleId: Sample
     purityPercentage: QuantityValue
     qualityMetrics: String
@@ -2292,6 +2463,7 @@ type SamplePreparation
     preparationDate: String
     operatorId: String
     protocolDescription: String
+    protocolReferences: [Uriorcurie]
     expressionSystem: ExpressionSystemEnum
     hostStrainOrCellLine: String
     cultureVolumeL: QuantityValue
@@ -2595,6 +2767,8 @@ type WorkflowOutputAssociation
     workflowId: WorkflowRun!
     fileId: DataFile!
     outputType: OutputTypeEnum
+    conformationalState: String
+    numberOfParticles: Integer
   }
 
 type WorkflowPersonAssociation
@@ -2673,8 +2847,10 @@ type WorkflowRun
     motionCorrectionParams: MotionCorrectionParameters
     ctfEstimationParams: CTFEstimationParameters
     particlePickingParams: ParticlePickingParameters
+    mdSimulationParams: MDSimulationParameters
     refinementParams: RefinementParameters
     fscCurve: FSCCurve
+    numberOfParticles: Integer
     outputFiles: [DataFile]
     resolutionShells: [ResolutionShell]
   }
@@ -2759,6 +2935,10 @@ type XRFImage
     dose: QuantityValue
     defocus: QuantityValue
     astigmatism: QuantityValue
+    tiltAngle: QuantityValue
+    tiltIndex: Integer
+    acquisitionOrder: Integer
+    accumulatedDose: QuantityValue
     beamEnergy: QuantityValue
     beamSize: QuantityValue
     dwellTime: QuantityValue

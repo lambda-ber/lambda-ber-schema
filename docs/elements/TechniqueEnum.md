@@ -30,6 +30,14 @@ URI: [lambda:TechniqueEnum](http://w3id.org/lambda/TechniqueEnum)
 | time_resolved_crystallography | CHMO:0000156 | Time-resolved macromolecular crystallography |
 | xray_tomography | CHMO:0002743 | X-ray computed tomography (micro-CT) for 3D imaging |
 | microed | None | Micro-electron diffraction for atomic-resolution structure determination from... |
+| solution_nmr | CHMO:0002397 | Solution-state nuclear magnetic resonance spectroscopy for structure determin... |
+| solid_state_nmr | None | Solid-state nuclear magnetic resonance spectroscopy |
+| powder_diffraction | None | Powder diffraction |
+| epr | None | Electron paramagnetic resonance spectroscopy |
+| fluorescence_transfer | None | Fluorescence resonance energy transfer as a structural restraint |
+| infrared_spectroscopy | None | Infrared spectroscopy |
+| integrative_modeling | None | Integrative or hybrid modelling from several kinds of data |
+| molecular_dynamics | sio:000983 | Molecular dynamics simulation |
 
 
 
@@ -181,6 +189,42 @@ permissible_values:
     comments:
     - Also known as MicroED or 3D electron diffraction (3DED)
     - Uses an electron beam on sub-micron crystals
+  solution_nmr:
+    text: solution_nmr
+    description: Solution-state nuclear magnetic resonance spectroscopy for structure
+      determination of molecules in solution
+    meaning: CHMO:0002397
+    comments:
+    - The PDB's SOLUTION NMR method; chemical shifts, restraints and spectra are deposited
+      at BMRB
+    - Solid-state NMR is a different technique and is not covered by this value
+  solid_state_nmr:
+    text: solid_state_nmr
+    description: Solid-state nuclear magnetic resonance spectroscopy
+  powder_diffraction:
+    text: powder_diffraction
+    description: Powder diffraction
+  epr:
+    text: epr
+    description: Electron paramagnetic resonance spectroscopy
+  fluorescence_transfer:
+    text: fluorescence_transfer
+    description: Fluorescence resonance energy transfer as a structural restraint
+  infrared_spectroscopy:
+    text: infrared_spectroscopy
+    description: Infrared spectroscopy
+  integrative_modeling:
+    text: integrative_modeling
+    description: Integrative or hybrid modelling from several kinds of data
+    comments:
+    - Archived by PDB-IHM; the input data are listed on the modelling workflow
+  molecular_dynamics:
+    text: molecular_dynamics
+    description: Molecular dynamics simulation
+    meaning: sio:000983
+    comments:
+    - Computational technique simulating atomic motion over time
+    - Used for protein-ligand binding, conformational sampling, ensemble generation
 
 ```
 </details>

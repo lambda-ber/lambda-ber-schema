@@ -6,8 +6,7 @@
 @prefix nmdc: <https://w3id.org/nmdc/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-lambdaber:beamline_aps_19bm a lambdaber:XRayInstrument ;
-    dcterms:title "APS Beamline 19-BM (SBC)" ;
+lambdaber:beamline_aps_19bm dcterms:title "APS Beamline 19-BM (SBC)" ;
     lambdaber:beam_size_max [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "50.0"^^xsd:float ;
             lambdaber:unit "micrometers" ] ;
@@ -37,6 +36,7 @@ lambdaber:beamline_aps_19bm a lambdaber:XRayInstrument ;
     lambdaber:instrument_category CHMO:0001084 ;
     lambdaber:instrument_code "SBC 19-BM" ;
     lambdaber:instrument_registry_id "APS_SBCCAT_19BM" ;
+    lambdaber:instrument_type "XRayInstrument" ;
     lambdaber:manufacturer "Argonne National Laboratory" ;
     lambdaber:model "APS Beamline 19-BM" ;
     lambdaber:monochromator_type "Si(111) double crystal" ;

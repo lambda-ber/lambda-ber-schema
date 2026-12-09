@@ -17,8 +17,8 @@ Alias: construct_id
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [SampleProteinAssociation](SampleProteinAssociation.md) | M:N link between Sample and Protein |  no  |
 | [ProteinConstruct](ProteinConstruct.md) | Detailed information about a protein construct including cloning and sequence... |  no  |
+| [SampleProteinAssociation](SampleProteinAssociation.md) | M:N link between Sample and Protein |  no  |
 
 
 

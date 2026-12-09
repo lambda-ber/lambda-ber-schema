@@ -63,6 +63,8 @@ URI: [lambda:XRayPreparation](http://w3id.org/lambda/XRayPreparation)
     
 
         
+      XRayPreparation : crystallization_ph
+        
       XRayPreparation : description
         
       XRayPreparation : drop_ratio_protein_to_reservoir
@@ -89,6 +91,17 @@ URI: [lambda:XRayPreparation](http://w3id.org/lambda/XRayPreparation)
         
         
         XRayPreparation --> "0..1" QuantityValue : loop_size
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      XRayPreparation : matthews_coefficient
+        
+          
+    
+        
+        
+        XRayPreparation --> "0..1" QuantityValue : matthews_coefficient
         click QuantityValue href "../QuantityValue/"
     
 
@@ -144,6 +157,8 @@ URI: [lambda:XRayPreparation](http://w3id.org/lambda/XRayPreparation)
         
       XRayPreparation : soak_conditions
         
+      XRayPreparation : solvent_content_percent
+        
       XRayPreparation : temperature_c
         
           
@@ -198,10 +213,20 @@ URI: [lambda:XRayPreparation](http://w3id.org/lambda/XRayPreparation)
 | [crystal_notes](crystal_notes.md) | 0..1 <br/> [String](String.md) | Additional notes about crystal quality and handling | direct |
 | [loop_size](loop_size.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Loop size, typically specified in micrometers | direct |
 | [mounting_temperature](mounting_temperature.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Temperature during mounting, typically specified in Kelvin | direct |
+| [crystallization_ph](crystallization_ph.md) | 0..1 <br/> [Float](Float.md) | pH of the crystallization condition | direct |
+| [matthews_coefficient](matthews_coefficient.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Matthews coefficient V_M of the crystal, in cubic angstroms per dalton | direct |
+| [solvent_content_percent](solvent_content_percent.md) | 0..1 <br/> [Float](Float.md) | Solvent content of the crystal, as a percentage of its volume | direct |
 | [description](description.md) | 0..1 <br/> [String](String.md) |  | [AttributeGroup](AttributeGroup.md) |
 
 
 
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [SamplePreparation](SamplePreparation.md) | [xray_preparation](xray_preparation.md) | range | [XRayPreparation](XRayPreparation.md) |
 
 
 
@@ -458,6 +483,37 @@ attributes:
     - XRayPreparation
     range: QuantityValue
     inlined: true
+  crystallization_ph:
+    name: crystallization_ph
+    description: pH of the crystallization condition
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_exptl_crystal_grow.pH
+    rank: 1000
+    domain_of:
+    - XRayPreparation
+    range: float
+  matthews_coefficient:
+    name: matthews_coefficient
+    description: Matthews coefficient V_M of the crystal, in cubic angstroms per dalton
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_exptl_crystal.density_Matthews
+    rank: 1000
+    domain_of:
+    - XRayPreparation
+    range: QuantityValue
+    inlined: true
+  solvent_content_percent:
+    name: solvent_content_percent
+    description: Solvent content of the crystal, as a percentage of its volume
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_exptl_crystal.density_percent_sol
+    rank: 1000
+    domain_of:
+    - XRayPreparation
+    range: float
 
 ```
 </details>
@@ -745,6 +801,43 @@ attributes:
     - XRayPreparation
     range: QuantityValue
     inlined: true
+  crystallization_ph:
+    name: crystallization_ph
+    description: pH of the crystallization condition
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_exptl_crystal_grow.pH
+    rank: 1000
+    alias: crystallization_ph
+    owner: XRayPreparation
+    domain_of:
+    - XRayPreparation
+    range: float
+  matthews_coefficient:
+    name: matthews_coefficient
+    description: Matthews coefficient V_M of the crystal, in cubic angstroms per dalton
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_exptl_crystal.density_Matthews
+    rank: 1000
+    alias: matthews_coefficient
+    owner: XRayPreparation
+    domain_of:
+    - XRayPreparation
+    range: QuantityValue
+    inlined: true
+  solvent_content_percent:
+    name: solvent_content_percent
+    description: Solvent content of the crystal, as a percentage of its volume
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_exptl_crystal.density_percent_sol
+    rank: 1000
+    alias: solvent_content_percent
+    owner: XRayPreparation
+    domain_of:
+    - XRayPreparation
+    range: float
   description:
     name: description
     from_schema: http://w3id.org/lambda/
@@ -753,6 +846,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

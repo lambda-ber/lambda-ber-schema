@@ -19,6 +19,8 @@ URI: [lambda:WorkflowOutputAssociation](http://w3id.org/lambda/WorkflowOutputAss
  classDiagram
     class WorkflowOutputAssociation
     click WorkflowOutputAssociation href "../WorkflowOutputAssociation/"
+      WorkflowOutputAssociation : conformational_state
+        
       WorkflowOutputAssociation : file_id
         
           
@@ -29,6 +31,8 @@ URI: [lambda:WorkflowOutputAssociation](http://w3id.org/lambda/WorkflowOutputAss
         click DataFile href "../DataFile/"
     
 
+        
+      WorkflowOutputAssociation : number_of_particles
         
       WorkflowOutputAssociation : output_type
         
@@ -68,6 +72,8 @@ URI: [lambda:WorkflowOutputAssociation](http://w3id.org/lambda/WorkflowOutputAss
 | [workflow_id](workflow_id.md) | 1 <br/> [WorkflowRun](WorkflowRun.md) | Reference to the workflow run | direct |
 | [file_id](file_id.md) | 1 <br/> [DataFile](DataFile.md) | Reference to the output data file | direct |
 | [output_type](output_type.md) | 0..1 <br/> [OutputTypeEnum](OutputTypeEnum.md) | Type of output from the workflow | direct |
+| [conformational_state](conformational_state.md) | 0..1 <br/> [String](String.md) | Label of the conformational state or class this output describes, for a workf... | direct |
+| [number_of_particles](number_of_particles.md) | 0..1 <br/> [Integer](Integer.md) | Number of particles assigned to the state or class this output describes | direct |
 
 
 
@@ -158,6 +164,38 @@ attributes:
     domain_of:
     - WorkflowOutputAssociation
     range: OutputTypeEnum
+  conformational_state:
+    name: conformational_state
+    description: Label of the conformational state or class this output describes,
+      for a workflow that resolves more than one (e.g., 'state A', 'activated E2P',
+      'class 3'). Outputs of one run that share a label describe the same state, so
+      a state's map, model and particle subset can be read together.
+    comments:
+    - Free text, because state labels are specific to each study. Not the same field
+      as StructuralFeature.conformational_state in functional_annotation.yaml, which
+      takes a ConformationalStateEnum value (open, closed, intermediate, ...) and
+      describes a protein feature, not a workflow output
+    from_schema: http://w3id.org/lambda/
+    related_mappings:
+    - IHMCIF:_ihm_ensemble_info.ensemble_name
+    - IHMCIF:_ihm_model_group.name
+    rank: 1000
+    domain_of:
+    - WorkflowOutputAssociation
+    - StructuralFeature
+  number_of_particles:
+    name: number_of_particles
+    description: Number of particles assigned to the state or class this output describes.
+      Set it only where the output is one of several per-state results; a single-state
+      run records its count on WorkflowRun.number_of_particles.
+    from_schema: http://w3id.org/lambda/
+    related_mappings:
+    - mmCIF:_em_3d_reconstruction.num_particles
+    domain_of:
+    - WorkflowRun
+    - WorkflowOutputAssociation
+    range: integer
+    minimum_value: 0
 
 ```
 </details>
@@ -209,6 +247,43 @@ attributes:
     domain_of:
     - WorkflowOutputAssociation
     range: OutputTypeEnum
+  conformational_state:
+    name: conformational_state
+    description: Label of the conformational state or class this output describes,
+      for a workflow that resolves more than one (e.g., 'state A', 'activated E2P',
+      'class 3'). Outputs of one run that share a label describe the same state, so
+      a state's map, model and particle subset can be read together.
+    comments:
+    - Free text, because state labels are specific to each study. Not the same field
+      as StructuralFeature.conformational_state in functional_annotation.yaml, which
+      takes a ConformationalStateEnum value (open, closed, intermediate, ...) and
+      describes a protein feature, not a workflow output
+    from_schema: http://w3id.org/lambda/
+    related_mappings:
+    - IHMCIF:_ihm_ensemble_info.ensemble_name
+    - IHMCIF:_ihm_model_group.name
+    rank: 1000
+    alias: conformational_state
+    owner: WorkflowOutputAssociation
+    domain_of:
+    - WorkflowOutputAssociation
+    - StructuralFeature
+    range: string
+  number_of_particles:
+    name: number_of_particles
+    description: Number of particles assigned to the state or class this output describes.
+      Set it only where the output is one of several per-state results; a single-state
+      run records its count on WorkflowRun.number_of_particles.
+    from_schema: http://w3id.org/lambda/
+    related_mappings:
+    - mmCIF:_em_3d_reconstruction.num_particles
+    alias: number_of_particles
+    owner: WorkflowOutputAssociation
+    domain_of:
+    - WorkflowRun
+    - WorkflowOutputAssociation
+    range: integer
+    minimum_value: 0
 
 ```
 </details>

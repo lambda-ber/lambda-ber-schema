@@ -51,16 +51,16 @@ Data collected at SIBYLS beamline BL12.3.1 at Advanced Light Source.
             lambdaber:study_id <https://simplescattering.com/study/glurs-oligomerization> ] ;
     lambdaber:study_workflow_associations [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id <https://simplescattering.com/study/glurs-oligomerization> ;
-            lambdaber:workflow_id <https://simplescattering.com/workflow/saxs-processing> ],
+            lambdaber:workflow_id <https://simplescattering.com/workflow/mals-processing> ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id <https://simplescattering.com/study/glurs-oligomerization> ;
-            lambdaber:workflow_id <https://simplescattering.com/workflow/mals-processing> ] ;
+            lambdaber:workflow_id <https://simplescattering.com/workflow/saxs-processing> ] ;
     lambdaber:workflow_experiment_associations [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id <https://simplescattering.com/experiment/glurs-sec-saxs> ;
-            lambdaber:workflow_id <https://simplescattering.com/workflow/saxs-processing> ],
+            lambdaber:workflow_id <https://simplescattering.com/workflow/mals-processing> ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id <https://simplescattering.com/experiment/glurs-sec-saxs> ;
-            lambdaber:workflow_id <https://simplescattering.com/workflow/mals-processing> ] ;
+            lambdaber:workflow_id <https://simplescattering.com/workflow/saxs-processing> ] ;
     lambdaber:workflow_output_associations [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id <https://simplescattering.com/file/glurs-averaged> ;
             lambdaber:output_type "processed_data" ;
@@ -139,11 +139,11 @@ size exclusion chromatography. Final buffer: 20 mM Tris pH 7.5,
 """ ;
     lambdaber:sample_id "https://simplescattering.com/sample/glurs-pa" .
 
-<SIBYLS-BL12.3.1> a lambdaber:Instrument ;
-    dcterms:title "SIBYLS Beamline 12.3.1" ;
+<SIBYLS-BL12.3.1> dcterms:title "SIBYLS Beamline 12.3.1" ;
     lambdaber:current_status "operational" ;
     lambdaber:description "SAXS/WAXS beamline at Advanced Light Source for biological samples" ;
     lambdaber:instrument_code "SIBYLS-BL12.3.1" ;
+    lambdaber:instrument_type "Instrument" ;
     lambdaber:manufacturer "Lawrence Berkeley National Laboratory" ;
     lambdaber:model "SIBYLS Beamline 12.3.1" .
 

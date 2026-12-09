@@ -429,7 +429,7 @@ entry:
   em_particle_selection[].details: {to: "WorkflowRun.description"}
   em_3d_reconstruction[].id: {join: "row id"}
   em_3d_reconstruction[].image_processing_id: {join: "processing id"}
-  em_3d_reconstruction[].num_particles: {to: "RefinementParameters.number_of_particles"}
+  em_3d_reconstruction[].num_particles: {to: "WorkflowRun.number_of_particles"}
   em_3d_reconstruction[].resolution: {to: "WorkflowRun.resolution_high"}
   em_3d_reconstruction[].actual_pixel_size: {to: "RefinementParameters.pixel_size"}
   em_3d_reconstruction[].nominal_pixel_size: {metric: "WorkflowRun"}

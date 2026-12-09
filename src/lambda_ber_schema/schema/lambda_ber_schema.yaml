@@ -1,6 +1,6 @@
 id: http://w3id.org/lambda/
 name: lambda-ber-schema
-version: "0.1.2.post308.dev0+8a814589" # Managed by uv-dynamic-versioning
+version: "0.1.2.post323.dev0+88a7054e00" # Managed by uv-dynamic-versioning
 description: |
   lambda-ber-schema is a comprehensive schema for representing multimodal structural biology imaging data, 
   from atomic-resolution structures to tissue-level organization. It supports diverse experimental 
@@ -169,20 +169,24 @@ prefixes:
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   CL: http://purl.obolibrary.org/obo/CL_
   GO: http://purl.obolibrary.org/obo/GO_
+  MONDO: http://purl.obolibrary.org/obo/MONDO_
+  HsapDv: http://purl.obolibrary.org/obo/HsapDv_
+  CVCL: https://www.cellosaurus.org/CVCL_
   nsls2: https://github.com/NSLS2/BER-LAMBDA/
   imgCIF: https://github.com/dials/cbflib/blob/main/doc/cif_img_1.8.6.dic#
   mmCIF: http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/
   IHMCIF: https://mmcif.wwpdb.org/dictionaries/mmcif_ihm_ext.dic/Items/
   ROR: https://ror.org/
+  doi: https://doi.org/
   wikidata: http://www.wikidata.org/entity/
   CHMO: http://purl.obolibrary.org/obo/CHMO_
   pdb: https://www.rcsb.org/structure/
-  doi: https://doi.org/
   pmid: https://pubmed.ncbi.nlm.nih.gov/
   emdb: https://www.ebi.ac.uk/emdb/
   glytoucan: https://glytoucan.org/Structures/Glycans/
   rcsb: https://data.rcsb.org/data-attributes.html#
   sasbdb: https://www.sasbdb.org/data/
+  bmrb: https://bmrb.io/data_library/summary/index.php?bmrbId=
   simplescattering: https://www.simplescattering.com/open_dataset/
   ispyb: https://ispyb.github.io/ISPyB/
   PaNET: http://purl.org/pan-science/PaNET/PaNET
@@ -199,16 +203,25 @@ imports:
 default_range: string
 default_prefix: lambda
 
+types:
+
+# Almost every slot in this schema is a class attribute. The exceptions are here, as schema-wide
+# slots: instrument_type, because a generator treats it differently as an attribute, and the
+# additional_* slots, because many classes share them.
 slots:
+
   instrument_type:
     description: >-
-      Which kind of instrument this row is: CryoEMInstrument, XRayInstrument, NMRInstrument,
-      SAXSInstrument, SANSInstrument, BeamlineInstrument, or Instrument for one with no
-      subclass. A Dataset lists every instrument in one table, so a row carrying fields of a
-      subclass (accelerating_voltage, detector_model) needs this to be read back as that
-      subclass rather than rejected as an Instrument with unknown fields.
+      Which Instrument class this record is: `Instrument` or the name of one of its subclasses, such
+      as `CryoEMInstrument` or `NMRInstrument`. A loader uses it to pick the class, so an entry in
+      a collection typed Instrument (Dataset.instruments) can carry the subclass's fields.
     designates_type: true
     range: string
+    comments:
+      - "Write it whenever an instrument record uses fields of an Instrument subclass, e.g. `instrument_type: CryoEMInstrument` for an instrument with `cs` or `detector_model`. A record without it loads as a plain Instrument, and the Python loader then rejects the subclass fields."
+      - "Code that builds an instrument object need not set it: the generated classes fill it in from the class."
+      - "Defined here rather than as an Instrument attribute because LinkML's Python generator mishandles a type designator declared as an attribute: it emits a stray `unknown_instrument_type` assignment, and the RDF dumper then fails (linkml/linkml#2107, #3663; still present in linkml 1.12.1)."
+      - "The value is the class name, not a CURIE: a `uriorcurie` designator does not round-trip between the Pydantic and Python generators (linkml/linkml#3836)."
   additional_metrics:
     description: >-
       Numeric values the source reports that have no named slot on this class, each a QuantityValue
@@ -225,9 +238,6 @@ slots:
     range: TextValue
     multivalued: true
     inlined_as_list: true
-
-types:
-
 
 classes:
 
@@ -749,6 +759,24 @@ classes:
         range: OntologyTerm
       cell_type:
         description: "Cell type if applicable (e.g., CL:0000057 for fibroblast)"
+        range: OntologyTerm
+      strain_or_cell_line:
+        description: "Strain or cell line the sample itself was taken from, for a cellular or tissue sample (e.g., CVCL:0030 for HeLa, or a strain-level NCBITaxon term). Use a Cellosaurus CURIE for a cell line where one exists."
+        range: OntologyTerm
+        comments:
+          - "This is the imaged material. The host used to express a recombinant protein is SamplePreparation.host_strain_or_cell_line."
+      cellular_component:
+        description: "The part of the cell this sample consists of or was prepared to target, as a GO cellular component term. Examples: GO:0005739 (mitochondrion) for a preparation of purified mitochondria, or GO:0005634 (nucleus) for cells milled so the lamellae pass through the nucleus."
+        range: OntologyTerm
+        comments:
+          - "A property of the whole sample, set when it is prepared. It does not identify anything picked, segmented or otherwise located in an image: a picked ribosome or a segmented membrane is a finding about one image, not a description of the sample, and this schema does not yet model those."
+          - "Leave it unset for a purified protein or complex, and for whole cells or tissue imaged without targeting a particular compartment; sample_type: cell or tissue already says what the sample is."
+          - "Corresponds to cell_component on a Biohub CryoET Data Portal dataset."
+      development_stage:
+        description: "Developmental stage of the organism the sample was taken from (e.g., an HsapDv or UBERON stage term)."
+        range: OntologyTerm
+      disease:
+        description: "Disease or condition of the organism the sample was taken from, as a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease)."
         range: OntologyTerm
       parent_sample_id:
         description: "Reference to parent sample for derivation tracking"
@@ -1394,6 +1422,19 @@ classes:
         range: string
       protocol_description:
         description: "Detailed protocol description"
+      protocol_references:
+        description: >-
+          Where the protocol this preparation followed is published or hosted, as a DOI CURIE
+          (doi:10.17504/protocols.io.n2bvj3dexlk5/v1 for a protocols.io protocol,
+          doi:10.1038/nprot.2007.452 for a methods paper) or a URL (a lab wiki page, a facility SOP).
+          protocol_description says what was done; this says where the authoritative version lives.
+        range: uriorcurie
+        multivalued: true
+        related_mappings:
+          - prov:hadPlan
+        comments:
+          - "Prefer the DOI CURIE when one exists: protocols.io, Nature Protocols, STAR Protocols, Bio-protocol and MethodsX all issue DOIs, and a DOI outlives the URL it resolves to"
+          - "List each protocol the preparation followed, e.g. a protocols.io expression protocol and the methods paper it adapts. Record departures from a cited protocol in protocol_description"
       # Expression parameters
       expression_system:
         description: "Expression system used for recombinant protein production"
@@ -1591,6 +1632,8 @@ classes:
         inlined: true
         exact_mappings:
           - mmCIF:_em_imaging.accelerating_voltage
+        comments:
+          - "This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.accelerating_voltage."
       cs_corrector:
         description: "Spherical aberration corrector present"
         range: boolean
@@ -1599,6 +1642,8 @@ classes:
       phase_plate:
         description: "Phase plate available"
         range: boolean
+        comments:
+          - "This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.phase_plate_used."
       detector_technology:
         description: "Generic detector technology type"
         range: DetectorTechnologyEnum
@@ -1646,12 +1691,16 @@ classes:
         inlined: true
         exact_mappings:
           - mmCIF:_em_imaging.nominal_cs
+        comments:
+          - "This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.cs."
       c2_aperture:
         description: "C2 aperture size in micrometers"
         range: QuantityValue
         inlined: true
         exact_mappings:
           - mmCIF:_em_imaging.c2_aperture_diameter
+        comments:
+          - "This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.c2_aperture."
       objective_aperture:
         description: "Objective aperture size in micrometers"
         range: QuantityValue
@@ -1674,6 +1723,8 @@ classes:
         inlined: true
         exact_mappings:
           - mmCIF:_em_imaging.energy_filter_slit_width
+        comments:
+          - "This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.energy_filter_slit_width."
       pixel_size_physical:
         description: "Physical pixel size in micrometers"
         range: QuantityValue
@@ -1690,6 +1741,8 @@ classes:
         inlined: true
         exact_mappings:
           - mmCIF:_em_imaging.detector_spot_size
+        comments:
+          - "This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.spot_size."
       gunlens:
         description: "Gun lens setting"
         range: QuantityValue
@@ -1703,6 +1756,8 @@ classes:
         description: "TEM beam diameter in micrometers"
         range: QuantityValue
         inlined: true
+        comments:
+          - "This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.beam_diameter."
       electron_source:
         description: "Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN)"
         range: string
@@ -2087,12 +2142,34 @@ classes:
         description: "Data acquisition system used to collect this experiment"
         range: DataAcquisitionSystemEnum
       # Cryo-EM specific acquisition session metadata
+      # The optical settings below are chosen per session; CryoEMInstrument carries the
+      # instrument's capabilities and defaults under similar names.
+      accelerating_voltage:
+        description: "Accelerating voltage used for this session, typically specified in kV. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        exact_mappings:
+          - mmCIF:_em_imaging.accelerating_voltage
+      cs:
+        description: "Nominal spherical aberration (Cs) of the objective lens in effect for this session, typically specified in millimeters. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        exact_mappings:
+          - mmCIF:_em_imaging.nominal_cs
+        comments:
+          - "Fixed for a given microscope, but recorded per imaging session by mmCIF and by facility acquisition sheets, and needed with the run's data for CTF estimation."
       magnification:
         description: "Magnification used during data collection"
         range: QuantityValue
         inlined: true
         exact_mappings:
           - mmCIF:_em_imaging.nominal_magnification
+      nominal_pixel_size:
+        description: "Nominal pixel size at the specimen for the chosen magnification and binning, as set at the microscope, typically specified in Angstroms per pixel. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "Use calibrated_pixel_size for the value measured against a standard; the two commonly differ by a fraction of a percent."
       calibrated_pixel_size:
         description: "Calibrated pixel size, typically specified in Angstroms per pixel. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -2129,6 +2206,29 @@ classes:
         description: "Dose rate, typically specified in e-/pixel/s or e-/Angstrom^2/s. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+      spot_size:
+        description: "Condenser spot size setting used for this session (a dimensionless index on the microscope, e.g. 4)"
+        range: QuantityValue
+        inlined: true
+      c2_aperture:
+        description: "C2 condenser aperture diameter used for this session, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        exact_mappings:
+          - mmCIF:_em_imaging.c2_aperture_diameter
+      beam_diameter:
+        description: "Illuminated beam diameter at the specimen used for this session, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      energy_filter_slit_width:
+        description: "Energy filter slit width used for this session, typically specified in eV. Omit when no energy filter was used. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        exact_mappings:
+          - mmCIF:_em_imaging_optics.energyfilter_slit_width
+      phase_plate_used:
+        description: "Whether a phase plate was in the beam path for this session"
+        range: boolean
       defocus_target:
         description: "Target defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -2164,7 +2264,7 @@ classes:
         comments:
           - "For a tilt series, use tilt_angle_min, tilt_angle_max, and tilt_angle_increment rather than this slot."
       tilting_scheme:
-        description: "Tilt scheme used during tomographic data collection"
+        description: "Stage tilting scheme used during data collection. Use `none` for untilted acquisitions such as single-particle collection; the other values describe tomographic and continuous-rotation (MicroED) collection."
         range: TiltingSchemeEnum
       tilt_angle_min:
         description: "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
@@ -2760,12 +2860,26 @@ classes:
       particle_picking_params:
         description: "Particle picking specific parameters"
         range: ParticlePickingParameters
+      md_simulation_params:
+        description: "Molecular dynamics simulation parameters"
+        range: MDSimulationParameters
       refinement_params:
         description: "3D refinement specific parameters"
         range: RefinementParameters
       fsc_curve:
         description: "Fourier Shell Correlation curve data"
         range: FSCCurve
+      number_of_particles:
+        description: >-
+          Number of particle images the workflow used. For a reconstruction, a heterogeneity analysis
+          or a model inferred from particles, count the particles that went into the result, not the
+          stack it was drawn from: a run that used 1,000 of 374,814 deposited particles records 1,000.
+        range: integer
+        minimum_value: 0
+        exact_mappings:
+          - mmCIF:_em_3d_reconstruction.num_particles
+        comments:
+          - "Where a run yields one output per conformational state or class, the per-state counts go on WorkflowOutputAssociation.number_of_particles and this field holds their total"
       output_files:
         description: "Output files generated"
         range: DataFile
@@ -2878,6 +2992,31 @@ classes:
         description: "Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+      # Tilt-series position, for an image that is one tilt of a tomographic acquisition
+      tilt_angle:
+        description: "Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "This is the raw angle the microscope reported. The refined angle from tilt-series alignment belongs with the alignment, not here."
+          - "For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt instead."
+      tilt_index:
+        description: "Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time)."
+        range: integer
+        minimum_value: 0
+        comments:
+          - "Use acquisition_order for the order in which the tilts were collected; in a dose-symmetric scheme the two differ."
+      acquisition_order:
+        description: "Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected."
+        range: integer
+        minimum_value: 0
+      accumulated_dose:
+        description: "Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "Prior dose only, excluding this image's own exposure (recorded in dose), as in the SerialEM mdoc PriorRecordDose field. It is the input to dose weighting of the tilt series."
+          - "Some sources report a cumulative dose that includes the current exposure; subtract the image's own dose when converting from them."
 
   Image3D:
     is_a: Image
@@ -2989,6 +3128,12 @@ classes:
         description: "CTF estimation quality score"
         range: QuantityValue
         inlined: true
+      phase_shift:
+        description: "Additional phase shift estimated during CTF fitting, as from a phase plate, typically specified in radians. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "Omit when no phase plate was used and the fit did not estimate a phase shift."
 
   FTIRImage:
     is_a: Image
@@ -4082,11 +4227,6 @@ classes:
         description: "B-factor used for map sharpening, typically specified in Angstroms squared (Å²). Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
-      number_of_particles:
-        description: "Number of particles (or subvolumes) in the final reconstruction"
-        range: integer
-        exact_mappings:
-          - mmCIF:_em_3d_reconstruction.num_particles
       helical_rise:
         description: "Axial rise per subunit for a helical reconstruction, in angstroms"
         range: QuantityValue
@@ -4167,6 +4307,142 @@ classes:
           - mmCIF:_reflns_shell.number_measured_obs
     slots:
       - additional_metrics
+
+  MDSimulationParameters:
+    is_a: AttributeGroup
+    description: >-
+      Parameters for a molecular dynamics simulation workflow.
+      Captures force field selection, simulation conditions, integration settings,
+      solvation setup, and the multi-stage pipeline (minimization, heating,
+      equilibration, production).
+    comments:
+      - "Modeled after the Amber/pmemd.cuda pipeline used in BraveDock"
+      - "Generalizes to GROMACS, NAMD, OpenMM, and other MD engines"
+    attributes:
+      # --- Simulation engine ---
+      simulation_engine:
+        description: "MD simulation engine used (e.g., pmemd.cuda, GROMACS, NAMD, OpenMM)"
+      simulation_engine_version:
+        description: "Version of the simulation engine"
+      # --- Force field ---
+      protein_force_field:
+        description: "Force field for protein (e.g., ff19SB, ff14SB, CHARMM36m, OPLS-AA)"
+      ligand_force_field:
+        description: "Force field for small-molecule ligand (e.g., GAFF2, GAFF, CGenFF, OPLS)"
+      water_model:
+        description: "Explicit solvent water model (e.g., OPC, TIP3P, SPC/E, TIP4P-Ew)"
+      charge_method:
+        description: "Method used to assign partial charges to the ligand (e.g., AM1-BCC, RESP, HF/6-31G*)"
+      # --- Solvation and system setup ---
+      box_padding:
+        description: "Minimum distance from solute to box edge, typically in Angstroms"
+        range: QuantityValue
+        inlined: true
+      box_shape:
+        description: "Simulation box geometry (e.g., cubic, truncated_octahedron, rhombic_dodecahedron)"
+      ion_neutralization:
+        description: "Whether counterions were added to neutralize the system"
+        range: boolean
+      ion_species:
+        description: "Ion species added (e.g., Na+, Cl-, K+, Mg2+)"
+        multivalued: true
+      net_charge:
+        description: "Target net charge of the system after ion addition"
+        range: QuantityValue
+        inlined: true
+      hydrogen_mass_repartitioning:
+        description: "Whether hydrogen mass repartitioning (HMR) was applied to enable larger timesteps"
+        range: boolean
+      # --- Ensemble and thermostat/barostat ---
+      ensemble:
+        description: "Thermodynamic ensemble for the simulation stage"
+        range: MDEnsembleEnum
+      thermostat:
+        description: "Thermostat algorithm (e.g., Langevin, Nose-Hoover, Berendsen, velocity-rescale)"
+      thermostat_coupling:
+        description: "Thermostat coupling constant (gamma_ln for Langevin), typically in 1/ps"
+        range: QuantityValue
+        inlined: true
+      barostat:
+        description: "Barostat algorithm (e.g., Berendsen, Monte-Carlo, Parrinello-Rahman)"
+      barostat_coupling:
+        description: "Barostat coupling constant (taup), typically in ps"
+        range: QuantityValue
+        inlined: true
+      # --- Target conditions ---
+      temperature:
+        description: "Target simulation temperature in Kelvin"
+        range: QuantityValue
+        inlined: true
+      pressure:
+        description: "Target simulation pressure, typically in atm"
+        range: QuantityValue
+        inlined: true
+      # --- Integration ---
+      timestep:
+        description: "Integration timestep, typically in femtoseconds"
+        range: QuantityValue
+        inlined: true
+      constraint_algorithm:
+        description: "Bond constraint algorithm (e.g., SHAKE, LINCS, SETTLE)"
+      nonbonded_cutoff:
+        description: "Cutoff for non-bonded interactions, typically in Angstroms"
+        range: QuantityValue
+        inlined: true
+      # --- Duration and output ---
+      simulation_stage:
+        description: "Stage of the MD workflow this run represents"
+        range: MDStageEnum
+      duration_ns:
+        description: "Duration of this simulation stage in nanoseconds"
+        range: QuantityValue
+        inlined: true
+      total_steps:
+        description: "Total number of integration steps"
+        range: QuantityValue
+        inlined: true
+      trajectory_output_interval:
+        description: "Interval between saved trajectory frames in steps"
+        range: QuantityValue
+        inlined: true
+      # --- Restraints ---
+      restraint_mask:
+        description: "Atom selection mask for positional restraints (Amber mask syntax or equivalent)"
+      restraint_force_constant:
+        description: "Restraint force constant, typically in kcal/mol/A^2"
+        range: QuantityValue
+        inlined: true
+      # --- Minimization-specific ---
+      minimization_max_cycles:
+        description: "Maximum number of minimization cycles"
+        range: QuantityValue
+        inlined: true
+      minimization_steepest_descent_cycles:
+        description: "Number of initial steepest-descent cycles before switching to conjugate gradient"
+        range: QuantityValue
+        inlined: true
+      # --- Heating-specific ---
+      initial_temperature:
+        description: "Starting temperature for heating stage in Kelvin"
+        range: QuantityValue
+        inlined: true
+      # --- Multi-stage pipeline summary ---
+      heat_duration_ns:
+        description: "Duration of the heating phase in nanoseconds"
+        range: QuantityValue
+        inlined: true
+      equil_restrained_duration_ns:
+        description: "Duration of restrained equilibration in nanoseconds"
+        range: QuantityValue
+        inlined: true
+      equil_free_duration_ns:
+        description: "Duration of unrestrained equilibration in nanoseconds"
+        range: QuantityValue
+        inlined: true
+      production_duration_ns:
+        description: "Duration of production MD in nanoseconds"
+        range: QuantityValue
+        inlined: true
 
   FSCCurve:
     is_a: AttributeGroup
@@ -4511,6 +4787,26 @@ classes:
       output_type:
         description: "Type of output from the workflow"
         range: OutputTypeEnum
+      conformational_state:
+        description: >-
+          Label of the conformational state or class this output describes, for a workflow that
+          resolves more than one (e.g., 'state A', 'activated E2P', 'class 3'). Outputs of one run that
+          share a label describe the same state, so a state's map, model and particle subset can be
+          read together.
+        comments:
+          - "Free text, because state labels are specific to each study. Not the same field as StructuralFeature.conformational_state in functional_annotation.yaml, which takes a ConformationalStateEnum value (open, closed, intermediate, ...) and describes a protein feature, not a workflow output"
+        related_mappings:
+          - IHMCIF:_ihm_ensemble_info.ensemble_name
+          - IHMCIF:_ihm_model_group.name
+      number_of_particles:
+        description: >-
+          Number of particles assigned to the state or class this output describes. Set it only where
+          the output is one of several per-state results; a single-state run records its count on
+          WorkflowRun.number_of_particles.
+        range: integer
+        minimum_value: 0
+        related_mappings:
+          - mmCIF:_em_3d_reconstruction.num_particles
 
   StudyPersonAssociation:
     description: >-
@@ -5693,7 +5989,11 @@ enums:
           - "Also known as MicroED or 3D electron diffraction (3DED)"
           - "Uses an electron beam on sub-micron crystals"
       solution_nmr:
-        description: "Solution nuclear magnetic resonance spectroscopy"
+        description: "Solution-state nuclear magnetic resonance spectroscopy for structure determination of molecules in solution"
+        meaning: CHMO:0002397
+        comments:
+          - "The PDB's SOLUTION NMR method; chemical shifts, restraints and spectra are deposited at BMRB"
+          - "Solid-state NMR is a different technique and is not covered by this value"
       solid_state_nmr:
         description: "Solid-state nuclear magnetic resonance spectroscopy"
       powder_diffraction:
@@ -5708,6 +6008,46 @@ enums:
         description: "Integrative or hybrid modelling from several kinds of data"
         comments:
           - "Archived by PDB-IHM; the input data are listed on the modelling workflow"
+      molecular_dynamics:
+        description: "Molecular dynamics simulation"
+        meaning: sio:000983
+        comments:
+          - "Computational technique simulating atomic motion over time"
+          - "Used for protein-ligand binding, conformational sampling, ensemble generation"
+
+  # ===== MOLECULAR DYNAMICS ENUMS =====
+
+  MDEnsembleEnum:
+    description: "Thermodynamic ensemble for MD simulation"
+    permissible_values:
+      nve:
+        description: "Microcanonical ensemble (constant energy, volume, particle number)"
+      nvt:
+        description: "Canonical ensemble (constant temperature, volume, particle number)"
+      npt:
+        description: "Isothermal-isobaric ensemble (constant temperature, pressure, particle number)"
+
+  MDStageEnum:
+    description: "Stage within a multi-step MD simulation pipeline"
+    permissible_values:
+      parameterization:
+        description: "Ligand parameterization and charge assignment (e.g., antechamber, parmchk2)"
+      topology_building:
+        description: "System topology construction and solvation (e.g., tleap, pdb2gmx)"
+      hydrogen_mass_repartitioning:
+        description: "Hydrogen mass repartitioning for larger timesteps (parmed HMR)"
+      minimization_restrained:
+        description: "Energy minimization with positional restraints on solute"
+      minimization_unrestrained:
+        description: "Energy minimization without restraints"
+      heating:
+        description: "Gradual heating from low temperature to target temperature (NVT)"
+      equilibration_restrained:
+        description: "NPT equilibration with positional restraints"
+      equilibration_unrestrained:
+        description: "NPT equilibration without restraints"
+      production:
+        description: "Production MD data collection"
 
   ProcessingStatusEnum:
     description: "Processing status"
@@ -5774,6 +6114,51 @@ enums:
         description: "Atomic model refinement"
       model_validation:
         description: "Model validation and quality assessment"
+      structure_prediction:
+        description: "Prediction of an atomic model from sequence, with no experimental data (e.g., AlphaFold, RoseTTAFold, Boltz)"
+        comments:
+          - "Its predicted model, linked as a WorkflowInputAssociation with input_type structure_prior, is how a later run records that it started from a prediction"
+      heterogeneity_analysis:
+        description: "Analysis of conformational or compositional heterogeneity across particles, discrete or continuous, that assigns particles to states or places them on a latent space (e.g., cryoDRGN, RECOVAR, 3DVA)"
+      particle_to_model_inference:
+        description: "An atomic model inferred directly from particle images, with no reconstructed map in between, usually guided by a structure-prediction prior and refining particle poses as it goes (e.g., Fold'EM)"
+        comments:
+          - "Distinct from model_building, which fits a model into a map that an earlier refinement produced"
+          - "Record the particles as input_type particles, the prior as input_type structure_prior, and one output per state with conformational_state set"
+      # Cryo-electron tomography workflow types
+      tilt_series_alignment:
+        description: "Alignment of the images of a tilt series to a common tilt axis, by fiducial tracking, patch tracking or projection matching (e.g., IMOD etomo, AreTomo)"
+      tomogram_reconstruction:
+        description: "Reconstruction of a tomogram from an aligned tilt series (e.g., weighted back-projection, SART, SIRT)"
+      ctf_correction:
+        description: "Correction of images or a tomogram for the contrast transfer function, as distinct from estimating it (e.g., phase flipping, 3D CTF correction in novaCTF)"
+        comments:
+          - "Use ctf_estimation for fitting the CTF parameters"
+      denoising:
+        description: "Noise reduction of images or volumes, often by a trained network (e.g., cryoCARE, Topaz-Denoise, IsoNet)"
+      segmentation:
+        description: "Labelling voxels of a tomogram or map as belonging to a structure such as a membrane, filament or organelle (e.g., MemBrain, Amira, membrain-seg)"
+      template_matching:
+        description: "Locating copies of a known structure in a tomogram or micrograph by cross-correlation with a template (e.g., pytom-match-pick, GAPSTOP, 2DTM)"
+        comments:
+          - "For template-based picking of single particles as a step toward a reconstruction, particle_picking with ParticlePickingParameters.picking_method template_matching also fits"
+      subtomogram_averaging:
+        description: "Alignment and averaging of subvolumes extracted from tomograms to obtain a higher-resolution map of a repeated structure (e.g., RELION, Warp/M, Dynamo, emClarity)"
+      # Molecular dynamics workflow types
+      md_system_setup:
+        description: "MD system preparation - parameterization, solvation, topology building"
+        comments:
+          - "Includes antechamber, parmchk2, tleap, parmed stages"
+      md_minimization:
+        description: "Energy minimization prior to MD simulation"
+      md_equilibration:
+        description: "MD equilibration - heating and NPT/NVT equilibration phases"
+      md_production:
+        description: "Production molecular dynamics simulation"
+      md_analysis:
+        description: "Post-simulation trajectory analysis (RMSD, RMSF, clustering, etc.)"
+        comments:
+          - "Analysis parameter class to be added in a future revision"
 
   FileFormatEnum:
     description: "File formats"
@@ -5825,9 +6210,69 @@ enums:
       pdf:
         description: "Portable Document Format, as for a validation report"
       nmr_star:
-        description: "NMR-STAR, the BMRB format for chemical shifts and restraints"
+        description: "NMR-STAR format for NMR data (chemical shifts, restraints, sample conditions), as distributed by BMRB"
       other:
         description: "A format with no value of its own here; DataFile.description names it"
+      yaml:
+        description: "YAML text format (e.g., a facility acquisition protocol sheet)"
+      mdoc:
+        description: "SerialEM autodoc metadata sidecar (.mdoc): per-image or per-tile acquisition parameters for an MRC or TIFF file"
+      nav:
+        description: "SerialEM navigator file (.nav): acquisition targets with stage coordinates and the maps they were picked from"
+      dm4:
+        description: "Gatan DigitalMicrograph 4 image format (.dm4), commonly used for K2/K3 gain references"
+      # Molecular dynamics file formats
+      mol2:
+        description: "Tripos MOL2 format for parameterized small molecules"
+      sdf:
+        description: "Structure-Data File format for chemical structures"
+      frcmod:
+        description: "Amber force field modification file"
+      prmtop:
+        description: "Amber topology (parameter/topology) file"
+      inpcrd:
+        description: "Amber initial coordinates file"
+      rst7:
+        description: "Amber restart file (ASCII coordinates/velocities)"
+      netcdf:
+        description: "NetCDF trajectory format (Amber mdcrd binary)"
+        comments:
+          - "Standard binary trajectory format for Amber MD simulations"
+      dcd:
+        description: "DCD trajectory format (CHARMM/NAMD)"
+      xtc:
+        description: "XTC compressed trajectory format (GROMACS)"
+      trr:
+        description: "TRR full-precision trajectory format (GROMACS)"
+      gro:
+        description: "GROMACS coordinate file format"
+      top:
+        description: "GROMACS topology file format"
+      lib:
+        description: "Amber residue library file"
+      # Cryo-electron tomography formats
+      ome_zarr:
+        description: "OME-Zarr (OME-NGFF) chunked, multiscale array, as used for tomograms and segmentation masks"
+        comments:
+          - "Stored as a directory of chunk files, not a single file. Point file_path or storage_uri at the top-level directory; a single checksum does not cover it"
+      tlt:
+        description: "Tilt angle list with one angle per line, as written by IMOD (.tlt for refined angles, .rawtlt for nominal)"
+      xf:
+        description: "IMOD linear transform file, one 2D transform per tilt image (.xf)"
+      aln:
+        description: "AreTomo tilt-series alignment file (.aln)"
+      ndjson:
+        description: "Newline-delimited JSON, one record per line, as used for point and oriented-point annotations"
+      imod_model:
+        description: "IMOD model file (.mod), holding points, contours or meshes"
+      obj:
+        description: "Wavefront OBJ mesh"
+      stl:
+        description: "STL triangle mesh"
+      vtk:
+        description: "VTK mesh or data file"
+      glb:
+        description: "glTF binary mesh (.glb)"
 
   DataTypeEnum:
     description: "Types of data"
@@ -5866,6 +6311,58 @@ enums:
         description: "Half-map for gold-standard refinement"
       validation_report:
         description: "Validation report"
+      predicted_model:
+        description: "Atomic model predicted from sequence and not fitted to experimental data"
+      particle_assignments:
+        description: "Per-particle poses, state or class assignments, and confidence scores"
+      gain_reference:
+        description: "Detector gain reference image, used to normalise per-pixel sensitivity of raw movie frames"
+      defect_map:
+        description: "Detector defect map listing bad pixels, columns or rows to exclude or interpolate over"
+      atlas:
+        description: "Low-magnification grid or grid-square map (often a montage) used to navigate and choose targets, not for reconstruction"
+      screening_image:
+        description: "Medium- or high-magnification image taken to choose targets or assess ice and particle quality, not for reconstruction"
+      # Molecular dynamics data types
+      topology:
+        description: "MD system topology (atom types, bonds, charges, force field parameters)"
+      trajectory:
+        description: "MD trajectory (time series of atomic coordinates)"
+      restart:
+        description: "MD restart/checkpoint file for resuming simulations"
+      force_field_params:
+        description: "Force field parameter or modification file"
+      solvated_structure:
+        description: "Solvated system structure (protein + solvent + ions)"
+      parameterized_ligand:
+        description: "Small molecule with assigned force field parameters"
+      md_rmsd:
+        description: "Root mean square deviation time series"
+      md_rmsf:
+        description: "Root mean square fluctuation per atom or residue"
+      md_clustering:
+        description: "Trajectory pose clustering results"
+      md_hbond:
+        description: "Hydrogen bond analysis results"
+      md_interaction_fingerprint:
+        description: "Protein-ligand interaction fingerprint (e.g. ProLIF)"
+      md_event_detection:
+        description: "Change-point or event detection results from trajectory analysis"
+      md_dihedral_entropy:
+        description: "Configurational (dihedral) entropy analysis"
+      md_energy:
+        description: "Energy terms from MD simulation output"
+      # Cryo-electron tomography data types
+      tilt_series:
+        description: "Stack of images of one specimen area collected over a range of tilt angles"
+      tomogram:
+        description: "3D volume reconstructed from a tilt series"
+      tilt_series_alignment:
+        description: "Per-tilt shifts, rotations and refined angles that align a tilt series, as in IMOD .xf/.tlt or AreTomo .aln files"
+      segmentation:
+        description: "Voxel labels marking structures in a tomogram or map, as a mask or instance segmentation"
+      mesh:
+        description: "Surface mesh of a segmented structure"
 
   CollectionModeEnum:
     description: "Data collection modes"
@@ -6531,6 +7028,18 @@ enums:
         description: "Processing parameters file"
       mask:
         description: "Mask or selection file"
+      particles:
+        description: "Particle images, with or without poses, that the workflow fits or reconstructs from"
+      structure_prior:
+        description: "A predicted or previously determined structure the workflow starts from and lets the data move, as opposed to a fixed reference it is compared or aligned against"
+      particle_assignments:
+        description: "Per-particle poses, state or class assignments, or confidence scores produced by an earlier run, used to select or split particles"
+      tilt_series:
+        description: "Tilt series to be aligned or reconstructed into a tomogram"
+      tilt_series_alignment:
+        description: "Per-tilt shifts, rotations and refined angles from an earlier alignment, applied during reconstruction"
+      tomogram:
+        description: "Tomogram to be denoised, segmented, searched or averaged from"
 
   OutputTypeEnum:
     description: "Types of outputs from computational workflows"
@@ -6553,6 +7062,18 @@ enums:
         description: "Processed or derived data files"
       log:
         description: "Processing log files"
+      particle_assignments:
+        description: "Per-particle poses, state or class assignments, and confidence scores"
+      tilt_series_alignment:
+        description: "Per-tilt shifts, rotations and refined angles that align a tilt series"
+      tomogram:
+        description: "Tomogram reconstructed from a tilt series, or a processed version of one (denoised, filtered, or an even or odd half)"
+      segmentation:
+        description: "Voxel labels marking structures in a tomogram or map, as a mask or instance segmentation"
+        comments:
+          - "Use mesh for a surface representation of a segmented structure"
+      mesh:
+        description: "Surface mesh of a segmented structure"
 
   IceContaminationEnum:
     description: "Assessment of ice contamination level on a cryo-EM grid"
@@ -6585,7 +7106,7 @@ enums:
         description: "Particle concentration is too high, causing overlapping particles"
 
   TiltingSchemeEnum:
-    description: "Tilt scheme used during tomographic or continuous-rotation data collection"
+    description: "Stage tilting scheme used during data collection, including `none` for untilted acquisitions"
     permissible_values:
       none:
         description: "No tilting performed (single exposure or non-tilt acquisition)"

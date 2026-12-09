@@ -143,6 +143,7 @@ attributes:
     from_schema: http://w3id.org/lambda/functional_annotation
     domain_of:
     - ProteinConstruct
+    - SampleComponent
     - SampleProteinAssociation
     - ProteinAnnotation
     - ConformationalEnsemble
@@ -218,6 +219,7 @@ attributes:
     owner: ConformationalEnsemble
     domain_of:
     - ProteinConstruct
+    - SampleComponent
     - SampleProteinAssociation
     - ProteinAnnotation
     - ConformationalEnsemble
@@ -325,6 +327,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

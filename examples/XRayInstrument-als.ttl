@@ -6,8 +6,7 @@
 @prefix nmdc: <https://w3id.org/nmdc/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-lambdaber:instrument_als_831 a lambdaber:XRayInstrument ;
-    dcterms:title "ALS Beamline 8.3.1" ;
+lambdaber:instrument_als_831 dcterms:title "ALS Beamline 8.3.1" ;
     lambdaber:beam_size_max [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "200.0"^^xsd:float ;
             lambdaber:unit "micrometers" ] ;
@@ -34,6 +33,7 @@ lambdaber:instrument_als_831 a lambdaber:XRayInstrument ;
     lambdaber:instrument_category CHMO:0001084 ;
     lambdaber:instrument_code "ALS-8.3.1" ;
     lambdaber:instrument_registry_id "ALS_BL831" ;
+    lambdaber:instrument_type "XRayInstrument" ;
     lambdaber:manufacturer "Lawrence Berkeley National Laboratory" ;
     lambdaber:model "ALS Beamline 8.3.1" ;
     lambdaber:monochromator_type "Si(111) double crystal" ;

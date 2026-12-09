@@ -3,7 +3,7 @@
 # Slot: ligands 
 
 
-_Bound ligands or cofactors_
+_Bound ligands or cofactors, as free text. The structured form is SampleComponent._
 
 
 
@@ -68,7 +68,7 @@ Alias: ligands
 <details>
 ```yaml
 name: ligands
-description: Bound ligands or cofactors
+description: Bound ligands or cofactors, as free text. The structured form is SampleComponent.
 from_schema: http://w3id.org/lambda/
 rank: 1000
 alias: ligands

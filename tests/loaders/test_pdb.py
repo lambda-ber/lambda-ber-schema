@@ -290,8 +290,25 @@ class TestTechniques:
         workflows = _by_id(ds.workflow_runs)
         reconstruction = workflows["pdb:7ZYI/workflow/em-reconstruction"]
         assert reconstruction.software_name == "RELION"
-        assert reconstruction.refinement_params.number_of_particles == 161093
+        assert reconstruction.number_of_particles == 161093
         assert workflows["pdb:7ZYI/workflow/em-ctf-estimation"].software_name == "Gctf"
+
+    def test_particle_count_that_is_not_a_count_is_left_unset(self, pdb_loader, monkeypatch):
+        """A negative num_particles is not written to WorkflowRun.number_of_particles."""
+        fetch = pdb_loader._get
+
+        def get(path, cache_key=None):
+            data = fetch(path, cache_key)
+            if path.endswith("/entry/7ZYI"):
+                data = copy.deepcopy(data)
+                data["em_3d_reconstruction"][0]["num_particles"] = -1
+            return data
+
+        monkeypatch.setattr(pdb_loader, "_get", get)
+        result = pdb_loader.load("7ZYI")
+        reconstruction = _by_id(result.dataset.workflow_runs)["pdb:7ZYI/workflow/em-reconstruction"]
+        assert reconstruction.number_of_particles is None
+        assert any("num_particles -1" in w for w in result.warnings)
 
     def test_instrument_subclass_fields_survive_serialization(self, pdb_loader):
         data = dataset_to_dict(pdb_loader.load("7ZYI").dataset)

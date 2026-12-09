@@ -22,9 +22,42 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
       NamedThing <|-- ExperimentRun
         click NamedThing href "../NamedThing/"
       
+      ExperimentRun : accelerating_voltage
+        
+          
+    
+        
+        
+        ExperimentRun --> "0..1" QuantityValue : accelerating_voltage
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
       ExperimentRun : acquisition_software
         
       ExperimentRun : acquisition_software_version
+        
+      ExperimentRun : additional_metrics
+        
+          
+    
+        
+        
+        ExperimentRun --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      ExperimentRun : additional_properties
+        
+          
+    
+        
+        
+        ExperimentRun --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
         
       ExperimentRun : astigmatism_target
         
@@ -72,6 +105,28 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
     
 
         
+      ExperimentRun : beam_diameter
+        
+          
+    
+        
+        
+        ExperimentRun --> "0..1" QuantityValue : beam_diameter
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      ExperimentRun : c2_aperture
+        
+          
+    
+        
+        
+        ExperimentRun --> "0..1" QuantityValue : c2_aperture
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
       ExperimentRun : calibrated_pixel_size
         
           
@@ -112,6 +167,17 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
         
         
         ExperimentRun --> "0..1" QuantityValue : coma
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      ExperimentRun : cs
+        
+          
+    
+        
+        
+        ExperimentRun --> "0..1" QuantityValue : cs
         click QuantityValue href "../QuantityValue/"
     
 
@@ -239,6 +305,17 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
         
         
         ExperimentRun --> "0..1" QuantityValue : energy
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      ExperimentRun : energy_filter_slit_width
+        
+          
+    
+        
+        
+        ExperimentRun --> "0..1" QuantityValue : energy_filter_slit_width
         click QuantityValue href "../QuantityValue/"
     
 
@@ -392,6 +469,17 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
     
 
         
+      ExperimentRun : nominal_pixel_size
+        
+          
+    
+        
+        
+        ExperimentRun --> "0..1" QuantityValue : nominal_pixel_size
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
       ExperimentRun : number_of_images
         
           
@@ -426,6 +514,8 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
         click QuantityValue href "../QuantityValue/"
     
 
+        
+      ExperimentRun : phase_plate_used
         
       ExperimentRun : pixel_size_x
         
@@ -535,6 +625,17 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
         
         
         ExperimentRun --> "0..1" QuantityValue : slit_gap_vertical
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      ExperimentRun : spot_size
+        
+          
+    
+        
+        
+        ExperimentRun --> "0..1" QuantityValue : spot_size
         click QuantityValue href "../QuantityValue/"
     
 
@@ -738,6 +839,8 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | direct |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | direct |
 | [experiment_code](experiment_code.md) | 1 <br/> [String](String.md) | Human-friendly laboratory or facility identifier for the experiment (e | direct |
 | [experiment_date](experiment_date.md) | 0..1 <br/> [String](String.md) | Date of the experiment | direct |
 | [operator_id](operator_id.md) | 0..1 <br/> [String](String.md) | Identifier or name of the person who performed the experiment data collection... | direct |
@@ -749,7 +852,10 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
 | [raw_data_location](raw_data_location.md) | 0..1 <br/> [String](String.md) | Location of raw data files | direct |
 | [processing_status](processing_status.md) | 0..1 <br/> [ProcessingStatusEnum](ProcessingStatusEnum.md) | Current processing status | direct |
 | [daq_system](daq_system.md) | 0..1 <br/> [DataAcquisitionSystemEnum](DataAcquisitionSystemEnum.md) | Data acquisition system used to collect this experiment | direct |
+| [accelerating_voltage](accelerating_voltage.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Accelerating voltage used for this session, typically specified in kV | direct |
+| [cs](cs.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Nominal spherical aberration (Cs) of the objective lens in effect for this se... | direct |
 | [magnification](magnification.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Magnification used during data collection | direct |
+| [nominal_pixel_size](nominal_pixel_size.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Nominal pixel size at the specimen for the chosen magnification and binning, ... | direct |
 | [calibrated_pixel_size](calibrated_pixel_size.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Calibrated pixel size, typically specified in Angstroms per pixel | direct |
 | [camera_binning](camera_binning.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Camera binning factor | direct |
 | [exposure_time_per_frame](exposure_time_per_frame.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Exposure time per frame, typically specified in milliseconds | direct |
@@ -757,6 +863,11 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
 | [total_exposure_time](total_exposure_time.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Total exposure time | direct |
 | [total_dose](total_dose.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Total electron dose, typically specified in e-/Angstrom^2 | direct |
 | [dose_rate](dose_rate.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Dose rate, typically specified in e-/pixel/s or e-/Angstrom^2/s | direct |
+| [spot_size](spot_size.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Condenser spot size setting used for this session (a dimensionless index on t... | direct |
+| [c2_aperture](c2_aperture.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | C2 condenser aperture diameter used for this session, typically specified in ... | direct |
+| [beam_diameter](beam_diameter.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Illuminated beam diameter at the specimen used for this session, typically sp... | direct |
+| [energy_filter_slit_width](energy_filter_slit_width.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Energy filter slit width used for this session, typically specified in eV | direct |
+| [phase_plate_used](phase_plate_used.md) | 0..1 <br/> [Boolean](Boolean.md) | Whether a phase plate was in the beam path for this session | direct |
 | [defocus_target](defocus_target.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Target defocus value, typically specified in micrometers | direct |
 | [defocus_range_min](defocus_range_min.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Minimum defocus range, typically specified in micrometers | direct |
 | [defocus_range_max](defocus_range_max.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Maximum defocus range, typically specified in micrometers | direct |
@@ -764,7 +875,7 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
 | [astigmatism_target](astigmatism_target.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Target astigmatism, typically specified in Angstroms | direct |
 | [coma](coma.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Coma aberration, typically specified in nanometers | direct |
 | [stage_tilt](stage_tilt.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Fixed stage tilt angle for a single-orientation acquisition, typically specif... | direct |
-| [tilting_scheme](tilting_scheme.md) | 0..1 <br/> [TiltingSchemeEnum](TiltingSchemeEnum.md) | Tilt scheme used during tomographic data collection | direct |
+| [tilting_scheme](tilting_scheme.md) | 0..1 <br/> [TiltingSchemeEnum](TiltingSchemeEnum.md) | Stage tilting scheme used during data collection | direct |
 | [tilt_angle_min](tilt_angle_min.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Lowest (most negative) tilt angle in the tilt series, typically specified in ... | direct |
 | [tilt_angle_max](tilt_angle_max.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Highest (most positive) tilt angle in the tilt series, typically specified in... | direct |
 | [tilt_angle_increment](tilt_angle_increment.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Tilt angle increment between successive tilt steps | direct |
@@ -878,6 +989,9 @@ related_mappings:
 - IHMCIF:_ihm_dataset_list
 - IHMCIF:_ihm_dataset_group
 is_a: NamedThing
+slots:
+- additional_metrics
+- additional_properties
 attributes:
   experiment_code:
     name: experiment_code
@@ -978,6 +1092,35 @@ attributes:
     - BeamlineInstrument
     - ExperimentRun
     range: DataAcquisitionSystemEnum
+  accelerating_voltage:
+    name: accelerating_voltage
+    description: Accelerating voltage used for this session, typically specified in
+      kV. Data providers may specify alternative units by including the unit in the
+      QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.accelerating_voltage
+    domain_of:
+    - CryoEMInstrument
+    - ExperimentRun
+    range: QuantityValue
+    inlined: true
+  cs:
+    name: cs
+    description: Nominal spherical aberration (Cs) of the objective lens in effect
+      for this session, typically specified in millimeters. Data providers may specify
+      alternative units by including the unit in the QuantityValue.
+    comments:
+    - Fixed for a given microscope, but recorded per imaging session by mmCIF and
+      by facility acquisition sheets, and needed with the run's data for CTF estimation.
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.nominal_cs
+    domain_of:
+    - CryoEMInstrument
+    - ExperimentRun
+    range: QuantityValue
+    inlined: true
   magnification:
     name: magnification
     description: Magnification used during data collection
@@ -988,6 +1131,20 @@ attributes:
     domain_of:
     - ExperimentRun
     - OpticalImage
+    range: QuantityValue
+    inlined: true
+  nominal_pixel_size:
+    name: nominal_pixel_size
+    description: Nominal pixel size at the specimen for the chosen magnification and
+      binning, as set at the microscope, typically specified in Angstroms per pixel.
+      Data providers may specify alternative units by including the unit in the QuantityValue.
+    comments:
+    - Use calibrated_pixel_size for the value measured against a standard; the two
+      commonly differ by a fraction of a percent.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - ExperimentRun
     range: QuantityValue
     inlined: true
   calibrated_pixel_size:
@@ -1068,6 +1225,61 @@ attributes:
     - ExperimentRun
     range: QuantityValue
     inlined: true
+  spot_size:
+    name: spot_size
+    description: Condenser spot size setting used for this session (a dimensionless
+      index on the microscope, e.g. 4)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - ExperimentRun
+    range: QuantityValue
+    inlined: true
+  c2_aperture:
+    name: c2_aperture
+    description: C2 condenser aperture diameter used for this session, typically specified
+      in micrometers. Data providers may specify alternative units by including the
+      unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.c2_aperture_diameter
+    domain_of:
+    - CryoEMInstrument
+    - ExperimentRun
+    range: QuantityValue
+    inlined: true
+  beam_diameter:
+    name: beam_diameter
+    description: Illuminated beam diameter at the specimen used for this session,
+      typically specified in micrometers. Data providers may specify alternative units
+      by including the unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - ExperimentRun
+    range: QuantityValue
+    inlined: true
+  energy_filter_slit_width:
+    name: energy_filter_slit_width
+    description: Energy filter slit width used for this session, typically specified
+      in eV. Omit when no energy filter was used. Data providers may specify alternative
+      units by including the unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging_optics.energyfilter_slit_width
+    domain_of:
+    - CryoEMInstrument
+    - ExperimentRun
+    range: QuantityValue
+    inlined: true
+  phase_plate_used:
+    name: phase_plate_used
+    description: Whether a phase plate was in the beam path for this session
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - ExperimentRun
+    range: boolean
   defocus_target:
     name: defocus_target
     description: Target defocus value, typically specified in micrometers. Data providers
@@ -1148,7 +1360,9 @@ attributes:
     inlined: true
   tilting_scheme:
     name: tilting_scheme
-    description: Tilt scheme used during tomographic data collection
+    description: Stage tilting scheme used during data collection. Use `none` for
+      untilted acquisitions such as single-particle collection; the other values describe
+      tomographic and continuous-rotation (MicroED) collection.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     domain_of:
@@ -1872,6 +2086,39 @@ attributes:
     - BeamlineInstrument
     - ExperimentRun
     range: DataAcquisitionSystemEnum
+  accelerating_voltage:
+    name: accelerating_voltage
+    description: Accelerating voltage used for this session, typically specified in
+      kV. Data providers may specify alternative units by including the unit in the
+      QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.accelerating_voltage
+    alias: accelerating_voltage
+    owner: ExperimentRun
+    domain_of:
+    - CryoEMInstrument
+    - ExperimentRun
+    range: QuantityValue
+    inlined: true
+  cs:
+    name: cs
+    description: Nominal spherical aberration (Cs) of the objective lens in effect
+      for this session, typically specified in millimeters. Data providers may specify
+      alternative units by including the unit in the QuantityValue.
+    comments:
+    - Fixed for a given microscope, but recorded per imaging session by mmCIF and
+      by facility acquisition sheets, and needed with the run's data for CTF estimation.
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.nominal_cs
+    alias: cs
+    owner: ExperimentRun
+    domain_of:
+    - CryoEMInstrument
+    - ExperimentRun
+    range: QuantityValue
+    inlined: true
   magnification:
     name: magnification
     description: Magnification used during data collection
@@ -1884,6 +2131,22 @@ attributes:
     domain_of:
     - ExperimentRun
     - OpticalImage
+    range: QuantityValue
+    inlined: true
+  nominal_pixel_size:
+    name: nominal_pixel_size
+    description: Nominal pixel size at the specimen for the chosen magnification and
+      binning, as set at the microscope, typically specified in Angstroms per pixel.
+      Data providers may specify alternative units by including the unit in the QuantityValue.
+    comments:
+    - Use calibrated_pixel_size for the value measured against a standard; the two
+      commonly differ by a fraction of a percent.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: nominal_pixel_size
+    owner: ExperimentRun
+    domain_of:
+    - ExperimentRun
     range: QuantityValue
     inlined: true
   calibrated_pixel_size:
@@ -1978,6 +2241,71 @@ attributes:
     - ExperimentRun
     range: QuantityValue
     inlined: true
+  spot_size:
+    name: spot_size
+    description: Condenser spot size setting used for this session (a dimensionless
+      index on the microscope, e.g. 4)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: spot_size
+    owner: ExperimentRun
+    domain_of:
+    - ExperimentRun
+    range: QuantityValue
+    inlined: true
+  c2_aperture:
+    name: c2_aperture
+    description: C2 condenser aperture diameter used for this session, typically specified
+      in micrometers. Data providers may specify alternative units by including the
+      unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.c2_aperture_diameter
+    alias: c2_aperture
+    owner: ExperimentRun
+    domain_of:
+    - CryoEMInstrument
+    - ExperimentRun
+    range: QuantityValue
+    inlined: true
+  beam_diameter:
+    name: beam_diameter
+    description: Illuminated beam diameter at the specimen used for this session,
+      typically specified in micrometers. Data providers may specify alternative units
+      by including the unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: beam_diameter
+    owner: ExperimentRun
+    domain_of:
+    - ExperimentRun
+    range: QuantityValue
+    inlined: true
+  energy_filter_slit_width:
+    name: energy_filter_slit_width
+    description: Energy filter slit width used for this session, typically specified
+      in eV. Omit when no energy filter was used. Data providers may specify alternative
+      units by including the unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging_optics.energyfilter_slit_width
+    alias: energy_filter_slit_width
+    owner: ExperimentRun
+    domain_of:
+    - CryoEMInstrument
+    - ExperimentRun
+    range: QuantityValue
+    inlined: true
+  phase_plate_used:
+    name: phase_plate_used
+    description: Whether a phase plate was in the beam path for this session
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: phase_plate_used
+    owner: ExperimentRun
+    domain_of:
+    - ExperimentRun
+    range: boolean
   defocus_target:
     name: defocus_target
     description: Target defocus value, typically specified in micrometers. Data providers
@@ -2072,7 +2400,9 @@ attributes:
     inlined: true
   tilting_scheme:
     name: tilting_scheme
-    description: Tilt scheme used during tomographic data collection
+    description: Stage tilting scheme used during data collection. Use `none` for
+      untilted acquisitions such as single-particle collection; the other values describe
+      tomographic and continuous-rotation (MicroED) collection.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     alias: tilting_scheme
@@ -2749,6 +3079,57 @@ attributes:
     - ExperimentRun
     range: QuantityValue
     inlined: true
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: ExperimentRun
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: ExperimentRun
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   id:
     name: id
     description: Globally unique identifier as an IRI or CURIE for machine processing
@@ -2785,6 +3166,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

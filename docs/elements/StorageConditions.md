@@ -126,6 +126,7 @@ attributes:
     domain_of:
     - StorageConditions
     - ExperimentalConditions
+    - MDSimulationParameters
     - MeasurementConditions
     range: QuantityValue
     inlined: true
@@ -170,6 +171,7 @@ attributes:
     domain_of:
     - StorageConditions
     - ExperimentalConditions
+    - MDSimulationParameters
     - MeasurementConditions
     range: QuantityValue
     inlined: true
@@ -202,6 +204,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

@@ -153,6 +153,7 @@ attributes:
     description: Capacity in which the person is attached to the workflow run
     from_schema: http://w3id.org/lambda/
     domain_of:
+    - SampleComponent
     - StudySampleAssociation
     - ExperimentSampleAssociation
     - SampleProteinAssociation
@@ -211,6 +212,7 @@ attributes:
     alias: role
     owner: WorkflowPersonAssociation
     domain_of:
+    - SampleComponent
     - StudySampleAssociation
     - ExperimentSampleAssociation
     - SampleProteinAssociation

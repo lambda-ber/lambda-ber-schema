@@ -1183,6 +1183,7 @@ workflow_runs:
   workflow_type: refinement
   software_name: RELION
   software_version: '4'
+  number_of_particles: 161093
   resolution_high:
     numeric_value: 2.88
     unit: Angstroms
@@ -1190,7 +1191,6 @@ workflow_runs:
     resolution_0_143:
       numeric_value: 2.88
       unit: Angstroms
-    number_of_particles: 161093
 - id: pdb:7ZYI/workflow/em-model-building
   title: Model fitting
   workflow_code: PDB-7ZYI-EM-MODEL-BUILDING

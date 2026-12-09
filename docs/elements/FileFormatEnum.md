@@ -35,6 +35,36 @@ URI: [lambda:FileFormatEnum](http://w3id.org/lambda/FileFormatEnum)
 | csv | None | Comma-separated values format |
 | ccp4 | None | CCP4 map format |
 | gz | None | Gzip compressed format |
+| pdf | None | Portable Document Format, as for a validation report |
+| nmr_star | None | NMR-STAR format for NMR data (chemical shifts, restraints, sample conditions)... |
+| other | None | A format with no value of its own here; DataFile |
+| yaml | None | YAML text format (e |
+| mdoc | None | SerialEM autodoc metadata sidecar ( |
+| nav | None | SerialEM navigator file ( |
+| dm4 | None | Gatan DigitalMicrograph 4 image format ( |
+| mol2 | None | Tripos MOL2 format for parameterized small molecules |
+| sdf | None | Structure-Data File format for chemical structures |
+| frcmod | None | Amber force field modification file |
+| prmtop | None | Amber topology (parameter/topology) file |
+| inpcrd | None | Amber initial coordinates file |
+| rst7 | None | Amber restart file (ASCII coordinates/velocities) |
+| netcdf | None | NetCDF trajectory format (Amber mdcrd binary) |
+| dcd | None | DCD trajectory format (CHARMM/NAMD) |
+| xtc | None | XTC compressed trajectory format (GROMACS) |
+| trr | None | TRR full-precision trajectory format (GROMACS) |
+| gro | None | GROMACS coordinate file format |
+| top | None | GROMACS topology file format |
+| lib | None | Amber residue library file |
+| ome_zarr | None | OME-Zarr (OME-NGFF) chunked, multiscale array, as used for tomograms and segm... |
+| tlt | None | Tilt angle list with one angle per line, as written by IMOD ( |
+| xf | None | IMOD linear transform file, one 2D transform per tilt image ( |
+| aln | None | AreTomo tilt-series alignment file ( |
+| ndjson | None | Newline-delimited JSON, one record per line, as used for point and oriented-p... |
+| imod_model | None | IMOD model file ( |
+| obj | None | Wavefront OBJ mesh |
+| stl | None | STL triangle mesh |
+| vtk | None | VTK mesh or data file |
+| glb | None | glTF binary mesh ( |
 
 
 
@@ -141,6 +171,109 @@ permissible_values:
   gz:
     text: gz
     description: Gzip compressed format
+  pdf:
+    text: pdf
+    description: Portable Document Format, as for a validation report
+  nmr_star:
+    text: nmr_star
+    description: NMR-STAR format for NMR data (chemical shifts, restraints, sample
+      conditions), as distributed by BMRB
+  other:
+    text: other
+    description: A format with no value of its own here; DataFile.description names
+      it
+  yaml:
+    text: yaml
+    description: YAML text format (e.g., a facility acquisition protocol sheet)
+  mdoc:
+    text: mdoc
+    description: 'SerialEM autodoc metadata sidecar (.mdoc): per-image or per-tile
+      acquisition parameters for an MRC or TIFF file'
+  nav:
+    text: nav
+    description: 'SerialEM navigator file (.nav): acquisition targets with stage coordinates
+      and the maps they were picked from'
+  dm4:
+    text: dm4
+    description: Gatan DigitalMicrograph 4 image format (.dm4), commonly used for
+      K2/K3 gain references
+  mol2:
+    text: mol2
+    description: Tripos MOL2 format for parameterized small molecules
+  sdf:
+    text: sdf
+    description: Structure-Data File format for chemical structures
+  frcmod:
+    text: frcmod
+    description: Amber force field modification file
+  prmtop:
+    text: prmtop
+    description: Amber topology (parameter/topology) file
+  inpcrd:
+    text: inpcrd
+    description: Amber initial coordinates file
+  rst7:
+    text: rst7
+    description: Amber restart file (ASCII coordinates/velocities)
+  netcdf:
+    text: netcdf
+    description: NetCDF trajectory format (Amber mdcrd binary)
+    comments:
+    - Standard binary trajectory format for Amber MD simulations
+  dcd:
+    text: dcd
+    description: DCD trajectory format (CHARMM/NAMD)
+  xtc:
+    text: xtc
+    description: XTC compressed trajectory format (GROMACS)
+  trr:
+    text: trr
+    description: TRR full-precision trajectory format (GROMACS)
+  gro:
+    text: gro
+    description: GROMACS coordinate file format
+  top:
+    text: top
+    description: GROMACS topology file format
+  lib:
+    text: lib
+    description: Amber residue library file
+  ome_zarr:
+    text: ome_zarr
+    description: OME-Zarr (OME-NGFF) chunked, multiscale array, as used for tomograms
+      and segmentation masks
+    comments:
+    - Stored as a directory of chunk files, not a single file. Point file_path or
+      storage_uri at the top-level directory; a single checksum does not cover it
+  tlt:
+    text: tlt
+    description: Tilt angle list with one angle per line, as written by IMOD (.tlt
+      for refined angles, .rawtlt for nominal)
+  xf:
+    text: xf
+    description: IMOD linear transform file, one 2D transform per tilt image (.xf)
+  aln:
+    text: aln
+    description: AreTomo tilt-series alignment file (.aln)
+  ndjson:
+    text: ndjson
+    description: Newline-delimited JSON, one record per line, as used for point and
+      oriented-point annotations
+  imod_model:
+    text: imod_model
+    description: IMOD model file (.mod), holding points, contours or meshes
+  obj:
+    text: obj
+    description: Wavefront OBJ mesh
+  stl:
+    text: stl
+    description: STL triangle mesh
+  vtk:
+    text: vtk
+    description: VTK mesh or data file
+  glb:
+    text: glb
+    description: glTF binary mesh (.glb)
 
 ```
 </details>

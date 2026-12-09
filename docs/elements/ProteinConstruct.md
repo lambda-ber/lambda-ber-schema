@@ -22,6 +22,30 @@ URI: [lambda:ProteinConstruct](http://w3id.org/lambda/ProteinConstruct)
       NamedThing <|-- ProteinConstruct
         click NamedThing href "../NamedThing/"
       
+      ProteinConstruct : additional_metrics
+        
+          
+    
+        
+        
+        ProteinConstruct --> "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      ProteinConstruct : additional_properties
+        
+          
+    
+        
+        
+        ProteinConstruct --> "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+    
+
+        
+      ProteinConstruct : amino_acid_sequence
+        
       ProteinConstruct : cleavage_site
         
       ProteinConstruct : cloning_method
@@ -41,6 +65,8 @@ URI: [lambda:ProteinConstruct](http://w3id.org/lambda/ProteinConstruct)
       ProteinConstruct : id
         
       ProteinConstruct : insert_boundaries
+        
+      ProteinConstruct : mutations
         
       ProteinConstruct : ncbi_taxid
         
@@ -107,6 +133,8 @@ URI: [lambda:ProteinConstruct](http://w3id.org/lambda/ProteinConstruct)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
+| [additional_metrics](additional_metrics.md) | * <br/> [QuantityValue](QuantityValue.md) | Numeric values the source reports that have no named slot on this class, each... | direct |
+| [additional_properties](additional_properties.md) | * <br/> [TextValue](TextValue.md) | Text values the source reports that have no named slot on this class, each a ... | direct |
 | [construct_id](construct_id.md) | 1 <br/> [String](String.md) | Unique identifier for this construct | direct |
 | [protein_id](protein_id.md) | 0..1 <br/> [Protein](Protein.md) | The protein this construct expresses | direct |
 | [uniprot_id](uniprot_id.md) | 0..1 <br/> [Uriorcurie](Uriorcurie.md) | UniProt accession of the target protein as a CURIE (e | direct |
@@ -129,6 +157,8 @@ URI: [lambda:ProteinConstruct](http://w3id.org/lambda/ProteinConstruct)
 | [sequence_file_path](sequence_file_path.md) | 0..1 <br/> [String](String.md) | Path to sequence file | direct |
 | [sequence_verified_by](sequence_verified_by.md) | 0..1 <br/> [String](String.md) | Method or person who verified the sequence | direct |
 | [verification_notes](verification_notes.md) | 0..1 <br/> [String](String.md) | Notes from sequence verification | direct |
+| [amino_acid_sequence](amino_acid_sequence.md) | 0..1 <br/> [String](String.md) | One-letter sequence of the expressed construct, tags, linkers and mutations i... | direct |
+| [mutations](mutations.md) | 0..1 <br/> [String](String.md) | Point mutations or other engineered changes relative to the canonical sequenc... | direct |
 | [id](id.md) | 1 <br/> [Uriorcurie](Uriorcurie.md) | Globally unique identifier as an IRI or CURIE for machine processing and exte... | [NamedThing](NamedThing.md) |
 | [title](title.md) | 0..1 <br/> [String](String.md) | A human-readable name or title for this entity | [NamedThing](NamedThing.md) |
 | [description](description.md) | 0..1 <br/> [String](String.md) | A detailed textual description of this entity | [NamedThing](NamedThing.md) |
@@ -190,6 +220,9 @@ description: Detailed information about a protein construct including cloning an
   sequence design
 from_schema: http://w3id.org/lambda/
 is_a: NamedThing
+slots:
+- additional_metrics
+- additional_properties
 attributes:
   construct_id:
     name: construct_id
@@ -209,6 +242,7 @@ attributes:
     rank: 1000
     domain_of:
     - ProteinConstruct
+    - SampleComponent
     - SampleProteinAssociation
     - ProteinAnnotation
     - ConformationalEnsemble
@@ -360,6 +394,30 @@ attributes:
     rank: 1000
     domain_of:
     - ProteinConstruct
+  amino_acid_sequence:
+    name: amino_acid_sequence
+    description: 'One-letter sequence of the expressed construct, tags, linkers and
+      mutations included: the sequence of the molecule in the sample, which may differ
+      from the canonical sequence on Protein'
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_entity_poly.pdbx_seq_one_letter_code_can
+    domain_of:
+    - Protein
+    - ProteinConstruct
+    pattern: ^[ACDEFGHIKLMNPQRSTVWYBJOUXZ]+$
+  mutations:
+    name: mutations
+    description: Point mutations or other engineered changes relative to the canonical
+      sequence, as the source states them ('C145A', 'E166Q, del 1-20')
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_entity.pdbx_mutation
+    domain_of:
+    - Sample
+    - ProteinConstruct
+    - AggregatedProteinView
+    range: string
 
 ```
 </details>
@@ -397,6 +455,7 @@ attributes:
     owner: ProteinConstruct
     domain_of:
     - ProteinConstruct
+    - SampleComponent
     - SampleProteinAssociation
     - ProteinAnnotation
     - ConformationalEnsemble
@@ -606,6 +665,86 @@ attributes:
     domain_of:
     - ProteinConstruct
     range: string
+  amino_acid_sequence:
+    name: amino_acid_sequence
+    description: 'One-letter sequence of the expressed construct, tags, linkers and
+      mutations included: the sequence of the molecule in the sample, which may differ
+      from the canonical sequence on Protein'
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_entity_poly.pdbx_seq_one_letter_code_can
+    alias: amino_acid_sequence
+    owner: ProteinConstruct
+    domain_of:
+    - Protein
+    - ProteinConstruct
+    range: string
+    pattern: ^[ACDEFGHIKLMNPQRSTVWYBJOUXZ]+$
+  mutations:
+    name: mutations
+    description: Point mutations or other engineered changes relative to the canonical
+      sequence, as the source states them ('C145A', 'E166Q, del 1-20')
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_entity.pdbx_mutation
+    alias: mutations
+    owner: ProteinConstruct
+    domain_of:
+    - Sample
+    - ProteinConstruct
+    - AggregatedProteinView
+    range: string
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: ProteinConstruct
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: ProteinConstruct
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   id:
     name: id
     description: Globally unique identifier as an IRI or CURIE for machine processing
@@ -642,6 +781,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

@@ -1,7 +1,7 @@
  syntax="proto3";
  package
 // metamodel_version: 1.7.0
-// version: 0.1.2.post308.dev0+8a814589
+// version: 0.1.2.post323.dev0+88a7054e00
 // Aggregated view of all structural and functional data for a protein
 message AggregatedProteinView
  {
@@ -417,7 +417,10 @@ message ExperimentRun
   string rawDataLocation = 0
   processingStatusEnum processingStatus = 0
   dataAcquisitionSystemEnum daqSystem = 0
+  quantityValue acceleratingVoltage = 0
+  quantityValue cs = 0
   quantityValue magnification = 0
+  quantityValue nominalPixelSize = 0
   quantityValue calibratedPixelSize = 0
   quantityValue cameraBinning = 0
   quantityValue exposureTimePerFrame = 0
@@ -425,6 +428,11 @@ message ExperimentRun
   quantityValue totalExposureTime = 0
   quantityValue totalDose = 0
   quantityValue doseRate = 0
+  quantityValue spotSize = 0
+  quantityValue c2Aperture = 0
+  quantityValue beamDiameter = 0
+  quantityValue energyFilterSlitWidth = 0
+  boolean phasePlateUsed = 0
   quantityValue defocusTarget = 0
   quantityValue defocusRangeMin = 0
   quantityValue defocusRangeMax = 0
@@ -502,6 +510,10 @@ message FluorescenceImage
   quantityValue dose = 0
   quantityValue defocus = 0
   quantityValue astigmatism = 0
+  quantityValue tiltAngle = 0
+  integer tiltIndex = 0
+  integer acquisitionOrder = 0
+  quantityValue accumulatedDose = 0
   quantityValue excitationWavelength = 0
   quantityValue emissionWavelength = 0
   string excitationFilter = 0
@@ -598,6 +610,10 @@ message Image2D
   quantityValue dose = 0
   quantityValue defocus = 0
   quantityValue astigmatism = 0
+  quantityValue tiltAngle = 0
+  integer tiltIndex = 0
+  integer acquisitionOrder = 0
+  quantityValue accumulatedDose = 0
  }
 // A 3D volume or tomogram
 message Image3D
@@ -660,6 +676,46 @@ message LigandInteraction
   float druggabilityScore = 0
   float interactionDistance = 0
  }
+// Parameters for a molecular dynamics simulation workflow. Captures force field selection, simulation conditions, integration settings, solvation setup, and the multi-stage pipeline (minimization, heating, equilibration, production).
+message MDSimulationParameters
+ {
+  string description = 0
+  string simulationEngine = 0
+  string simulationEngineVersion = 0
+  string proteinForceField = 0
+  string ligandForceField = 0
+  string waterModel = 0
+  string chargeMethod = 0
+  quantityValue boxPadding = 0
+  string boxShape = 0
+  boolean ionNeutralization = 0
+ repeated  string ionSpecies = 0
+  quantityValue netCharge = 0
+  boolean hydrogenMassRepartitioning = 0
+  mDEnsembleEnum ensemble = 0
+  string thermostat = 0
+  quantityValue thermostatCoupling = 0
+  string barostat = 0
+  quantityValue barostatCoupling = 0
+  quantityValue temperature = 0
+  quantityValue pressure = 0
+  quantityValue timestep = 0
+  string constraintAlgorithm = 0
+  quantityValue nonbondedCutoff = 0
+  mDStageEnum simulationStage = 0
+  quantityValue durationNs = 0
+  quantityValue totalSteps = 0
+  quantityValue trajectoryOutputInterval = 0
+  string restraintMask = 0
+  quantityValue restraintForceConstant = 0
+  quantityValue minimizationMaxCycles = 0
+  quantityValue minimizationSteepestDescentCycles = 0
+  quantityValue initialTemperature = 0
+  quantityValue heatDurationNs = 0
+  quantityValue equilRestrainedDurationNs = 0
+  quantityValue equilFreeDurationNs = 0
+  quantityValue productionDurationNs = 0
+ }
 // Conditions under which biophysical measurements were made
 message MeasurementConditions
  {
@@ -685,6 +741,10 @@ message Micrograph
   quantityValue exposureTime = 0
   quantityValue defocus = 0
   quantityValue astigmatism = 0
+  quantityValue tiltAngle = 0
+  integer tiltIndex = 0
+  integer acquisitionOrder = 0
+  quantityValue accumulatedDose = 0
   quantityValue dose = 0
   string originMovieId = 0
   quantityValue defocusU = 0
@@ -692,6 +752,7 @@ message Micrograph
   quantityValue astigmatismAngle = 0
   quantityValue resolutionFitLimit = 0
   quantityValue ctfQualityScore = 0
+  quantityValue phaseShift = 0
  }
 // Molecular composition of a sample
 message MolecularComposition
@@ -729,6 +790,10 @@ message Movie
   quantityValue dose = 0
   quantityValue defocus = 0
   quantityValue astigmatism = 0
+  quantityValue tiltAngle = 0
+  integer tiltIndex = 0
+  integer acquisitionOrder = 0
+  quantityValue accumulatedDose = 0
   quantityValue frames = 0
   boolean superResolution = 0
   quantityValue pixelSizeUnbinned = 0
@@ -845,6 +910,10 @@ message OpticalImage
   quantityValue dose = 0
   quantityValue defocus = 0
   quantityValue astigmatism = 0
+  quantityValue tiltAngle = 0
+  integer tiltIndex = 0
+  integer acquisitionOrder = 0
+  quantityValue accumulatedDose = 0
   illuminationTypeEnum illuminationType = 0
   quantityValue magnification = 0
   quantityValue numericalAperture = 0
@@ -1129,7 +1198,6 @@ message RefinementParameters
   quantityValue resolution0143 = 0
   quantityValue resolution05 = 0
   quantityValue mapSharpeningBfactor = 0
-  integer numberOfParticles = 0
   quantityValue helicalRise = 0
   quantityValue helicalTwist = 0
   string axialSymmetry = 0
@@ -1169,6 +1237,10 @@ message Sample
   ontologyTerm organism = 0
   ontologyTerm anatomy = 0
   ontologyTerm cellType = 0
+  ontologyTerm strainOrCellLine = 0
+  ontologyTerm cellularComponent = 0
+  ontologyTerm developmentStage = 0
+  ontologyTerm disease = 0
   sample parentSampleId = 0
   quantityValue purityPercentage = 0
   string qualityMetrics = 0
@@ -1252,6 +1324,7 @@ message SamplePreparation
   string preparationDate = 0
   string operatorId = 0
   string protocolDescription = 0
+ repeated  uriorcurie protocolReferences = 0
   expressionSystemEnum expressionSystem = 0
   string hostStrainOrCellLine = 0
   quantityValue cultureVolumeL = 0
@@ -1550,6 +1623,8 @@ message WorkflowOutputAssociation
   workflowRun workflowId = 0
   dataFile fileId = 0
   outputTypeEnum outputType = 0
+  string conformationalState = 0
+  integer numberOfParticles = 0
  }
 // M:N link between WorkflowRun and Person with role metadata - who ran the processing, and who made the judgement calls it required.
 message WorkflowPersonAssociation
@@ -1628,8 +1703,10 @@ message WorkflowRun
   motionCorrectionParameters motionCorrectionParams = 0
   cTFEstimationParameters ctfEstimationParams = 0
   particlePickingParameters particlePickingParams = 0
+  mDSimulationParameters mdSimulationParams = 0
   refinementParameters refinementParams = 0
   fSCCurve fscCurve = 0
+  integer numberOfParticles = 0
  repeated  dataFile outputFiles = 0
  repeated  resolutionShell resolutionShells = 0
  }
@@ -1714,6 +1791,10 @@ message XRFImage
   quantityValue dose = 0
   quantityValue defocus = 0
   quantityValue astigmatism = 0
+  quantityValue tiltAngle = 0
+  integer tiltIndex = 0
+  integer acquisitionOrder = 0
+  quantityValue accumulatedDose = 0
   quantityValue beamEnergy = 0
   quantityValue beamSize = 0
   quantityValue dwellTime = 0

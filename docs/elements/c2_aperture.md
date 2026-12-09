@@ -3,11 +3,6 @@
 # Slot: c2_aperture 
 
 
-_C2 aperture size in micrometers_
-
-
-
-
 
 URI: [lambda:c2_aperture](http://w3id.org/lambda/c2_aperture)
 Alias: c2_aperture
@@ -22,6 +17,7 @@ Alias: c2_aperture
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [ExperimentRun](ExperimentRun.md) | An experimental data collection session |  no  |
 | [CryoEMInstrument](CryoEMInstrument.md) | Cryo-EM microscope specifications |  no  |
 
 
@@ -31,7 +27,7 @@ Alias: c2_aperture
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
@@ -43,13 +39,6 @@ Alias: c2_aperture
 
 
 
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
-
-
-
 
 ## Mappings
 
@@ -57,7 +46,6 @@ Alias: c2_aperture
 | ---  | ---  |
 | self | lambda:c2_aperture |
 | native | lambda:c2_aperture |
-| exact | mmCIF:_em_imaging.c2_aperture_diameter |
 
 
 
@@ -67,17 +55,11 @@ Alias: c2_aperture
 <details>
 ```yaml
 name: c2_aperture
-description: C2 aperture size in micrometers
-from_schema: http://w3id.org/lambda/
-exact_mappings:
-- mmCIF:_em_imaging.c2_aperture_diameter
-rank: 1000
 alias: c2_aperture
-owner: CryoEMInstrument
 domain_of:
 - CryoEMInstrument
-range: QuantityValue
-inlined: true
+- ExperimentRun
+range: string
 
 ```
 </details>

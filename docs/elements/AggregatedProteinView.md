@@ -337,6 +337,7 @@ attributes:
     from_schema: http://w3id.org/lambda/functional_annotation
     domain_of:
     - Sample
+    - ProteinConstruct
     - AggregatedProteinView
     range: MutationEffect
     multivalued: true
@@ -392,6 +393,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     - AggregatedProteinView
     range: DatabaseCrossReference
     multivalued: true
@@ -538,6 +540,7 @@ attributes:
     owner: AggregatedProteinView
     domain_of:
     - Sample
+    - ProteinConstruct
     - AggregatedProteinView
     range: MutationEffect
     multivalued: true
@@ -603,6 +606,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     - AggregatedProteinView
     range: DatabaseCrossReference
     multivalued: true
@@ -644,6 +648,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

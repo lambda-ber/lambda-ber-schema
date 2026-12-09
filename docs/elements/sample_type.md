@@ -3,7 +3,7 @@
 # Slot: sample_type 
 
 
-_Type of biological sample_
+_Coarse kind of sample, a one-word summary. The detail is in SampleComponent._
 
 
 
@@ -68,7 +68,7 @@ Alias: sample_type
 <details>
 ```yaml
 name: sample_type
-description: Type of biological sample
+description: Coarse kind of sample, a one-word summary. The detail is in SampleComponent.
 from_schema: http://w3id.org/lambda/
 rank: 1000
 alias: sample_type
