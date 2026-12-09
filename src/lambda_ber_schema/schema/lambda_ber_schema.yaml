@@ -3112,6 +3112,59 @@ classes:
         comments:
           - "Omit when no phase plate was used and the fit did not estimate a phase shift."
 
+  Tomogram:
+    is_a: Image3D
+    description: >-
+      A 3D volume reconstructed from an aligned tilt series. One tilt series can yield several, such
+      as a raw and a denoised tomogram, or tomograms from its even and odd frames.
+    comments:
+      - "Corresponds to a Biohub CryoET Data Portal Tomogram. Its size and voxel spacing are dimensions_x/y/z and voxel_size, inherited from Image and Image3D."
+      - "In a Dataset, write `image_type: Tomogram` on the entry in images."
+    attributes:
+      tilt_series_id:
+        description: "The tilt series this tomogram was reconstructed from"
+        range: TiltSeries
+      alignment_id:
+        description: "The alignment of the tilt series this tomogram was reconstructed from. Tomograms that share an alignment share a coordinate frame."
+        range: TiltSeriesAlignment
+      reconstruction_method:
+        description: "Algorithm used to reconstruct the tomogram from the aligned tilt series"
+        range: TomogramReconstructionMethodEnum
+        comments:
+          - "Image3D.reconstruction_method is free text; a Tomogram takes a value from the enum."
+      reconstruction_software:
+        description: "Software used for reconstruction (e.g., IMOD, AreTomo)"
+        range: string
+      fiducial_alignment_status:
+        description: "Whether the alignment the tomogram was reconstructed from used fiducial markers"
+        range: FiducialAlignmentStatusEnum
+      processing:
+        description: "Processing applied after reconstruction"
+        range: TomogramProcessingEnum
+      processing_software:
+        description: "Software used for that processing, where there was any"
+        range: string
+      ctf_corrected:
+        description: "Whether the tomogram was corrected for the contrast transfer function"
+        range: boolean
+      offset_x:
+        description: "Offset along x of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "The portal reports offsets as whole pixels; record them with unit voxels."
+      offset_y:
+        description: "Offset along y of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      offset_z:
+        description: "Offset along z of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      is_author_submitted:
+        description: "Whether the dataset's authors deposited this tomogram, as opposed to an archive or portal reconstructing it from the deposited tilt series"
+        range: boolean
+
   FTIRImage:
     is_a: Image
     description: "Fourier Transform Infrared (FTIR) spectroscopy image capturing molecular composition through vibrational spectroscopy"
@@ -6970,6 +7023,48 @@ enums:
         description: "Computed by matching the images to projections of a reconstruction, as AreTomo does"
       simulated:
         description: "Derived from the known geometry of a simulated tilt series"
+
+  FiducialAlignmentStatusEnum:
+    description: "Whether a tomogram's alignment used fiducial markers"
+    comments:
+      - "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+    permissible_values:
+      fiducial:
+        description: "Aligned with fiducial markers"
+      non_fiducial:
+        description: "Aligned without fiducial markers"
+
+  TomogramProcessingEnum:
+    description: "Processing applied to a tomogram after reconstruction"
+    comments:
+      - "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+    permissible_values:
+      raw:
+        description: "Not processed after reconstruction"
+      denoised:
+        description: "Denoised"
+      filtered:
+        description: "Filtered"
+      filtered_even:
+        description: "Filtered, and created from the even frames only"
+      filtered_odd:
+        description: "Filtered, and created from the odd frames only"
+
+  TomogramReconstructionMethodEnum:
+    description: "Algorithm used to reconstruct a tomogram"
+    comments:
+      - "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+    permissible_values:
+      wbp:
+        description: "Weighted back-projection"
+      sart:
+        description: "Simultaneous algebraic reconstruction technique"
+      sirt:
+        description: "Simultaneous iterative reconstruction technique"
+      fourier_space:
+        description: "Fourier-space reconstruction"
+      unknown:
+        description: "The source states that the method is not known; leave the field unset when the source says nothing"
 
   TiltingSchemeEnum:
     description: "Stage tilting scheme used during data collection, including `none` for untilted acquisitions"

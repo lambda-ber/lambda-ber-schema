@@ -1547,6 +1547,35 @@ message TiltSeriesAlignment
   workflowRun workflowId = 0
  repeated  dataFile fileIds = 0
  }
+// A 3D volume reconstructed from an aligned tilt series. One tilt series can yield several, such as a raw and a denoised tomogram, or tomograms from its even and odd frames.
+message Tomogram
+ {
+  uriorcurie id = 0
+  string title = 0
+  string description = 0
+  string imageType = 0
+  string fileName = 0
+  string acquisitionDate = 0
+  quantityValue pixelSize = 0
+  quantityValue dimensionsX = 0
+  quantityValue dimensionsY = 0
+  quantityValue exposureTime = 0
+  quantityValue dose = 0
+  quantityValue dimensionsZ = 0
+  quantityValue voxelSize = 0
+  tiltSeries tiltSeriesId = 0
+  tiltSeriesAlignment alignmentId = 0
+  tomogramReconstructionMethodEnum reconstructionMethod = 0
+  string reconstructionSoftware = 0
+  fiducialAlignmentStatusEnum fiducialAlignmentStatus = 0
+  tomogramProcessingEnum processing = 0
+  string processingSoftware = 0
+  boolean ctfCorrected = 0
+  quantityValue offsetX = 0
+  quantityValue offsetY = 0
+  quantityValue offsetZ = 0
+  boolean isAuthorSubmitted = 0
+ }
 // M:N link between WorkflowRun and source ExperimentRuns
 message WorkflowExperimentAssociation
  {

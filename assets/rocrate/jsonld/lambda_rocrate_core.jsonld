@@ -5132,6 +5132,87 @@
       ]
     },
     {
+      "name": "FiducialAlignmentStatusEnum",
+      "definition_uri": "http://w3id.org/lambda/FiducialAlignmentStatusEnum",
+      "description": "Whether a tomogram's alignment used fiducial markers",
+      "comments": [
+        "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "permissible_values": [
+        {
+          "text": "fiducial",
+          "description": "Aligned with fiducial markers"
+        },
+        {
+          "text": "non_fiducial",
+          "description": "Aligned without fiducial markers"
+        }
+      ]
+    },
+    {
+      "name": "TomogramProcessingEnum",
+      "definition_uri": "http://w3id.org/lambda/TomogramProcessingEnum",
+      "description": "Processing applied to a tomogram after reconstruction",
+      "comments": [
+        "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "permissible_values": [
+        {
+          "text": "raw",
+          "description": "Not processed after reconstruction"
+        },
+        {
+          "text": "denoised",
+          "description": "Denoised"
+        },
+        {
+          "text": "filtered",
+          "description": "Filtered"
+        },
+        {
+          "text": "filtered_even",
+          "description": "Filtered, and created from the even frames only"
+        },
+        {
+          "text": "filtered_odd",
+          "description": "Filtered, and created from the odd frames only"
+        }
+      ]
+    },
+    {
+      "name": "TomogramReconstructionMethodEnum",
+      "definition_uri": "http://w3id.org/lambda/TomogramReconstructionMethodEnum",
+      "description": "Algorithm used to reconstruct a tomogram",
+      "comments": [
+        "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "permissible_values": [
+        {
+          "text": "wbp",
+          "description": "Weighted back-projection"
+        },
+        {
+          "text": "sart",
+          "description": "Simultaneous algebraic reconstruction technique"
+        },
+        {
+          "text": "sirt",
+          "description": "Simultaneous iterative reconstruction technique"
+        },
+        {
+          "text": "fourier_space",
+          "description": "Fourier-space reconstruction"
+        },
+        {
+          "text": "unknown",
+          "description": "The source states that the method is not known; leave the field unset when the source says nothing"
+        }
+      ]
+    },
+    {
       "name": "TiltingSchemeEnum",
       "definition_uri": "http://w3id.org/lambda/TiltingSchemeEnum",
       "description": "Stage tilting scheme used during data collection, including `none` for untilted acquisitions",
@@ -18651,6 +18732,171 @@
       ],
       "range": "QuantityValue",
       "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tomogram__tilt_series_id",
+      "description": "The tilt series this tomogram was reconstructed from",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/tilt_series_id",
+      "alias": "tilt_series_id",
+      "owner": "Tomogram",
+      "domain_of": [
+        "Tomogram"
+      ],
+      "range": "TiltSeries",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tomogram__alignment_id",
+      "description": "The alignment of the tilt series this tomogram was reconstructed from. Tomograms that share an alignment share a coordinate frame.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/alignment_id",
+      "alias": "alignment_id",
+      "owner": "Tomogram",
+      "domain_of": [
+        "Tomogram"
+      ],
+      "range": "TiltSeriesAlignment",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tomogram__reconstruction_method",
+      "description": "Algorithm used to reconstruct the tomogram from the aligned tilt series",
+      "comments": [
+        "Image3D.reconstruction_method is free text; a Tomogram takes a value from the enum."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/reconstruction_method",
+      "alias": "reconstruction_method",
+      "owner": "Tomogram",
+      "domain_of": [
+        "Tomogram"
+      ],
+      "range": "TomogramReconstructionMethodEnum",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tomogram__reconstruction_software",
+      "description": "Software used for reconstruction (e.g., IMOD, AreTomo)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/reconstruction_software",
+      "alias": "reconstruction_software",
+      "owner": "Tomogram",
+      "domain_of": [
+        "Tomogram"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tomogram__fiducial_alignment_status",
+      "description": "Whether the alignment the tomogram was reconstructed from used fiducial markers",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/fiducial_alignment_status",
+      "alias": "fiducial_alignment_status",
+      "owner": "Tomogram",
+      "domain_of": [
+        "Tomogram"
+      ],
+      "range": "FiducialAlignmentStatusEnum",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tomogram__processing",
+      "description": "Processing applied after reconstruction",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/processing",
+      "alias": "processing",
+      "owner": "Tomogram",
+      "domain_of": [
+        "Tomogram"
+      ],
+      "range": "TomogramProcessingEnum",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tomogram__processing_software",
+      "description": "Software used for that processing, where there was any",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/processing_software",
+      "alias": "processing_software",
+      "owner": "Tomogram",
+      "domain_of": [
+        "Tomogram"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tomogram__ctf_corrected",
+      "description": "Whether the tomogram was corrected for the contrast transfer function",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/ctf_corrected",
+      "alias": "ctf_corrected",
+      "owner": "Tomogram",
+      "domain_of": [
+        "Tomogram"
+      ],
+      "range": "boolean",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tomogram__offset_x",
+      "description": "Offset along x of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "comments": [
+        "The portal reports offsets as whole pixels; record them with unit voxels."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/offset_x",
+      "alias": "offset_x",
+      "owner": "Tomogram",
+      "domain_of": [
+        "Tomogram"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tomogram__offset_y",
+      "description": "Offset along y of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/offset_y",
+      "alias": "offset_y",
+      "owner": "Tomogram",
+      "domain_of": [
+        "Tomogram"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tomogram__offset_z",
+      "description": "Offset along z of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/offset_z",
+      "alias": "offset_z",
+      "owner": "Tomogram",
+      "domain_of": [
+        "Tomogram"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tomogram__is_author_submitted",
+      "description": "Whether the dataset's authors deposited this tomogram, as opposed to an archive or portal reconstructing it from the deposited tilt series",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/is_author_submitted",
+      "alias": "is_author_submitted",
+      "owner": "Tomogram",
+      "domain_of": [
+        "Tomogram"
+      ],
+      "range": "boolean",
       "@type": "SlotDefinition"
     },
     {
@@ -33010,6 +33256,130 @@
       "@type": "ClassDefinition"
     },
     {
+      "name": "Tomogram",
+      "definition_uri": "http://w3id.org/lambda/Tomogram",
+      "description": "A 3D volume reconstructed from an aligned tilt series. One tilt series can yield several, such as a raw and a denoised tomogram, or tomograms from its even and odd frames.",
+      "comments": [
+        "Corresponds to a Biohub CryoET Data Portal Tomogram. Its size and voxel spacing are dimensions_x/y/z and voxel_size, inherited from Image and Image3D.",
+        "In a Dataset, write `image_type: Tomogram` on the entry in images."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "is_a": "Image3D",
+      "slots": [
+        "namedThing__id",
+        "namedThing__title",
+        "namedThing__description",
+        "image_type",
+        "image__file_name",
+        "image__acquisition_date",
+        "image__pixel_size",
+        "image__dimensions_x",
+        "image__dimensions_y",
+        "image__exposure_time",
+        "image__dose",
+        "image3D__dimensions_z",
+        "image3D__voxel_size",
+        "tomogram__tilt_series_id",
+        "tomogram__alignment_id",
+        "tomogram__reconstruction_method",
+        "tomogram__reconstruction_software",
+        "tomogram__fiducial_alignment_status",
+        "tomogram__processing",
+        "tomogram__processing_software",
+        "tomogram__ctf_corrected",
+        "tomogram__offset_x",
+        "tomogram__offset_y",
+        "tomogram__offset_z",
+        "tomogram__is_author_submitted"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "tilt_series_id",
+          "description": "The tilt series this tomogram was reconstructed from",
+          "range": "TiltSeries",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "alignment_id",
+          "description": "The alignment of the tilt series this tomogram was reconstructed from. Tomograms that share an alignment share a coordinate frame.",
+          "range": "TiltSeriesAlignment",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "reconstruction_method",
+          "description": "Algorithm used to reconstruct the tomogram from the aligned tilt series",
+          "comments": [
+            "Image3D.reconstruction_method is free text; a Tomogram takes a value from the enum."
+          ],
+          "range": "TomogramReconstructionMethodEnum",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "reconstruction_software",
+          "description": "Software used for reconstruction (e.g., IMOD, AreTomo)",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "fiducial_alignment_status",
+          "description": "Whether the alignment the tomogram was reconstructed from used fiducial markers",
+          "range": "FiducialAlignmentStatusEnum",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "processing",
+          "description": "Processing applied after reconstruction",
+          "range": "TomogramProcessingEnum",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "processing_software",
+          "description": "Software used for that processing, where there was any",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "ctf_corrected",
+          "description": "Whether the tomogram was corrected for the contrast transfer function",
+          "range": "boolean",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "offset_x",
+          "description": "Offset along x of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "comments": [
+            "The portal reports offsets as whole pixels; record them with unit voxels."
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "offset_y",
+          "description": "Offset along y of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "offset_z",
+          "description": "Offset along z of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "is_author_submitted",
+          "description": "Whether the dataset's authors deposited this tomogram, as opposed to an archive or portal reconstructing it from the deposited tilt series",
+          "range": "boolean",
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/Tomogram",
+      "@type": "ClassDefinition"
+    },
+    {
       "name": "FTIRImage",
       "definition_uri": "http://w3id.org/lambda/FTIRImage",
       "description": "Fourier Transform Infrared (FTIR) spectroscopy image capturing molecular composition through vibrational spectroscopy",
@@ -37784,7 +38154,7 @@
   "source_file": "lambda_rocrate_core.yaml",
   "source_file_date": "2026-12-09T10:11:22",
   "source_file_size": 94945,
-  "generation_date": "2026-12-09T13:25:48",
+  "generation_date": "2026-12-09T13:27:51",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/rocrate/jsonld/lambda_rocrate_core.context.jsonld",

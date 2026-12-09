@@ -356,6 +356,9 @@
    "TiltSeriesAlignment": {
       "@id": "lambda:TiltSeriesAlignment"
    },
+   "Tomogram": {
+      "@id": "lambda:Tomogram"
+   },
    "WorkflowExperimentAssociation": {
       "@id": "lambda:WorkflowExperimentAssociation"
    },

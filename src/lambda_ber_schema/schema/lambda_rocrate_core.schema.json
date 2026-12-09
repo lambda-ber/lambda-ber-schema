@@ -3282,6 +3282,9 @@
                                 "$ref": "#/$defs/FTIRImage"
                             },
                             {
+                                "$ref": "#/$defs/Tomogram"
+                            },
+                            {
                                 "$ref": "#/$defs/Movie"
                             },
                             {
@@ -5804,6 +5807,15 @@
                 "CRYOEM_CENTER"
             ],
             "title": "FacilityTypeEnum",
+            "type": "string"
+        },
+        "FiducialAlignmentStatusEnum": {
+            "description": "Whether a tomogram's alignment used fiducial markers",
+            "enum": [
+                "fiducial",
+                "non_fiducial"
+            ],
+            "title": "FiducialAlignmentStatusEnum",
             "type": "string"
         },
         "FileFormatEnum": {
@@ -14997,6 +15009,245 @@
                 "continuous"
             ],
             "title": "TiltingSchemeEnum",
+            "type": "string"
+        },
+        "Tomogram": {
+            "additionalProperties": false,
+            "description": "A 3D volume reconstructed from an aligned tilt series. One tilt series can yield several, such as a raw and a denoised tomogram, or tomograms from its even and odd frames.",
+            "properties": {
+                "acquisition_date": {
+                    "description": "Date image was acquired",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "alignment_id": {
+                    "description": "The alignment of the tilt series this tomogram was reconstructed from. Tomograms that share an alignment share a coordinate frame.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ctf_corrected": {
+                    "description": "Whether the tomogram was corrected for the contrast transfer function",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "A detailed textual description of this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "dimensions_x": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "dimensions_y": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "dimensions_z": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Image depth, typically specified in pixels or slices. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "dose": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Electron dose in e-/\u00c5\u00b2"
+                },
+                "exposure_time": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Exposure time, typically specified in seconds. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "fiducial_alignment_status": {
+                    "$ref": "#/$defs/FiducialAlignmentStatusEnum",
+                    "description": "Whether the alignment the tomogram was reconstructed from used fiducial markers"
+                },
+                "file_name": {
+                    "description": "Image file name",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
+                    "type": "string"
+                },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "Tomogram"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "is_author_submitted": {
+                    "description": "Whether the dataset's authors deposited this tomogram, as opposed to an archive or portal reconstructing it from the deposited tilt series",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "offset_x": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Offset along x of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "offset_y": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Offset along y of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "offset_z": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Offset along z of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "pixel_size": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "processing": {
+                    "$ref": "#/$defs/TomogramProcessingEnum",
+                    "description": "Processing applied after reconstruction"
+                },
+                "processing_software": {
+                    "description": "Software used for that processing, where there was any",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reconstruction_method": {
+                    "$ref": "#/$defs/TomogramReconstructionMethodEnum",
+                    "description": "Algorithm used to reconstruct the tomogram from the aligned tilt series"
+                },
+                "reconstruction_software": {
+                    "description": "Software used for reconstruction (e.g., IMOD, AreTomo)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this tomogram was reconstructed from",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "description": "A human-readable name or title for this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "voxel_size": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Voxel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                }
+            },
+            "required": [
+                "file_name",
+                "id"
+            ],
+            "title": "Tomogram",
+            "type": "object"
+        },
+        "TomogramProcessingEnum": {
+            "description": "Processing applied to a tomogram after reconstruction",
+            "enum": [
+                "raw",
+                "denoised",
+                "filtered",
+                "filtered_even",
+                "filtered_odd"
+            ],
+            "title": "TomogramProcessingEnum",
+            "type": "string"
+        },
+        "TomogramReconstructionMethodEnum": {
+            "description": "Algorithm used to reconstruct a tomogram",
+            "enum": [
+                "wbp",
+                "sart",
+                "sirt",
+                "fourier_space",
+                "unknown"
+            ],
+            "title": "TomogramReconstructionMethodEnum",
             "type": "string"
         },
         "VitrificationMethodEnum": {

@@ -432,6 +432,12 @@ enum FacilityTypeEnum
     CRYOEM_CENTER
   }
 
+enum FiducialAlignmentStatusEnum
+  {
+    fiducial
+    non_fiducial
+  }
+
 enum FileFormatEnum
   {
     mrc
@@ -1054,6 +1060,24 @@ enum TiltingSchemeEnum
     dose_symmetric
     linear
     continuous
+  }
+
+enum TomogramProcessingEnum
+  {
+    raw
+    denoised
+    filtered
+    filtered_even
+    filtered_odd
+  }
+
+enum TomogramReconstructionMethodEnum
+  {
+    wbp
+    sart
+    sirt
+    fourier_space
+    unknown
   }
 
 enum VitrificationMethodEnum
@@ -2677,6 +2701,35 @@ type TiltSeriesAlignment
     softwareName: String
     workflowId: WorkflowRun
     fileIds: [DataFile]
+  }
+
+type Tomogram
+  {
+    id: Uriorcurie!
+    title: String
+    description: String
+    imageType: String
+    fileName: String!
+    acquisitionDate: String
+    pixelSize: QuantityValue
+    dimensionsX: QuantityValue
+    dimensionsY: QuantityValue
+    exposureTime: QuantityValue
+    dose: QuantityValue
+    dimensionsZ: QuantityValue
+    voxelSize: QuantityValue
+    tiltSeriesId: TiltSeries
+    alignmentId: TiltSeriesAlignment
+    reconstructionMethod: TomogramReconstructionMethodEnum
+    reconstructionSoftware: String
+    fiducialAlignmentStatus: FiducialAlignmentStatusEnum
+    processing: TomogramProcessingEnum
+    processingSoftware: String
+    ctfCorrected: Boolean
+    offsetX: QuantityValue
+    offsetY: QuantityValue
+    offsetZ: QuantityValue
+    isAuthorSubmitted: Boolean
   }
 
 type WorkflowExperimentAssociation

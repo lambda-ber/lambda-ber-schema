@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-09T13:24:36
+# Generation date: 2026-12-09T13:26:38
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -382,6 +382,10 @@ class MovieId(Image2DId):
 
 
 class MicrographId(Image2DId):
+    pass
+
+
+class TomogramId(Image3DId):
     pass
 
 
@@ -3494,6 +3498,80 @@ class Micrograph(Image2D):
 
         if self.phase_shift is not None and not isinstance(self.phase_shift, QuantityValue):
             self.phase_shift = QuantityValue(**as_dict(self.phase_shift))
+
+        super().__post_init__(**kwargs)
+        self.image_type = str(self.class_name)
+
+
+@dataclass(repr=False)
+class Tomogram(Image3D):
+    """
+    A 3D volume reconstructed from an aligned tilt series. One tilt series can yield several, such as a raw and a
+    denoised tomogram, or tomograms from its even and odd frames.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["Tomogram"]
+    class_class_curie: ClassVar[str] = "lambda:Tomogram"
+    class_name: ClassVar[str] = "Tomogram"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.Tomogram
+
+    id: Union[str, TomogramId] = None
+    file_name: str = None
+    tilt_series_id: Optional[Union[str, TiltSeriesId]] = None
+    alignment_id: Optional[Union[str, TiltSeriesAlignmentId]] = None
+    reconstruction_method: Optional[Union[str, "TomogramReconstructionMethodEnum"]] = None
+    reconstruction_software: Optional[str] = None
+    fiducial_alignment_status: Optional[Union[str, "FiducialAlignmentStatusEnum"]] = None
+    processing: Optional[Union[str, "TomogramProcessingEnum"]] = None
+    processing_software: Optional[str] = None
+    ctf_corrected: Optional[Union[bool, Bool]] = None
+    offset_x: Optional[Union[dict, "QuantityValue"]] = None
+    offset_y: Optional[Union[dict, "QuantityValue"]] = None
+    offset_z: Optional[Union[dict, "QuantityValue"]] = None
+    is_author_submitted: Optional[Union[bool, Bool]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, TomogramId):
+            self.id = TomogramId(self.id)
+
+        if self.tilt_series_id is not None and not isinstance(self.tilt_series_id, TiltSeriesId):
+            self.tilt_series_id = TiltSeriesId(self.tilt_series_id)
+
+        if self.alignment_id is not None and not isinstance(self.alignment_id, TiltSeriesAlignmentId):
+            self.alignment_id = TiltSeriesAlignmentId(self.alignment_id)
+
+        if self.reconstruction_method is not None and not isinstance(self.reconstruction_method, TomogramReconstructionMethodEnum):
+            self.reconstruction_method = TomogramReconstructionMethodEnum(self.reconstruction_method)
+
+        if self.reconstruction_software is not None and not isinstance(self.reconstruction_software, str):
+            self.reconstruction_software = str(self.reconstruction_software)
+
+        if self.fiducial_alignment_status is not None and not isinstance(self.fiducial_alignment_status, FiducialAlignmentStatusEnum):
+            self.fiducial_alignment_status = FiducialAlignmentStatusEnum(self.fiducial_alignment_status)
+
+        if self.processing is not None and not isinstance(self.processing, TomogramProcessingEnum):
+            self.processing = TomogramProcessingEnum(self.processing)
+
+        if self.processing_software is not None and not isinstance(self.processing_software, str):
+            self.processing_software = str(self.processing_software)
+
+        if self.ctf_corrected is not None and not isinstance(self.ctf_corrected, Bool):
+            self.ctf_corrected = Bool(self.ctf_corrected)
+
+        if self.offset_x is not None and not isinstance(self.offset_x, QuantityValue):
+            self.offset_x = QuantityValue(**as_dict(self.offset_x))
+
+        if self.offset_y is not None and not isinstance(self.offset_y, QuantityValue):
+            self.offset_y = QuantityValue(**as_dict(self.offset_y))
+
+        if self.offset_z is not None and not isinstance(self.offset_z, QuantityValue):
+            self.offset_z = QuantityValue(**as_dict(self.offset_z))
+
+        if self.is_author_submitted is not None and not isinstance(self.is_author_submitted, Bool):
+            self.is_author_submitted = Bool(self.is_author_submitted)
 
         super().__post_init__(**kwargs)
         self.image_type = str(self.class_name)
@@ -8971,6 +9049,72 @@ class AlignmentMethodEnum(EnumDefinitionImpl):
         description="What a tilt-series alignment was computed from",
     )
 
+class FiducialAlignmentStatusEnum(EnumDefinitionImpl):
+    """
+    Whether a tomogram's alignment used fiducial markers
+    """
+    fiducial = PermissibleValue(
+        text="fiducial",
+        description="Aligned with fiducial markers")
+    non_fiducial = PermissibleValue(
+        text="non_fiducial",
+        description="Aligned without fiducial markers")
+
+    _defn = EnumDefinition(
+        name="FiducialAlignmentStatusEnum",
+        description="Whether a tomogram's alignment used fiducial markers",
+    )
+
+class TomogramProcessingEnum(EnumDefinitionImpl):
+    """
+    Processing applied to a tomogram after reconstruction
+    """
+    raw = PermissibleValue(
+        text="raw",
+        description="Not processed after reconstruction")
+    denoised = PermissibleValue(
+        text="denoised",
+        description="Denoised")
+    filtered = PermissibleValue(
+        text="filtered",
+        description="Filtered")
+    filtered_even = PermissibleValue(
+        text="filtered_even",
+        description="Filtered, and created from the even frames only")
+    filtered_odd = PermissibleValue(
+        text="filtered_odd",
+        description="Filtered, and created from the odd frames only")
+
+    _defn = EnumDefinition(
+        name="TomogramProcessingEnum",
+        description="Processing applied to a tomogram after reconstruction",
+    )
+
+class TomogramReconstructionMethodEnum(EnumDefinitionImpl):
+    """
+    Algorithm used to reconstruct a tomogram
+    """
+    wbp = PermissibleValue(
+        text="wbp",
+        description="Weighted back-projection")
+    sart = PermissibleValue(
+        text="sart",
+        description="Simultaneous algebraic reconstruction technique")
+    sirt = PermissibleValue(
+        text="sirt",
+        description="Simultaneous iterative reconstruction technique")
+    fourier_space = PermissibleValue(
+        text="fourier_space",
+        description="Fourier-space reconstruction")
+    unknown = PermissibleValue(
+        text="unknown",
+        description="""The source states that the method is not known; leave the field unset when the source says nothing""")
+
+    _defn = EnumDefinition(
+        name="TomogramReconstructionMethodEnum",
+        description="Algorithm used to reconstruct a tomogram",
+    )
+
 class TiltingSchemeEnum(EnumDefinitionImpl):
     """
     Stage tilting scheme used during data collection, including `none` for untilted acquisitions
@@ -11653,6 +11797,42 @@ slots.micrograph__ctf_quality_score = Slot(uri=LAMBDA.ctf_quality_score, name="m
 
 slots.micrograph__phase_shift = Slot(uri=LAMBDA.phase_shift, name="micrograph__phase_shift", curie=LAMBDA.curie('phase_shift'),
                    model_uri=LAMBDA.micrograph__phase_shift, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tomogram__tilt_series_id = Slot(uri=LAMBDA.tilt_series_id, name="tomogram__tilt_series_id", curie=LAMBDA.curie('tilt_series_id'),
+                   model_uri=LAMBDA.tomogram__tilt_series_id, domain=None, range=Optional[Union[str, TiltSeriesId]])
+
+slots.tomogram__alignment_id = Slot(uri=LAMBDA.alignment_id, name="tomogram__alignment_id", curie=LAMBDA.curie('alignment_id'),
+                   model_uri=LAMBDA.tomogram__alignment_id, domain=None, range=Optional[Union[str, TiltSeriesAlignmentId]])
+
+slots.tomogram__reconstruction_method = Slot(uri=LAMBDA.reconstruction_method, name="tomogram__reconstruction_method", curie=LAMBDA.curie('reconstruction_method'),
+                   model_uri=LAMBDA.tomogram__reconstruction_method, domain=None, range=Optional[Union[str, "TomogramReconstructionMethodEnum"]])
+
+slots.tomogram__reconstruction_software = Slot(uri=LAMBDA.reconstruction_software, name="tomogram__reconstruction_software", curie=LAMBDA.curie('reconstruction_software'),
+                   model_uri=LAMBDA.tomogram__reconstruction_software, domain=None, range=Optional[str])
+
+slots.tomogram__fiducial_alignment_status = Slot(uri=LAMBDA.fiducial_alignment_status, name="tomogram__fiducial_alignment_status", curie=LAMBDA.curie('fiducial_alignment_status'),
+                   model_uri=LAMBDA.tomogram__fiducial_alignment_status, domain=None, range=Optional[Union[str, "FiducialAlignmentStatusEnum"]])
+
+slots.tomogram__processing = Slot(uri=LAMBDA.processing, name="tomogram__processing", curie=LAMBDA.curie('processing'),
+                   model_uri=LAMBDA.tomogram__processing, domain=None, range=Optional[Union[str, "TomogramProcessingEnum"]])
+
+slots.tomogram__processing_software = Slot(uri=LAMBDA.processing_software, name="tomogram__processing_software", curie=LAMBDA.curie('processing_software'),
+                   model_uri=LAMBDA.tomogram__processing_software, domain=None, range=Optional[str])
+
+slots.tomogram__ctf_corrected = Slot(uri=LAMBDA.ctf_corrected, name="tomogram__ctf_corrected", curie=LAMBDA.curie('ctf_corrected'),
+                   model_uri=LAMBDA.tomogram__ctf_corrected, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.tomogram__offset_x = Slot(uri=LAMBDA.offset_x, name="tomogram__offset_x", curie=LAMBDA.curie('offset_x'),
+                   model_uri=LAMBDA.tomogram__offset_x, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tomogram__offset_y = Slot(uri=LAMBDA.offset_y, name="tomogram__offset_y", curie=LAMBDA.curie('offset_y'),
+                   model_uri=LAMBDA.tomogram__offset_y, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tomogram__offset_z = Slot(uri=LAMBDA.offset_z, name="tomogram__offset_z", curie=LAMBDA.curie('offset_z'),
+                   model_uri=LAMBDA.tomogram__offset_z, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tomogram__is_author_submitted = Slot(uri=LAMBDA.is_author_submitted, name="tomogram__is_author_submitted", curie=LAMBDA.curie('is_author_submitted'),
+                   model_uri=LAMBDA.tomogram__is_author_submitted, domain=None, range=Optional[Union[bool, Bool]])
 
 slots.fTIRImage__wavenumber_min = Slot(uri=LAMBDA.wavenumber_min, name="fTIRImage__wavenumber_min", curie=LAMBDA.curie('wavenumber_min'),
                    model_uri=LAMBDA.fTIRImage__wavenumber_min, domain=None, range=Optional[Union[dict, QuantityValue]])
