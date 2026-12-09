@@ -5129,7 +5129,7 @@ class Dataset(NamedThing):
     experiment_runs: Optional[list[ExperimentRun]] = Field(default=None, description="""All experiment runs (data collection sessions)""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_runs', 'domain_of': ['Dataset']} })
     workflow_runs: Optional[list[WorkflowRun]] = Field(default=None, description="""All workflow runs (computational processing)""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_runs', 'domain_of': ['Dataset']} })
     data_files: Optional[list[DataFile]] = Field(default=None, description="""All data files""", json_schema_extra = { "linkml_meta": {'alias': 'data_files', 'domain_of': ['Dataset']} })
-    images: Optional[list[Image]] = Field(default=None, description="""All images""", json_schema_extra = { "linkml_meta": {'alias': 'images', 'domain_of': ['Dataset']} })
+    images: Optional[list[Union[Image,Image2D,Image3D,FTIRImage,Movie,Micrograph,FluorescenceImage,OpticalImage,XRFImage]]] = Field(default=None, description="""All images""", json_schema_extra = { "linkml_meta": {'alias': 'images', 'domain_of': ['Dataset']} })
     study_sample_associations: Optional[list[StudySampleAssociation]] = Field(default=None, description="""Links between studies and samples (M:N)""", json_schema_extra = { "linkml_meta": {'alias': 'study_sample_associations', 'domain_of': ['Dataset']} })
     study_experiment_associations: Optional[list[StudyExperimentAssociation]] = Field(default=None, description="""Links between studies and experiments (M:N)""", json_schema_extra = { "linkml_meta": {'alias': 'study_experiment_associations', 'domain_of': ['Dataset']} })
     study_workflow_associations: Optional[list[StudyWorkflowAssociation]] = Field(default=None, description="""Links between studies and workflows (M:N)""", json_schema_extra = { "linkml_meta": {'alias': 'study_workflow_associations', 'domain_of': ['Dataset']} })
@@ -7125,6 +7125,19 @@ class Image(NamedThing):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://w3id.org/lambda/'})
 
+    image_type: Literal["Image"] = Field(default="Image", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
+         'comments': ['Write it whenever an image record uses fields of an Image '
+                      'subclass, e.g. `image_type: Micrograph` for an image with '
+                      '`defocus_u`, or `image_type: Tomogram` for one with '
+                      '`processing`. A record without it loads as a plain Image, and '
+                      'the Python loader then rejects the subclass fields.',
+                      'Code that builds an image object need not set it: the generated '
+                      'classes fill it in from the class.',
+                      'A schema-wide slot rather than an Image attribute for the same '
+                      'reason as instrument_type (linkml/linkml#2107), and its value '
+                      'is the class name for the same reason (linkml/linkml#3836).'],
+         'designates_type': True,
+         'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
     pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
@@ -7170,6 +7183,19 @@ class Image2D(Image):
                       "exposure; subtract the image's own dose when converting from "
                       'them.'],
          'domain_of': ['Image2D']} })
+    image_type: Literal["Image2D"] = Field(default="Image2D", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
+         'comments': ['Write it whenever an image record uses fields of an Image '
+                      'subclass, e.g. `image_type: Micrograph` for an image with '
+                      '`defocus_u`, or `image_type: Tomogram` for one with '
+                      '`processing`. A record without it loads as a plain Image, and '
+                      'the Python loader then rejects the subclass fields.',
+                      'Code that builds an image object need not set it: the generated '
+                      'classes fill it in from the class.',
+                      'A schema-wide slot rather than an Image attribute for the same '
+                      'reason as instrument_type (linkml/linkml#2107), and its value '
+                      'is the class name for the same reason (linkml/linkml#3836).'],
+         'designates_type': True,
+         'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
     pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
@@ -7198,6 +7224,19 @@ class Image3D(Image):
     dimensions_z: Optional[QuantityValue] = Field(default=None, description="""Image depth, typically specified in pixels or slices. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_z', 'domain_of': ['Image3D']} })
     voxel_size: Optional[QuantityValue] = Field(default=None, description="""Voxel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'voxel_size', 'domain_of': ['Image3D']} })
     reconstruction_method: Optional[str] = Field(default=None, description="""Method used for 3D reconstruction""", json_schema_extra = { "linkml_meta": {'alias': 'reconstruction_method', 'domain_of': ['Image3D']} })
+    image_type: Literal["Image3D"] = Field(default="Image3D", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
+         'comments': ['Write it whenever an image record uses fields of an Image '
+                      'subclass, e.g. `image_type: Micrograph` for an image with '
+                      '`defocus_u`, or `image_type: Tomogram` for one with '
+                      '`processing`. A record without it loads as a plain Image, and '
+                      'the Python loader then rejects the subclass fields.',
+                      'Code that builds an image object need not set it: the generated '
+                      'classes fill it in from the class.',
+                      'A schema-wide slot rather than an Image attribute for the same '
+                      'reason as instrument_type (linkml/linkml#2107), and its value '
+                      'is the class name for the same reason (linkml/linkml#3836).'],
+         'designates_type': True,
+         'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
     pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
@@ -7258,6 +7297,19 @@ class Movie(Image2D):
                       "exposure; subtract the image's own dose when converting from "
                       'them.'],
          'domain_of': ['Image2D']} })
+    image_type: Literal["Movie"] = Field(default="Movie", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
+         'comments': ['Write it whenever an image record uses fields of an Image '
+                      'subclass, e.g. `image_type: Micrograph` for an image with '
+                      '`defocus_u`, or `image_type: Tomogram` for one with '
+                      '`processing`. A record without it loads as a plain Image, and '
+                      'the Python loader then rejects the subclass fields.',
+                      'Code that builds an image object need not set it: the generated '
+                      'classes fill it in from the class.',
+                      'A schema-wide slot rather than an Image attribute for the same '
+                      'reason as instrument_type (linkml/linkml#2107), and its value '
+                      'is the class name for the same reason (linkml/linkml#3836).'],
+         'designates_type': True,
+         'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
     pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
@@ -7314,6 +7366,19 @@ class Micrograph(Image2D):
                       "exposure; subtract the image's own dose when converting from "
                       'them.'],
          'domain_of': ['Image2D']} })
+    image_type: Literal["Micrograph"] = Field(default="Micrograph", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
+         'comments': ['Write it whenever an image record uses fields of an Image '
+                      'subclass, e.g. `image_type: Micrograph` for an image with '
+                      '`defocus_u`, or `image_type: Tomogram` for one with '
+                      '`processing`. A record without it loads as a plain Image, and '
+                      'the Python loader then rejects the subclass fields.',
+                      'Code that builds an image object need not set it: the generated '
+                      'classes fill it in from the class.',
+                      'A schema-wide slot rather than an Image attribute for the same '
+                      'reason as instrument_type (linkml/linkml#2107), and its value '
+                      'is the class name for the same reason (linkml/linkml#3836).'],
+         'designates_type': True,
+         'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
     pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
@@ -7343,6 +7408,19 @@ class FTIRImage(Image):
     apodization_function: Optional[str] = Field(default=None, description="""Mathematical function used for apodization""", json_schema_extra = { "linkml_meta": {'alias': 'apodization_function', 'domain_of': ['FTIRImage']} })
     molecular_signatures: Optional[list[str]] = Field(default=None, description="""Identified molecular signatures or peaks""", json_schema_extra = { "linkml_meta": {'alias': 'molecular_signatures', 'domain_of': ['FTIRImage']} })
     background_correction: Optional[str] = Field(default=None, description="""Method used for background correction""", json_schema_extra = { "linkml_meta": {'alias': 'background_correction', 'domain_of': ['FTIRImage']} })
+    image_type: Literal["FTIRImage"] = Field(default="FTIRImage", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
+         'comments': ['Write it whenever an image record uses fields of an Image '
+                      'subclass, e.g. `image_type: Micrograph` for an image with '
+                      '`defocus_u`, or `image_type: Tomogram` for one with '
+                      '`processing`. A record without it loads as a plain Image, and '
+                      'the Python loader then rejects the subclass fields.',
+                      'Code that builds an image object need not set it: the generated '
+                      'classes fill it in from the class.',
+                      'A schema-wide slot rather than an Image attribute for the same '
+                      'reason as instrument_type (linkml/linkml#2107), and its value '
+                      'is the class name for the same reason (linkml/linkml#3836).'],
+         'designates_type': True,
+         'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
     pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
@@ -7397,6 +7475,19 @@ class FluorescenceImage(Image2D):
                       "exposure; subtract the image's own dose when converting from "
                       'them.'],
          'domain_of': ['Image2D']} })
+    image_type: Literal["FluorescenceImage"] = Field(default="FluorescenceImage", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
+         'comments': ['Write it whenever an image record uses fields of an Image '
+                      'subclass, e.g. `image_type: Micrograph` for an image with '
+                      '`defocus_u`, or `image_type: Tomogram` for one with '
+                      '`processing`. A record without it loads as a plain Image, and '
+                      'the Python loader then rejects the subclass fields.',
+                      'Code that builds an image object need not set it: the generated '
+                      'classes fill it in from the class.',
+                      'A schema-wide slot rather than an Image attribute for the same '
+                      'reason as instrument_type (linkml/linkml#2107), and its value '
+                      'is the class name for the same reason (linkml/linkml#3836).'],
+         'designates_type': True,
+         'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
     pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
@@ -7448,6 +7539,19 @@ class OpticalImage(Image2D):
                       "exposure; subtract the image's own dose when converting from "
                       'them.'],
          'domain_of': ['Image2D']} })
+    image_type: Literal["OpticalImage"] = Field(default="OpticalImage", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
+         'comments': ['Write it whenever an image record uses fields of an Image '
+                      'subclass, e.g. `image_type: Micrograph` for an image with '
+                      '`defocus_u`, or `image_type: Tomogram` for one with '
+                      '`processing`. A record without it loads as a plain Image, and '
+                      'the Python loader then rejects the subclass fields.',
+                      'Code that builds an image object need not set it: the generated '
+                      'classes fill it in from the class.',
+                      'A schema-wide slot rather than an Image attribute for the same '
+                      'reason as instrument_type (linkml/linkml#2107), and its value '
+                      'is the class name for the same reason (linkml/linkml#3836).'],
+         'designates_type': True,
+         'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
     pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })
@@ -7510,6 +7614,19 @@ class XRFImage(Image2D):
                       "exposure; subtract the image's own dose when converting from "
                       'them.'],
          'domain_of': ['Image2D']} })
+    image_type: Literal["XRFImage"] = Field(default="XRFImage", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
+         'comments': ['Write it whenever an image record uses fields of an Image '
+                      'subclass, e.g. `image_type: Micrograph` for an image with '
+                      '`defocus_u`, or `image_type: Tomogram` for one with '
+                      '`processing`. A record without it loads as a plain Image, and '
+                      'the Python loader then rejects the subclass fields.',
+                      'Code that builds an image object need not set it: the generated '
+                      'classes fill it in from the class.',
+                      'A schema-wide slot rather than an Image attribute for the same '
+                      'reason as instrument_type (linkml/linkml#2107), and its value '
+                      'is the class name for the same reason (linkml/linkml#3836).'],
+         'designates_type': True,
+         'domain_of': ['Image']} })
     file_name: str = Field(default=..., description="""Image file name""", json_schema_extra = { "linkml_meta": {'alias': 'file_name', 'domain_of': ['DataFile', 'Image']} })
     acquisition_date: Optional[str] = Field(default=None, description="""Date image was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_date', 'domain_of': ['Image']} })
     pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size', 'domain_of': ['Image', 'RefinementParameters']} })

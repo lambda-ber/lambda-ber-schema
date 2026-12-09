@@ -4,8 +4,7 @@
 @prefix nmdc: <https://w3id.org/nmdc/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-lambdaber:img2d_mic_tfiid_042 a lambdaber:Image2D ;
-    dcterms:title "TFIID micrograph 042" ;
+lambdaber:img2d_mic_tfiid_042 dcterms:title "TFIID micrograph 042" ;
     lambdaber:acquisition_date "2024-03-20T10:15:42" ;
     lambdaber:astigmatism [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "0.05"^^xsd:float ;
@@ -27,6 +26,7 @@ lambdaber:img2d_mic_tfiid_042 a lambdaber:Image2D ;
             lambdaber:numeric_value "2.5"^^xsd:float ;
             lambdaber:unit "seconds" ] ;
     lambdaber:file_name "FoilHole_19234567_Data_19234568_19234569_20240320_101542_fractions.mrc" ;
+    lambdaber:image_type "Image2D" ;
     lambdaber:pixel_size [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "0.85"^^xsd:float ;
             lambdaber:unit "Angstroms" ] .

@@ -1592,6 +1592,7 @@ type FluorescenceImage
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1628,6 +1629,7 @@ type FTIRImage
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1674,6 +1676,7 @@ type Image
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1688,6 +1691,7 @@ type Image2D
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1708,6 +1712,7 @@ type Image3D
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1818,6 +1823,7 @@ type Micrograph
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1866,6 +1872,7 @@ type Movie
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1968,6 +1975,7 @@ type OpticalImage
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -2771,6 +2779,7 @@ type XRFImage
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue

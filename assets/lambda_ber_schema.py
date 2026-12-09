@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-09T07:56:27
+# Generation date: 2026-12-09T13:20:45
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -3005,6 +3005,7 @@ class Image(NamedThing):
 
     id: Union[str, ImageId] = None
     file_name: str = None
+    image_type: Optional[str] = None
     acquisition_date: Optional[str] = None
     pixel_size: Optional[Union[dict, "QuantityValue"]] = None
     dimensions_x: Optional[Union[dict, "QuantityValue"]] = None
@@ -3022,6 +3023,8 @@ class Image(NamedThing):
             self.MissingRequiredField("file_name")
         if not isinstance(self.file_name, str):
             self.file_name = str(self.file_name)
+
+        self.image_type = str(self.class_name)
 
         if self.acquisition_date is not None and not isinstance(self.acquisition_date, str):
             self.acquisition_date = str(self.acquisition_date)
@@ -3042,6 +3045,23 @@ class Image(NamedThing):
             self.dose = QuantityValue(**as_dict(self.dose))
 
         super().__post_init__(**kwargs)
+
+
+    def __new__(cls, *args, **kwargs):
+
+        type_designator = "image_type"
+        if not type_designator in kwargs:
+            return super().__new__(cls,*args,**kwargs)
+        else:
+            type_designator_value = kwargs[type_designator]
+            target_cls = cls._class_for("class_name", type_designator_value)
+
+
+            if target_cls is None:
+                raise ValueError(f"Wrong type designator value: class {cls.__name__} "
+                                 f"has no subclass with ['class_name']='{kwargs[type_designator]}'")
+            return super().__new__(target_cls,*args,**kwargs)
+
 
 
 @dataclass(repr=False)
@@ -3090,6 +3110,7 @@ class Image2D(Image):
             self.accumulated_dose = QuantityValue(**as_dict(self.accumulated_dose))
 
         super().__post_init__(**kwargs)
+        self.image_type = str(self.class_name)
 
 
 @dataclass(repr=False)
@@ -3126,6 +3147,7 @@ class Image3D(Image):
             self.reconstruction_method = str(self.reconstruction_method)
 
         super().__post_init__(**kwargs)
+        self.image_type = str(self.class_name)
 
 
 @dataclass(repr=False)
@@ -3210,6 +3232,7 @@ class Movie(Image2D):
             self.acquisition_group = str(self.acquisition_group)
 
         super().__post_init__(**kwargs)
+        self.image_type = str(self.class_name)
 
 
 @dataclass(repr=False)
@@ -3266,6 +3289,7 @@ class Micrograph(Image2D):
             self.phase_shift = QuantityValue(**as_dict(self.phase_shift))
 
         super().__post_init__(**kwargs)
+        self.image_type = str(self.class_name)
 
 
 @dataclass(repr=False)
@@ -3320,6 +3344,7 @@ class FTIRImage(Image):
             self.background_correction = str(self.background_correction)
 
         super().__post_init__(**kwargs)
+        self.image_type = str(self.class_name)
 
 
 @dataclass(repr=False)
@@ -3380,6 +3405,7 @@ class FluorescenceImage(Image2D):
             self.quantum_yield = QuantityValue(**as_dict(self.quantum_yield))
 
         super().__post_init__(**kwargs)
+        self.image_type = str(self.class_name)
 
 
 @dataclass(repr=False)
@@ -3429,6 +3455,7 @@ class OpticalImage(Image2D):
             self.contrast_method = str(self.contrast_method)
 
         super().__post_init__(**kwargs)
+        self.image_type = str(self.class_name)
 
 
 @dataclass(repr=False)
@@ -3490,6 +3517,7 @@ class XRFImage(Image2D):
             self.calibration_standard = str(self.calibration_standard)
 
         super().__post_init__(**kwargs)
+        self.image_type = str(self.class_name)
 
 
 @dataclass(repr=False)
@@ -9699,6 +9727,9 @@ class slots:
 
 slots.instrument_type = Slot(uri=LAMBDA.instrument_type, name="instrument_type", curie=LAMBDA.curie('instrument_type'),
                    model_uri=LAMBDA.instrument_type, domain=None, range=Optional[str])
+
+slots.image_type = Slot(uri=LAMBDA.image_type, name="image_type", curie=LAMBDA.curie('image_type'),
+                   model_uri=LAMBDA.image_type, domain=None, range=Optional[str])
 
 slots.attribute = Slot(uri=LAMBDA.attribute, name="attribute", curie=LAMBDA.curie('attribute'),
                    model_uri=LAMBDA.attribute, domain=None, range=Union[dict, Attribute])

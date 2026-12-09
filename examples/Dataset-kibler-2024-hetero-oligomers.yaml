@@ -315,6 +315,7 @@ images:
 - id: https://example.org/kibler2024/img/saxs-profile
   description: SAXS scattering profile with Guinier fit
   file_name: hetBGL03-15-18_saxs_profile.png
+  image_type: Image
   pixel_size:
     unit: Angstroms
     numeric_value: 1.0
@@ -327,6 +328,7 @@ images:
 - id: https://example.org/kibler2024/img/em-classes
   description: 2D class averages from negative stain EM
   file_name: hetBGL03-15-18_class_averages.png
+  image_type: Image
   pixel_size:
     unit: Angstroms
     numeric_value: 1.98
@@ -339,6 +341,7 @@ images:
 - id: https://example.org/kibler2024/img/structural-comparison
   description: Overlay of design model with SAXS envelope
   file_name: hetBGL_structural_comparison.png
+  image_type: Image
   dimensions_x:
     unit: pixels
     numeric_value: 1600.0

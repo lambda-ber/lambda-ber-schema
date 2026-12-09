@@ -218,6 +218,18 @@ slots:
       - "Defined here rather than as an Instrument attribute because LinkML's Python generator mishandles a type designator declared as an attribute: it emits a stray `unknown_instrument_type` assignment, and the RDF dumper then fails (linkml/linkml#2107, #3663; still present in linkml 1.12.1)."
       - "The value is the class name, not a CURIE: a `uriorcurie` designator does not round-trip between the Pydantic and Python generators (linkml/linkml#3836)."
 
+  image_type:
+    description: >-
+      Which Image class this record is: `Image` or the name of one of its subclasses, such as
+      `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection
+      typed Image (Dataset.images) can carry the subclass's fields.
+    designates_type: true
+    range: string
+    comments:
+      - "Write it whenever an image record uses fields of an Image subclass, e.g. `image_type: Micrograph` for an image with `defocus_u`, or `image_type: Tomogram` for one with `processing`. A record without it loads as a plain Image, and the Python loader then rejects the subclass fields."
+      - "Code that builds an image object need not set it: the generated classes fill it in from the class."
+      - "A schema-wide slot rather than an Image attribute for the same reason as instrument_type (linkml/linkml#2107), and its value is the class name for the same reason (linkml/linkml#3836)."
+
 classes:
 
   NamedThing:
@@ -2724,6 +2736,8 @@ classes:
   Image:
     is_a: NamedThing
     description: "An image file from structural biology experiments"
+    slots:
+      - image_type
     attributes:
       file_name:
         description: "Image file name"

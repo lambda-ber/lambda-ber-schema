@@ -482,6 +482,7 @@ message FluorescenceImage
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -522,6 +523,7 @@ message FTIRImage
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -568,6 +570,7 @@ message Image
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -582,6 +585,7 @@ message Image2D
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -602,6 +606,7 @@ message Image3D
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -712,6 +717,7 @@ message Micrograph
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -760,6 +766,7 @@ message Movie
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -855,6 +862,7 @@ message OpticalImage
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -1654,6 +1662,7 @@ message XRFImage
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0

@@ -2349,7 +2349,35 @@
                 "images": {
                     "description": "All images",
                     "items": {
-                        "$ref": "#/$defs/Image"
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/Image"
+                            },
+                            {
+                                "$ref": "#/$defs/Image2D"
+                            },
+                            {
+                                "$ref": "#/$defs/Image3D"
+                            },
+                            {
+                                "$ref": "#/$defs/FTIRImage"
+                            },
+                            {
+                                "$ref": "#/$defs/Movie"
+                            },
+                            {
+                                "$ref": "#/$defs/Micrograph"
+                            },
+                            {
+                                "$ref": "#/$defs/FluorescenceImage"
+                            },
+                            {
+                                "$ref": "#/$defs/OpticalImage"
+                            },
+                            {
+                                "$ref": "#/$defs/XRFImage"
+                            }
+                        ]
                     },
                     "type": [
                         "array",
@@ -4032,6 +4060,16 @@
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "FTIRImage"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "molecular_signatures": {
                     "description": "Identified molecular signatures or peaks",
                     "items": {
@@ -4369,6 +4407,16 @@
                 "id": {
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
+                },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "FluorescenceImage"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "laser_power": {
                     "anyOf": [
@@ -4782,6 +4830,16 @@
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "Image"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "pixel_size": {
                     "anyOf": [
                         {
@@ -4919,6 +4977,16 @@
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "Image2D"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "pixel_size": {
                     "anyOf": [
                         {
@@ -5044,6 +5112,16 @@
                 "id": {
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
+                },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "Image3D"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "pixel_size": {
                     "anyOf": [
@@ -6021,6 +6099,16 @@
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "Micrograph"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "origin_movie_id": {
                     "description": "Reference to original movie file",
                     "type": [
@@ -6419,6 +6507,16 @@
                 "id": {
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
+                },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "Movie"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "nominal_defocus": {
                     "anyOf": [
@@ -7092,6 +7190,16 @@
                 "illumination_type": {
                     "$ref": "#/$defs/IlluminationTypeEnum",
                     "description": "Type of illumination (brightfield, darkfield, phase contrast, DIC)"
+                },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "OpticalImage"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "magnification": {
                     "anyOf": [
@@ -12680,6 +12788,16 @@
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "XRFImage"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "pixel_size": {
                     "anyOf": [
                         {
@@ -13238,7 +13356,35 @@
         "images": {
             "description": "All images",
             "items": {
-                "$ref": "#/$defs/Image"
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/Image"
+                    },
+                    {
+                        "$ref": "#/$defs/Image2D"
+                    },
+                    {
+                        "$ref": "#/$defs/Image3D"
+                    },
+                    {
+                        "$ref": "#/$defs/FTIRImage"
+                    },
+                    {
+                        "$ref": "#/$defs/Movie"
+                    },
+                    {
+                        "$ref": "#/$defs/Micrograph"
+                    },
+                    {
+                        "$ref": "#/$defs/FluorescenceImage"
+                    },
+                    {
+                        "$ref": "#/$defs/OpticalImage"
+                    },
+                    {
+                        "$ref": "#/$defs/XRFImage"
+                    }
+                ]
             },
             "type": [
                 "array",
