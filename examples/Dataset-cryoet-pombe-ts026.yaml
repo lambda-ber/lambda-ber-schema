@@ -38,7 +38,7 @@ samples:
   strain_or_cell_line: NCBITaxon:284812
 experiment_runs:
 - id: lambdaber:exp_cdp_ts026
-  title: Tilt series TS_026
+  title: DS-10000 acquisition session for run TS_026
   experiment_code: DS-10000-TS_026
   technique: cryo_et
   accelerating_voltage:
@@ -50,26 +50,60 @@ experiment_runs:
   calibrated_pixel_size:
     unit: Angstroms per pixel
     numeric_value: 3.3702
-  total_dose:
-    unit: electrons per Angstrom squared
-    numeric_value: 122.0
-  tilting_scheme: dose_symmetric
-  tilt_angle_min:
-    unit: degrees
-    numeric_value: -43.9991
-  tilt_angle_max:
-    unit: degrees
-    numeric_value: 42.0004
-  tilt_angle_increment:
-    unit: degrees
-    numeric_value: 2.0
-  tilt_axis_angle:
-    unit: degrees
-    numeric_value: 84.7
-  number_of_tilt_images:
+  acquisition_software: SerialEM
+tilt_series:
+- id: lambdaber:tilt_series_ts026
+  title: Tilt series TS_026
+  experiment_id: lambdaber:exp_cdp_ts026
+  run_name: TS_026
+  acquisition:
+    tilting_scheme: dose_symmetric
+    tilt_angle_min:
+      unit: degrees
+      numeric_value: -43.9991
+    tilt_angle_max:
+      unit: degrees
+      numeric_value: 42.0004
+    tilt_angle_increment:
+      unit: degrees
+      numeric_value: 2.0
+    tilt_axis_angle:
+      unit: degrees
+      numeric_value: 84.7
+    number_of_tilt_images:
+      unit: images
+      numeric_value: 44.0
+    total_dose:
+      unit: electrons per Angstrom squared
+      numeric_value: 122.0
+  file_id: lambdaber:file_ts026_tiltseries
+  pixel_size:
+    unit: Angstroms
+    numeric_value: 3.3702
+  dimensions_x:
+    unit: pixels
+    numeric_value: 3708.0
+  dimensions_y:
+    unit: pixels
+    numeric_value: 3838.0
+  dimensions_z:
     unit: images
     numeric_value: 44.0
-  acquisition_software: SerialEM
+  binning_from_frames: 1.0
+  is_aligned: false
+  tilt_series_quality: 5
+  related_empiar_entry: EMPIAR-10988
+tilt_series_alignments:
+- id: lambdaber:alignment_ts026
+  title: TS_026 global patch-tracking alignment
+  tilt_series_id: lambdaber:tilt_series_ts026
+  alignment_type: global_alignment
+  alignment_method: patch_tracking
+  software_name: IMOD
+  workflow_id: lambdaber:workflow_ts026_alignment
+  file_ids:
+  - lambdaber:file_ts026_xf
+  - lambdaber:file_ts026_tlt
 workflow_runs:
 - id: lambdaber:workflow_ts026_alignment
   title: TS_026 tilt-series alignment
@@ -115,6 +149,55 @@ data_files:
   file_format: mrc
   data_type: tomogram
   storage_uri: s3://cryoet-data-portal-public/10000/TS_026/Reconstructions/VoxelSpacing13.480/Tomograms/100/TS_026.mrc
+images:
+- id: lambdaber:tomogram_ts026_raw
+  title: TS_026 tomogram, raw, 13.48 Angstrom voxels
+  file_name: TS_026.mrc
+  image_type: Tomogram
+  dimensions_x:
+    unit: voxels
+    numeric_value: 960.0
+  dimensions_y:
+    unit: voxels
+    numeric_value: 928.0
+  dimensions_z:
+    unit: voxels
+    numeric_value: 1000.0
+  voxel_size:
+    unit: Angstroms
+    numeric_value: 13.48
+  reconstruction_method: wbp
+  tilt_series_id: lambdaber:tilt_series_ts026
+  alignment_id: lambdaber:alignment_ts026
+  reconstruction_software: IMOD
+  fiducial_alignment_status: non_fiducial
+  processing: raw
+  ctf_corrected: false
+  offset_x:
+    unit: voxels
+    numeric_value: 0.0
+  offset_y:
+    unit: voxels
+    numeric_value: 0.0
+  offset_z:
+    unit: voxels
+    numeric_value: 0.0
+- id: lambdaber:tilt_ts026_z22
+  title: TS_026 tilt image at 0 degrees
+  file_name: TS_026.mrc
+  image_type: Micrograph
+  pixel_size:
+    unit: Angstroms
+    numeric_value: 3.3702
+  tilt_series_id: lambdaber:tilt_series_ts026
+  tilt_angle:
+    unit: degrees
+    numeric_value: -0.00499939
+  tilt_index: 22
+  acquisition_order: 0
+  accumulated_dose:
+    unit: electrons per Angstrom squared
+    numeric_value: 0.0
 study_sample_associations:
 - study_id: lambdaber:study_cdp_ds10000
   sample_id: lambdaber:sample_pombe_972h_lamella

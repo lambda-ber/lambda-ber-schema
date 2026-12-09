@@ -24,5 +24,6 @@ lambdaber:tilt_ts026_z22 dcterms:title "TS_026 tilt image at 0 degrees" ;
     lambdaber:tilt_angle [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "-0.00499939"^^xsd:float ;
             lambdaber:unit "degrees" ] ;
-    lambdaber:tilt_index 22 .
+    lambdaber:tilt_index 22 ;
+    lambdaber:tilt_series_id lambdaber:tilt_series_ts026 .
 

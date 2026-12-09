@@ -16,6 +16,7 @@ dimensions_x:
 dimensions_y:
   numeric_value: 3838
   unit: pixels
+tilt_series_id: lambdaber:tilt_series_ts026
 tilt_angle:
   numeric_value: -0.00499939
   unit: degrees

@@ -38154,7 +38154,7 @@
   "source_file": "lambda_rocrate_core.yaml",
   "source_file_date": "2026-12-09T10:11:22",
   "source_file_size": 94945,
-  "generation_date": "2026-12-09T13:27:51",
+  "generation_date": "2026-12-09T13:29:51",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/rocrate/jsonld/lambda_rocrate_core.context.jsonld",
