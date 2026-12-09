@@ -724,6 +724,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../../examples/pdb-7zyi-ntcp-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../examples/mdrepo-import/" class="md-nav__link">
         
   
@@ -1254,21 +1277,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      Schema Source
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1309,7 +1317,6 @@
 
 
 <h1 id="slot-i_over_sigma">Slot: i_over_sigma</h1>
-<p><em>Mean I/sigma(I) - signal to noise ratio</em></p>
 <p>URI: <a href="http://w3id.org/lambda/i_over_sigma">lambda:i_over_sigma</a>
 Alias: i_over_sigma</p>
 <!-- no inheritance hierarchy -->
@@ -1329,17 +1336,18 @@ Alias: i_over_sigma</p>
 <td>A computational processing workflow execution</td>
 <td>no</td>
 </tr>
+<tr>
+<td><a href="../ResolutionShell/">ResolutionShell</a></td>
+<td>Data statistics within one resolution shell</td>
+<td>no</td>
+</tr>
 </tbody>
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../QuantityValue/">QuantityValue</a></li>
+<li>Range: <a href="../String/">String</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: http://w3id.org/lambda/</li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -1363,15 +1371,11 @@ Alias: i_over_sigma</p>
 <details>
 
 <pre><code class="language-yaml">name: i_over_sigma
-description: Mean I/sigma(I) - signal to noise ratio
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: i_over_sigma
-owner: WorkflowRun
 domain_of:
 - WorkflowRun
-range: QuantityValue
-inlined: true
+- ResolutionShell
+range: string
 
 </code></pre>
 

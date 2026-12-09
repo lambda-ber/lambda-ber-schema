@@ -866,6 +866,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../examples/pdb-7zyi-ntcp-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../examples/mdrepo-import/" class="md-nav__link">
         
   
@@ -1726,6 +1749,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Parameters specific to 3D refinement workflows</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ResolutionShell/">ResolutionShell</a></td>
+<td>Data statistics within one resolution shell</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SANSConfiguration/">SANSConfiguration</a></td>
 <td>Experimental configuration for a SANS instrument</td>
 </tr>
@@ -1858,6 +1885,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Cryo-EM microscope specifications</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="NMRInstrument/">NMRInstrument</a></td>
+<td>An NMR spectrometer</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SANSInstrument/">SANSInstrument</a></td>
 <td>Small-angle neutron scattering (SANS) instrument specifications</td>
 </tr>
@@ -1926,6 +1957,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Detailed information about a protein construct including cloning and sequence...</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Publication/">Publication</a></td>
+<td>A journal article, book chapter or preprint describing a study</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Sample/">Sample</a></td>
 <td>A physical biological sample used in structural biology experiments</td>
 </tr>
@@ -1976,6 +2011,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="StudyPersonAssociation/">StudyPersonAssociation</a></td>
 <td>M:N link between Study and Person with role metadata</td>
+</tr>
+<tr>
+<td><a href="StudyPublicationAssociation/">StudyPublicationAssociation</a></td>
+<td>Links a study to a publication that describes it</td>
 </tr>
 <tr>
 <td><a href="StudySampleAssociation/">StudySampleAssociation</a></td>
@@ -2043,6 +2082,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="acronym/">acronym</a></td>
 <td>Short name or acronym, e</td>
+</tr>
+<tr>
+<td><a href="additional_metrics/">additional_metrics</a></td>
+<td>Numeric values the source reports that have no named slot on this class, each...</td>
+</tr>
+<tr>
+<td><a href="additional_properties/">additional_properties</a></td>
+<td>Text values the source reports that have no named slot on this class, each a ...</td>
 </tr>
 <tr>
 <td><a href="additional_software/">additional_software</a></td>
@@ -2165,6 +2212,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Position in the author list, where authorship order is meaningful</td>
 </tr>
 <tr>
+<td><a href="authors/">authors</a></td>
+<td>Author names in publication order, as the source writes them ('Liu, H</td>
+</tr>
+<tr>
 <td><a href="autoloader_capacity/">autoloader_capacity</a></td>
 <td>Number of grids the autoloader can hold</td>
 </tr>
@@ -2179,6 +2230,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="award_number/">award_number</a></td>
 <td>Grant or award number, where the organization is a funder</td>
+</tr>
+<tr>
+<td><a href="axial_symmetry/">axial_symmetry</a></td>
+<td>Point symmetry about the helical axis (C1, C3, D2)</td>
 </tr>
 <tr>
 <td><a href="backbone_flexibility/">backbone_flexibility</a></td>
@@ -2319,6 +2374,22 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="blotter_setting/">blotter_setting</a></td>
 <td>Blotter setting value</td>
+</tr>
+<tr>
+<td><a href="book_isbn/">book_isbn</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="book_publisher/">book_publisher</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="book_publisher_city/">book_publisher_city</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="book_title/">book_title</a></td>
+<td>For a chapter, the title of the book</td>
 </tr>
 <tr>
 <td><a href="box_padding/">box_padding</a></td>
@@ -2593,6 +2664,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Cryoprotectant used for crystal cooling</td>
 </tr>
 <tr>
+<td><a href="cryoem_preparation/">cryoem_preparation</a></td>
+<td>Grid, vitrification, staining and embedding detail, where preparation_type is...</td>
+</tr>
+<tr>
+<td><a href="cryogen/">cryogen</a></td>
+<td>Cryogen the grid was plunged into (ETHANE, ETHANE-PROPANE, NITROGEN)</td>
+</tr>
+<tr>
 <td><a href="cryoprotectant/">cryoprotectant</a></td>
 <td>Cryoprotectant used</td>
 </tr>
@@ -2623,6 +2702,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="crystallization_method/">crystallization_method</a></td>
 <td>Method used for crystallization</td>
+</tr>
+<tr>
+<td><a href="crystallization_ph/">crystallization_ph</a></td>
+<td>pH of the crystallization condition</td>
 </tr>
 <tr>
 <td><a href="cs/">cs</a></td>
@@ -2670,7 +2753,7 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 </tr>
 <tr>
 <td><a href="database_cross_references/">database_cross_references</a></td>
-<td>Cross-references to external databases</td>
+<td>Records for this study in other archives: the PDB entry and its DOI, the EMDB...</td>
 </tr>
 <tr>
 <td><a href="database_id/">database_id</a></td>
@@ -2739,6 +2822,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="deposited_to_pdb/">deposited_to_pdb</a></td>
 <td>Whether structure was deposited to PDB</td>
+</tr>
+<tr>
+<td><a href="deposition_date/">deposition_date</a></td>
+<td>Date the dataset was first deposited with the archive it was loaded from (YYY...</td>
 </tr>
 <tr>
 <td><a href="description/">description</a></td>
@@ -2841,6 +2928,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Sponsoring DOE office, e</td>
 </tr>
 <tr>
+<td><a href="doi/">doi</a></td>
+<td>DOI as a CURIE (doi:10</td>
+</tr>
+<tr>
 <td><a href="domain_assignment/">domain_assignment</a></td>
 <td>Domain database assignment (CATH, SCOP, Pfam)</td>
 </tr>
@@ -2921,6 +3012,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Effect on protein stability</td>
 </tr>
 <tr>
+<td><a href="electron_source/">electron_source</a></td>
+<td>Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN)</td>
+</tr>
+<tr>
 <td><a href="elements_measured/">elements_measured</a></td>
 <td>Elements detected and measured</td>
 </tr>
@@ -2931,6 +3026,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="email/">email</a></td>
 <td>Contact email address</td>
+</tr>
+<tr>
+<td><a href="embedding_material/">embedding_material</a></td>
+<td>Embedding medium (trehalose, glucose, tannin, vitreous ice is not embedding)</td>
 </tr>
 <tr>
 <td><a href="emission_filter/">emission_filter</a></td>
@@ -3111,6 +3210,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="fiducial_size/">fiducial_size</a></td>
 <td>Size of fiducial markers used for tomographic alignment</td>
+</tr>
+<tr>
+<td><a href="field_strength/">field_strength</a></td>
+<td>Magnetic field strength, as the proton frequency in MHz</td>
 </tr>
 <tr>
 <td><a href="file_format/">file_format</a></td>
@@ -3305,6 +3408,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Duration of the heating phase in nanoseconds</td>
 </tr>
 <tr>
+<td><a href="helical_rise/">helical_rise</a></td>
+<td>Axial rise per subunit for a helical reconstruction, in angstroms</td>
+</tr>
+<tr>
+<td><a href="helical_twist/">helical_twist</a></td>
+<td>Angular rotation per subunit for a helical reconstruction, in degrees</td>
+</tr>
+<tr>
 <td><a href="hic_column/">hic_column</a></td>
 <td>Hydrophobic interaction column used</td>
 </tr>
@@ -3363,6 +3474,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="iex_column/">iex_column</a></td>
 <td>Ion-exchange column used</td>
+</tr>
+<tr>
+<td><a href="illumination_mode/">illumination_mode</a></td>
+<td>Illumination mode (FLOOD BEAM, SPOT SCAN)</td>
 </tr>
 <tr>
 <td><a href="illumination_type/">illumination_type</a></td>
@@ -3501,6 +3616,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Whether the ligand has drug-like properties</td>
 </tr>
 <tr>
+<td><a href="is_primary/">is_primary</a></td>
+<td>Whether this is the study's primary citation</td>
+</tr>
+<tr>
 <td><a href="ispyb_auto_proc_program_id/">ispyb_auto_proc_program_id</a></td>
 <td>ISPyB AutoProcProgram</td>
 </tr>
@@ -3517,6 +3636,26 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>ISPyB BLSession</td>
 </tr>
 <tr>
+<td><a href="issue/">issue</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="journal/">journal</a></td>
+<td>Full journal name</td>
+</tr>
+<tr>
+<td><a href="journal_abbreviation/">journal_abbreviation</a></td>
+<td>Journal abbreviation as the source gives it ('Cell Res</td>
+</tr>
+<tr>
+<td><a href="journal_country/">journal_country</a></td>
+<td>Country of the journal's publisher, as the source records it</td>
+</tr>
+<tr>
+<td><a href="journal_issn/">journal_issn</a></td>
+<td>Journal ISSN</td>
+</tr>
+<tr>
 <td><a href="keywords/">keywords</a></td>
 <td>Keywords or tags describing the dataset for search and categorization</td>
 </tr>
@@ -3525,8 +3664,16 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>The human-readable label or name of the ontology term</td>
 </tr>
 <tr>
+<td><a href="language/">language</a></td>
+<td></td>
+</tr>
+<tr>
 <td><a href="laser_power/">laser_power</a></td>
 <td>Laser power, typically specified in milliwatts</td>
+</tr>
+<tr>
+<td><a href="last_revision_date/">last_revision_date</a></td>
+<td>Date of the archive's most recent revision of the dataset (YYYY-MM-DD)</td>
 </tr>
 <tr>
 <td><a href="last_updated/">last_updated</a></td>
@@ -3603,6 +3750,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="mass_shift/">mass_shift</a></td>
 <td>Mass change due to modification (Da)</td>
+</tr>
+<tr>
+<td><a href="matthews_coefficient/">matthews_coefficient</a></td>
+<td>Matthews coefficient V_M of the crystal, in cubic angstroms per dalton</td>
 </tr>
 <tr>
 <td><a href="maximum_numeric_value/">maximum_numeric_value</a></td>
@@ -3745,12 +3896,20 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Mutations present in the sample</td>
 </tr>
 <tr>
+<td><a href="n_observations/">n_observations</a></td>
+<td>Number of observations in the shell before merging</td>
+</tr>
+<tr>
 <td><a href="n_total_observations/">n_total_observations</a></td>
 <td>Total number of observations (before merging)</td>
 </tr>
 <tr>
 <td><a href="n_total_unique/">n_total_unique</a></td>
 <td>Total number of unique reflections</td>
+</tr>
+<tr>
+<td><a href="n_unique/">n_unique</a></td>
+<td>Number of unique reflections in the shell</td>
 </tr>
 <tr>
 <td><a href="ncbi_taxid/">ncbi_taxid</a></td>
@@ -3811,6 +3970,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="number_of_particles/">number_of_particles</a></td>
 <td>Number of particle images the workflow used</td>
+</tr>
+<tr>
+<td><a href="number_of_particles_selected/">number_of_particles_selected</a></td>
+<td>Number of particles the picking step selected</td>
 </tr>
 <tr>
 <td><a href="number_of_scans/">number_of_scans</a></td>
@@ -3935,6 +4098,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="output_type/">output_type</a></td>
 <td>Type of output from the workflow</td>
+</tr>
+<tr>
+<td><a href="page_first/">page_first</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="page_last/">page_last</a></td>
+<td></td>
 </tr>
 <tr>
 <td><a href="parameters_file_path/">parameters_file_path</a></td>
@@ -4197,8 +4368,20 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>All post-translational modifications</td>
 </tr>
 <tr>
+<td><a href="publication_id/">publication_id</a></td>
+<td></td>
+</tr>
+<tr>
 <td><a href="publication_ids/">publication_ids</a></td>
 <td>IDs of one or more publications supporting this annotation</td>
+</tr>
+<tr>
+<td><a href="publications/">publications</a></td>
+<td>All publications describing studies in this dataset</td>
+</tr>
+<tr>
+<td><a href="pubmed_id/">pubmed_id</a></td>
+<td>PubMed id as a CURIE (pmid:35726088)</td>
 </tr>
 <tr>
 <td><a href="purification_steps/">purification_steps</a></td>
@@ -4305,6 +4488,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>ID of the entity that owns this file</td>
 </tr>
 <tr>
+<td><a href="release_date/">release_date</a></td>
+<td>Date the archive first made the dataset public (YYYY-MM-DD)</td>
+</tr>
+<tr>
 <td><a href="removal_enzyme/">removal_enzyme</a></td>
 <td>Enzyme that removes modification</td>
 </tr>
@@ -4361,6 +4548,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Low resolution limit, typically specified in Angstroms</td>
 </tr>
 <tr>
+<td><a href="resolution_shells/">resolution_shells</a></td>
+<td>Statistics per resolution shell, as the data-reduction or scaling program rep...</td>
+</tr>
+<tr>
 <td><a href="restraint_force_constant/">restraint_force_constant</a></td>
 <td>Restraint force constant, typically in kcal/mol/A^2</td>
 </tr>
@@ -4371,6 +4562,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="restraints_other/">restraints_other</a></td>
 <td>Other restraints applied during refinement</td>
+</tr>
+<tr>
+<td><a href="revision/">revision</a></td>
+<td>The archive's version label for the dataset as loaded, so a reload can tell w...</td>
 </tr>
 <tr>
 <td><a href="rfam_families/">rfam_families</a></td>
@@ -4499,6 +4694,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="samples/">samples</a></td>
 <td>All samples across all studies</td>
+</tr>
+<tr>
+<td><a href="saxs_preparation/">saxs_preparation</a></td>
+<td>Solution scattering sample detail, where preparation_type is saxs or sans</td>
 </tr>
 <tr>
 <td><a href="scaler_module/">scaler_module</a></td>
@@ -4653,6 +4852,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Relative solvent accessible surface area (range: 0-1)</td>
 </tr>
 <tr>
+<td><a href="solvent_content_percent/">solvent_content_percent</a></td>
+<td>Solvent content of the crystal, as a percentage of its volume</td>
+</tr>
+<tr>
 <td><a href="source/">source</a></td>
 <td>Source parameters for the instrument</td>
 </tr>
@@ -4689,8 +4892,16 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Crystallographic space group</td>
 </tr>
 <tr>
+<td><a href="specimen_holder_model/">specimen_holder_model</a></td>
+<td>Specimen holder model, or the autoloader for a microscope that has one</td>
+</tr>
+<tr>
 <td><a href="spectral_resolution/">spectral_resolution</a></td>
 <td>Spectral resolution, typically specified in inverse centimeters (cm⁻¹)</td>
+</tr>
+<tr>
+<td><a href="spectrometer_type/">spectrometer_type</a></td>
+<td>Spectrometer type as the source records it</td>
 </tr>
 <tr>
 <td><a href="split_strategy/">split_strategy</a></td>
@@ -4719,6 +4930,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="stage_tilt/">stage_tilt</a></td>
 <td>Fixed stage tilt angle for a single-orientation acquisition, typically specif...</td>
+</tr>
+<tr>
+<td><a href="stain_material/">stain_material</a></td>
+<td>Negative stain or other stain applied (uranyl acetate, ammonium molybdate)</td>
+</tr>
+<tr>
+<td><a href="stain_type/">stain_type</a></td>
+<td>Kind of staining: NEGATIVE or POSITIVE</td>
 </tr>
 <tr>
 <td><a href="start_angle/">start_angle</a></td>
@@ -4790,7 +5009,7 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 </tr>
 <tr>
 <td><a href="study_id/">study_id</a></td>
-<td>Reference to the study</td>
+<td></td>
 </tr>
 <tr>
 <td><a href="study_organization_associations/">study_organization_associations</a></td>
@@ -4799,6 +5018,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="study_person_associations/">study_person_associations</a></td>
 <td>Links between studies and people (M:N with role) - where authorship lives</td>
+</tr>
+<tr>
+<td><a href="study_publication_associations/">study_publication_associations</a></td>
+<td>Links between studies and the publications that describe them (M:N, marking t...</td>
 </tr>
 <tr>
 <td><a href="study_sample_associations/">study_sample_associations</a></td>
@@ -5033,6 +5256,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>The unit of the quantity, expressed as a CURIE from the Unit Ontology (e</td>
 </tr>
 <tr>
+<td><a href="unpublished/">unpublished</a></td>
+<td>True when the source records the publication as not yet published ('To be pub...</td>
+</tr>
+<tr>
 <td><a href="validation_report_path/">validation_report_path</a></td>
 <td>Path to validation report</td>
 </tr>
@@ -5071,6 +5298,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="voltage_used_in_estimation/">voltage_used_in_estimation</a></td>
 <td>Accelerating voltage value used during CTF estimation, typically specified in...</td>
+</tr>
+<tr>
+<td><a href="volume/">volume</a></td>
+<td></td>
 </tr>
 <tr>
 <td><a href="voxel_size/">voxel_size</a></td>
@@ -5169,8 +5400,16 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Beam center X coordinate in pixels</td>
 </tr>
 <tr>
+<td><a href="xray_preparation/">xray_preparation</a></td>
+<td>Crystallization, crystal and mounting detail, where preparation_type is xray_...</td>
+</tr>
+<tr>
 <td><a href="ybeam/">ybeam</a></td>
 <td>Beam center Y coordinate in pixels</td>
+</tr>
+<tr>
+<td><a href="year/">year</a></td>
+<td></td>
 </tr>
 <tr>
 <td><a href="yield_mg/">yield_mg</a></td>

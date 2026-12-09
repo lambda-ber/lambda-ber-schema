@@ -298,6 +298,14 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/pdb-7zyi-ntcp-case-study/">
+<span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../../examples/mdrepo-import/">
 <span class="md-ellipsis">
     MDRepo Metadata Import
@@ -581,6 +589,8 @@
 
 
 
+      Dataset : deposition_date
+
       Dataset : description
 
       Dataset : experiment_instrument_associations
@@ -653,6 +663,8 @@
 
       Dataset : keywords
 
+      Dataset : last_revision_date
+
       Dataset : nucleic_acids
 
 
@@ -718,6 +730,21 @@
         click Protein href "../Protein/"
 
 
+
+      Dataset : publications
+
+
+
+
+
+        Dataset --&gt; "*" Publication : publications
+        click Publication href "../Publication/"
+
+
+
+      Dataset : release_date
+
+      Dataset : revision
 
       Dataset : sample_component_interactions
 
@@ -840,6 +867,17 @@
 
 
 
+      Dataset : study_publication_associations
+
+
+
+
+
+        Dataset --&gt; "*" StudyPublicationAssociation : study_publication_associations
+        click StudyPublicationAssociation href "../StudyPublicationAssociation/"
+
+
+
       Dataset : study_sample_associations
 
 
@@ -946,6 +984,30 @@
 <td>direct</td>
 </tr>
 <tr>
+<td><a href="../deposition_date/">deposition_date</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>Date the dataset was first deposited with the archive it was loaded from (YYY...</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../release_date/">release_date</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>Date the archive first made the dataset public (YYYY-MM-DD)</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../last_revision_date/">last_revision_date</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>Date of the archive's most recent revision of the dataset (YYYY-MM-DD)</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../revision/">revision</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>The archive's version label for the dataset as loaded, so a reload can tell w...</td>
+<td>direct</td>
+</tr>
+<tr>
 <td><a href="../studies/">studies</a></td>
 <td>* <br/> <a href="../Study/">Study</a></td>
 <td>All studies in this dataset</td>
@@ -961,6 +1023,12 @@
 <td><a href="../organizations/">organizations</a></td>
 <td>* <br/> <a href="../Organization/">Organization</a></td>
 <td>All organizations referenced anywhere in this dataset</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../publications/">publications</a></td>
+<td>* <br/> <a href="../Publication/">Publication</a></td>
+<td>All publications describing studies in this dataset</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -1126,6 +1194,12 @@
 <td>direct</td>
 </tr>
 <tr>
+<td><a href="../study_publication_associations/">study_publication_associations</a></td>
+<td>* <br/> <a href="../StudyPublicationAssociation/">StudyPublicationAssociation</a></td>
+<td>Links between studies and the publications that describe them (M:N, marking t...</td>
+<td>direct</td>
+</tr>
+<tr>
 <td><a href="../person_organization_associations/">person_organization_associations</a></td>
 <td>* <br/> <a href="../PersonOrganizationAssociation/">PersonOrganizationAssociation</a></td>
 <td>Links between people and organizations (M:N with role and dates)</td>
@@ -1202,6 +1276,43 @@ attributes:
     - Study
     range: string
     multivalued: true
+  deposition_date:
+    name: deposition_date
+    description: Date the dataset was first deposited with the archive it was loaded
+      from (YYYY-MM-DD)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_pdbx_database_status.recvd_initial_deposition_date
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
+  release_date:
+    name: release_date
+    description: Date the archive first made the dataset public (YYYY-MM-DD)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
+  last_revision_date:
+    name: last_revision_date
+    description: Date of the archive's most recent revision of the dataset (YYYY-MM-DD)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
+  revision:
+    name: revision
+    description: 'The archive''s version label for the dataset as loaded, so a reload
+      can tell whether the source changed: ''1.4'' for a PDB entry at major revision
+      1, minor revision 4'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: string
   studies:
     name: studies
     description: All studies in this dataset
@@ -1232,6 +1343,17 @@ attributes:
     domain_of:
     - Dataset
     range: Organization
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  publications:
+    name: publications
+    description: All publications describing studies in this dataset
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: Publication
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -1540,6 +1662,18 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  study_publication_associations:
+    name: study_publication_associations
+    description: Links between studies and the publications that describe them (M:N,
+      marking the primary citation)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: StudyPublicationAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   person_organization_associations:
     name: person_organization_associations
     description: Links between people and organizations (M:N with role and dates)
@@ -1578,6 +1712,51 @@ attributes:
     - Study
     range: string
     multivalued: true
+  deposition_date:
+    name: deposition_date
+    description: Date the dataset was first deposited with the archive it was loaded
+      from (YYYY-MM-DD)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_pdbx_database_status.recvd_initial_deposition_date
+    rank: 1000
+    alias: deposition_date
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+  release_date:
+    name: release_date
+    description: Date the archive first made the dataset public (YYYY-MM-DD)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: release_date
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+  last_revision_date:
+    name: last_revision_date
+    description: Date of the archive's most recent revision of the dataset (YYYY-MM-DD)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: last_revision_date
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+  revision:
+    name: revision
+    description: 'The archive''s version label for the dataset as loaded, so a reload
+      can tell whether the source changed: ''1.4'' for a PDB entry at major revision
+      1, minor revision 4'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: revision
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
   studies:
     name: studies
     description: All studies in this dataset
@@ -1614,6 +1793,19 @@ attributes:
     domain_of:
     - Dataset
     range: Organization
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  publications:
+    name: publications
+    description: All publications describing studies in this dataset
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: publications
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: Publication
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -1973,6 +2165,20 @@ attributes:
     domain_of:
     - Dataset
     range: StudyOrganizationAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  study_publication_associations:
+    name: study_publication_associations
+    description: Links between studies and the publications that describe them (M:N,
+      marking the primary citation)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: study_publication_associations
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: StudyPublicationAssociation
     multivalued: true
     inlined: true
     inlined_as_list: true

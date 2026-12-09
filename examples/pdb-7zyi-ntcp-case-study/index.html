@@ -1,0 +1,2545 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://lambda-ber.github.io/lambda-ber-schema/examples/pdb-7zyi-ntcp-case-study/">
+      
+      
+        <link rel="prev" href="../simplescattering-glurs-analysis/">
+      
+      
+        <link rel="next" href="../mdrepo-import/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.22">
+    
+    
+      
+        <title>PDB 7ZYI (NTCP): archive to paper - lambda-ber-schema</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.84d31ad4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#case-study-pdb-7zyi-human-ntcp-from-archive-to-paper" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="lambda-ber-schema" class="md-header__button md-logo" aria-label="lambda-ber-schema" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            lambda-ber-schema
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              PDB 7ZYI (NTCP): archive to paper
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="green"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="amber" data-md-color-accent="green"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/lambda-ber/lambda-ber-schema" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="lambda-ber-schema" class="md-nav__button md-logo" aria-label="lambda-ber-schema" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    lambda-ber-schema
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/lambda-ber/lambda-ber-schema" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../elements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Schema
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Background
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Background
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/tiled/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tiled
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/nexus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    NEXUS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/mmcif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    mmCIF
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/empiar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    EMPIAR
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/czi-cryoet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Biohub CryoET Data Portal
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/tomobabel-cets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TomoBabel / CETS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/emdb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    EMDB
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/dials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DIALS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/sasdb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SASDB
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/rembi-alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    REMBI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/lambda-ber-schema-data-lakehouse-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data Lakehouse Strategy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/ber-doe-facilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Integration with BER
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/data-quality-challenges/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Data Quality Challenges
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Examples
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simplescattering-glurs-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Simple Scattering GluRS Dataset
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-structure-in-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      The structure in brief
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-1-closing-the-gap-between-the-pdb-and-lambda-ber-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part 1. Closing the gap between the PDB and lambda-ber-schema
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 1. Closing the gap between the PDB and lambda-ber-schema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-coverage-is-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      How coverage is measured
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-was-wrong-before" class="md-nav__link">
+    <span class="md-ellipsis">
+      What was wrong before
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-7zyi-looks-like-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      What 7ZYI looks like now
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schema-changes-made-all-driven-by-what-the-pdb-expresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schema changes made, all driven by what the PDB expresses
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limits-of-the-ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      Known limits of the ingest
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-2-the-gap-between-the-paper-and-the-pdb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part 2. The gap between the paper and the PDB
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 2. The gap between the paper and the PDB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-experimental-facts" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tier 1: experimental facts
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-interpretations-of-the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tier 2: interpretations of the map
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-mechanism" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tier 3: mechanism
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-tiers-blur" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where the tiers blur
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-curated-example-shows" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the curated example shows
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposals-for-extending-the-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposals for extending the schema
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Proposals for extending the schema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p1-provenance-on-assertions" class="md-nav__link">
+    <span class="md-ellipsis">
+      P1. Provenance on assertions
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2-site-names-and-the-basis-of-a-sites-residue-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      P2. Site names and the basis of a site's residue list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3-interpretive-status-and-alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      P3. Interpretive status and alternatives considered
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p4-assay-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      P4. Assay results
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p5-why-a-component-is-there" class="md-nav__link">
+    <span class="md-ellipsis">
+      P5. Why a component is there
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p6-function-participants-and-mechanism" class="md-nav__link">
+    <span class="md-ellipsis">
+      P6. Function, participants and mechanism
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p7-reconciling-the-deposition-and-the-paper" class="md-nav__link">
+    <span class="md-ellipsis">
+      P7. Reconciling the deposition and the paper
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suggested-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      Suggested order
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducing-this-case-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reproducing this case study
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mdrepo-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MDRepo Metadata Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Use Cases
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Use Cases
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../use-cases/01-federated-data-pull.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Federated Data Pull
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../use-cases/02-ask-your-data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Ask Your Data
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../use-cases/03-auto-orchestrate-processing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Auto-Orchestrate Processing
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../use-cases/04-cross-source-integration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Cross-Source Integration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../use-cases/05-bundle-deposit-lakehouse.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bundle, Deposit, and Query
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../use-cases/06-reanalysis-triggers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Reanalysis Triggers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Profiles
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Profiles
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profiles/lambda-core-rocrate-profile-v0.3.5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    LAMBDA Core RO-Crate Profile
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Technical
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Technical
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../technical/ome-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mapping to OME
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Slides
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Slides
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../slides/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../slides/technical-overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Technical Deep Dive
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../slides/lambda-ro-crate-vision.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    LAMBDA RO-Crate Vision
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-structure-in-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      The structure in brief
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-1-closing-the-gap-between-the-pdb-and-lambda-ber-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part 1. Closing the gap between the PDB and lambda-ber-schema
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 1. Closing the gap between the PDB and lambda-ber-schema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-coverage-is-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      How coverage is measured
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-was-wrong-before" class="md-nav__link">
+    <span class="md-ellipsis">
+      What was wrong before
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-7zyi-looks-like-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      What 7ZYI looks like now
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schema-changes-made-all-driven-by-what-the-pdb-expresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schema changes made, all driven by what the PDB expresses
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limits-of-the-ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      Known limits of the ingest
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-2-the-gap-between-the-paper-and-the-pdb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part 2. The gap between the paper and the PDB
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 2. The gap between the paper and the PDB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-experimental-facts" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tier 1: experimental facts
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-interpretations-of-the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tier 2: interpretations of the map
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-mechanism" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tier 3: mechanism
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-tiers-blur" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where the tiers blur
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-curated-example-shows" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the curated example shows
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposals-for-extending-the-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposals for extending the schema
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Proposals for extending the schema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#p1-provenance-on-assertions" class="md-nav__link">
+    <span class="md-ellipsis">
+      P1. Provenance on assertions
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2-site-names-and-the-basis-of-a-sites-residue-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      P2. Site names and the basis of a site's residue list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p3-interpretive-status-and-alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      P3. Interpretive status and alternatives considered
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p4-assay-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      P4. Assay results
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p5-why-a-component-is-there" class="md-nav__link">
+    <span class="md-ellipsis">
+      P5. Why a component is there
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p6-function-participants-and-mechanism" class="md-nav__link">
+    <span class="md-ellipsis">
+      P6. Function, participants and mechanism
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p7-reconciling-the-deposition-and-the-paper" class="md-nav__link">
+    <span class="md-ellipsis">
+      P7. Reconciling the deposition and the paper
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suggested-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      Suggested order
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducing-this-case-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reproducing this case study
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="case-study-pdb-7zyi-human-ntcp-from-archive-to-paper">Case study: PDB 7ZYI, human NTCP, from archive to paper</h1>
+<p><strong>Entry</strong>: <a href="https://www.rcsb.org/structure/7ZYI">PDB 7ZYI</a> ·
+<a href="https://www.ebi.ac.uk/emdb/EMD-15024">EMD-15024</a>
+<strong>Publication</strong>: Liu H, Irobalieva RN, Bang-Sørensen R, Nosol K, Mukherjee S, Agrawal P, Stieger B,
+Kossiakoff AA, Locher KP. <em>Structure of human NTCP reveals the basis of recognition and sodium-driven
+transport of bile salts into the liver.</em> Cell Research 32:773–776 (2022).
+<a href="https://doi.org/10.1038/s41422-022-00680-4">doi:10.1038/s41422-022-00680-4</a>
+<strong>Examples</strong>: <code>tests/data/valid/Dataset-pdb-7ZYI-NTCP-fab-nanobody.yaml</code> (loader output),
+<code>tests/data/valid/Dataset-pdb-7ZYI-NTCP-curated-from-paper.yaml</code> (loader output plus the paper)</p>
+<p>This page follows one structure from the archive to the paper behind it, and asks two questions:</p>
+<ol>
+<li><strong>What does the PDB know, and does lambda-ber-schema keep all of it?</strong> This part is settled: the
+   PDB loader now gives every field the RCSB Data API can return a recorded disposition, and a test
+   holds it to that.</li>
+<li><strong>What does the paper know that the PDB does not, and what would the schema need to keep it?</strong>
+   This part is open. The paper's surplus is described here in three tiers, the curated example
+   shows how far the current schema stretches, and the last section makes concrete proposals for
+   extending it. None of the proposals is applied in this change: the schema changes made here stop
+   at what the PDB itself can express.</li>
+</ol>
+<h2 id="the-structure-in-brief">The structure in brief</h2>
+<p>NTCP (SLC10A1) moves bile salts from portal blood into liver cells, driven by sodium, and is the
+entry receptor for hepatitis B and D viruses. 7ZYI is a 2.9 Å single-particle cryo-EM structure of
+wild-type human NTCP in a lipid nanodisc, bound to:</p>
+<ul>
+<li><strong>NTCP_Fab12</strong>, a synthetic Fab against NTCP's external face, and a <strong>Fab-binding nanobody</strong>. NTCP
+  is about 38 kDa and mostly buried in the nanodisc, too small and featureless for particles to
+  align on their own; the Fab and nanobody add mass and a rigid, asymmetric feature. They are
+  experimental aids, not biology, and the paper checks that the Fab does not inhibit transport.</li>
+<li><strong>Glycochenodeoxycholic acid (GCDC)</strong>, a bile salt substrate, added at 100 µM. Two GCDC molecules
+  sit in a tunnel through the transporter, at sites the authors call S_out and S_in.</li>
+<li><strong>Two sodium ions</strong>, at sites Na1 and Na2 between TM3 and TM8.</li>
+</ul>
+<p>From these the authors propose a mechanism: two Na⁺ and one bile salt per cycle, with a bile salt
+shuttling from S_out to S_in. Its endpoint is the molecular function the Gene Ontology already names:</p>
+<pre><code>id: GO:0008508
+name: bile acid:sodium symporter activity
+intersection_of: GO:0015293 ! symporter activity
+intersection_of: has_primary_input CHEBI:29101 ! sodium(1+)
+intersection_of: has_primary_input CHEBI:3098 ! bile acid
+</code></pre>
+<p>GO says <em>what</em> NTCP does. The paper's contribution is <em>how</em>: which residues hold which partner, in
+what order, through which states.</p>
+<hr />
+<h2 id="part-1-closing-the-gap-between-the-pdb-and-lambda-ber-schema">Part 1. Closing the gap between the PDB and lambda-ber-schema</h2>
+<h3 id="how-coverage-is-measured">How coverage is measured</h3>
+<p>"Everything the PDB has" is made concrete in three files:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/lambda_ber_schema/loaders/pdb_rcsb_fields.json</code></td>
+<td>Every leaf field the RCSB Data API's JSON schemas allow on the ten record kinds the loader fetches (entry; polymer, non-polymer and branched entities and their instances; chemical components; assemblies; interfaces), 1,943 in all, with RCSB's units</td>
+</tr>
+<tr>
+<td><code>src/lambda_ber_schema/loaders/pdb_field_map.yaml</code></td>
+<td>A disposition for every one of them</td>
+</tr>
+<tr>
+<td><code>tests/loaders/test_pdb_coverage.py</code></td>
+<td>Fails if any field is unclassified, if a rule names a slot the schema lacks, or if a value marked as carried is missing from the output for 16 captured entries</td>
+</tr>
+</tbody>
+</table>
+<p>The dispositions, and how the 1,943 fields divide among them:</p>
+<table>
+<thead>
+<tr>
+<th>Disposition</th>
+<th>Meaning</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>to</code></td>
+<td>carried in a named schema slot</td>
+<td>426</td>
+</tr>
+<tr>
+<td><code>metric</code></td>
+<td>carried in <code>additional_metrics</code> / <code>additional_properties</code>, keyed by its mmCIF item</td>
+<td>463</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>general knowledge about the molecule RCSB imports from elsewhere (GO labels, ChEMBL bioactivities of other compounds, sequence clusters, computed per-residue features); reachable through the cross-references kept</td>
+<td>292</td>
+</tr>
+<tr>
+<td><code>derived</code></td>
+<td>recomputable from fields that are carried</td>
+<td>283</td>
+</tr>
+<tr>
+<td><code>join</code></td>
+<td>an identifier used only to connect records</td>
+<td>210</td>
+</tr>
+<tr>
+<td><code>linked_file</code></td>
+<td>atom- or operator-level detail in a file the dataset links (the mmCIF coordinates, the validation report)</td>
+<td>151</td>
+</tr>
+<tr>
+<td><code>bookkeeping</code></td>
+<td>archive housekeeping: revision audit trails, processing sites</td>
+<td>102</td>
+</tr>
+<tr>
+<td><code>out_of_scope</code></td>
+<td>fields of computed-model entries, which the loader does not load</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<p>"Zero gap" therefore means zero <em>unaccounted</em> fields, not zero dropped fields. The non-carried
+dispositions are judgements, written down where they can be reviewed: anyone who disagrees that,
+say, a polymer's hydropathy profile is reference data rather than a fact about this deposition can
+change one line and the test will demand the loader carry it.</p>
+<p>The 16 captured entries were chosen to exercise every kind of PDB entry: single-particle, helical
+and subtomogram cryo-EM, MicroED, X-ray, serial femtosecond crystallography, joint X-ray and neutron,
+solution NMR, solution scattering, negative stain, a virus, a glycoprotein, a protein–DNA complex, a
+natural-source protein, and a 1983 entry. For 7ZYI alone, 714 distinct fields are present: 150
+carried in named slots, 66 as metrics, the rest classified.</p>
+<p><code>uv run lambda-ber-schema etl pdb-coverage --entry &lt;id&gt;</code> runs the same classification on any live
+entry.</p>
+<h3 id="what-was-wrong-before">What was wrong before</h3>
+<p>Measuring coverage this way turned up defects that had been invisible:</p>
+<ul>
+<li><strong>R-factors and space groups never arrived</strong> from real X-ray entries. The loader read
+  <code>refine.ls_rfactor_rwork</code> and <code>symmetry.space_group_name_hm</code>; RCSB spells them
+  <code>ls_R_factor_R_work</code> and <code>space_group_name_H_M</code>. The test fixture for 1HHO had been edited to the
+  wrong spellings, so the tests passed.</li>
+<li><strong>Every instrument subclass field was silently dropped on output</strong>, for every loader. Pydantic
+  serializes a list typed <code>Instrument</code> as <code>Instrument</code>, so a cryo-EM microscope's voltage and a
+  beamline's detector never reached the YAML.</li>
+<li><strong>The deposition date stood in for the experiment date</strong>, and cryo-EM entries listed a
+  structure-factor file that does not exist.</li>
+<li><strong>Each polymer chain was its own sample</strong>, so the four chains of 7ZYI were four unrelated samples
+  and there was nowhere to put the ligands, which belong to the specimen as a whole.</li>
+<li><strong>Ligands, glycans, assemblies, interfaces and per-copy records were never fetched.</strong></li>
+</ul>
+<h3 id="what-7zyi-looks-like-now">What 7ZYI looks like now</h3>
+<p>One specimen sample with a component per entity:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Type</th>
+<th>Identity</th>
+<th>Copies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sodium/bile acid cotransporter</td>
+<td>protein</td>
+<td><code>uniprot:Q14973</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>heavy chain of Fab</td>
+<td>protein</td>
+<td><code>pdb:7ZYI/protein/2</code> (no UniProt entry; sequence carried)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>light chain of Fab</td>
+<td>protein</td>
+<td><code>pdb:7ZYI/protein/3</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Nanobody</td>
+<td>protein</td>
+<td><code>pdb:7ZYI/protein/4</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>cholesterol</td>
+<td>small molecule</td>
+<td><code>pdb.ligand:CLR</code> (two candidate ChEBI ids, so neither is used as identity)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>GCDC</td>
+<td>small molecule</td>
+<td><code>CHEBI:36274</code>, role <code>ligand</code> (the author flagged it as subject of investigation)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>sodium ion</td>
+<td>small molecule</td>
+<td><code>pdb.ligand:NA</code></td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Interactions come from two RCSB sources. <strong>Interfaces</strong> between polymers in the first assembly say
+which chain binds which, with the residues each side buries:</p>
+<pre><code class="language-yaml">- subject_id: pdb:7ZYI/component/2        # heavy chain of Fab
+  object_id: pdb:7ZYI/component/1         # NTCP
+  interaction_type: binds
+  interaction_status: observed
+  subject_site: S36,H38,S55,Y58,G59,Y60,T61,S62,Y63,K68,...
+  object_site: G19,K20,R21,N87,I88,G144,Y146,D147,G148,K153,...
+  description: 'Contact in the first assembly: interface 2: 823 square angstroms buried, 47 interface residues (2 core)'
+</code></pre>
+<p>The four contacts recovered are: Fab heavy chain → NTCP, Fab light chain → NTCP, nanobody → Fab light
+chain, and the two Fab chains to each other. The nanobody touches only the Fab, which is what the
+paper means by a "Fab-binding nanobody".</p>
+<p><strong>Instance records</strong>, one per ligand copy, give each copy's contact residues, its declared bonds and
+its fit to the map. Each copy becomes its own row, so the two GCDC molecules get two different sites,
+and the two sodium ions two different coordination shells:</p>
+<pre><code class="language-yaml">- subject_id: pdb:7ZYI/component/7        # sodium
+  object_id: pdb:7ZYI/component/1         # NTCP
+  interaction_type: is_coordinated_by     # from a declared metal-coordination bond
+  stoichiometry: '1:1'
+  object_site: S105,S119,T123,E257
+  description: Copy NA A 706 (label chain J) in the deposited model; site residues are those within
+    contact distance; bonded to E257, S105, T123
+</code></pre>
+<p>Per-copy validation stays on the component, keyed by copy:</p>
+<pre><code class="language-yaml">additional_metrics:
+- attribute: {id: rcsb:rcsb_nonpolymer_instance_validation_score.Q_score,
+              label: 'rcsb_nonpolymer_instance_validation_score[F].Q_score'}
+  numeric_value: 0.41
+</code></pre>
+<p>Around the sample: a <code>CryoEMInstrument</code> (TFS Krios, 300 kV, K3 with energy filter), the
+vitrification preparation (Vitrobot Mark IV, ethane-propane, 100% humidity), expression preparations
+(NTCP in HEK293, Fab and nanobody in <em>E. coli</em>), workflow runs for CTF correction (Gctf), 3D
+reconstruction (RELION 4, 161,093 particles, 2.88 Å at FSC 0.143), model building (Coot), model
+refinement (PHENIX, with restraint deviations) and validation, the publication, nine authors with
+ORCIDs where given, the SNSF as funder, and files for the coordinates, the EMDB map and the
+validation report.</p>
+<h3 id="schema-changes-made-all-driven-by-what-the-pdb-expresses">Schema changes made, all driven by what the PDB expresses</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>PDB source it serves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Publication</code>, <code>StudyPublicationAssociation</code></td>
+<td><code>citation</code></td>
+</tr>
+<tr>
+<td><code>Study.database_cross_references</code></td>
+<td><code>database_2</code>, <code>pdbx_database_related</code>, EMDB ids, <code>rcsb_external_references</code></td>
+</tr>
+<tr>
+<td><code>Dataset.deposition_date</code>, <code>release_date</code>, <code>last_revision_date</code>, <code>revision</code></td>
+<td><code>rcsb_accession_info</code></td>
+</tr>
+<tr>
+<td><code>cryoem_preparation</code>, <code>xray_preparation</code>, <code>saxs_preparation</code> on <code>SamplePreparation</code> (the classes existed but nothing pointed to them)</td>
+<td><code>em_vitrification</code>, <code>em_staining</code>, <code>exptl_crystal_grow</code>, <code>pdbx_soln_scatter</code></td>
+</tr>
+<tr>
+<td><code>NMRInstrument</code>; <code>solution_nmr</code>, <code>solid_state_nmr</code> and the other PDB methods in <code>TechniqueEnum</code>; EM reconstruction methods in <code>ExperimentalMethodEnum</code></td>
+<td><code>exptl.method</code>, <code>em_experiment</code>, <code>pdbx_nmr_spectrometer</code></td>
+</tr>
+<tr>
+<td><code>ResolutionShell</code> and <code>WorkflowRun.resolution_shells</code></td>
+<td><code>reflns_shell</code>, <code>em_diffraction_shell</code></td>
+</tr>
+<tr>
+<td><code>ProteinConstruct.amino_acid_sequence</code>, <code>mutations</code></td>
+<td><code>entity_poly</code>, <code>entity.pdbx_mutation</code></td>
+</tr>
+<tr>
+<td>EM microscope and grid slots (electron source, illumination, specimen holder, cryogen, stain, embedding)</td>
+<td><code>em_imaging</code>, <code>em_vitrification</code>, <code>em_staining</code>, <code>em_embedding</code></td>
+</tr>
+<tr>
+<td><code>XRayPreparation.crystallization_ph</code>, <code>matthews_coefficient</code>, <code>solvent_content_percent</code>; refinement particle counts and helical parameters</td>
+<td><code>exptl_crystal_grow</code>, <code>exptl_crystal</code>, <code>em_3d_reconstruction</code>, <code>em_helical_entity</code></td>
+</tr>
+<tr>
+<td><code>additional_metrics</code>, <code>additional_properties</code> on runs, workflows, preparations, instruments, samples, components and molecules</td>
+<td>the long tail of statistics with no named slot, each keyed by its mmCIF item</td>
+</tr>
+<tr>
+<td><code>Instrument.instrument_type</code>, a type designator</td>
+<td>lets one instrument table hold subclass rows that validate and round-trip</td>
+</tr>
+<tr>
+<td>Database, file format and enum additions (EMDB, BMRB, GlyTouCan, PDF, NMR-STAR, ...)</td>
+<td>cross-references and files the PDB names</td>
+</tr>
+</tbody>
+</table>
+<h3 id="known-limits-of-the-ingest">Known limits of the ingest</h3>
+<ul>
+<li>Interfaces are fetched for the first assembly only, up to 60; instance records up to 150 per kind.
+  Virus capsids and long filaments are truncated, with a warning.</li>
+<li>When RCSB relates a chemical component to several ChEBI entries (cholesterol has two), none is used
+  as the molecule's identity; all are kept as cross-references.</li>
+<li>Units RCSB does not state are written <code>unspecified</code> rather than guessed.</li>
+<li>Sites are written in the entity's sequence numbering (the label numbering). For 7ZYI this matches
+  the authors' numbering; for entries with offsets it will not.</li>
+<li>The deposition does not say which GCDC copy is at S_out and which at S_in. That naming exists only
+  in the paper (see below).</li>
+</ul>
+<hr />
+<h2 id="part-2-the-gap-between-the-paper-and-the-pdb">Part 2. The gap between the paper and the PDB</h2>
+<p>The paper says much the PDB does not. Sorting it, three tiers emerge, though as the examples show the
+boundaries are not clean.</p>
+<h3 id="tier-1-experimental-facts">Tier 1: experimental facts</h3>
+<p>What was done and measured, independent of interpretation.</p>
+<table>
+<thead>
+<tr>
+<th>Fact in the paper</th>
+<th>In the PDB?</th>
+<th>Where it goes in the schema today</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NTCP expressed in HEK293</td>
+<td>yes (<code>entity_src_gen</code>)</td>
+<td>expression <code>SamplePreparation</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>Purified in detergent, reconstituted into lipid nanodiscs</td>
+<td>no</td>
+<td><code>SampleComponent</code> of type <code>membrane_mimetic</code>, role <code>carrier</code>; purification <code>SamplePreparation</code></td>
+<td>composition is only in the supplement</td>
+</tr>
+<tr>
+<td>Cholesteryl hemisuccinate present during purification</td>
+<td>no</td>
+<td><code>SampleComponent</code> → <code>SmallMolecule</code> <code>CHEBI:138742</code>, role <code>additive</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>100 µM GCDC on the grids</td>
+<td>no</td>
+<td><code>SampleComponent.concentration</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>Fab and nanobody are there for particle alignment</td>
+<td>no</td>
+<td>role <code>chaperone</code></td>
+<td><em>why</em> a chaperone was used has no slot</td>
+</tr>
+<tr>
+<td>NTCP_Fab12 binds NTCP with apparent K_d 60 nM</td>
+<td>no</td>
+<td><code>SampleComponentInteraction.affinity</code>, <code>affinity_type: kd</code></td>
+<td>where the number came from is free text</td>
+</tr>
+<tr>
+<td>GCDC's K_M ≈ 0.6 µM (from earlier work)</td>
+<td>no</td>
+<td>interaction <code>is_substrate_of</code>, status <code>expected</code>, <code>affinity_type: km</code></td>
+<td>the citation is free text</td>
+</tr>
+<tr>
+<td>Taurocholate uptake assays (Fig. 1b, six conditions, three replicates)</td>
+<td>no</td>
+<td>reduced to three interaction rows: GCDC <code>inhibits</code> (observed), CHS <code>inhibits</code> (not_observed), Fab <code>inhibits</code> (not_observed)</td>
+<td><strong>no home for an assay</strong>: readout, system, values, controls, error</td>
+</tr>
+<tr>
+<td>Data collected at ScopeM, ETH Zürich</td>
+<td>no</td>
+<td><code>Organization</code>, role <code>operating_institution</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>NIH grant GM117372, SNSF award 310030_189111</td>
+<td>partly: the PDB names the SNSF, without award number, and not the NIH</td>
+<td><code>StudyOrganizationAssociation.award_number</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>Full author names and affiliations</td>
+<td>partly (initials, some ORCIDs)</td>
+<td><code>Person</code>, <code>PersonOrganizationAssociation</code></td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Tier 1 is mostly expressible today. The curated example carries all of it, and the one real gap is the
+assay.</p>
+<h3 id="tier-2-interpretations-of-the-map">Tier 2: interpretations of the map</h3>
+<p>Choices the authors made between alternatives, on evidence.</p>
+<table>
+<thead>
+<tr>
+<th>Interpretation</th>
+<th>Alternatives considered</th>
+<th>Evidence given</th>
+<th>What the PDB records</th>
+<th>What the schema can say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The two elongated densities are GCDC</td>
+<td>cholesterol, CHS (both present)</td>
+<td>GCDC at about 170× K_M; GCDC inhibits uptake, CHS does not; no report of cholesterol transport</td>
+<td>GCDC modelled, flagged subject of investigation; per-copy Q-score 0.41 and 0.47</td>
+<td>status <code>observed</code>, and the reasoning only as description text</td>
+</tr>
+<tr>
+<td>The densities near TM3/TM8 are Na⁺ at sites Na1 and Na2</td>
+<td>—</td>
+<td>coordination geometry; homology to the bacterial ASBT sites</td>
+<td>Na modelled; 5 coordination bonds declared; contacts listed</td>
+<td>site residues, but not the site's <em>name</em></td>
+</tr>
+<tr>
+<td>A density between Na1 and Na2 is water, possibly a transient Na⁺ site</td>
+<td>Na⁺</td>
+<td>no proper coordination</td>
+<td>not modelled as anything</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>The Fab captures a functional state</td>
+<td>a Fab-trapped artefactual state</td>
+<td>Fab at 12× K_d does not inhibit uptake</td>
+<td>nothing</td>
+<td>Fab <code>inhibits</code> <code>not_observed</code>, with no link to the claim it supports</td>
+</tr>
+<tr>
+<td>S_out is near the outer membrane boundary, S_in nearer the cytoplasm</td>
+<td>—</td>
+<td>position in the tunnel</td>
+<td>two GCDC copies, unnamed</td>
+<td>neither copy can be named</td>
+</tr>
+</tbody>
+</table>
+<p>Two findings from setting the paper beside the deposition:</p>
+<p><strong>The "same" sodium site has three residue lists.</strong> For Na2, the deposition declares one coordination
+bond (Q68). RCSB's contact calculation adds G97, S99 and Q261. The paper's Fig. 1i adds C98. For Na1:
+declared bonds S105, T123, E257; contacts add S119; the paper adds N106. Each list is correct for
+what it measures (a modelled bond, a distance cut-off, an author's reading that includes main-chain
+carbonyls), and a consumer needs to know which one they hold. The schema stores one <code>object_site</code>
+string per row, with no slot saying which kind of list it is.</p>
+<p><strong>The deposition models two cholesterols the paper never mentions.</strong> The paper discusses cholesterol
+only as an alternative it rejected for the GCDC densities. The deposited model nonetheless contains two
+cholesterol molecules. One packs against residues that also line a GCDC copy (S206, L287 and I291 are
+in both contact lists); the other sits on a different face (F231, L235, Y238, R251, ...). Neither the
+deposition nor the paper says what these densities are taken to be or why they were modelled. A
+curated record has to hold the deposition's statement and the paper's silence side by side, without
+either overriding the other.</p>
+<h3 id="tier-3-mechanism">Tier 3: mechanism</h3>
+<p>What the authors propose happens:</p>
+<ol>
+<li>Two Na⁺ bind at Na1 and Na2 from the outside; a bile salt binds at S_out.</li>
+<li>The bile salt shifts from S_out to S_in.</li>
+<li>The bile salt at S_in is released into the cytoplasm with the two Na⁺; S_out is reloaded.</li>
+</ol>
+<p>Alongside the cycle come a stoichiometry (2 Na⁺ : 1 bile salt), a contrast with canonical alternating
+access (NTCP has an open tunnel instead), an explanation of why cholesterol is not transported, and an
+inference that the human homologues ASBT and SOAT work the same way.</p>
+<p>The schema has fragments of this. <code>Protein.go_terms</code> can hold GO:0008508.
+<code>functional_annotation.yaml</code> has <code>FunctionalSite</code> (residues, ligand interactions, GO terms, publication
+ids) and <code>ConformationalEnsemble</code> / <code>ConformationalState</code>. Nothing ties sites and states into an
+ordered cycle, or links a GO function to the components that fulfil its <code>has_primary_input</code> roles in
+this sample.</p>
+<h3 id="where-the-tiers-blur">Where the tiers blur</h3>
+<ul>
+<li><strong>The Fab non-inhibition assay is a Tier 1 fact that licenses a Tier 2 claim.</strong> On its own it is a
+  number. Its purpose is to justify reading the structure as a functional state. A representation that
+  keeps the number but not what it supports keeps the wrong half.</li>
+<li><strong>"Chaperone" is a fact about intent.</strong> That the Fab and nanobody are in the sample is in the PDB;
+  that they are there only to make the particle tractable is the authors' design, stated nowhere in the
+  archive. It changes how a reader should treat the interfaces they make.</li>
+<li><strong>The GCDC assignment rests on Tier 1 facts.</strong> The concentration and the inhibition data are the
+  evidence. Kept apart, the facts look incidental and the assignment looks unsupported.</li>
+</ul>
+<p>So the useful distinction is less "objective versus tacit" than "what kind of claim, resting on what
+evidence, from which source".</p>
+<h3 id="what-the-curated-example-shows">What the curated example shows</h3>
+<p><code>Dataset-pdb-7ZYI-NTCP-curated-from-paper.yaml</code> adds Tier 1 and as much of Tier 2 as fits, without
+changing the schema. It is built by <code>scripts/curate_7zyi_from_paper.py</code> from the loader's output.
+Every value taken from the paper ends its description with
+<code>[Liu et al. 2022, Cell Res 32:773 (doi:10.1038/s41422-022-00680-4), Fig. 1b]</code>. That bracketed
+citation is the clearest sign of what is missing: provenance, evidence and the paper's site names
+travel as prose inside a description, where no query can reach them.</p>
+<p>Other strains visible in the file:</p>
+<ul>
+<li>Fab → NTCP appears <strong>twice</strong>: once from the deposited interface (sites, buried area) and once from
+  the paper's binding assay (K_d 60 nM). They are the same relationship from two sources. The rows
+  cannot be told apart except by reading their descriptions.</li>
+<li>GCDC → NTCP appears <strong>four</strong> times: two structural rows (one per copy), one <code>is_substrate_of</code> row
+  carrying a K_M from a cited paper, and one <code>inhibits</code> row from the uptake assay.</li>
+<li>The paper's sodium site names and residue lists sit in the description beside RCSB's contact list.</li>
+</ul>
+<hr />
+<h2 id="proposals-for-extending-the-schema">Proposals for extending the schema</h2>
+<p>Each proposal is anchored in something the case study could not express, says how it relates to what
+the PDB can represent, and gives a LinkML sketch. None is applied here.</p>
+<h3 id="p1-provenance-on-assertions">P1. Provenance on assertions</h3>
+<p><strong>Problem.</strong> A row from the deposition and a row from the paper are indistinguishable. Provenance lives
+in description text.</p>
+<p><strong>Proposal.</strong> A mixin for any assertion-like row (<code>SampleComponentInteraction</code>, <code>SampleComponent</code>,
+<code>FunctionalSite</code>) recording where it was asserted, by what kind of source, and where in that source.</p>
+<pre><code class="language-yaml">classes:
+  AssertionProvenance:
+    mixin: true
+    attributes:
+      asserted_by:
+        description: What kind of source made the assertion
+        range: AssertionSourceEnum
+      asserted_in:
+        description: The publication the assertion comes from, when it comes from one
+        range: Publication
+      source_locator:
+        description: Where in the source ('Fig. 1b', 'Supplementary Fig. S2', 'struct_conn metalc3')
+        range: string
+enums:
+  AssertionSourceEnum:
+    permissible_values:
+      deposition: {description: The archive entry the dataset was loaded from}
+      publication: {description: A publication describing the study}
+      curation: {description: A curator, from reading one or more sources}
+      external_database: {description: Another database (BindingDB, ChEMBL, ...)}
+</code></pre>
+<p><strong>Relation to the PDB.</strong> Within the PDB, provenance is implicit: everything is the deposition, and
+RCSB's own derived fields carry <code>provenance_source</code> (which the loader currently treats as
+bookkeeping). Adopting P1 would let the loader set <code>asserted_by: deposition</code> on every row and
+<code>external_database</code> on BindingDB affinities, at no cost.</p>
+<h3 id="p2-site-names-and-the-basis-of-a-sites-residue-list">P2. Site names and the basis of a site's residue list</h3>
+<p><strong>Problem.</strong> Na1, Na2, S_out and S_in cannot be named. The three residue lists for one sodium site
+(declared bonds, contacts, the author's reading) cannot be told apart.</p>
+<p><strong>Proposal.</strong> Name the site, and say what its residue list means.</p>
+<pre><code class="language-yaml">SampleComponentInteraction:
+  attributes:
+    object_site_name:
+      description: The source's name for the site on the object ('Na1', 'S_out')
+    object_site_basis:
+      description: What the residue list in object_site records
+      range: SiteBasisEnum
+enums:
+  SiteBasisEnum:
+    permissible_values:
+      declared_bond: {description: Residues joined to the subject by a bond the model declares}
+      contact_distance: {description: Residues within a distance cut-off in the model}
+      buried_surface: {description: Residues whose accessible area the subject buries}
+      author_assignment: {description: Residues the authors name as forming the site}
+</code></pre>
+<p>A heavier alternative is to point at a <code>FunctionalSite</code> (which already has <code>site_name</code> and <code>residues</code>)
+from the interaction, giving one site record that several interactions and sources can share.</p>
+<p><strong>Relation to the PDB.</strong> <code>declared_bond</code>, <code>contact_distance</code> and <code>buried_surface</code> all come straight
+from RCSB (struct_conn, target neighbours, interfaces). The loader would set them today.
+<code>author_assignment</code> is paper-only.</p>
+<h3 id="p3-interpretive-status-and-alternatives-considered">P3. Interpretive status and alternatives considered</h3>
+<p><strong>Problem.</strong> "The density is GCDC, not CHS, because…" is a choice among alternatives. The schema can
+say a binding is <code>observed</code>; it cannot say the identity of what is bound was <em>assigned</em>, against what
+alternatives, or why they were rejected. The water that might be a transient sodium site cannot be
+recorded at all.</p>
+<p><strong>Proposal.</strong> A status for assigned identities, and a structured list of alternatives.</p>
+<pre><code class="language-yaml">enums:
+  InteractionStatusEnum:
+    permissible_values:
+      assigned:
+        description: &gt;-
+          Seen in the data, with the identity of a participant assigned by the authors among
+          alternatives the data alone could not exclude
+classes:
+  AlternativeAssignment:
+    attributes:
+      candidate:
+        description: The alternative considered for the subject
+        range: SmallMolecule
+      reason_rejected:
+        description: Why the authors preferred the assignment made
+      supporting_evidence:
+        description: Assay results or other rows the decision rests on (see P4)
+SampleComponentInteraction:
+  attributes:
+    alternatives_considered:
+      range: AlternativeAssignment
+      multivalued: true
+      inlined_as_list: true
+</code></pre>
+<p><strong>Relation to the PDB.</strong> The PDB has no notion of an alternative assignment. Its closest signals are
+fit statistics (per-copy Q-score, RSCC), which the loader now keeps, and the author's
+subject-of-investigation flag. P3 goes beyond PDB expressivity and is paper-only.</p>
+<h3 id="p4-assay-results">P4. Assay results</h3>
+<p><strong>Problem.</strong> Fig. 1b, the taurocholate uptake assay under six conditions, is the evidence for three
+separate claims (GCDC is a substrate and binds; CHS does not inhibit; the Fab leaves NTCP functional).
+The curated example can only flatten it into three interaction rows.</p>
+<p><strong>Proposal.</strong> A class for one measured condition of a functional assay, tied to the components it
+perturbs and the claims it supports.</p>
+<pre><code class="language-yaml">classes:
+  AssayResult:
+    is_a: NamedThing
+    mixins: [AssertionProvenance]
+    attributes:
+      assay_type:
+        description: The kind of assay, as an ontology term (BAO or OBI)
+        range: OntologyTerm
+      assay_system:
+        description: Where the assay was done ('HEK293 cells expressing NTCP-YFP')
+      readout:
+        description: What was measured ('Na+-driven uptake of [3H]-taurocholate')
+      perturbant_id:
+        description: The component varied in this condition
+        range: SampleComponent
+      perturbant_concentration:
+        range: QuantityValue
+      value:
+        description: The result, relative to the control where normalized
+        range: QuantityValue
+      error:
+        range: QuantityValue
+      replicates:
+        range: integer
+      control_id:
+        description: The result this one is normalized against
+        range: AssayResult
+</code></pre>
+<p>Interactions then cite results through an <code>evidence_assay_ids</code> slot rather than restating them.</p>
+<p><strong>Relation to the PDB.</strong> The PDB holds no assays. The nearest it comes is <code>rcsb_binding_affinity</code>,
+imported from BindingDB and others, which the loader already turns into interaction affinities. P4 is
+paper-only and the largest proposal here. It should probably align with an existing assay model
+before being written.</p>
+<h3 id="p5-why-a-component-is-there">P5. Why a component is there</h3>
+<p><strong>Problem.</strong> <code>role: chaperone</code> says the Fab and nanobody support NTCP, but not <em>how</em>: as size and
+fiducial markers for cryo-EM, as crystallization chaperones, or as conformational locks. The
+distinction matters, because a conformational lock changes how the structure should be read and a
+fiducial marker, if shown not to inhibit, does not.</p>
+<p><strong>Proposal.</strong> A small enum on <code>SampleComponent</code>.</p>
+<pre><code class="language-yaml">SampleComponent:
+  attributes:
+    purpose:
+      range: ComponentPurposeEnum
+enums:
+  ComponentPurposeEnum:
+    permissible_values:
+      fiducial_marker: {description: Adds mass or features so particles can be aligned}
+      crystallization_chaperone: {description: Provides lattice contacts}
+      conformational_stabilizer: {description: Holds the target in one conformation}
+      solubilization: {description: Keeps a membrane protein in solution}
+      biological_partner: {description: Present because it is part of the biology studied}
+</code></pre>
+<p><strong>Relation to the PDB.</strong> Not expressed. The PDB records that the Fab is present, not why.</p>
+<h3 id="p6-function-participants-and-mechanism">P6. Function, participants and mechanism</h3>
+<p><strong>Problem.</strong> GO:0008508 can sit on <code>Protein.go_terms</code>, but nothing says that in <em>this</em> sample GCDC
+fills the bile-acid input and the two sodium ions fill the sodium input, in a 2:1 ratio, at named
+sites. Nothing represents the transport cycle.</p>
+<p><strong>Proposal, in two steps.</strong></p>
+<p><em>Step 1, within reach:</em> a function assertion linking a GO molecular function to the sample components
+that fill its participant roles, with stoichiometry and evidence.</p>
+<pre><code class="language-yaml">classes:
+  FunctionAssertion:
+    mixins: [AssertionProvenance]
+    attributes:
+      sample_id: {range: Sample, required: true}
+      enabled_by: {range: SampleComponent, required: true}
+      function: {description: GO molecular function, range: uriorcurie, required: true}
+      participants:
+        range: FunctionParticipant
+        multivalued: true
+        inlined_as_list: true
+      stoichiometry: {description: &quot;'2 Na+ : 1 bile salt'&quot;}
+  FunctionParticipant:
+    attributes:
+      component_id: {range: SampleComponent}
+      relation: {description: The GO relation the component fills (has_primary_input), range: uriorcurie}
+      site_name: {description: Site where it engages ('Na1', 'S_out')}
+</code></pre>
+<p><em>Step 2, defer:</em> the ordered mechanism (states, transitions, which partner binds or leaves at each
+step) is a causal model. GO-CAM already represents those. Rather than build a parallel model,
+lambda-ber-schema could carry structural evidence (sites, states, the structures that capture them)
+and link to a GO-CAM model by identifier for the causal chain.</p>
+<p><strong>Relation to the PDB.</strong> Not expressed. The PDB holds structures of states; it says nothing of the
+order between them.</p>
+<h3 id="p7-reconciling-the-deposition-and-the-paper">P7. Reconciling the deposition and the paper</h3>
+<p><strong>Problem.</strong> The two sources disagree in small ways: cholesterol modelled but not discussed; funders
+listed differently; author names abbreviated in one and in full in the other; site residue lists that
+differ by one residue.</p>
+<p><strong>Proposal.</strong> No new structure beyond P1 and P2. With provenance on every assertion, both versions can
+coexist as separate rows, and a curated view can choose. What is needed is a convention: a curator
+does not overwrite a deposition-derived value with a paper-derived one, but adds the paper's assertion
+alongside it.</p>
+<h3 id="suggested-order">Suggested order</h3>
+<ol>
+<li><strong>P1 and P2.</strong> Cheap; the PDB loader can populate most of them immediately; they remove the worst
+   strain in the curated example.</li>
+<li><strong>P5.</strong> One enum; immediately useful for any antibody- or nanobody-assisted structure.</li>
+<li><strong>P4.</strong> Large, and should follow a review of existing assay models.</li>
+<li><strong>P3, then P6 step 1.</strong> These move the schema from describing experiments toward describing
+   claims, and deserve a decision about how far lambda-ber-schema should go in that direction.</li>
+<li><strong>P6 step 2</strong> stays outside the schema, as a link to GO-CAM.</li>
+</ol>
+<h2 id="reproducing-this-case-study">Reproducing this case study</h2>
+<pre><code class="language-bash"># loader output, from the live API
+uv run lambda-ber-schema etl pdb --entry 7ZYI -o tests/data/valid/Dataset-pdb-7ZYI-NTCP-fab-nanobody.yaml
+# how the entry's fields are handled
+uv run lambda-ber-schema etl pdb-coverage --entry 7ZYI
+# the curated layer
+uv run python scripts/curate_7zyi_from_paper.py
+# validate both
+uv run linkml-validate -s src/lambda_ber_schema/schema/lambda_ber_schema.yaml -C Dataset \
+  tests/data/valid/Dataset-pdb-7ZYI-NTCP-curated-from-paper.yaml
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["content.tabs.link"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  </body>
+</html>

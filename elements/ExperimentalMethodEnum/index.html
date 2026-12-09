@@ -724,6 +724,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../../examples/pdb-7zyi-ntcp-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../examples/mdrepo-import/" class="md-nav__link">
         
   
@@ -1332,6 +1355,31 @@
 <td>None</td>
 <td>Fiber diffraction</td>
 </tr>
+<tr>
+<td>single_particle_analysis</td>
+<td>None</td>
+<td>Single-particle cryo-EM reconstruction</td>
+</tr>
+<tr>
+<td>helical_reconstruction</td>
+<td>None</td>
+<td>Helical reconstruction of filaments</td>
+</tr>
+<tr>
+<td>subtomogram_averaging</td>
+<td>None</td>
+<td>Averaging of subvolumes extracted from electron tomograms</td>
+</tr>
+<tr>
+<td>electron_tomography</td>
+<td>None</td>
+<td>Electron tomography of a unique object, without averaging</td>
+</tr>
+<tr>
+<td>electron_crystallography</td>
+<td>None</td>
+<td>Structure from 2D or 3D crystals by electron diffraction or imaging</td>
+</tr>
 </tbody>
 </table>
 <h2 id="slots">Slots</h2>
@@ -1375,6 +1423,23 @@ permissible_values:
   fiber_diffraction:
     text: fiber_diffraction
     description: Fiber diffraction
+  single_particle_analysis:
+    text: single_particle_analysis
+    description: Single-particle cryo-EM reconstruction
+    exact_mappings:
+    - mmCIF:_em_experiment.reconstruction_method
+  helical_reconstruction:
+    text: helical_reconstruction
+    description: Helical reconstruction of filaments
+  subtomogram_averaging:
+    text: subtomogram_averaging
+    description: Averaging of subvolumes extracted from electron tomograms
+  electron_tomography:
+    text: electron_tomography
+    description: Electron tomography of a unique object, without averaging
+  electron_crystallography:
+    text: electron_crystallography
+    description: Structure from 2D or 3D crystals by electron diffraction or imaging
 
 </code></pre>
 

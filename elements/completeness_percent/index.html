@@ -724,6 +724,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../../examples/pdb-7zyi-ntcp-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../examples/mdrepo-import/" class="md-nav__link">
         
   
@@ -1254,21 +1277,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      Schema Source
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1309,7 +1317,6 @@
 
 
 <h1 id="slot-completeness_percent">Slot: completeness_percent</h1>
-<p><em>Data completeness as a percentage (0-100). Data providers may specify as a decimal fraction or percentage by including the unit in the QuantityValue.</em></p>
 <p>URI: <a href="http://w3id.org/lambda/completeness_percent">lambda:completeness_percent</a>
 Alias: completeness_percent</p>
 <!-- no inheritance hierarchy -->
@@ -1329,17 +1336,18 @@ Alias: completeness_percent</p>
 <td>A computational processing workflow execution</td>
 <td>no</td>
 </tr>
+<tr>
+<td><a href="../ResolutionShell/">ResolutionShell</a></td>
+<td>Data statistics within one resolution shell</td>
+<td>no</td>
+</tr>
 </tbody>
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../QuantityValue/">QuantityValue</a></li>
+<li>Range: <a href="../String/">String</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: http://w3id.org/lambda/</li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -1357,30 +1365,17 @@ Alias: completeness_percent</p>
 <td>native</td>
 <td>lambda:completeness_percent</td>
 </tr>
-<tr>
-<td>exact</td>
-<td>nsls2:Completeness, mmCIF:_reflns.percent_possible_obs, ispyb:AutoProcScalingStatistics.completeness</td>
-</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 
 <pre><code class="language-yaml">name: completeness_percent
-description: Data completeness as a percentage (0-100). Data providers may specify
-  as a decimal fraction or percentage by including the unit in the QuantityValue.
-from_schema: http://w3id.org/lambda/
-exact_mappings:
-- nsls2:Completeness
-- mmCIF:_reflns.percent_possible_obs
-- ispyb:AutoProcScalingStatistics.completeness
-rank: 1000
 alias: completeness_percent
-owner: WorkflowRun
 domain_of:
 - WorkflowRun
-range: QuantityValue
-inlined: true
+- ResolutionShell
+range: string
 
 </code></pre>
 

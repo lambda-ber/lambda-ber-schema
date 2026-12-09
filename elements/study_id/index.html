@@ -724,6 +724,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../../examples/pdb-7zyi-ntcp-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../examples/mdrepo-import/" class="md-nav__link">
         
   
@@ -1314,13 +1337,18 @@ Alias: study_id</p>
 <td>no</td>
 </tr>
 <tr>
+<td><a href="../StudyPublicationAssociation/">StudyPublicationAssociation</a></td>
+<td>Links a study to a publication that describes it</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../StudyPersonAssociation/">StudyPersonAssociation</a></td>
 <td>M:N link between Study and Person with role metadata</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../StudyExperimentAssociation/">StudyExperimentAssociation</a></td>
-<td>M:N link between Study and ExperimentRun</td>
+<td><a href="../StudyWorkflowAssociation/">StudyWorkflowAssociation</a></td>
+<td>M:N link between Study and WorkflowRun</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1329,8 +1357,8 @@ Alias: study_id</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../StudyWorkflowAssociation/">StudyWorkflowAssociation</a></td>
-<td>M:N link between Study and WorkflowRun</td>
+<td><a href="../StudyExperimentAssociation/">StudyExperimentAssociation</a></td>
+<td>M:N link between Study and ExperimentRun</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1365,6 +1393,7 @@ Alias: study_id</p>
 <pre><code class="language-yaml">name: study_id
 alias: study_id
 domain_of:
+- StudyPublicationAssociation
 - StudySampleAssociation
 - StudyExperimentAssociation
 - StudyWorkflowAssociation

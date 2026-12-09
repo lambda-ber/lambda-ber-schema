@@ -298,6 +298,14 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/pdb-7zyi-ntcp-case-study/">
+<span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../../examples/mdrepo-import/">
 <span class="md-ellipsis">
     MDRepo Metadata Import
@@ -581,6 +589,28 @@
 
 
 
+      CryoEMInstrument : additional_metrics
+
+
+
+
+
+        CryoEMInstrument --&gt; "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+
+
+
+      CryoEMInstrument : additional_properties
+
+
+
+
+
+        CryoEMInstrument --&gt; "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+
+
+
       CryoEMInstrument : autoloader_capacity
 
 
@@ -661,6 +691,8 @@
 
 
 
+      CryoEMInstrument : electron_source
+
       CryoEMInstrument : energy_filter_make
 
       CryoEMInstrument : energy_filter_model
@@ -714,6 +746,8 @@
 
 
       CryoEMInstrument : id
+
+      CryoEMInstrument : illumination_mode
 
       CryoEMInstrument : imaging_mode
 
@@ -789,6 +823,8 @@
         click QuantityValue href "../QuantityValue/"
 
 
+
+      CryoEMInstrument : specimen_holder_model
 
       CryoEMInstrument : spotsize
 
@@ -994,9 +1030,39 @@
 <td>direct</td>
 </tr>
 <tr>
+<td><a href="../electron_source/">electron_source</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN)</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../illumination_mode/">illumination_mode</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>Illumination mode (FLOOD BEAM, SPOT SCAN)</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../specimen_holder_model/">specimen_holder_model</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>Specimen holder model, or the autoloader for a microscope that has one</td>
+<td>direct</td>
+</tr>
+<tr>
 <td><a href="../instrument_type/">instrument_type</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>Which Instrument class this record is: <code>Instrument</code> or the name of one of its...</td>
+<td><a href="../Instrument/">Instrument</a></td>
+</tr>
+<tr>
+<td><a href="../additional_metrics/">additional_metrics</a></td>
+<td>* <br/> <a href="../QuantityValue/">QuantityValue</a></td>
+<td>Numeric values the source reports that have no named slot on this class, each...</td>
+<td><a href="../Instrument/">Instrument</a></td>
+</tr>
+<tr>
+<td><a href="../additional_properties/">additional_properties</a></td>
+<td>* <br/> <a href="../TextValue/">TextValue</a></td>
+<td>Text values the source reports that have no named slot on this class, each a ...</td>
 <td><a href="../Instrument/">Instrument</a></td>
 </tr>
 <tr>
@@ -1397,6 +1463,37 @@ attributes:
     - CryoEMInstrument
     range: QuantityValue
     inlined: true
+  electron_source:
+    name: electron_source
+    description: Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.electron_source
+    rank: 1000
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  illumination_mode:
+    name: illumination_mode
+    description: Illumination mode (FLOOD BEAM, SPOT SCAN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.illumination_mode
+    rank: 1000
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  specimen_holder_model:
+    name: specimen_holder_model
+    description: Specimen holder model, or the autoloader for a microscope that has
+      one
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.specimen_holder_model
+    rank: 1000
+    domain_of:
+    - CryoEMInstrument
+    range: string
 
 </code></pre>
 </details>
@@ -1738,11 +1835,48 @@ attributes:
     - CryoEMInstrument
     range: QuantityValue
     inlined: true
+  electron_source:
+    name: electron_source
+    description: Electron source (FIELD EMISSION GUN, LAB6, TUNGSTEN HAIRPIN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.electron_source
+    rank: 1000
+    alias: electron_source
+    owner: CryoEMInstrument
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  illumination_mode:
+    name: illumination_mode
+    description: Illumination mode (FLOOD BEAM, SPOT SCAN)
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.illumination_mode
+    rank: 1000
+    alias: illumination_mode
+    owner: CryoEMInstrument
+    domain_of:
+    - CryoEMInstrument
+    range: string
+  specimen_holder_model:
+    name: specimen_holder_model
+    description: Specimen holder model, or the autoloader for a microscope that has
+      one
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_imaging.specimen_holder_model
+    rank: 1000
+    alias: specimen_holder_model
+    owner: CryoEMInstrument
+    domain_of:
+    - CryoEMInstrument
+    range: string
   instrument_type:
     name: instrument_type
     description: 'Which Instrument class this record is: `Instrument` or the name
-      of one of its subclasses, such as `CryoEMInstrument`. A loader uses it to pick
-      the class, so an entry in a collection typed Instrument (Dataset.instruments)
+      of one of its subclasses, such as `CryoEMInstrument` or `NMRInstrument`. A loader
+      uses it to pick the class, so an entry in a collection typed Instrument (Dataset.instruments)
       can carry the subclass''s fields.'
     comments:
     - 'Write it whenever an instrument record uses fields of an Instrument subclass,
@@ -1765,6 +1899,57 @@ attributes:
     domain_of:
     - Instrument
     range: string
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: CryoEMInstrument
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: CryoEMInstrument
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   instrument_code:
     name: instrument_code
     description: Human-friendly facility or laboratory identifier for the instrument

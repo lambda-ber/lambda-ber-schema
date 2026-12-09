@@ -298,6 +298,14 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/pdb-7zyi-ntcp-case-study/">
+<span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../../examples/mdrepo-import/">
 <span class="md-ellipsis">
     MDRepo Metadata Import
@@ -577,6 +585,17 @@
       NamedThing &lt;|-- Study
         click NamedThing href "../NamedThing/"
 
+      Study : database_cross_references
+
+
+
+
+
+        Study --&gt; "*" DatabaseCrossReference : database_cross_references
+        click DatabaseCrossReference href "../DatabaseCrossReference/"
+
+
+
       Study : description
 
       Study : id
@@ -620,6 +639,12 @@
 <td>direct</td>
 </tr>
 <tr>
+<td><a href="../database_cross_references/">database_cross_references</a></td>
+<td>* <br/> <a href="../DatabaseCrossReference/">DatabaseCrossReference</a></td>
+<td>Records for this study in other archives: the PDB entry and its DOI, the EMDB...</td>
+<td>direct</td>
+</tr>
+<tr>
 <td><a href="../id/">id</a></td>
 <td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
 <td>Globally unique identifier as an IRI or CURIE for machine processing and exte...</td>
@@ -653,6 +678,12 @@
 <tr>
 <td><a href="../Dataset/">Dataset</a></td>
 <td><a href="../studies/">studies</a></td>
+<td>range</td>
+<td><a href="./">Study</a></td>
+</tr>
+<tr>
+<td><a href="../StudyPublicationAssociation/">StudyPublicationAssociation</a></td>
+<td><a href="../study_id/">study_id</a></td>
 <td>range</td>
 <td><a href="./">Study</a></td>
 </tr>
@@ -748,6 +779,20 @@ attributes:
     - Study
     range: string
     multivalued: true
+  database_cross_references:
+    name: database_cross_references
+    description: 'Records for this study in other archives: the PDB entry and its
+      DOI, the EMDB map, the BMRB chemical shifts, a SASBDB entry, an entry this one
+      supersedes'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Study
+    - Sample
+    range: DatabaseCrossReference
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
 
 </code></pre>
 </details>
@@ -785,6 +830,22 @@ attributes:
     - Study
     range: string
     multivalued: true
+  database_cross_references:
+    name: database_cross_references
+    description: 'Records for this study in other archives: the PDB entry and its
+      DOI, the EMDB map, the BMRB chemical shifts, a SASBDB entry, an entry this one
+      supersedes'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: database_cross_references
+    owner: Study
+    domain_of:
+    - Study
+    - Sample
+    range: DatabaseCrossReference
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   id:
     name: id
     description: Globally unique identifier as an IRI or CURIE for machine processing

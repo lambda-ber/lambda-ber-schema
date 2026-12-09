@@ -724,6 +724,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../../examples/pdb-7zyi-ntcp-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../examples/mdrepo-import/" class="md-nav__link">
         
   
@@ -1254,21 +1277,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      Schema Source
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1309,7 +1317,6 @@
 
 
 <h1 id="slot-database_cross_references">Slot: database_cross_references</h1>
-<p><em>Cross-references to external databases</em></p>
 <p>URI: <a href="http://w3id.org/lambda/database_cross_references">lambda:database_cross_references</a>
 Alias: database_cross_references</p>
 <!-- no inheritance hierarchy -->
@@ -1325,6 +1332,11 @@ Alias: database_cross_references</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="../Study/">Study</a></td>
+<td>A logical grouping of related experiments investigating a research question</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../Sample/">Sample</a></td>
 <td>A physical biological sample used in structural biology experiments</td>
 <td>no</td>
@@ -1333,18 +1345,9 @@ Alias: database_cross_references</p>
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>
-<p>Range: <a href="../DatabaseCrossReference/">DatabaseCrossReference</a></p>
-</li>
-<li>
-<p>Multivalued: True</p>
-</li>
+<li>Range: <a href="../String/">String</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: http://w3id.org/lambda/</li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -1368,17 +1371,11 @@ Alias: database_cross_references</p>
 <details>
 
 <pre><code class="language-yaml">name: database_cross_references
-description: Cross-references to external databases
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: database_cross_references
-owner: Sample
 domain_of:
+- Study
 - Sample
-range: DatabaseCrossReference
-multivalued: true
-inlined: true
-inlined_as_list: true
+range: string
 
 </code></pre>
 

@@ -724,6 +724,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../../examples/pdb-7zyi-ntcp-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../examples/mdrepo-import/" class="md-nav__link">
         
   
@@ -1309,18 +1332,13 @@ Alias: experiment_id</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../ExperimentInstrumentAssociation/">ExperimentInstrumentAssociation</a></td>
-<td>M:N link between ExperimentRun and Instrument</td>
-<td>no</td>
-</tr>
-<tr>
 <td><a href="../ExperimentPersonAssociation/">ExperimentPersonAssociation</a></td>
 <td>M:N link between ExperimentRun and Person with role metadata - who actually c...</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../StudyExperimentAssociation/">StudyExperimentAssociation</a></td>
-<td>M:N link between Study and ExperimentRun</td>
+<td><a href="../WorkflowExperimentAssociation/">WorkflowExperimentAssociation</a></td>
+<td>M:N link between WorkflowRun and source ExperimentRuns</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1329,8 +1347,13 @@ Alias: experiment_id</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../WorkflowExperimentAssociation/">WorkflowExperimentAssociation</a></td>
-<td>M:N link between WorkflowRun and source ExperimentRuns</td>
+<td><a href="../ExperimentInstrumentAssociation/">ExperimentInstrumentAssociation</a></td>
+<td>M:N link between ExperimentRun and Instrument</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../StudyExperimentAssociation/">StudyExperimentAssociation</a></td>
+<td>M:N link between Study and ExperimentRun</td>
 <td>no</td>
 </tr>
 </tbody>

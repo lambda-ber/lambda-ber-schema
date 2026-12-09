@@ -724,6 +724,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../../examples/pdb-7zyi-ntcp-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PDB 7ZYI (NTCP): archive to paper
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../examples/mdrepo-import/" class="md-nav__link">
         
   
@@ -1423,9 +1446,19 @@
 <td>Gzip compressed format</td>
 </tr>
 <tr>
+<td>pdf</td>
+<td>None</td>
+<td>Portable Document Format, as for a validation report</td>
+</tr>
+<tr>
 <td>nmr_star</td>
 <td>None</td>
 <td>NMR-STAR format for NMR data (chemical shifts, restraints, sample conditions)...</td>
+</tr>
+<tr>
+<td>other</td>
+<td>None</td>
+<td>A format with no value of its own here; DataFile</td>
 </tr>
 <tr>
 <td>yaml</td>
@@ -1698,10 +1731,17 @@ permissible_values:
   gz:
     text: gz
     description: Gzip compressed format
+  pdf:
+    text: pdf
+    description: Portable Document Format, as for a validation report
   nmr_star:
     text: nmr_star
     description: NMR-STAR format for NMR data (chemical shifts, restraints, sample
       conditions), as distributed by BMRB
+  other:
+    text: other
+    description: A format with no value of its own here; DataFile.description names
+      it
   yaml:
     text: yaml
     description: YAML text format (e.g., a facility acquisition protocol sheet)
