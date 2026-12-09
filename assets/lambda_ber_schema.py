@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-09T08:28:17
+# Generation date: 2026-12-09T12:14:29
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -6882,7 +6882,7 @@ class FacilityEnum(EnumDefinitionImpl):
         text="APS",
         title="Advanced Photon Source",
         description="High-energy synchrotron at Argonne National Laboratory, Lemont, IL, USA",
-        meaning=ROR["05gvnxz63"])
+        meaning=ROR["04qxsr837"])
     SPRING8 = PermissibleValue(
         text="SPRING8",
         title="SPring-8",

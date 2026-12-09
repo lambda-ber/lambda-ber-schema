@@ -842,7 +842,7 @@
         {
           "text": "APS",
           "description": "High-energy synchrotron at Argonne National Laboratory, Lemont, IL, USA",
-          "meaning": "ROR:05gvnxz63",
+          "meaning": "ROR:04qxsr837",
           "annotations": [
             {
               "tag": "facility_type",
@@ -851,6 +851,10 @@
             {
               "tag": "parent_organization",
               "value": "Argonne National Laboratory"
+            },
+            {
+              "tag": "parent_ror",
+              "value": "ROR:05gvnxz63"
             },
             {
               "tag": "location",
@@ -38580,9 +38584,9 @@
   ],
   "metamodel_version": "1.7.0",
   "source_file": "lambda_rocrate_core.yaml",
-  "source_file_date": "2026-12-09T07:55:22",
+  "source_file_date": "2026-11-11T10:01:18",
   "source_file_size": 94945,
-  "generation_date": "2026-12-09T08:29:43",
+  "generation_date": "2026-12-09T12:17:07",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/rocrate/jsonld/lambda_rocrate_core.context.jsonld",

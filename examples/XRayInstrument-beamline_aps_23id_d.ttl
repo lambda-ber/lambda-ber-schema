@@ -26,7 +26,7 @@ lambdaber:beamline_aps_23id_d dcterms:title "APS Beamline 23-ID-D (GM/CA)" ;
     lambdaber:energy_min [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "6.0"^^xsd:float ;
             lambdaber:unit "kiloelectronvolts" ] ;
-    lambdaber:facility_name ROR:05gvnxz63 ;
+    lambdaber:facility_name ROR:04qxsr837 ;
     lambdaber:facility_ror "https://ror.org/04qxsr837"^^xsd:anyURI ;
     lambdaber:flux_density [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "55000000000000.0"^^xsd:float ;

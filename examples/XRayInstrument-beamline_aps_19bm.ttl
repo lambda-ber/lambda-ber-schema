@@ -26,7 +26,7 @@ lambdaber:beamline_aps_19bm dcterms:title "APS Beamline 19-BM (SBC)" ;
     lambdaber:energy_min [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "6.0"^^xsd:float ;
             lambdaber:unit "kiloelectronvolts" ] ;
-    lambdaber:facility_name ROR:05gvnxz63 ;
+    lambdaber:facility_name ROR:04qxsr837 ;
     lambdaber:facility_ror "https://ror.org/04qxsr837"^^xsd:anyURI ;
     lambdaber:flux_density [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "100000000000.0"^^xsd:float ;
