@@ -3,11 +3,6 @@
 # Slot: nucleic_acid_id 
 
 
-_Reference to the nucleic acid_
-
-
-
-
 
 URI: [lambda:nucleic_acid_id](http://w3id.org/lambda/nucleic_acid_id)
 Alias: nucleic_acid_id
@@ -22,6 +17,7 @@ Alias: nucleic_acid_id
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [SampleComponent](SampleComponent.md) | One constituent of one sample: a protein, a nucleic acid, a small molecule, a... |  no  |
 | [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | M:N link between Sample and NucleicAcid |  no  |
 
 
@@ -31,9 +27,7 @@ Alias: nucleic_acid_id
 
 ## Properties
 
-* Range: [NucleicAcid](NucleicAcid.md)
-
-* Required: True
+* Range: [String](String.md)
 
 
 
@@ -42,13 +36,6 @@ Alias: nucleic_acid_id
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -68,15 +55,11 @@ Alias: nucleic_acid_id
 <details>
 ```yaml
 name: nucleic_acid_id
-description: Reference to the nucleic acid
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: nucleic_acid_id
-owner: SampleNucleicAcidAssociation
 domain_of:
+- SampleComponent
 - SampleNucleicAcidAssociation
-range: NucleicAcid
-required: true
+range: string
 
 ```
 </details>

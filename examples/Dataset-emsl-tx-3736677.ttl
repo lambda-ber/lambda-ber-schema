@@ -655,14 +655,14 @@ emsl:file_64895620 a lambdaber:DataFile ;
             lambdaber:unit "bytes" ] ;
     lambdaber:related_entity "emsl:transaction_3736677" .
 
-emsl:resource_34290 a lambdaber:Instrument ;
-    dcterms:title "PNCC Krios 1 (34290)" ;
+emsl:resource_34290 dcterms:title "PNCC Krios 1 (34290)" ;
     lambdaber:current_status "offline" ;
     lambdaber:description "EMSL/1095 | 24/7" ;
     lambdaber:facility_name ROR:05h992307 ;
     lambdaber:facility_ror "https://ror.org/05h992307"^^xsd:anyURI ;
     lambdaber:instrument_category "ELECTRON_MICROSCOPE" ;
     lambdaber:instrument_code "EMSL-PNCC_Krios_1-34290" ;
+    lambdaber:instrument_type "Instrument" ;
     lambdaber:model "PNCC Krios 1" .
 
 emsl:project_160724 a lambdaber:Study ;

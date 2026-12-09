@@ -12,7 +12,8 @@
       "id": "pdb:instrument/ESRF-ID2",
       "title": "ESRF ID2",
       "description": "Detector: MARRESEARCH",
-      "instrument_code": "ESRF-ID2"
+      "instrument_code": "ESRF-ID2",
+      "instrument_type": "Instrument"
     }
   ],
   "proteins": [

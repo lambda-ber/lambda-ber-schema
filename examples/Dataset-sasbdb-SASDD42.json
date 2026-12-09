@@ -13,6 +13,7 @@
       "title": "PETRA III EMBL P12",
       "description": "Detector: Pilatus 2M (resolution: None mm)",
       "instrument_code": "PETRA-III-EMBL-P12",
+      "instrument_type": "Instrument",
       "manufacturer": "DESY; Hamburg"
     }
   ],

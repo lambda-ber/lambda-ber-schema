@@ -22,6 +22,11 @@ URI: [lambda:OutputTypeEnum](http://w3id.org/lambda/OutputTypeEnum)
 | statistics | None | Processing statistics or quality metrics |
 | processed_data | None | Processed or derived data files |
 | log | None | Processing log files |
+| particle_assignments | None | Per-particle poses, state or class assignments, and confidence scores |
+| tilt_series_alignment | None | Per-tilt shifts, rotations and refined angles that align a tilt series |
+| tomogram | None | Tomogram reconstructed from a tilt series, or a processed version of one (den... |
+| segmentation | None | Voxel labels marking structures in a tomogram or map, as a mask or instance s... |
+| mesh | None | Surface mesh of a segmented structure |
 
 
 
@@ -89,6 +94,25 @@ permissible_values:
   log:
     text: log
     description: Processing log files
+  particle_assignments:
+    text: particle_assignments
+    description: Per-particle poses, state or class assignments, and confidence scores
+  tilt_series_alignment:
+    text: tilt_series_alignment
+    description: Per-tilt shifts, rotations and refined angles that align a tilt series
+  tomogram:
+    text: tomogram
+    description: Tomogram reconstructed from a tilt series, or a processed version
+      of one (denoised, filtered, or an even or odd half)
+  segmentation:
+    text: segmentation
+    description: Voxel labels marking structures in a tomogram or map, as a mask or
+      instance segmentation
+    comments:
+    - Use mesh for a surface representation of a segmented structure
+  mesh:
+    text: mesh
+    description: Surface mesh of a segmented structure
 
 ```
 </details>

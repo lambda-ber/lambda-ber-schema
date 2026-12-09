@@ -12,7 +12,8 @@
       "id": "pdb:instrument/PDB-1AAY",
       "title": "ROTATING ANODE",
       "description": "Detector: RIGAKU RAXIS IIC",
-      "instrument_code": "PDB-1AAY"
+      "instrument_code": "PDB-1AAY",
+      "instrument_type": "Instrument"
     }
   ],
   "proteins": [

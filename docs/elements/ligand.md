@@ -3,7 +3,7 @@
 # Slot: ligand 
 
 
-_Ligand or small molecule bound to sample_
+_Ligand or small molecule bound to sample, as the facility recorded it. A display and search field; the structured form is a SampleComponent of type small_molecule pointing at a SmallMolecule record, with a SampleComponentInteraction saying what it binds._
 
 
 
@@ -67,7 +67,10 @@ Alias: ligand
 <details>
 ```yaml
 name: ligand
-description: Ligand or small molecule bound to sample
+description: Ligand or small molecule bound to sample, as the facility recorded it.
+  A display and search field; the structured form is a SampleComponent of type small_molecule
+  pointing at a SmallMolecule record, with a SampleComponentInteraction saying what
+  it binds.
 from_schema: http://w3id.org/lambda/
 exact_mappings:
 - nsls2:Ligand

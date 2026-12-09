@@ -19,6 +19,7 @@
       "id": "lambdaber:instrument_biosans_hfir_cg3",
       "title": "Biological Small Angle Neutron Scattering (Bio-SANS) Instrument at HFIR",
       "instrument_code": "HFIR-CG3",
+      "instrument_type": "Instrument",
       "instrument_category": "NEUTRON_BEAMLINE",
       "facility_name": "HFIR",
       "facility_ror": "https://ror.org/02xn1ny06",

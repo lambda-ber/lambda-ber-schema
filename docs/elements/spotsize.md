@@ -36,6 +36,10 @@ Alias: spotsize
 
 
 
+## Comments
+
+* This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.spot_size.
+
 ## Identifier and Mapping Information
 
 
@@ -68,6 +72,9 @@ Alias: spotsize
 ```yaml
 name: spotsize
 description: Electron beam spot size setting
+comments:
+- This is the instrument's capability or default. Record the value actually used in
+  a session on ExperimentRun.spot_size.
 from_schema: http://w3id.org/lambda/
 exact_mappings:
 - mmCIF:_em_imaging.detector_spot_size

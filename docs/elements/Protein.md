@@ -233,6 +233,7 @@ URI: [lambda:Protein](http://w3id.org/lambda/Protein)
 | ---  | --- | --- | --- |
 | [Dataset](Dataset.md) | [proteins](proteins.md) | range | [Protein](Protein.md) |
 | [ProteinConstruct](ProteinConstruct.md) | [protein_id](protein_id.md) | range | [Protein](Protein.md) |
+| [SampleComponent](SampleComponent.md) | [protein_id](protein_id.md) | range | [Protein](Protein.md) |
 | [SampleProteinAssociation](SampleProteinAssociation.md) | [protein_id](protein_id.md) | range | [Protein](Protein.md) |
 
 
@@ -407,6 +408,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     range: QuantityValue
     inlined: true
   ec_numbers:
@@ -565,6 +567,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     - AggregatedProteinView
     range: DatabaseCrossReference
     multivalued: true
@@ -713,6 +716,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     range: QuantityValue
     inlined: true
   ec_numbers:
@@ -901,6 +905,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     - AggregatedProteinView
     range: DatabaseCrossReference
     multivalued: true
@@ -942,6 +947,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

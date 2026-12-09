@@ -15,6 +15,7 @@
       "title": "DESY BW7B X-ray Beamline",
       "description": "X-ray crystallography beamline at DESY Hamburg",
       "instrument_code": "DESY_BW7B",
+      "instrument_type": "Instrument",
       "manufacturer": "DESY",
       "model": "BW7B",
       "current_status": "operational"

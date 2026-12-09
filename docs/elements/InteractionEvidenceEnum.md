@@ -29,6 +29,7 @@ URI: [lambda:InteractionEvidenceEnum](http://w3id.org/lambda/InteractionEvidence
 
 | Name | Description |
 | ---  | --- |
+| [evidence](evidence.md) | Kind of evidence for the interaction |
 | [interaction_evidence](interaction_evidence.md) | Evidence for this interaction |
 
 

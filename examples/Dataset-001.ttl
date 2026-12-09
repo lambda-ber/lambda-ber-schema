@@ -28,11 +28,11 @@ lambdaber:ds001 a lambdaber:Dataset ;
             lambdaber:sample_id lambdaber:sam001 ;
             lambdaber:study_id lambdaber:sty001 ] .
 
-lambdaber:instrument_test_001 a lambdaber:Instrument ;
-    dcterms:title "Test Cryo-EM Instrument" ;
+lambdaber:instrument_test_001 dcterms:title "Test Cryo-EM Instrument" ;
     lambdaber:current_status "operational" ;
     lambdaber:description "Test cryo-EM microscope for validation" ;
     lambdaber:instrument_code "TEST-EM-001" ;
+    lambdaber:instrument_type "Instrument" ;
     lambdaber:manufacturer "Test Manufacturer" ;
     lambdaber:model "Test Model" .
 

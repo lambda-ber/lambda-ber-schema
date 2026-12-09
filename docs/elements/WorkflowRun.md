@@ -170,6 +170,17 @@ URI: [lambda:WorkflowRun](http://w3id.org/lambda/WorkflowRun)
         
       WorkflowRun : ligands_cofactors
         
+      WorkflowRun : md_simulation_params
+        
+          
+    
+        
+        
+        WorkflowRun --> "0..1" MDSimulationParameters : md_simulation_params
+        click MDSimulationParameters href "../MDSimulationParameters/"
+    
+
+        
       WorkflowRun : motion_correction_params
         
           
@@ -215,6 +226,8 @@ URI: [lambda:WorkflowRun](http://w3id.org/lambda/WorkflowRun)
 
         
       WorkflowRun : ncs_used
+        
+      WorkflowRun : number_of_particles
         
       WorkflowRun : number_of_waters
         
@@ -624,8 +637,10 @@ URI: [lambda:WorkflowRun](http://w3id.org/lambda/WorkflowRun)
 | [motion_correction_params](motion_correction_params.md) | 0..1 <br/> [MotionCorrectionParameters](MotionCorrectionParameters.md) | Motion correction specific parameters | direct |
 | [ctf_estimation_params](ctf_estimation_params.md) | 0..1 <br/> [CTFEstimationParameters](CTFEstimationParameters.md) | CTF estimation specific parameters | direct |
 | [particle_picking_params](particle_picking_params.md) | 0..1 <br/> [ParticlePickingParameters](ParticlePickingParameters.md) | Particle picking specific parameters | direct |
+| [md_simulation_params](md_simulation_params.md) | 0..1 <br/> [MDSimulationParameters](MDSimulationParameters.md) | Molecular dynamics simulation parameters | direct |
 | [refinement_params](refinement_params.md) | 0..1 <br/> [RefinementParameters](RefinementParameters.md) | 3D refinement specific parameters | direct |
 | [fsc_curve](fsc_curve.md) | 0..1 <br/> [FSCCurve](FSCCurve.md) | Fourier Shell Correlation curve data | direct |
+| [number_of_particles](number_of_particles.md) | 0..1 <br/> [Integer](Integer.md) | Number of particle images the workflow used | direct |
 | [output_files](output_files.md) | * <br/> [DataFile](DataFile.md) | Output files generated | direct |
 | [id](id.md) | 1 <br/> [Uriorcurie](Uriorcurie.md) | Globally unique identifier as an IRI or CURIE for machine processing and exte... | [NamedThing](NamedThing.md) |
 | [title](title.md) | 0..1 <br/> [String](String.md) | A human-readable name or title for this entity | [NamedThing](NamedThing.md) |
@@ -1315,6 +1330,14 @@ attributes:
     domain_of:
     - WorkflowRun
     range: ParticlePickingParameters
+  md_simulation_params:
+    name: md_simulation_params
+    description: Molecular dynamics simulation parameters
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - WorkflowRun
+    range: MDSimulationParameters
   refinement_params:
     name: refinement_params
     description: 3D refinement specific parameters
@@ -1331,6 +1354,25 @@ attributes:
     domain_of:
     - WorkflowRun
     range: FSCCurve
+  number_of_particles:
+    name: number_of_particles
+    description: 'Number of particle images the workflow used. For a reconstruction,
+      a heterogeneity analysis or a model inferred from particles, count the particles
+      that went into the result, not the stack it was drawn from: a run that used
+      1,000 of 374,814 deposited particles records 1,000.'
+    comments:
+    - Where a run yields one output per conformational state or class, the per-state
+      counts go on WorkflowOutputAssociation.number_of_particles and this field holds
+      their total
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_3d_reconstruction.num_particles
+    rank: 1000
+    domain_of:
+    - WorkflowRun
+    - WorkflowOutputAssociation
+    range: integer
+    minimum_value: 0
   output_files:
     name: output_files
     description: Output files generated
@@ -2114,6 +2156,16 @@ attributes:
     domain_of:
     - WorkflowRun
     range: ParticlePickingParameters
+  md_simulation_params:
+    name: md_simulation_params
+    description: Molecular dynamics simulation parameters
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: md_simulation_params
+    owner: WorkflowRun
+    domain_of:
+    - WorkflowRun
+    range: MDSimulationParameters
   refinement_params:
     name: refinement_params
     description: 3D refinement specific parameters
@@ -2134,6 +2186,27 @@ attributes:
     domain_of:
     - WorkflowRun
     range: FSCCurve
+  number_of_particles:
+    name: number_of_particles
+    description: 'Number of particle images the workflow used. For a reconstruction,
+      a heterogeneity analysis or a model inferred from particles, count the particles
+      that went into the result, not the stack it was drawn from: a run that used
+      1,000 of 374,814 deposited particles records 1,000.'
+    comments:
+    - Where a run yields one output per conformational state or class, the per-state
+      counts go on WorkflowOutputAssociation.number_of_particles and this field holds
+      their total
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - mmCIF:_em_3d_reconstruction.num_particles
+    rank: 1000
+    alias: number_of_particles
+    owner: WorkflowRun
+    domain_of:
+    - WorkflowRun
+    - WorkflowOutputAssociation
+    range: integer
+    minimum_value: 0
   output_files:
     name: output_files
     description: Output files generated
@@ -2181,6 +2254,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

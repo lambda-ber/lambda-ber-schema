@@ -10,6 +10,7 @@ instruments:
   title: Diamond Light Source B21
   description: 'Detector: Eiger 4M (resolution: 75.0 mm)'
   instrument_code: Diamond-Light-Source-B21
+  instrument_type: Instrument
   manufacturer: Didcot
 nucleic_acids:
 - id: sasbdb:SASDV63/nucleic_acid/1

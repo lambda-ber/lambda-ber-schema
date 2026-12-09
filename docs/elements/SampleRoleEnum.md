@@ -21,12 +21,6 @@ URI: [lambda:SampleRoleEnum](http://w3id.org/lambda/SampleRoleEnum)
 
 
 
-## Slots
-
-| Name | Description |
-| ---  | --- |
-| [role](role.md) | Role of sample in study (e |
-
 
 
 

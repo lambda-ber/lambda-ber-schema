@@ -8,6 +8,7 @@ instruments:
   title: ROTATING ANODE
   description: 'Detector: RIGAKU RAXIS IIC'
   instrument_code: PDB-1AAY
+  instrument_type: Instrument
 proteins:
 - id: uniprot:P08046
   title: Early growth response protein 1

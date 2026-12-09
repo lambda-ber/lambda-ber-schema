@@ -392,6 +392,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     - AggregatedProteinView
     range: DatabaseCrossReference
     multivalued: true
@@ -603,6 +604,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     - AggregatedProteinView
     range: DatabaseCrossReference
     multivalued: true
@@ -644,6 +646,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

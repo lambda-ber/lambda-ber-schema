@@ -36,6 +36,10 @@ Alias: tem_beam_diameter
 
 
 
+## Comments
+
+* This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.beam_diameter.
+
 ## Identifier and Mapping Information
 
 
@@ -67,6 +71,9 @@ Alias: tem_beam_diameter
 ```yaml
 name: tem_beam_diameter
 description: TEM beam diameter in micrometers
+comments:
+- This is the instrument's capability or default. Record the value actually used in
+  a session on ExperimentRun.beam_diameter.
 from_schema: http://w3id.org/lambda/
 rank: 1000
 alias: tem_beam_diameter

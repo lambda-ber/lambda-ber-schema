@@ -6,8 +6,7 @@
 @prefix nmdc: <https://w3id.org/nmdc/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-lambdaber:beamline_aps_23id_b a lambdaber:XRayInstrument ;
-    dcterms:title "APS Beamline 23-ID-B (GM/CA)" ;
+lambdaber:beamline_aps_23id_b dcterms:title "APS Beamline 23-ID-B (GM/CA)" ;
     lambdaber:beam_size_max [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "5.0"^^xsd:float ;
             lambdaber:unit "micrometers" ] ;
@@ -37,6 +36,7 @@ lambdaber:beamline_aps_23id_b a lambdaber:XRayInstrument ;
     lambdaber:instrument_category CHMO:0001084 ;
     lambdaber:instrument_code "APS-23-ID-B" ;
     lambdaber:instrument_registry_id "APS_GMCA_23IDB" ;
+    lambdaber:instrument_type "XRayInstrument" ;
     lambdaber:manufacturer "Argonne National Laboratory" ;
     lambdaber:model "APS Beamline 23-ID-B" ;
     lambdaber:monochromator_type "DCM Si(111)" ;

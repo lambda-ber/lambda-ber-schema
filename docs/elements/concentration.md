@@ -3,11 +3,6 @@
 # Slot: concentration 
 
 
-_Sample concentration, typically specified in mg/mL or µM. Data providers may specify alternative units (e.g., molar, g/L) by including the unit in the QuantityValue._
-
-
-
-
 
 URI: [lambda:concentration](http://w3id.org/lambda/concentration)
 Alias: concentration
@@ -22,6 +17,7 @@ Alias: concentration
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [SampleComponent](SampleComponent.md) | One constituent of one sample: a protein, a nucleic acid, a small molecule, a... |  no  |
 | [Sample](Sample.md) | A physical biological sample used in structural biology experiments |  no  |
 
 
@@ -31,7 +27,7 @@ Alias: concentration
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
@@ -40,13 +36,6 @@ Alias: concentration
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -66,16 +55,11 @@ Alias: concentration
 <details>
 ```yaml
 name: concentration
-description: Sample concentration, typically specified in mg/mL or µM. Data providers
-  may specify alternative units (e.g., molar, g/L) by including the unit in the QuantityValue.
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: concentration
-owner: Sample
 domain_of:
 - Sample
-range: QuantityValue
-inlined: true
+- SampleComponent
+range: string
 
 ```
 </details>

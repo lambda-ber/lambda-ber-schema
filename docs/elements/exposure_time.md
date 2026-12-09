@@ -17,17 +17,17 @@ Alias: exposure_time
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [DataCollectionStrategy](DataCollectionStrategy.md) | Strategy for data collection |  no  |
-| [Micrograph](Micrograph.md) | Motion-corrected micrograph derived from movie |  no  |
-| [ExperimentalConditions](ExperimentalConditions.md) | Environmental and experimental conditions |  no  |
-| [XRFImage](XRFImage.md) | X-ray fluorescence (XRF) image showing elemental distribution |  no  |
-| [FTIRImage](FTIRImage.md) | Fourier Transform Infrared (FTIR) spectroscopy image capturing molecular comp... |  no  |
-| [OpticalImage](OpticalImage.md) | Visible light optical microscopy or photography image |  no  |
-| [Image3D](Image3D.md) | A 3D volume or tomogram |  no  |
-| [ExperimentRun](ExperimentRun.md) | An experimental data collection session |  no  |
 | [Image2D](Image2D.md) | A 2D image (micrograph, diffraction pattern) |  no  |
+| [Micrograph](Micrograph.md) | Motion-corrected micrograph derived from movie |  no  |
+| [Image3D](Image3D.md) | A 3D volume or tomogram |  no  |
+| [FTIRImage](FTIRImage.md) | Fourier Transform Infrared (FTIR) spectroscopy image capturing molecular comp... |  no  |
 | [Image](Image.md) | An image file from structural biology experiments |  no  |
+| [XRFImage](XRFImage.md) | X-ray fluorescence (XRF) image showing elemental distribution |  no  |
+| [OpticalImage](OpticalImage.md) | Visible light optical microscopy or photography image |  no  |
 | [Movie](Movie.md) | Raw cryo-EM movie with frame-by-frame metadata for motion correction |  no  |
+| [ExperimentalConditions](ExperimentalConditions.md) | Environmental and experimental conditions |  no  |
+| [DataCollectionStrategy](DataCollectionStrategy.md) | Strategy for data collection |  no  |
+| [ExperimentRun](ExperimentRun.md) | An experimental data collection session |  no  |
 | [FluorescenceImage](FluorescenceImage.md) | Fluorescence microscopy image capturing specific molecular targets through fl... |  no  |
 
 

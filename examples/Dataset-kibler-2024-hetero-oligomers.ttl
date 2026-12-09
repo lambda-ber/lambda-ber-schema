@@ -19,27 +19,28 @@ divide-and-conquer design strategy with comprehensive structural characterizatio
 using SAXS, negative-stain EM, and native mass spectrometry.
 """ ;
     lambdaber:experiment_instrument_associations [ a lambdaber:ExperimentInstrumentAssociation ;
-            lambdaber:experiment_id <https://example.org/kibler2024/exp/sec-saxs> ;
-            lambdaber:instrument_id <ALS-12.3.1-SIBYLS> ;
-            lambdaber:role "primary" ],
-        [ a lambdaber:ExperimentInstrumentAssociation ;
-            lambdaber:experiment_id <https://example.org/kibler2024/exp/nsem> ;
-            lambdaber:instrument_id <Talos-L120C> ;
+            lambdaber:experiment_id <https://example.org/kibler2024/exp/native-ms> ;
+            lambdaber:instrument_id <QE-UHMR> ;
             lambdaber:role "primary" ],
         [ a lambdaber:ExperimentInstrumentAssociation ;
             lambdaber:experiment_id <https://example.org/kibler2024/exp/saxs-main> ;
             lambdaber:instrument_id <ALS-12.3.1-SIBYLS> ;
             lambdaber:role "primary" ],
         [ a lambdaber:ExperimentInstrumentAssociation ;
-            lambdaber:experiment_id <https://example.org/kibler2024/exp/native-ms> ;
-            lambdaber:instrument_id <QE-UHMR> ;
+            lambdaber:experiment_id <https://example.org/kibler2024/exp/sec-saxs> ;
+            lambdaber:instrument_id <ALS-12.3.1-SIBYLS> ;
+            lambdaber:role "primary" ],
+        [ a lambdaber:ExperimentInstrumentAssociation ;
+            lambdaber:experiment_id <https://example.org/kibler2024/exp/nsem> ;
+            lambdaber:instrument_id <Talos-L120C> ;
             lambdaber:role "primary" ] ;
     lambdaber:experiment_runs <https://example.org/kibler2024/exp/native-ms>,
         <https://example.org/kibler2024/exp/nsem>,
         <https://example.org/kibler2024/exp/saxs-main>,
         <https://example.org/kibler2024/exp/sec-saxs> ;
     lambdaber:experiment_sample_associations [ a lambdaber:ExperimentSampleAssociation ;
-            lambdaber:experiment_id <https://example.org/kibler2024/exp/native-ms> ;
+            lambdaber:experiment_id <https://example.org/kibler2024/exp/saxs-main> ;
+            lambdaber:preparation_id <https://example.org/kibler2024/prep/saxs> ;
             lambdaber:role "target" ;
             lambdaber:sample_id <https://example.org/kibler2024/sample/hetBGL03-15-18> ],
         [ a lambdaber:ExperimentSampleAssociation ;
@@ -48,8 +49,7 @@ using SAXS, negative-stain EM, and native mass spectrometry.
             lambdaber:role "target" ;
             lambdaber:sample_id <https://example.org/kibler2024/sample/hetBGL03-15-18> ],
         [ a lambdaber:ExperimentSampleAssociation ;
-            lambdaber:experiment_id <https://example.org/kibler2024/exp/saxs-main> ;
-            lambdaber:preparation_id <https://example.org/kibler2024/prep/saxs> ;
+            lambdaber:experiment_id <https://example.org/kibler2024/exp/native-ms> ;
             lambdaber:role "target" ;
             lambdaber:sample_id <https://example.org/kibler2024/sample/hetBGL03-15-18> ],
         [ a lambdaber:ExperimentSampleAssociation ;
@@ -78,7 +78,7 @@ using SAXS, negative-stain EM, and native mass spectrometry.
         <https://example.org/kibler2024/sample/hetBGL03-15-18> ;
     lambdaber:studies <https://example.org/kibler2024/study/hetBGL-design-validation> ;
     lambdaber:study_experiment_associations [ a lambdaber:StudyExperimentAssociation ;
-            lambdaber:experiment_id <https://example.org/kibler2024/exp/native-ms> ;
+            lambdaber:experiment_id <https://example.org/kibler2024/exp/saxs-main> ;
             lambdaber:study_id <https://example.org/kibler2024/study/hetBGL-design-validation> ],
         [ a lambdaber:StudyExperimentAssociation ;
             lambdaber:experiment_id <https://example.org/kibler2024/exp/nsem> ;
@@ -87,29 +87,29 @@ using SAXS, negative-stain EM, and native mass spectrometry.
             lambdaber:experiment_id <https://example.org/kibler2024/exp/sec-saxs> ;
             lambdaber:study_id <https://example.org/kibler2024/study/hetBGL-design-validation> ],
         [ a lambdaber:StudyExperimentAssociation ;
-            lambdaber:experiment_id <https://example.org/kibler2024/exp/saxs-main> ;
+            lambdaber:experiment_id <https://example.org/kibler2024/exp/native-ms> ;
             lambdaber:study_id <https://example.org/kibler2024/study/hetBGL-design-validation> ] ;
     lambdaber:study_sample_associations [ a lambdaber:StudySampleAssociation ;
-            lambdaber:role "target" ;
-            lambdaber:sample_id <https://example.org/kibler2024/sample/hetBGL03-15-18> ;
+            lambdaber:role "control" ;
+            lambdaber:sample_id <https://example.org/kibler2024/sample/BGL0> ;
             lambdaber:study_id <https://example.org/kibler2024/study/hetBGL-design-validation> ],
         [ a lambdaber:StudySampleAssociation ;
             lambdaber:role "target" ;
             lambdaber:sample_id <https://example.org/kibler2024/sample/hetBGL01-20-22> ;
             lambdaber:study_id <https://example.org/kibler2024/study/hetBGL-design-validation> ],
         [ a lambdaber:StudySampleAssociation ;
-            lambdaber:role "control" ;
-            lambdaber:sample_id <https://example.org/kibler2024/sample/BGL0> ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id <https://example.org/kibler2024/sample/hetBGL03-15-18> ;
             lambdaber:study_id <https://example.org/kibler2024/study/hetBGL-design-validation> ] ;
     lambdaber:study_workflow_associations [ a lambdaber:StudyWorkflowAssociation ;
-            lambdaber:study_id <https://example.org/kibler2024/study/hetBGL-design-validation> ;
-            lambdaber:workflow_id <https://example.org/kibler2024/workflow/em-processing> ],
-        [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id <https://example.org/kibler2024/study/hetBGL-design-validation> ;
             lambdaber:workflow_id <https://example.org/kibler2024/workflow/ms-analysis> ],
         [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id <https://example.org/kibler2024/study/hetBGL-design-validation> ;
-            lambdaber:workflow_id <https://example.org/kibler2024/workflow/saxs-processing> ] ;
+            lambdaber:workflow_id <https://example.org/kibler2024/workflow/saxs-processing> ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id <https://example.org/kibler2024/study/hetBGL-design-validation> ;
+            lambdaber:workflow_id <https://example.org/kibler2024/workflow/em-processing> ] ;
     lambdaber:workflow_experiment_associations [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id <https://example.org/kibler2024/exp/saxs-main> ;
             lambdaber:workflow_id <https://example.org/kibler2024/workflow/saxs-processing> ],
@@ -123,10 +123,10 @@ using SAXS, negative-stain EM, and native mass spectrometry.
             lambdaber:file_id <https://example.org/kibler2024/file/em-2d-classes> ;
             lambdaber:workflow_id <https://example.org/kibler2024/workflow/em-processing> ],
         [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id <https://example.org/kibler2024/file/saxs-5mgml> ;
+            lambdaber:file_id <https://example.org/kibler2024/file/saxs-2p5mgml> ;
             lambdaber:workflow_id <https://example.org/kibler2024/workflow/saxs-processing> ],
         [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id <https://example.org/kibler2024/file/saxs-2p5mgml> ;
+            lambdaber:file_id <https://example.org/kibler2024/file/saxs-5mgml> ;
             lambdaber:workflow_id <https://example.org/kibler2024/workflow/saxs-processing> ] ;
     lambdaber:workflow_runs <https://example.org/kibler2024/workflow/em-processing>,
         <https://example.org/kibler2024/workflow/ms-analysis>,
@@ -208,19 +208,19 @@ chromatography in 25 mM Tris, 300 mM NaCl, pH 8.0.
 """ ;
     lambdaber:sample_id "hetBGL03-15-18" .
 
-<QE-UHMR> a lambdaber:Instrument ;
-    dcterms:title "Q Exactive UHMR Mass Spectrometer" ;
+<QE-UHMR> dcterms:title "Q Exactive UHMR Mass Spectrometer" ;
     lambdaber:current_status "operational" ;
     lambdaber:description "Ultra-high mass range mass spectrometer for native MS" ;
     lambdaber:instrument_code "QE-UHMR-001" ;
+    lambdaber:instrument_type "Instrument" ;
     lambdaber:manufacturer "Thermo Fisher Scientific" ;
     lambdaber:model "Q Exactive UHMR" .
 
-<Talos-L120C> a lambdaber:Instrument ;
-    dcterms:title "Talos L120C Microscope" ;
+<Talos-L120C> dcterms:title "Talos L120C Microscope" ;
     lambdaber:current_status "operational" ;
     lambdaber:description "120kV TEM for negative stain electron microscopy" ;
     lambdaber:instrument_code "TALOS-L120C-001" ;
+    lambdaber:instrument_type "Instrument" ;
     lambdaber:manufacturer "Thermo Fisher Scientific" ;
     lambdaber:model "Talos L120C" .
 
@@ -304,11 +304,11 @@ copper grids, stained with 2% uranyl formate.
     lambdaber:sample_code "hetBGL01-20-22" ;
     lambdaber:sample_type "complex" .
 
-<ALS-12.3.1-SIBYLS> a lambdaber:Instrument ;
-    dcterms:title "ALS SIBYLS Beamline 12.3.1" ;
+<ALS-12.3.1-SIBYLS> dcterms:title "ALS SIBYLS Beamline 12.3.1" ;
     lambdaber:current_status "operational" ;
     lambdaber:description "SAXS/WAXS beamline at Advanced Light Source for biological samples" ;
     lambdaber:instrument_code "ALS-SIBYLS-12.3.1" ;
+    lambdaber:instrument_type "Instrument" ;
     lambdaber:manufacturer "Lawrence Berkeley National Laboratory" ;
     lambdaber:model "SIBYLS Beamline 12.3.1" .
 

@@ -171,6 +171,7 @@ Name: lambda-ber-schema
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[FSCCurve](FSCCurve.md) | Fourier Shell Correlation curve data |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ImageFeature](ImageFeature.md) | Semantic annotations describing features identified in images using controlle... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[LigandInteraction](LigandInteraction.md) | Small molecule/ligand interactions with proteins |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[MDSimulationParameters](MDSimulationParameters.md) | Parameters for a molecular dynamics simulation workflow |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[MolecularComposition](MolecularComposition.md) | Molecular composition of a sample |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[MotionCorrectionParameters](MotionCorrectionParameters.md) | Parameters specific to motion correction workflows |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ParticlePickingParameters](ParticlePickingParameters.md) | Parameters specific to particle picking workflows |
@@ -227,10 +228,13 @@ Name: lambda-ber-schema
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[StructuralFeature](StructuralFeature.md) | Structural features and properties of protein regions |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ProteinConstruct](ProteinConstruct.md) | Detailed information about a protein construct including cloning and sequence... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Sample](Sample.md) | A physical biological sample used in structural biology experiments |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SampleComponent](SampleComponent.md) | One constituent of one sample: a protein, a nucleic acid, a small molecule, a... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SamplePreparation](SamplePreparation.md) | A process that prepares a sample for imaging |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SmallMolecule](SmallMolecule.md) | A small molecule as a chemical entity: a ligand, drug, substrate, cofactor, m... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Study](Study.md) | A logical grouping of related experiments investigating a research question |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[WorkflowRun](WorkflowRun.md) | A computational processing workflow execution |
 | [PersonOrganizationAssociation](PersonOrganizationAssociation.md) | M:N link between Person and Organization with role metadata |
+| [SampleComponentInteraction](SampleComponentInteraction.md) | A relationship between two components of one sample: this ligand binds that p... |
 | [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | M:N link between Sample and NucleicAcid |
 | [SampleProteinAssociation](SampleProteinAssociation.md) | M:N link between Sample and Protein |
 | [StudyExperimentAssociation](StudyExperimentAssociation.md) | M:N link between Study and ExperimentRun |
@@ -250,8 +254,10 @@ Name: lambda-ber-schema
 | Slot | Description |
 | --- | --- |
 | [accelerating_voltage](accelerating_voltage.md) | Accelerating voltage in kV |
+| [accumulated_dose](accumulated_dose.md) | Electron dose the specimen had received before this image was acquired, typic... |
 | [acquisition_date](acquisition_date.md) | Date image was acquired |
 | [acquisition_group](acquisition_group.md) | Acquisition group identifier (e |
+| [acquisition_order](acquisition_order.md) | Position of this image in the order of acquisition within its tilt series, st... |
 | [acquisition_software](acquisition_software.md) | Acquisition software used (e |
 | [acquisition_software_version](acquisition_software_version.md) | Version of acquisition software |
 | [acronym](acronym.md) | Short name or acronym, e |
@@ -259,6 +265,7 @@ Name: lambda-ber-schema
 | [additives](additives.md) | Additional additives in the buffer |
 | [affiliation](affiliation.md) | Institution the person is affiliated with |
 | [affiliation_ror](affiliation_ror.md) | Research Organization Registry (ROR) identifier for the affiliated institutio... |
+| [affinity](affinity.md) | Binding affinity as a quantity with its unit (e |
 | [affinity_column](affinity_column.md) | Affinity column specifications |
 | [affinity_type](affinity_type.md) | Type of affinity chromatography |
 | [aggregation_assessment](aggregation_assessment.md) | Assessment of protein aggregation state |
@@ -290,11 +297,14 @@ Name: lambda-ber-schema
 | [award_number](award_number.md) | Grant or award number, where the organization is a funder |
 | [backbone_flexibility](backbone_flexibility.md) | B-factor or flexibility measure |
 | [background_correction](background_correction.md) | Method used for background correction |
+| [barostat](barostat.md) | Barostat algorithm (e |
+| [barostat_coupling](barostat_coupling.md) | Barostat coupling constant (taup), typically in ps |
 | [beam_center_pixels](beam_center_pixels.md) | Combined beam center pixel coordinates as reported by systems such as NSLS-II... |
 | [beam_center_x](beam_center_x.md) | Beam center X coordinate, typically specified in pixels ([px]) |
 | [beam_center_x_px](beam_center_x_px.md) | Beam center X coordinate in pixels |
 | [beam_center_y](beam_center_y.md) | Beam center Y coordinate, typically specified in pixels ([px]) |
 | [beam_center_y_px](beam_center_y_px.md) | Beam center Y coordinate in pixels |
+| [beam_diameter](beam_diameter.md) | Illuminated beam diameter at the specimen used for this session, typically sp... |
 | [beam_energy](beam_energy.md) | X-ray beam energy, typically specified in kiloelectronvolts (keV) |
 | [beam_shift_x](beam_shift_x.md) | Beam shift X in microradians |
 | [beam_shift_y](beam_shift_y.md) | Beam shift Y in microradians |
@@ -320,6 +330,8 @@ Name: lambda-ber-schema
 | [blot_time](blot_time.md) | Blotting time, typically specified in seconds (range: 0 |
 | [blotter_height](blotter_height.md) | Blotter height setting |
 | [blotter_setting](blotter_setting.md) | Blotter setting value |
+| [box_padding](box_padding.md) | Minimum distance from solute to box edge, typically in Angstroms |
+| [box_shape](box_shape.md) | Simulation box geometry (e |
 | [box_size](box_size.md) | Particle box size in pixels |
 | [buffer_composition](buffer_composition.md) | Buffer composition including pH, salts, additives |
 | [buffer_matching_protocol](buffer_matching_protocol.md) | Protocol for buffer matching |
@@ -332,12 +344,16 @@ Name: lambda-ber-schema
 | [cc_half](cc_half.md) | Half-set correlation coefficient CC(1/2) |
 | [cell_path_length](cell_path_length.md) | Path length, typically specified in millimeters (mm) |
 | [cell_type](cell_type.md) | Cell type if applicable (e |
+| [cellular_component](cellular_component.md) | The part of the cell this sample consists of or was prepared to target, as a ... |
 | [chain_id](chain_id.md) | Chain identifier in the PDB structure |
 | [chain_ids](chain_ids.md) | Chain identifiers this protein occupies in the deposited structure, where the... |
 | [chamber_temperature](chamber_temperature.md) | Chamber temperature, typically specified in degrees Celsius |
 | [channel_name](channel_name.md) | Name of the fluorescence channel (e |
 | [characteristic_features](characteristic_features.md) | Key features of this conformation |
+| [charge_method](charge_method.md) | Method used to assign partial charges to the ligand (e |
+| [chebi_id](chebi_id.md) | ChEBI identifier as a CURIE (CHEBI:30616) |
 | [checksum](checksum.md) | SHA-256 checksum for data integrity |
+| [chemical_class](chemical_class.md) | Broad chemical kind: ion, lipid, detergent, carbohydrate, nucleotide,  |
 | [clashscore](clashscore.md) | MolProbity clashscore |
 | [cleavage_site](cleavage_site.md) | Protease cleavage site sequence |
 | [cleavage_temperature_c](cleavage_temperature_c.md) | Temperature during cleavage in Celsius |
@@ -355,6 +371,7 @@ Name: lambda-ber-schema
 | [completeness_high_res_shell_percent](completeness_high_res_shell_percent.md) | Completeness in highest resolution shell, typically specified as a percentage... |
 | [completeness_percent](completeness_percent.md) | Data completeness as a percentage (0-100) |
 | [complex_stability](complex_stability.md) | Stability assessment of the complex |
+| [component_type](component_type.md) | What kind of thing this component is |
 | [components](components.md) | Buffer components and their concentrations |
 | [compute_resources](compute_resources.md) | Computational resources used |
 | [concentration](concentration.md) | Sample concentration, typically specified in mg/mL or µM |
@@ -363,17 +380,18 @@ Name: lambda-ber-schema
 | [confidence_score](confidence_score.md) | Confidence score for the annotation (range: 0-1) |
 | [configuration](configuration.md) | Optical/mechanical configuration details |
 | [conformational_ensemble](conformational_ensemble.md) | Conformational states and dynamics |
-| [conformational_state](conformational_state.md) | Conformational state descriptor |
+| [conformational_state](conformational_state.md) | Label of the conformational state or class this output describes, for a workf... |
 | [conformational_states](conformational_states.md) | Individual conformational states |
 | [conservation_method](conservation_method.md) | Method used for conservation analysis |
 | [conservation_score](conservation_score.md) | Evolutionary conservation score (range: 0-1) |
 | [conserved_residues](conserved_residues.md) | Highly conserved residues |
+| [constraint_algorithm](constraint_algorithm.md) | Bond constraint algorithm (e |
 | [construct](construct.md) | Construct description (e |
 | [construct_description](construct_description.md) | Human-readable description of the construct |
 | [construct_id](construct_id.md) | Unique identifier for this construct |
 | [contrast_method](contrast_method.md) | Contrast enhancement method used |
 | [control_system](control_system.md) | Low-level control system for device communication |
-| [copy_number](copy_number.md) | Copies of this protein per assembly in the sample (e |
+| [copy_number](copy_number.md) | Copies of this component per assembly in the sample (4 for the subunits of a ... |
 | [corresponding](corresponding.md) | Whether this person is a corresponding author for the study |
 | [country](country.md) | Country the organization is located in |
 | [cpu_hours](cpu_hours.md) | CPU hours used, measured in hours |
@@ -433,9 +451,11 @@ Name: lambda-ber-schema
 | [detector_technology](detector_technology.md) | Generic detector technology type |
 | [detector_type](detector_type.md) | Type of detector |
 | [detectors](detectors.md) | List of detectors associated with the instrument |
+| [development_stage](development_stage.md) | Developmental stage of the organism the sample was taken from (e |
 | [dimensions_x](dimensions_x.md) | Image width, typically specified in pixels |
 | [dimensions_y](dimensions_y.md) | Image height, typically specified in pixels |
 | [dimensions_z](dimensions_z.md) | Image depth, typically specified in pixels or slices |
+| [disease](disease.md) | Disease or condition of the organism the sample was taken from, as a MONDO te... |
 | [disease_association](disease_association.md) | Associated disease or phenotype |
 | [disorder_probability](disorder_probability.md) | Probability of disorder (range: 0-1) |
 | [dissociation_constant](dissociation_constant.md) | Experimental Kd if available |
@@ -454,6 +474,7 @@ Name: lambda-ber-schema
 | [druggability_score](druggability_score.md) | Druggability score of the binding site (range: 0-1) |
 | [dual_tilt_axis_rotation](dual_tilt_axis_rotation.md) | Rotation between the two tilt axes in a dual-axis tomography acquisition, typ... |
 | [duration](duration.md) | Storage duration |
+| [duration_ns](duration_ns.md) | Duration of this simulation stage in nanoseconds |
 | [dwell_time](dwell_time.md) | Dwell time per pixel, typically specified in milliseconds |
 | [ec_number](ec_number.md) | Enzyme Commission number for catalytic sites |
 | [ec_numbers](ec_numbers.md) | Enzyme Commission numbers, where the protein is an enzyme (e |
@@ -474,10 +495,14 @@ Name: lambda-ber-schema
 | [energy_landscape](energy_landscape.md) | Description of the energy landscape |
 | [energy_max](energy_max.md) | Maximum X-ray energy in keV |
 | [energy_min](energy_min.md) | Minimum X-ray energy in keV |
+| [ensemble](ensemble.md) | Thermodynamic ensemble for the simulation stage |
 | [environment](environment.md) | Textual description of environmental conditions |
 | [enzyme](enzyme.md) | Enzyme responsible for modification |
+| [equil_free_duration_ns](equil_free_duration_ns.md) | Duration of unrestrained equilibration in nanoseconds |
+| [equil_restrained_duration_ns](equil_restrained_duration_ns.md) | Duration of restrained equilibration in nanoseconds |
 | [error](error.md) | Experimental error or uncertainty |
 | [ethane_temperature](ethane_temperature.md) | Ethane temperature, typically specified in degrees Celsius |
+| [evidence](evidence.md) | Kind of evidence for the interaction |
 | [evidence_code](evidence_code.md) | Evidence and Conclusion Ontology (ECO) code |
 | [evidence_type](evidence_type.md) | Type of evidence supporting this annotation |
 | [evolutionary_conservation](evolutionary_conservation.md) | Evolutionary conservation data |
@@ -550,6 +575,7 @@ Name: lambda-ber-schema
 | [growth_temperature_c](growth_temperature_c.md) | Growth temperature, typically specified in degrees Celsius |
 | [gunlens](gunlens.md) | Gun lens setting |
 | [harvest_timepoint](harvest_timepoint.md) | Time point when cells were harvested |
+| [heat_duration_ns](heat_duration_ns.md) | Duration of the heating phase in nanoseconds |
 | [hic_column](hic_column.md) | Hydrophobic interaction column used |
 | [hole_id](hole_id.md) | Hole identifier within grid square |
 | [hole_size](hole_size.md) | Hole size, typically specified in micrometers (range: 0 |
@@ -557,6 +583,7 @@ Name: lambda-ber-schema
 | [host_strain_or_cell_line](host_strain_or_cell_line.md) | Specific strain or cell line used (e |
 | [humidity](humidity.md) | Humidity, typically specified as a percentage (0-100) |
 | [humidity_percentage](humidity_percentage.md) | Chamber humidity during vitrification (range: 0-100), typically specified as ... |
+| [hydrogen_mass_repartitioning](hydrogen_mass_repartitioning.md) | Whether hydrogen mass repartitioning (HMR) was applied to enable larger times... |
 | [i_over_sigma](i_over_sigma.md) | Mean I/sigma(I) - signal to noise ratio |
 | [i_zero](i_zero.md) | Forward scattering intensity I(0) |
 | [ice_contamination](ice_contamination.md) | Assessment of ice contamination level on the cryo-EM grid |
@@ -567,12 +594,15 @@ Name: lambda-ber-schema
 | [illumination_type](illumination_type.md) | Type of illumination (brightfield, darkfield, phase contrast, DIC) |
 | [images](images.md) | All images |
 | [imaging_mode](imaging_mode.md) | Imaging mode for electron microscopy |
+| [inchi](inchi.md) | IUPAC InChI string for the structure |
+| [inchikey](inchikey.md) | InChIKey hash of the InChI, the 27-character form used for exact-structure lo... |
 | [indexer_module](indexer_module.md) | Indexing module used (e |
 | [inducer_concentration](inducer_concentration.md) | Concentration of induction agent |
 | [induction_agent](induction_agent.md) | Agent used to induce expression (e |
 | [induction_temperature_c](induction_temperature_c.md) | Temperature during induction, typically specified in degrees Celsius |
 | [induction_time_h](induction_time_h.md) | Duration of induction, typically specified in hours |
 | [initial_hit_condition](initial_hit_condition.md) | Description of initial crystallization hit condition |
+| [initial_temperature](initial_temperature.md) | Starting temperature for heating stage in Kelvin |
 | [input_type](input_type.md) | Type of input for the workflow |
 | [insert_boundaries](insert_boundaries.md) | Start and end positions of insert in vector |
 | [installation_date](installation_date.md) | Date of instrument installation |
@@ -580,13 +610,17 @@ Name: lambda-ber-schema
 | [instrument_code](instrument_code.md) | Human-friendly facility or laboratory identifier for the instrument (e |
 | [instrument_id](instrument_id.md) | Reference to the instrument |
 | [instrument_registry_id](instrument_registry_id.md) | Controlled-vocabulary identifier linking this instrument to its canonical ent... |
+| [instrument_type](instrument_type.md) | Which Instrument class this record is: `Instrument` or the name of one of its... |
 | [instruments](instruments.md) | All instruments used across studies |
 | [integrator_module](integrator_module.md) | Integration module used |
 | [interaction_distance](interaction_distance.md) | Distance criteria for interaction (Angstroms) |
 | [interaction_evidence](interaction_evidence.md) | Evidence for this interaction |
-| [interaction_type](interaction_type.md) | Type of interaction |
+| [interaction_status](interaction_status.md) | Whether the interaction is the design of the sample, expected from prior work... |
+| [interaction_type](interaction_type.md) | What the subject does to the object |
 | [interface_area](interface_area.md) | Buried surface area at interface (Ų) |
 | [interface_residues](interface_residues.md) | Residues at the interaction interface |
+| [ion_neutralization](ion_neutralization.md) | Whether counterions were added to neutralize the system |
+| [ion_species](ion_species.md) | Ion species added (e |
 | [ionic_strength](ionic_strength.md) | Ionic strength, typically specified in molar (mol/L) |
 | [is_cofactor](is_cofactor.md) | Whether the ligand is a cofactor |
 | [is_doe_facility](is_doe_facility.md) | Whether this is a US Department of Energy facility |
@@ -599,12 +633,13 @@ Name: lambda-ber-schema
 | [label](label.md) | The human-readable label or name of the ontology term |
 | [laser_power](laser_power.md) | Laser power, typically specified in milliwatts |
 | [last_updated](last_updated.md) | Date of last update |
-| [ligand](ligand.md) | Ligand or small molecule bound to sample |
+| [ligand](ligand.md) | Ligand or small molecule bound to sample, as the facility recorded it |
+| [ligand_force_field](ligand_force_field.md) | Force field for small-molecule ligand (e |
 | [ligand_id](ligand_id.md) | Ligand identifier (ChEMBL, ChEBI, PubChem) |
 | [ligand_interactions](ligand_interactions.md) | Small molecule interaction annotations |
 | [ligand_name](ligand_name.md) | Common name of the ligand |
 | [ligand_smiles](ligand_smiles.md) | SMILES representation of the ligand |
-| [ligands](ligands.md) | Bound ligands or cofactors |
+| [ligands](ligands.md) | Bound ligands or cofactors, as free text |
 | [ligands_cofactors](ligands_cofactors.md) | Ligands or cofactors modeled in the structure |
 | [lims_system](lims_system.md) | Laboratory Information Management System used at this beamline |
 | [location](location.md) | Free-text location, e |
@@ -617,6 +652,7 @@ Name: lambda-ber-schema
 | [map_sharpening_bfactor](map_sharpening_bfactor.md) | B-factor used for map sharpening, typically specified in Angstroms squared (Å... |
 | [mass_shift](mass_shift.md) | Mass change due to modification (Da) |
 | [maximum_numeric_value](maximum_numeric_value.md) | The maximum value part, expressed as a number, of the quantity value when the... |
+| [md_simulation_params](md_simulation_params.md) | Molecular dynamics simulation parameters |
 | [mean_i_over_sigma_i](mean_i_over_sigma_i.md) | Mean I/sigma(I) |
 | [measurement_conditions](measurement_conditions.md) | Conditions under which measurement was made |
 | [medium](medium.md) | Growth medium used |
@@ -624,6 +660,8 @@ Name: lambda-ber-schema
 | [method](method.md) | Crystallization method used |
 | [microscope_software](microscope_software.md) | Microscope control software (e |
 | [microscope_software_version](microscope_software_version.md) | Software version |
+| [minimization_max_cycles](minimization_max_cycles.md) | Maximum number of minimization cycles |
+| [minimization_steepest_descent_cycles](minimization_steepest_descent_cycles.md) | Number of initial steepest-descent cycles before switching to conjugate gradi... |
 | [minimum_numeric_value](minimum_numeric_value.md) | The minimum value part, expressed as a number, of the quantity value when the... |
 | [model](model.md) | Instrument model |
 | [model_file_path](model_file_path.md) | Path to deep learning model file if using a local or custom trained model fil... |
@@ -633,7 +671,8 @@ Name: lambda-ber-schema
 | [modification_type](modification_type.md) | Type of PTM |
 | [modifications](modifications.md) | Post-translational modifications or chemical modifications |
 | [modified_residue](modified_residue.md) | Residue that is modified |
-| [molecular_composition](molecular_composition.md) | Description of molecular composition including sequences, modifications, liga... |
+| [molecular_composition](molecular_composition.md) | Free-text description of molecular composition including sequences, modificat... |
+| [molecular_formula](molecular_formula.md) | Molecular formula (e |
 | [molecular_signatures](molecular_signatures.md) | Identified molecular signatures or peaks |
 | [molecular_weight](molecular_weight.md) | Molecular weight, typically specified in kilodaltons (kDa) |
 | [molecular_weight_theoretical](molecular_weight_theoretical.md) | Mass computed from the canonical sequence, typically in kDa |
@@ -652,25 +691,32 @@ Name: lambda-ber-schema
 | [ncbi_taxid](ncbi_taxid.md) | NCBI Taxonomy ID for source organism |
 | [ncc_score](ncc_score.md) | Normalized cross-correlation score threshold |
 | [ncs_used](ncs_used.md) | Whether Non-Crystallographic Symmetry restraints were used |
+| [net_charge](net_charge.md) | Target net charge of the system after ion addition |
 | [nominal_defocus](nominal_defocus.md) | Nominal defocus value, typically specified in micrometers |
-| [nucleic_acid_id](nucleic_acid_id.md) | Reference to the nucleic acid |
+| [nominal_pixel_size](nominal_pixel_size.md) | Nominal pixel size at the specimen for the chosen magnification and binning, ... |
+| [nonbonded_cutoff](nonbonded_cutoff.md) | Cutoff for non-bonded interactions, typically in Angstroms |
+| [nucleic_acid_id](nucleic_acid_id.md) | The NucleicAcid record, where component_type is nucleic_acid |
 | [nucleic_acid_name](nucleic_acid_name.md) | Name as the depositor or database gives it (e |
 | [nucleic_acid_type](nucleic_acid_type.md) | Chemical type of the polymer: DNA, RNA, a DNA/RNA hybrid, or an analogue |
 | [nucleic_acids](nucleic_acids.md) | All nucleic acids referenced by samples in this dataset, one record per stran... |
 | [nucleotide_sequence](nucleotide_sequence.md) | Sequence in one-letter code, written 5' to 3' |
 | [number_of_guides](number_of_guides.md) | Number of neutron guides |
 | [number_of_images](number_of_images.md) | Total number of diffraction images collected |
+| [number_of_particles](number_of_particles.md) | Number of particle images the workflow used |
 | [number_of_scans](number_of_scans.md) | Number of scans averaged for the spectrum |
 | [number_of_tilt_images](number_of_tilt_images.md) | Number of images collected in the tilt series |
 | [number_of_waters](number_of_waters.md) | Number of water molecules modeled |
 | [numeric_value](numeric_value.md) | The numerical part of a quantity value, expressed as a number |
 | [numerical_aperture](numerical_aperture.md) | Numerical aperture of the objective lens |
+| [object_id](object_id.md) | The component acted on, bound or hosting |
+| [object_site](object_site.md) | Where on the object the interaction takes place, in the same form as subject_... |
 | [objective_aperture](objective_aperture.md) | Objective aperture size in micrometers |
 | [observed_molecular_weight](observed_molecular_weight.md) | Mass as measured for this preparation (mass spectrometry, SEC-MALS, SAXS), ty... |
 | [od600_at_induction](od600_at_induction.md) | Optical density at 600nm when induction was started |
 | [oligomeric_state](oligomeric_state.md) | Oligomeric state of the sample (e |
 | [omim_id](omim_id.md) | OMIM database identifier |
 | [ontology](ontology.md) | The ontology or controlled vocabulary this term comes from (e |
+| [ontology_term](ontology_term.md) | Ontology term naming a component that has no entity table: the NCBI Taxonomy ... |
 | [operator_id](operator_id.md) | Identifier or name of the person who performed the sample preparation (e |
 | [optimization_strategy](optimization_strategy.md) | Strategy used to optimize crystals |
 | [optimized_condition](optimized_condition.md) | Final optimized crystallization condition |
@@ -700,6 +746,7 @@ Name: lambda-ber-schema
 | [pdb_entries](pdb_entries.md) | PDB entries containing this protein, as CURIEs (e |
 | [pdb_entry](pdb_entry.md) | PDB identifier |
 | [pdb_id](pdb_id.md) | PDB accession code if deposited |
+| [pdb_ligand_id](pdb_ligand_id.md) | wwPDB Chemical Component Dictionary code as a CURIE (pdb |
 | [person_id](person_id.md) | Reference to the person |
 | [person_local_id](person_local_id.md) | Facility-local user or badge identifier, where one exists |
 | [person_organization_associations](person_organization_associations.md) | Links between people and organizations (M:N with role and dates) |
@@ -707,6 +754,8 @@ Name: lambda-ber-schema
 | [ph](ph.md) | pH of the buffer (range: 0-14) |
 | [phase_plate](phase_plate.md) | Phase plate available |
 | [phase_plate_type](phase_plate_type.md) | Type of phase plate if present |
+| [phase_plate_used](phase_plate_used.md) | Whether a phase plate was in the beam path for this session |
+| [phase_shift](phase_shift.md) | Additional phase shift estimated during CTF fitting, as from a phase plate, t... |
 | [phasing_method](phasing_method.md) | Phasing method used for X-ray crystallography structure determination |
 | [picking_method](picking_method.md) | Method used (manual, template_matching, deep_learning, LoG, Topaz, other) |
 | [pinhole_size](pinhole_size.md) | Pinhole size, typically specified in Airy units for confocal microscopy |
@@ -730,6 +779,7 @@ Name: lambda-ber-schema
 | [processing_notes](processing_notes.md) | Additional notes about processing |
 | [processing_parameters](processing_parameters.md) | Parameters used in processing |
 | [processing_status](processing_status.md) | Current processing status |
+| [production_duration_ns](production_duration_ns.md) | Duration of production MD in nanoseconds |
 | [promoter](promoter.md) | Promoter used for expression |
 | [property_type](property_type.md) | Type of biophysical property |
 | [proposal_id](proposal_id.md) | Facility proposal or project identifier associated with this study (e |
@@ -740,11 +790,13 @@ Name: lambda-ber-schema
 | [protein_concentration](protein_concentration.md) | Protein concentration for crystallization in mg/mL |
 | [protein_concentration_mg_per_ml](protein_concentration_mg_per_ml.md) | Protein concentration for crystallization in mg/mL |
 | [protein_constructs](protein_constructs.md) | All protein constructs |
+| [protein_force_field](protein_force_field.md) | Force field for protein (e |
 | [protein_id](protein_id.md) | The protein this construct expresses |
 | [protein_interactions](protein_interactions.md) | Protein-protein interaction annotations |
 | [protein_name](protein_name.md) | Name of the protein as the facility or depositor recorded it |
 | [proteins](proteins.md) | All proteins referenced by samples in this dataset, one record per protein |
 | [protocol_description](protocol_description.md) | Detailed protocol description |
+| [protocol_references](protocol_references.md) | Where the protocol this preparation followed is published or hosted, as a DOI... |
 | [ptm_annotations](ptm_annotations.md) | Post-translational modification annotations |
 | [ptms](ptms.md) | All post-translational modifications |
 | [publication_ids](publication_ids.md) | IDs of one or more publications supporting this annotation |
@@ -788,6 +840,8 @@ Name: lambda-ber-schema
 | [resolution_high_shell_a](resolution_high_shell_a.md) | High resolution shell limit, typically specified in Angstroms |
 | [resolution_low](resolution_low.md) | Low resolution limit, typically specified in Angstroms (Å) |
 | [resolution_low_a](resolution_low_a.md) | Low resolution limit, typically specified in Angstroms |
+| [restraint_force_constant](restraint_force_constant.md) | Restraint force constant, typically in kcal/mol/A^2 |
+| [restraint_mask](restraint_mask.md) | Atom selection mask for positional restraints (Amber mask syntax or equivalen... |
 | [restraints_other](restraints_other.md) | Other restraints applied during refinement |
 | [rfam_families](rfam_families.md) | Rfam families the RNA belongs to, as CURIEs (rfam:RF00005 for tRNA) |
 | [rfree](rfree.md) | R-free (test set) |
@@ -798,7 +852,7 @@ Name: lambda-ber-schema
 | [rmsd_from_reference](rmsd_from_reference.md) | RMSD from reference structure |
 | [rmsd_threshold](rmsd_threshold.md) | RMSD threshold for clustering (Angstroms) |
 | [rnacentral_id](rnacentral_id.md) | RNAcentral identifier as a Bioregistry CURIE (rnacentral:URS0000759CF4), opti... |
-| [role](role.md) | Role of sample in study (e |
+| [role](role.md) | Part this component plays in the sample |
 | [ror](ror.md) | Research Organization Registry (ROR) identifier for the organization |
 | [rotation_angle](rotation_angle.md) | Rotation angle of the detector |
 | [rotation_rate](rotation_rate.md) | Continuous rotation rate during data collection (e |
@@ -812,12 +866,14 @@ Name: lambda-ber-schema
 | [sample_cell_type](sample_cell_type.md) | Type of sample cell used |
 | [sample_changer_capacity](sample_changer_capacity.md) | Number of samples in automatic sample changer |
 | [sample_code](sample_code.md) | Human-friendly laboratory identifier or facility code for the sample (e |
+| [sample_component_interactions](sample_component_interactions.md) | Relationships between the components of a sample: which binds, inhibits, pair... |
+| [sample_components](sample_components.md) | What each sample contains, one row per constituent: the inventory behind samp... |
 | [sample_detector_distance](sample_detector_distance.md) | Distance from sample to detector |
-| [sample_id](sample_id.md) | Reference to the sample being prepared |
+| [sample_id](sample_id.md) | The sample this component is part of |
 | [sample_nucleic_acid_associations](sample_nucleic_acid_associations.md) | Links between samples and the nucleic acids they contain (M:N with role, copy... |
 | [sample_preparations](sample_preparations.md) | All sample preparations |
 | [sample_protein_associations](sample_protein_associations.md) | Links between samples and the proteins they contain (M:N with role, copy numb... |
-| [sample_type](sample_type.md) | Type of biological sample |
+| [sample_type](sample_type.md) | Coarse kind of sample, a one-word summary |
 | [samples](samples.md) | All samples across all studies |
 | [scaler_module](scaler_module.md) | Scaling module used (e |
 | [screen_name](screen_name.md) | Name of crystallization screen used |
@@ -840,11 +896,18 @@ Name: lambda-ber-schema
 | [sig_anomalous](sig_anomalous.md) | Mean anomalous difference signal |
 | [signal_peptide](signal_peptide.md) | Signal peptide sequence if present |
 | [signal_to_noise](signal_to_noise.md) | Signal to noise ratio |
+| [simulation_engine](simulation_engine.md) | MD simulation engine used (e |
+| [simulation_engine_version](simulation_engine_version.md) | Version of the simulation engine |
+| [simulation_stage](simulation_stage.md) | Stage of the MD workflow this run represents |
 | [site_name](site_name.md) | Common name for this site |
 | [site_type](site_type.md) | Type of functional site |
 | [siwindow_to_main_distance](siwindow_to_main_distance.md) | Silicon window to main instrument distance |
 | [slit_gap_horizontal](slit_gap_horizontal.md) | Horizontal slit gap aperture, typically specified in micrometers (µm) |
 | [slit_gap_vertical](slit_gap_vertical.md) | Vertical slit gap aperture, typically specified in micrometers (µm) |
+| [small_molecule_id](small_molecule_id.md) | The SmallMolecule record, where component_type is small_molecule |
+| [small_molecule_name](small_molecule_name.md) | Name as ChEBI, the depositor or the supplier gives it (e |
+| [small_molecules](small_molecules.md) | All small molecules referenced by samples in this dataset, one record per com... |
+| [smiles](smiles.md) | SMILES string for the structure |
 | [soak_compound](soak_compound.md) | Compound used for soaking (ligand, heavy atom) |
 | [soak_conditions](soak_conditions.md) | Conditions for crystal soaking |
 | [software_name](software_name.md) | Software used for processing |
@@ -861,6 +924,7 @@ Name: lambda-ber-schema
 | [space_group](space_group.md) | Crystallographic space group |
 | [spectral_resolution](spectral_resolution.md) | Spectral resolution, typically specified in inverse centimeters (cm⁻¹) |
 | [split_strategy](split_strategy.md) | Strategy for data splitting |
+| [spot_size](spot_size.md) | Condenser spot size setting used for this session (a dimensionless index on t... |
 | [spotsize](spotsize.md) | Electron beam spot size setting |
 | [stage_position_x](stage_position_x.md) | Stage X position, typically specified in micrometers |
 | [stage_position_y](stage_position_y.md) | Stage Y position, typically specified in micrometers |
@@ -872,9 +936,11 @@ Name: lambda-ber-schema
 | [started_at](started_at.md) | Workflow start time |
 | [state_id](state_id.md) | Identifier for this state |
 | [state_name](state_name.md) | Descriptive name (e |
+| [stoichiometry](stoichiometry.md) | Copies of subject to copies of object per assembly, written 'subject:object':... |
 | [storage_conditions](storage_conditions.md) | Storage conditions for the sample |
 | [storage_gb](storage_gb.md) | Storage used, typically specified in gigabytes (GB) |
 | [storage_uri](storage_uri.md) | Storage URI (S3, Globus, etc |
+| [strain_or_cell_line](strain_or_cell_line.md) | Strain or cell line the sample itself was taken from, for a cellular or tissu... |
 | [strategy_notes](strategy_notes.md) | Notes about data collection strategy |
 | [structural_features](structural_features.md) | Structural feature annotations |
 | [structural_form](structural_form.md) | Form the strand takes in this sample: single-stranded, paired in a duplex, fo... |
@@ -886,6 +952,8 @@ Name: lambda-ber-schema
 | [study_person_associations](study_person_associations.md) | Links between studies and people (M:N with role) - where authorship lives |
 | [study_sample_associations](study_sample_associations.md) | Links between studies and samples (M:N) |
 | [study_workflow_associations](study_workflow_associations.md) | Links between studies and workflows (M:N) |
+| [subject_id](subject_id.md) | The component that acts on, binds to or sits in the object |
+| [subject_site](subject_site.md) | Where on the subject the interaction takes place: residues or positions as 'D... |
 | [super_resolution](super_resolution.md) | Whether super-resolution mode was used |
 | [support_film](support_film.md) | Support film type |
 | [sweep_end](sweep_end.md) | Ending angle of an X-ray oscillation sweep, typically specified in degrees |
@@ -906,13 +974,18 @@ Name: lambda-ber-schema
 | [temperature_control_range](temperature_control_range.md) | Temperature control range in Celsius |
 | [temperature_k](temperature_k.md) | Data collection temperature, typically specified in Kelvin |
 | [terms](terms.md) | Ontology terms describing features identified in the image |
+| [thermostat](thermostat.md) | Thermostat algorithm (e |
+| [thermostat_coupling](thermostat_coupling.md) | Thermostat coupling constant (gamma_ln for Langevin), typically in 1/ps |
 | [threshold](threshold.md) | Picking threshold |
+| [tilt_angle](tilt_angle.md) | Nominal stage tilt angle at which this image was acquired, as reported by the... |
 | [tilt_angle_increment](tilt_angle_increment.md) | Tilt angle increment between successive tilt steps |
 | [tilt_angle_max](tilt_angle_max.md) | Highest (most positive) tilt angle in the tilt series, typically specified in... |
 | [tilt_angle_min](tilt_angle_min.md) | Lowest (most negative) tilt angle in the tilt series, typically specified in ... |
 | [tilt_axis_angle](tilt_axis_angle.md) | In-plane azimuth of the tilt axis relative to the detector x-axis, typically ... |
-| [tilting_scheme](tilting_scheme.md) | Tilt scheme used during tomographic data collection |
+| [tilt_index](tilt_index.md) | Zero-based position of this image in the tilt-series stack, as ordered in the... |
+| [tilting_scheme](tilting_scheme.md) | Stage tilting scheme used during data collection |
 | [timestamp](timestamp.md) | Acquisition timestamp |
+| [timestep](timestep.md) | Integration timestep, typically in femtoseconds |
 | [title](title.md) | A human-readable name or title for this entity |
 | [tls_used](tls_used.md) | Whether TLS (Translation/Libration/Screw) refinement was used |
 | [total_dose](total_dose.md) | Total electron dose, typically specified in e-/Angstrom^2 |
@@ -920,6 +993,8 @@ Name: lambda-ber-schema
 | [total_frames](total_frames.md) | Total number of frames/images |
 | [total_rotation](total_rotation.md) | Total rotation range collected, typically specified in degrees |
 | [total_rotation_deg](total_rotation_deg.md) | Total rotation range, typically specified in degrees |
+| [total_steps](total_steps.md) | Total number of integration steps |
+| [trajectory_output_interval](trajectory_output_interval.md) | Interval between saved trajectory frames in steps |
 | [transition_pathways](transition_pathways.md) | Description of transition pathways between states |
 | [transmission](transmission.md) | X-ray beam transmission as a percentage (0-100) |
 | [transmission_percent](transmission_percent.md) | Beam transmission, typically specified as a percentage (0-100) |
@@ -946,6 +1021,7 @@ Name: lambda-ber-schema
 | [voxel_size](voxel_size.md) | Voxel size, typically specified in Angstroms |
 | [wait_time](wait_time.md) | Wait time before blotting, typically specified in seconds |
 | [wash_buffer](wash_buffer.md) | Buffer composition for washing |
+| [water_model](water_model.md) | Explicit solvent water model (e |
 | [wavelength](wavelength.md) | Neutron wavelength |
 | [wavelength_a](wavelength_a.md) | X-ray wavelength, typically specified in Angstroms |
 | [wavelength_selection_method](wavelength_selection_method.md) | Method used to select wavelength |
@@ -980,9 +1056,11 @@ Name: lambda-ber-schema
 | [BindingAffinityTypeEnum](BindingAffinityTypeEnum.md) | Types of binding affinity measurements |
 | [BiophysicalMethodEnum](BiophysicalMethodEnum.md) | Methods for biophysical measurements |
 | [BiophysicalPropertyEnum](BiophysicalPropertyEnum.md) | Types of biophysical properties |
+| [ChemicalClassEnum](ChemicalClassEnum.md) | Broad chemical kind of a SmallMolecule |
 | [ClinicalSignificanceEnum](ClinicalSignificanceEnum.md) | Clinical significance of variants |
 | [CollectionModeEnum](CollectionModeEnum.md) | Data collection modes |
 | [ComplexStabilityEnum](ComplexStabilityEnum.md) | Stability of protein complexes |
+| [ComponentInteractionTypeEnum](ComponentInteractionTypeEnum.md) | What the subject of a SampleComponentInteraction does to its object |
 | [ConformationalStateEnum](ConformationalStateEnum.md) | Conformational states |
 | [ControlSystemEnum](ControlSystemEnum.md) | Low-level control systems and middleware frameworks for device communication ... |
 | [CrystallizationMethodEnum](CrystallizationMethodEnum.md) | Methods for protein crystallization |
@@ -1012,8 +1090,11 @@ Name: lambda-ber-schema
 | [InstrumentRoleEnum](InstrumentRoleEnum.md) | Role of an instrument in an experiment |
 | [InstrumentStatusEnum](InstrumentStatusEnum.md) | Operational status of instruments |
 | [InteractionEvidenceEnum](InteractionEvidenceEnum.md) | Evidence for interactions |
+| [InteractionStatusEnum](InteractionStatusEnum.md) | Standing of an interaction claim: the sample's design, prior knowledge, or th... |
 | [InteractionTypeEnum](InteractionTypeEnum.md) | Types of molecular interactions |
 | [LIMSSystemEnum](LIMSSystemEnum.md) | Laboratory Information Management Systems (LIMS) used at structural biology f... |
+| [MDEnsembleEnum](MDEnsembleEnum.md) | Thermodynamic ensemble for MD simulation |
+| [MDStageEnum](MDStageEnum.md) | Stage within a multi-step MD simulation pipeline |
 | [MutationTypeEnum](MutationTypeEnum.md) | Types of mutations |
 | [NucleicAcidFormEnum](NucleicAcidFormEnum.md) | Form a nucleic acid strand takes in a sample |
 | [NucleicAcidSourceEnum](NucleicAcidSourceEnum.md) | How a nucleic acid strand was produced for a preparation |
@@ -1028,16 +1109,18 @@ Name: lambda-ber-schema
 | [ProcessingStatusEnum](ProcessingStatusEnum.md) | Processing status |
 | [PTMTypeEnum](PTMTypeEnum.md) | Types of post-translational modifications |
 | [PurificationStepEnum](PurificationStepEnum.md) | Protein purification steps and methods |
+| [SampleComponentRoleEnum](SampleComponentRoleEnum.md) | Part a component plays in a sample |
+| [SampleComponentTypeEnum](SampleComponentTypeEnum.md) | Kinds of thing a sample may contain |
 | [SampleNucleicAcidRoleEnum](SampleNucleicAcidRoleEnum.md) | Part a nucleic acid plays in a sample |
 | [SampleProteinRoleEnum](SampleProteinRoleEnum.md) | Part a protein plays in a sample |
 | [SampleRoleEnum](SampleRoleEnum.md) | Role of a sample in a study |
-| [SampleTypeEnum](SampleTypeEnum.md) | Types of biological samples |
+| [SampleTypeEnum](SampleTypeEnum.md) | Coarse kind of a sample, a one-word summary for search |
 | [SecondaryStructureEnum](SecondaryStructureEnum.md) | Secondary structure types |
 | [StabilityEffectEnum](StabilityEffectEnum.md) | Effect on protein stability |
 | [StructuralFeatureTypeEnum](StructuralFeatureTypeEnum.md) | Types of structural features |
 | [SymmetryEnum](SymmetryEnum.md) | Crystallographic and non-crystallographic symmetry groups for cryo-EM |
 | [TechniqueEnum](TechniqueEnum.md) | Structural biology techniques |
-| [TiltingSchemeEnum](TiltingSchemeEnum.md) | Tilt scheme used during tomographic or continuous-rotation data collection |
+| [TiltingSchemeEnum](TiltingSchemeEnum.md) | Stage tilting scheme used during data collection, including `none` for untilt... |
 | [VitrificationMethodEnum](VitrificationMethodEnum.md) | Methods for vitrification |
 | [WorkflowTypeEnum](WorkflowTypeEnum.md) | Types of processing workflows |
 | [XRaySourceTypeEnum](XRaySourceTypeEnum.md) | Types of X-ray sources |

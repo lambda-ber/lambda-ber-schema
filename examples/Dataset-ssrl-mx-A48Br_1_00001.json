@@ -18,6 +18,7 @@
       "id": "ssrl-mx:instrument/BL9-2",
       "title": "SSRL BL9-2",
       "instrument_code": "BL9-2",
+      "instrument_type": "Instrument",
       "instrument_category": "SYNCHROTRON_BEAMLINE",
       "facility_name": "SSRL",
       "beamline_id": "BL9-2"

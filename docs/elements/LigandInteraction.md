@@ -218,8 +218,8 @@ attributes:
     name: interaction_type
     description: Type of interaction
     from_schema: http://w3id.org/lambda/functional_annotation
-    rank: 1000
     domain_of:
+    - SampleComponentInteraction
     - LigandInteraction
     range: InteractionTypeEnum
   binding_site_residues:
@@ -345,10 +345,10 @@ attributes:
     name: interaction_type
     description: Type of interaction
     from_schema: http://w3id.org/lambda/functional_annotation
-    rank: 1000
     alias: interaction_type
     owner: LigandInteraction
     domain_of:
+    - SampleComponentInteraction
     - LigandInteraction
     range: InteractionTypeEnum
   binding_site_residues:
@@ -414,6 +414,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

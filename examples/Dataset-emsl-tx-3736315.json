@@ -24,6 +24,7 @@
       "title": "PNCC Arctica Cryo-EM (34251)",
       "description": "EMSL/1095 | 24/7",
       "instrument_code": "EMSL-PNCC_Arctica-34251",
+      "instrument_type": "Instrument",
       "instrument_category": "ELECTRON_MICROSCOPE",
       "facility_name": "EMSL",
       "facility_ror": "https://ror.org/05h992307",

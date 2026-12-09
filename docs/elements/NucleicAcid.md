@@ -139,6 +139,7 @@ URI: [lambda:NucleicAcid](http://w3id.org/lambda/NucleicAcid)
 | used by | used in | type | used |
 | ---  | --- | --- | --- |
 | [Dataset](Dataset.md) | [nucleic_acids](nucleic_acids.md) | range | [NucleicAcid](NucleicAcid.md) |
+| [SampleComponent](SampleComponent.md) | [nucleic_acid_id](nucleic_acid_id.md) | range | [NucleicAcid](NucleicAcid.md) |
 | [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | [nucleic_acid_id](nucleic_acid_id.md) | range | [NucleicAcid](NucleicAcid.md) |
 
 
@@ -361,6 +362,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     range: QuantityValue
     inlined: true
   function_description:
@@ -402,6 +404,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     - AggregatedProteinView
     range: DatabaseCrossReference
     multivalued: true
@@ -598,6 +601,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     range: QuantityValue
     inlined: true
   function_description:
@@ -648,6 +652,7 @@ attributes:
     domain_of:
     - Protein
     - NucleicAcid
+    - SmallMolecule
     - AggregatedProteinView
     range: DatabaseCrossReference
     multivalued: true
@@ -689,6 +694,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

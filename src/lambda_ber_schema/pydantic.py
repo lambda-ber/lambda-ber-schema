@@ -27,7 +27,7 @@ from pydantic import (
 
 
 metamodel_version = "None"
-version = "0.1.2.post389.dev0+6f146a5d"
+version = "0.1.2.post390.dev0+f48381e065"
 
 
 class ConfiguredBaseModel(BaseModel):
@@ -2673,6 +2673,38 @@ class FileFormatEnum(str, Enum):
     """
     GROMACS topology file format
     """
+    tpr = "tpr"
+    """
+    GROMACS portable binary run input (topology and simulation parameters)
+    """
+    itp = "itp"
+    """
+    GROMACS include topology file
+    """
+    mdp = "mdp"
+    """
+    GROMACS molecular dynamics parameter file
+    """
+    cpt = "cpt"
+    """
+    GROMACS checkpoint file
+    """
+    edr = "edr"
+    """
+    GROMACS binary energy file
+    """
+    mdc = "mdc"
+    """
+    MDCompress compressed molecular dynamics trajectory
+    """
+    toml = "toml"
+    """
+    TOML configuration or metadata file
+    """
+    png = "png"
+    """
+    Portable Network Graphics image
+    """
     lib = "lib"
     """
     Amber residue library file
@@ -5301,7 +5333,8 @@ class Sample(NamedThing):
                       'and this schema does not yet model those.',
                       'Leave it unset for a purified protein or complex, and for whole '
                       'cells or tissue imaged without targeting a particular '
-                      'compartment.',
+                      'compartment; sample_type: cell or tissue already says what the '
+                      'sample is.',
                       'Corresponds to cell_component on a Biohub CryoET Data Portal '
                       'dataset.'],
          'domain_of': ['Sample']} })

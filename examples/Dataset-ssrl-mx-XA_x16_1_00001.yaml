@@ -12,6 +12,7 @@ instruments:
 - id: ssrl-mx:instrument/BL12-1
   title: SSRL BL12-1
   instrument_code: BL12-1
+  instrument_type: Instrument
   instrument_category: SYNCHROTRON_BEAMLINE
   facility_name: SSRL
   beamline_id: BL12-1

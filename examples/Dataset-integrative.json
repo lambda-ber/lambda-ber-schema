@@ -23,6 +23,7 @@
       "title": "Titan Krios G3i",
       "description": "300kV cryo-electron microscope for high-resolution structure determination",
       "instrument_code": "KRIOS-001",
+      "instrument_type": "Instrument",
       "manufacturer": "Thermo Fisher Scientific",
       "model": "Titan Krios G3i",
       "current_status": "operational"
@@ -32,6 +33,7 @@
       "title": "SIBYLS Beamline 12.3.1",
       "description": "SAXS/WAXS beamline at Advanced Light Source",
       "instrument_code": "SIBYLS-12.3.1",
+      "instrument_type": "Instrument",
       "manufacturer": "Advanced Light Source",
       "model": "Beamline 12.3.1",
       "current_status": "operational"

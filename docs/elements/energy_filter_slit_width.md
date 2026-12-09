@@ -3,11 +3,6 @@
 # Slot: energy_filter_slit_width 
 
 
-_Energy filter slit width in eV_
-
-
-
-
 
 URI: [lambda:energy_filter_slit_width](http://w3id.org/lambda/energy_filter_slit_width)
 Alias: energy_filter_slit_width
@@ -22,6 +17,7 @@ Alias: energy_filter_slit_width
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [ExperimentRun](ExperimentRun.md) | An experimental data collection session |  no  |
 | [CryoEMInstrument](CryoEMInstrument.md) | Cryo-EM microscope specifications |  no  |
 
 
@@ -31,7 +27,7 @@ Alias: energy_filter_slit_width
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
@@ -43,13 +39,6 @@ Alias: energy_filter_slit_width
 
 
 
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
-
-
-
 
 ## Mappings
 
@@ -57,7 +46,6 @@ Alias: energy_filter_slit_width
 | ---  | ---  |
 | self | lambda:energy_filter_slit_width |
 | native | lambda:energy_filter_slit_width |
-| exact | mmCIF:_em_imaging.energy_filter_slit_width |
 
 
 
@@ -67,17 +55,11 @@ Alias: energy_filter_slit_width
 <details>
 ```yaml
 name: energy_filter_slit_width
-description: Energy filter slit width in eV
-from_schema: http://w3id.org/lambda/
-exact_mappings:
-- mmCIF:_em_imaging.energy_filter_slit_width
-rank: 1000
 alias: energy_filter_slit_width
-owner: CryoEMInstrument
 domain_of:
 - CryoEMInstrument
-range: QuantityValue
-inlined: true
+- ExperimentRun
+range: string
 
 ```
 </details>
