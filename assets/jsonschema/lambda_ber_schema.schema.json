@@ -177,6 +177,26 @@
             "title": "AggregatedProteinView",
             "type": "object"
         },
+        "AlignmentMethodEnum": {
+            "description": "What a tilt-series alignment was computed from",
+            "enum": [
+                "fiducial_based",
+                "patch_tracking",
+                "projection_matching",
+                "simulated"
+            ],
+            "title": "AlignmentMethodEnum",
+            "type": "string"
+        },
+        "AlignmentTypeEnum": {
+            "description": "Whether a tilt-series alignment is global or local",
+            "enum": [
+                "global_alignment",
+                "local_alignment"
+            ],
+            "title": "AlignmentTypeEnum",
+            "type": "string"
+        },
         "AnnotationSourceEnum": {
             "description": "Sources of functional annotations",
             "enum": [
@@ -2617,6 +2637,16 @@
                     "description": "All tilt series, each acquired during one experiment run",
                     "items": {
                         "$ref": "#/$defs/TiltSeries"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "tilt_series_alignments": {
+                    "description": "All tilt-series alignments",
+                    "items": {
+                        "$ref": "#/$defs/TiltSeriesAlignment"
                     },
                     "type": [
                         "array",
@@ -12077,6 +12107,72 @@
             "title": "TiltSeriesAcquisition",
             "type": "object"
         },
+        "TiltSeriesAlignment": {
+            "additionalProperties": false,
+            "description": "One alignment of a tilt series: the transforms that register its images to a common frame so a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.",
+            "properties": {
+                "alignment_method": {
+                    "$ref": "#/$defs/AlignmentMethodEnum",
+                    "description": "What the alignment was computed from"
+                },
+                "alignment_type": {
+                    "$ref": "#/$defs/AlignmentTypeEnum",
+                    "description": "Whether only a rigid alignment of each image is available (global_alignment) or a non-rigid one too (local_alignment)"
+                },
+                "description": {
+                    "description": "A detailed textual description of this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "file_ids": {
+                    "description": "Files holding the alignment, such as IMOD .xf and .tlt or an AreTomo .aln",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
+                    "type": "string"
+                },
+                "software_name": {
+                    "description": "Software that produced the alignment (e.g., IMOD, AreTomo)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this alignment registers",
+                    "type": "string"
+                },
+                "title": {
+                    "description": "A human-readable name or title for this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "workflow_id": {
+                    "description": "The workflow run that produced this alignment",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "tilt_series_id",
+                "id"
+            ],
+            "title": "TiltSeriesAlignment",
+            "type": "object"
+        },
         "TiltingSchemeEnum": {
             "description": "Stage tilting scheme used during data collection, including `none` for untilted acquisitions",
             "enum": [
@@ -13932,6 +14028,16 @@
             "description": "All tilt series, each acquired during one experiment run",
             "items": {
                 "$ref": "#/$defs/TiltSeries"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "tilt_series_alignments": {
+            "description": "All tilt-series alignments",
+            "items": {
+                "$ref": "#/$defs/TiltSeriesAlignment"
             },
             "type": [
                 "array",

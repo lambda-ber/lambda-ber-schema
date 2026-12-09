@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-09T13:22:39
+# Generation date: 2026-12-09T13:24:36
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -361,6 +361,10 @@ class TiltSeriesId(NamedThingId):
     pass
 
 
+class TiltSeriesAlignmentId(NamedThingId):
+    pass
+
+
 class ImageId(NamedThingId):
     pass
 
@@ -521,6 +525,7 @@ class Dataset(NamedThing):
     sample_preparations: Optional[Union[dict[Union[str, SamplePreparationId], Union[dict, "SamplePreparation"]], list[Union[dict, "SamplePreparation"]]]] = empty_dict()
     experiment_runs: Optional[Union[dict[Union[str, ExperimentRunId], Union[dict, "ExperimentRun"]], list[Union[dict, "ExperimentRun"]]]] = empty_dict()
     tilt_series: Optional[Union[dict[Union[str, TiltSeriesId], Union[dict, "TiltSeries"]], list[Union[dict, "TiltSeries"]]]] = empty_dict()
+    tilt_series_alignments: Optional[Union[dict[Union[str, TiltSeriesAlignmentId], Union[dict, "TiltSeriesAlignment"]], list[Union[dict, "TiltSeriesAlignment"]]]] = empty_dict()
     workflow_runs: Optional[Union[dict[Union[str, WorkflowRunId], Union[dict, "WorkflowRun"]], list[Union[dict, "WorkflowRun"]]]] = empty_dict()
     data_files: Optional[Union[dict[Union[str, DataFileId], Union[dict, "DataFile"]], list[Union[dict, "DataFile"]]]] = empty_dict()
     images: Optional[Union[dict[Union[str, ImageId], Union[dict, "Image"]], list[Union[dict, "Image"]]]] = empty_dict()
@@ -576,6 +581,8 @@ class Dataset(NamedThing):
         self._normalize_inlined_as_list(slot_name="experiment_runs", slot_type=ExperimentRun, key_name="id", keyed=True)
 
         self._normalize_inlined_as_list(slot_name="tilt_series", slot_type=TiltSeries, key_name="id", keyed=True)
+
+        self._normalize_inlined_as_list(slot_name="tilt_series_alignments", slot_type=TiltSeriesAlignment, key_name="id", keyed=True)
 
         self._normalize_inlined_as_list(slot_name="workflow_runs", slot_type=WorkflowRun, key_name="id", keyed=True)
 
@@ -3131,6 +3138,58 @@ class TiltSeriesAcquisition(AttributeGroup):
 
         if self.dual_tilt_axis_rotation is not None and not isinstance(self.dual_tilt_axis_rotation, QuantityValue):
             self.dual_tilt_axis_rotation = QuantityValue(**as_dict(self.dual_tilt_axis_rotation))
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class TiltSeriesAlignment(NamedThing):
+    """
+    One alignment of a tilt series: the transforms that register its images to a common frame so a tomogram can be
+    reconstructed. A tilt series can have several, and each tomogram names the one it was reconstructed from in
+    Tomogram.alignment_id.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["TiltSeriesAlignment"]
+    class_class_curie: ClassVar[str] = "lambda:TiltSeriesAlignment"
+    class_name: ClassVar[str] = "TiltSeriesAlignment"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.TiltSeriesAlignment
+
+    id: Union[str, TiltSeriesAlignmentId] = None
+    tilt_series_id: Union[str, TiltSeriesId] = None
+    alignment_type: Optional[Union[str, "AlignmentTypeEnum"]] = None
+    alignment_method: Optional[Union[str, "AlignmentMethodEnum"]] = None
+    software_name: Optional[str] = None
+    workflow_id: Optional[Union[str, WorkflowRunId]] = None
+    file_ids: Optional[Union[Union[str, DataFileId], list[Union[str, DataFileId]]]] = empty_list()
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, TiltSeriesAlignmentId):
+            self.id = TiltSeriesAlignmentId(self.id)
+
+        if self._is_empty(self.tilt_series_id):
+            self.MissingRequiredField("tilt_series_id")
+        if not isinstance(self.tilt_series_id, TiltSeriesId):
+            self.tilt_series_id = TiltSeriesId(self.tilt_series_id)
+
+        if self.alignment_type is not None and not isinstance(self.alignment_type, AlignmentTypeEnum):
+            self.alignment_type = AlignmentTypeEnum(self.alignment_type)
+
+        if self.alignment_method is not None and not isinstance(self.alignment_method, AlignmentMethodEnum):
+            self.alignment_method = AlignmentMethodEnum(self.alignment_method)
+
+        if self.software_name is not None and not isinstance(self.software_name, str):
+            self.software_name = str(self.software_name)
+
+        if self.workflow_id is not None and not isinstance(self.workflow_id, WorkflowRunId):
+            self.workflow_id = WorkflowRunId(self.workflow_id)
+
+        if not isinstance(self.file_ids, list):
+            self.file_ids = [self.file_ids] if self.file_ids is not None else []
+        self.file_ids = [v if isinstance(v, DataFileId) else DataFileId(v) for v in self.file_ids]
 
         super().__post_init__(**kwargs)
 
@@ -8874,6 +8933,44 @@ class ParticleConcentrationEnum(EnumDefinitionImpl):
         description="Assessment of particle concentration on a cryo-EM grid",
     )
 
+class AlignmentTypeEnum(EnumDefinitionImpl):
+    """
+    Whether a tilt-series alignment is global or local
+    """
+    global_alignment = PermissibleValue(
+        text="global_alignment",
+        description="Only a rigid alignment of each image is available")
+    local_alignment = PermissibleValue(
+        text="local_alignment",
+        description="A non-rigid alignment of each image is available")
+
+    _defn = EnumDefinition(
+        name="AlignmentTypeEnum",
+        description="Whether a tilt-series alignment is global or local",
+    )
+
+class AlignmentMethodEnum(EnumDefinitionImpl):
+    """
+    What a tilt-series alignment was computed from
+    """
+    fiducial_based = PermissibleValue(
+        text="fiducial_based",
+        description="Computed from fiducial markers")
+    patch_tracking = PermissibleValue(
+        text="patch_tracking",
+        description="Computed by tracking patches of the specimen, without fiducials, as IMOD does")
+    projection_matching = PermissibleValue(
+        text="projection_matching",
+        description="Computed by matching the images to projections of a reconstruction, as AreTomo does")
+    simulated = PermissibleValue(
+        text="simulated",
+        description="Derived from the known geometry of a simulated tilt series")
+
+    _defn = EnumDefinition(
+        name="AlignmentMethodEnum",
+        description="What a tilt-series alignment was computed from",
+    )
+
 class TiltingSchemeEnum(EnumDefinitionImpl):
     """
     Stage tilting scheme used during data collection, including `none` for untilted acquisitions
@@ -9959,6 +10056,9 @@ slots.dataset__experiment_runs = Slot(uri=LAMBDA.experiment_runs, name="dataset_
 
 slots.dataset__tilt_series = Slot(uri=LAMBDA.tilt_series, name="dataset__tilt_series", curie=LAMBDA.curie('tilt_series'),
                    model_uri=LAMBDA.dataset__tilt_series, domain=None, range=Optional[Union[dict[Union[str, TiltSeriesId], Union[dict, TiltSeries]], list[Union[dict, TiltSeries]]]])
+
+slots.dataset__tilt_series_alignments = Slot(uri=LAMBDA.tilt_series_alignments, name="dataset__tilt_series_alignments", curie=LAMBDA.curie('tilt_series_alignments'),
+                   model_uri=LAMBDA.dataset__tilt_series_alignments, domain=None, range=Optional[Union[dict[Union[str, TiltSeriesAlignmentId], Union[dict, TiltSeriesAlignment]], list[Union[dict, TiltSeriesAlignment]]]])
 
 slots.dataset__workflow_runs = Slot(uri=LAMBDA.workflow_runs, name="dataset__workflow_runs", curie=LAMBDA.curie('workflow_runs'),
                    model_uri=LAMBDA.dataset__workflow_runs, domain=None, range=Optional[Union[dict[Union[str, WorkflowRunId], Union[dict, WorkflowRun]], list[Union[dict, WorkflowRun]]]])
@@ -11415,6 +11515,24 @@ slots.tiltSeriesAcquisition__total_dose = Slot(uri=LAMBDA.total_dose, name="tilt
 
 slots.tiltSeriesAcquisition__dual_tilt_axis_rotation = Slot(uri=LAMBDA.dual_tilt_axis_rotation, name="tiltSeriesAcquisition__dual_tilt_axis_rotation", curie=LAMBDA.curie('dual_tilt_axis_rotation'),
                    model_uri=LAMBDA.tiltSeriesAcquisition__dual_tilt_axis_rotation, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignment__tilt_series_id = Slot(uri=LAMBDA.tilt_series_id, name="tiltSeriesAlignment__tilt_series_id", curie=LAMBDA.curie('tilt_series_id'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__tilt_series_id, domain=None, range=Union[str, TiltSeriesId])
+
+slots.tiltSeriesAlignment__alignment_type = Slot(uri=LAMBDA.alignment_type, name="tiltSeriesAlignment__alignment_type", curie=LAMBDA.curie('alignment_type'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__alignment_type, domain=None, range=Optional[Union[str, "AlignmentTypeEnum"]])
+
+slots.tiltSeriesAlignment__alignment_method = Slot(uri=LAMBDA.alignment_method, name="tiltSeriesAlignment__alignment_method", curie=LAMBDA.curie('alignment_method'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__alignment_method, domain=None, range=Optional[Union[str, "AlignmentMethodEnum"]])
+
+slots.tiltSeriesAlignment__software_name = Slot(uri=LAMBDA.software_name, name="tiltSeriesAlignment__software_name", curie=LAMBDA.curie('software_name'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__software_name, domain=None, range=Optional[str])
+
+slots.tiltSeriesAlignment__workflow_id = Slot(uri=LAMBDA.workflow_id, name="tiltSeriesAlignment__workflow_id", curie=LAMBDA.curie('workflow_id'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__workflow_id, domain=None, range=Optional[Union[str, WorkflowRunId]])
+
+slots.tiltSeriesAlignment__file_ids = Slot(uri=LAMBDA.file_ids, name="tiltSeriesAlignment__file_ids", curie=LAMBDA.curie('file_ids'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__file_ids, domain=None, range=Optional[Union[Union[str, DataFileId], list[Union[str, DataFileId]]]])
 
 slots.image__file_name = Slot(uri=LAMBDA.file_name, name="image__file_name", curie=LAMBDA.curie('file_name'),
                    model_uri=LAMBDA.image__file_name, domain=None, range=str)

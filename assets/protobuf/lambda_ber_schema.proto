@@ -306,6 +306,7 @@ message Dataset
  repeated  samplePreparation samplePreparations = 0
  repeated  experimentRun experimentRuns = 0
  repeated  tiltSeries tiltSeries = 0
+ repeated  tiltSeriesAlignment tiltSeriesAlignments = 0
  repeated  workflowRun workflowRuns = 0
  repeated  dataFile dataFiles = 0
  repeated  image images = 0
@@ -1532,6 +1533,19 @@ message TiltSeriesAcquisition
   quantityValue dosePerTilt = 0
   quantityValue totalDose = 0
   quantityValue dualTiltAxisRotation = 0
+ }
+// One alignment of a tilt series: the transforms that register its images to a common frame so a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.
+message TiltSeriesAlignment
+ {
+  uriorcurie id = 0
+  string title = 0
+  string description = 0
+  tiltSeries tiltSeriesId = 0
+  alignmentTypeEnum alignmentType = 0
+  alignmentMethodEnum alignmentMethod = 0
+  string softwareName = 0
+  workflowRun workflowId = 0
+ repeated  dataFile fileIds = 0
  }
 // M:N link between WorkflowRun and source ExperimentRuns
 message WorkflowExperimentAssociation

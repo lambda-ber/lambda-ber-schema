@@ -5086,6 +5086,52 @@
       ]
     },
     {
+      "name": "AlignmentTypeEnum",
+      "definition_uri": "http://w3id.org/lambda/AlignmentTypeEnum",
+      "description": "Whether a tilt-series alignment is global or local",
+      "comments": [
+        "The values are not plain global and local because `global` is a Python keyword, which the Pydantic generator would emit as an enum member name. They correspond to the portal's GLOBAL and LOCAL."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "permissible_values": [
+        {
+          "text": "global_alignment",
+          "description": "Only a rigid alignment of each image is available"
+        },
+        {
+          "text": "local_alignment",
+          "description": "A non-rigid alignment of each image is available"
+        }
+      ]
+    },
+    {
+      "name": "AlignmentMethodEnum",
+      "definition_uri": "http://w3id.org/lambda/AlignmentMethodEnum",
+      "description": "What a tilt-series alignment was computed from",
+      "comments": [
+        "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "permissible_values": [
+        {
+          "text": "fiducial_based",
+          "description": "Computed from fiducial markers"
+        },
+        {
+          "text": "patch_tracking",
+          "description": "Computed by tracking patches of the specimen, without fiducials, as IMOD does"
+        },
+        {
+          "text": "projection_matching",
+          "description": "Computed by matching the images to projections of a reconstruction, as AreTomo does"
+        },
+        {
+          "text": "simulated",
+          "description": "Derived from the known geometry of a simulated tilt series"
+        }
+      ]
+    },
+    {
       "name": "TiltingSchemeEnum",
       "definition_uri": "http://w3id.org/lambda/TiltingSchemeEnum",
       "description": "Stage tilting scheme used during data collection, including `none` for untilted acquisitions",
@@ -10693,6 +10739,22 @@
         "Dataset"
       ],
       "range": "TiltSeries",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__tilt_series_alignments",
+      "description": "All tilt-series alignments",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/tilt_series_alignments",
+      "alias": "tilt_series_alignments",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "TiltSeriesAlignment",
       "multivalued": true,
       "inlined": true,
       "inlined_as_list": true,
@@ -17944,6 +18006,86 @@
       ],
       "range": "QuantityValue",
       "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__tilt_series_id",
+      "description": "The tilt series this alignment registers",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/tilt_series_id",
+      "alias": "tilt_series_id",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "TiltSeries",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__alignment_type",
+      "description": "Whether only a rigid alignment of each image is available (global_alignment) or a non-rigid one too (local_alignment)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/alignment_type",
+      "alias": "alignment_type",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "AlignmentTypeEnum",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__alignment_method",
+      "description": "What the alignment was computed from",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/alignment_method",
+      "alias": "alignment_method",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "AlignmentMethodEnum",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__software_name",
+      "description": "Software that produced the alignment (e.g., IMOD, AreTomo)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/software_name",
+      "alias": "software_name",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__workflow_id",
+      "description": "The workflow run that produced this alignment",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/workflow_id",
+      "alias": "workflow_id",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "WorkflowRun",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__file_ids",
+      "description": "Files holding the alignment, such as IMOD .xf and .tlt or an AreTomo .aln",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/file_ids",
+      "alias": "file_ids",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "DataFile",
+      "multivalued": true,
       "@type": "SlotDefinition"
     },
     {
@@ -27273,6 +27415,7 @@
         "dataset__sample_preparations",
         "dataset__experiment_runs",
         "dataset__tilt_series",
+        "dataset__tilt_series_alignments",
         "dataset__workflow_runs",
         "dataset__data_files",
         "dataset__images",
@@ -27402,6 +27545,14 @@
           "name": "tilt_series",
           "description": "All tilt series, each acquired during one experiment run",
           "range": "TiltSeries",
+          "multivalued": true,
+          "inlined_as_list": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "tilt_series_alignments",
+          "description": "All tilt-series alignments",
+          "range": "TiltSeriesAlignment",
           "multivalued": true,
           "inlined_as_list": true,
           "@type": "SlotDefinition"
@@ -32334,6 +32485,70 @@
         }
       ],
       "class_uri": "http://w3id.org/lambda/TiltSeriesAcquisition",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "TiltSeriesAlignment",
+      "definition_uri": "http://w3id.org/lambda/TiltSeriesAlignment",
+      "description": "One alignment of a tilt series: the transforms that register its images to a common frame so a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.",
+      "comments": [
+        "A minimal record for now: what was aligned, how, by which workflow and in which files. Volume offsets, the affine matrix and per-tilt parameters are to follow (#152)."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "is_a": "NamedThing",
+      "slots": [
+        "namedThing__id",
+        "namedThing__title",
+        "namedThing__description",
+        "tiltSeriesAlignment__tilt_series_id",
+        "tiltSeriesAlignment__alignment_type",
+        "tiltSeriesAlignment__alignment_method",
+        "tiltSeriesAlignment__software_name",
+        "tiltSeriesAlignment__workflow_id",
+        "tiltSeriesAlignment__file_ids"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "tilt_series_id",
+          "description": "The tilt series this alignment registers",
+          "range": "TiltSeries",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "alignment_type",
+          "description": "Whether only a rigid alignment of each image is available (global_alignment) or a non-rigid one too (local_alignment)",
+          "range": "AlignmentTypeEnum",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "alignment_method",
+          "description": "What the alignment was computed from",
+          "range": "AlignmentMethodEnum",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "software_name",
+          "description": "Software that produced the alignment (e.g., IMOD, AreTomo)",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "workflow_id",
+          "description": "The workflow run that produced this alignment",
+          "range": "WorkflowRun",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "file_ids",
+          "description": "Files holding the alignment, such as IMOD .xf and .tlt or an AreTomo .aln",
+          "range": "DataFile",
+          "multivalued": true,
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/TiltSeriesAlignment",
       "@type": "ClassDefinition"
     },
     {
@@ -37569,7 +37784,7 @@
   "source_file": "lambda_rocrate_core.yaml",
   "source_file_date": "2026-12-09T10:11:22",
   "source_file_size": 94945,
-  "generation_date": "2026-12-09T13:23:48",
+  "generation_date": "2026-12-09T13:25:48",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/rocrate/jsonld/lambda_rocrate_core.context.jsonld",

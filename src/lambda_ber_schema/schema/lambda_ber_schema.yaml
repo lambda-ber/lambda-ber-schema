@@ -335,6 +335,11 @@ classes:
         range: TiltSeries
         multivalued: true
         inlined_as_list: true
+      tilt_series_alignments:
+        description: "All tilt-series alignments"
+        range: TiltSeriesAlignment
+        multivalued: true
+        inlined_as_list: true
       workflow_runs:
         description: "All workflow runs (computational processing)"
         range: WorkflowRun
@@ -2885,6 +2890,36 @@ classes:
         inlined: true
         exact_mappings:
           - mmCIF:_em_tomography.dual_tilt_axis_rotation
+
+  TiltSeriesAlignment:
+    is_a: NamedThing
+    description: >-
+      One alignment of a tilt series: the transforms that register its images to a common frame so
+      a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the
+      one it was reconstructed from in Tomogram.alignment_id.
+    comments:
+      - "A minimal record for now: what was aligned, how, by which workflow and in which files. Volume offsets, the affine matrix and per-tilt parameters are to follow (#152)."
+    attributes:
+      tilt_series_id:
+        description: "The tilt series this alignment registers"
+        range: TiltSeries
+        required: true
+      alignment_type:
+        description: "Whether only a rigid alignment of each image is available (global_alignment) or a non-rigid one too (local_alignment)"
+        range: AlignmentTypeEnum
+      alignment_method:
+        description: "What the alignment was computed from"
+        range: AlignmentMethodEnum
+      software_name:
+        description: "Software that produced the alignment (e.g., IMOD, AreTomo)"
+        range: string
+      workflow_id:
+        description: "The workflow run that produced this alignment"
+        range: WorkflowRun
+      file_ids:
+        description: "Files holding the alignment, such as IMOD .xf and .tlt or an AreTomo .aln"
+        range: DataFile
+        multivalued: true
 
   Image:
     is_a: NamedThing
@@ -6911,6 +6946,30 @@ enums:
         description: "Particle concentration is too low for efficient data collection"
       too_high:
         description: "Particle concentration is too high, causing overlapping particles"
+
+  AlignmentTypeEnum:
+    description: "Whether a tilt-series alignment is global or local"
+    comments:
+      - "The values are not plain global and local because `global` is a Python keyword, which the Pydantic generator would emit as an enum member name. They correspond to the portal's GLOBAL and LOCAL."
+    permissible_values:
+      global_alignment:
+        description: "Only a rigid alignment of each image is available"
+      local_alignment:
+        description: "A non-rigid alignment of each image is available"
+
+  AlignmentMethodEnum:
+    description: "What a tilt-series alignment was computed from"
+    comments:
+      - "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+    permissible_values:
+      fiducial_based:
+        description: "Computed from fiducial markers"
+      patch_tracking:
+        description: "Computed by tracking patches of the specimen, without fiducials, as IMOD does"
+      projection_matching:
+        description: "Computed by matching the images to projections of a reconstruction, as AreTomo does"
+      simulated:
+        description: "Derived from the known geometry of a simulated tilt series"
 
   TiltingSchemeEnum:
     description: "Stage tilting scheme used during data collection, including `none` for untilted acquisitions"

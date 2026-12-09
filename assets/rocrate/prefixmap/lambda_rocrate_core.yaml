@@ -353,6 +353,9 @@
    "TiltSeriesAcquisition": {
       "@id": "lambda:TiltSeriesAcquisition"
    },
+   "TiltSeriesAlignment": {
+      "@id": "lambda:TiltSeriesAlignment"
+   },
    "WorkflowExperimentAssociation": {
       "@id": "lambda:WorkflowExperimentAssociation"
    },

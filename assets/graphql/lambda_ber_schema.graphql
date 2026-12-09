@@ -9,6 +9,20 @@ enum AffinityUnitEnum
     picomolar
   }
 
+enum AlignmentMethodEnum
+  {
+    fiducial_based
+    patch_tracking
+    projection_matching
+    simulated
+  }
+
+enum AlignmentTypeEnum
+  {
+    global_alignment
+    local_alignment
+  }
+
 enum AnnotationSourceEnum
   {
     pdbe
@@ -1416,6 +1430,7 @@ type Dataset
     samplePreparations: [SamplePreparation]
     experimentRuns: [ExperimentRun]
     tiltSeries: [TiltSeries]
+    tiltSeriesAlignments: [TiltSeriesAlignment]
     workflowRuns: [WorkflowRun]
     dataFiles: [DataFile]
     images: [Image]
@@ -2649,6 +2664,19 @@ type TiltSeriesAcquisition
     dosePerTilt: QuantityValue
     totalDose: QuantityValue
     dualTiltAxisRotation: QuantityValue
+  }
+
+type TiltSeriesAlignment
+  {
+    id: Uriorcurie!
+    title: String
+    description: String
+    tiltSeriesId: TiltSeries!
+    alignmentType: AlignmentTypeEnum
+    alignmentMethod: AlignmentMethodEnum
+    softwareName: String
+    workflowId: WorkflowRun
+    fileIds: [DataFile]
   }
 
 type WorkflowExperimentAssociation

@@ -4013,6 +4013,42 @@ class ParticleConcentrationEnum(str, Enum):
     """
 
 
+class AlignmentTypeEnum(str, Enum):
+    """
+    Whether a tilt-series alignment is global or local
+    """
+    global_alignment = "global_alignment"
+    """
+    Only a rigid alignment of each image is available
+    """
+    local_alignment = "local_alignment"
+    """
+    A non-rigid alignment of each image is available
+    """
+
+
+class AlignmentMethodEnum(str, Enum):
+    """
+    What a tilt-series alignment was computed from
+    """
+    fiducial_based = "fiducial_based"
+    """
+    Computed from fiducial markers
+    """
+    patch_tracking = "patch_tracking"
+    """
+    Computed by tracking patches of the specimen, without fiducials, as IMOD does
+    """
+    projection_matching = "projection_matching"
+    """
+    Computed by matching the images to projections of a reconstruction, as AreTomo does
+    """
+    simulated = "simulated"
+    """
+    Derived from the known geometry of a simulated tilt series
+    """
+
+
 class TiltingSchemeEnum(str, Enum):
     """
     Stage tilting scheme used during data collection, including `none` for untilted acquisitions
@@ -5128,6 +5164,7 @@ class Dataset(NamedThing):
     sample_preparations: Optional[list[SamplePreparation]] = Field(default=None, description="""All sample preparations""", json_schema_extra = { "linkml_meta": {'alias': 'sample_preparations', 'domain_of': ['Dataset']} })
     experiment_runs: Optional[list[ExperimentRun]] = Field(default=None, description="""All experiment runs (data collection sessions)""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_runs', 'domain_of': ['Dataset']} })
     tilt_series: Optional[list[TiltSeries]] = Field(default=None, description="""All tilt series, each acquired during one experiment run""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series', 'domain_of': ['Dataset']} })
+    tilt_series_alignments: Optional[list[TiltSeriesAlignment]] = Field(default=None, description="""All tilt-series alignments""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_alignments', 'domain_of': ['Dataset']} })
     workflow_runs: Optional[list[WorkflowRun]] = Field(default=None, description="""All workflow runs (computational processing)""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_runs', 'domain_of': ['Dataset']} })
     data_files: Optional[list[DataFile]] = Field(default=None, description="""All data files""", json_schema_extra = { "linkml_meta": {'alias': 'data_files', 'domain_of': ['Dataset']} })
     images: Optional[list[Union[Image,Image2D,Image3D,FTIRImage,Movie,Micrograph,FluorescenceImage,OpticalImage,XRFImage]]] = Field(default=None, description="""All images""", json_schema_extra = { "linkml_meta": {'alias': 'images', 'domain_of': ['Dataset']} })
@@ -6978,7 +7015,7 @@ class WorkflowRun(NamedThing):
          'related_mappings': ['IHMCIF:_ihm_modeling_protocol_details.step_method']} })
     processing_level: Optional[QuantityValue] = Field(default=None, description="""Processing level (0=raw, 1=corrected, 2=derived, 3=model)""", json_schema_extra = { "linkml_meta": {'alias': 'processing_level', 'domain_of': ['WorkflowRun']} })
     software_name: str = Field(default=..., description="""Software used for processing""", json_schema_extra = { "linkml_meta": {'alias': 'software_name',
-         'domain_of': ['WorkflowRun'],
+         'domain_of': ['WorkflowRun', 'TiltSeriesAlignment'],
          'related_mappings': ['IHMCIF:_ihm_modeling_protocol_details.software_id']} })
     software_version: Optional[str] = Field(default=None, description="""Software version""", json_schema_extra = { "linkml_meta": {'alias': 'software_version', 'domain_of': ['WorkflowRun']} })
     additional_software: Optional[str] = Field(default=None, description="""Additional software used in pipeline""", json_schema_extra = { "linkml_meta": {'alias': 'additional_software', 'domain_of': ['WorkflowRun']} })
@@ -7259,6 +7296,33 @@ class TiltSeriesAcquisition(AttributeGroup):
          'domain_of': ['NamedThing', 'AttributeGroup', 'SampleComponentInteraction']} })
 
 
+class TiltSeriesAlignment(NamedThing):
+    """
+    One alignment of a tilt series: the transforms that register its images to a common frame so a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['A minimal record for now: what was aligned, how, by which '
+                      'workflow and in which files. Volume offsets, the affine matrix '
+                      'and per-tilt parameters are to follow (#152).'],
+         'from_schema': 'http://w3id.org/lambda/'})
+
+    tilt_series_id: str = Field(default=..., description="""The tilt series this alignment registers""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['TiltSeriesAlignment', 'Image2D']} })
+    alignment_type: Optional[AlignmentTypeEnum] = Field(default=None, description="""Whether only a rigid alignment of each image is available (global_alignment) or a non-rigid one too (local_alignment)""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_type', 'domain_of': ['TiltSeriesAlignment']} })
+    alignment_method: Optional[AlignmentMethodEnum] = Field(default=None, description="""What the alignment was computed from""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_method', 'domain_of': ['TiltSeriesAlignment']} })
+    software_name: Optional[str] = Field(default=None, description="""Software that produced the alignment (e.g., IMOD, AreTomo)""", json_schema_extra = { "linkml_meta": {'alias': 'software_name', 'domain_of': ['WorkflowRun', 'TiltSeriesAlignment']} })
+    workflow_id: Optional[str] = Field(default=None, description="""The workflow run that produced this alignment""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_id',
+         'domain_of': ['TiltSeriesAlignment',
+                       'StudyWorkflowAssociation',
+                       'WorkflowExperimentAssociation',
+                       'WorkflowInputAssociation',
+                       'WorkflowOutputAssociation',
+                       'WorkflowPersonAssociation']} })
+    file_ids: Optional[list[str]] = Field(default=None, description="""Files holding the alignment, such as IMOD .xf and .tlt or an AreTomo .aln""", json_schema_extra = { "linkml_meta": {'alias': 'file_ids', 'domain_of': ['TiltSeriesAlignment']} })
+    id: str = Field(default=..., description="""Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.""", json_schema_extra = { "linkml_meta": {'alias': 'id', 'domain_of': ['Attribute', 'NamedThing']} })
+    title: Optional[str] = Field(default=None, description="""A human-readable name or title for this entity""", json_schema_extra = { "linkml_meta": {'alias': 'title', 'domain_of': ['NamedThing'], 'slot_uri': 'dcterms:title'} })
+    description: Optional[str] = Field(default=None, description="""A detailed textual description of this entity""", json_schema_extra = { "linkml_meta": {'alias': 'description',
+         'domain_of': ['NamedThing', 'AttributeGroup', 'SampleComponentInteraction']} })
+
+
 class Image(NamedThing):
     """
     An image file from structural biology experiments
@@ -7304,7 +7368,7 @@ class Image2D(Image):
 
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
-    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['Image2D']} })
+    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['TiltSeriesAlignment', 'Image2D']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
                       'angle from tilt-series alignment belongs with the alignment, '
@@ -7421,7 +7485,7 @@ class Movie(Image2D):
     acquisition_group: Optional[str] = Field(default=None, description="""Acquisition group identifier (e.g., template or area)""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_group', 'domain_of': ['Movie']} })
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
-    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['Image2D']} })
+    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['TiltSeriesAlignment', 'Image2D']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
                       'angle from tilt-series alignment belongs with the alignment, '
@@ -7492,7 +7556,7 @@ class Micrograph(Image2D):
          'domain_of': ['Micrograph']} })
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
-    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['Image2D']} })
+    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['TiltSeriesAlignment', 'Image2D']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
                       'angle from tilt-series alignment belongs with the alignment, '
@@ -7604,7 +7668,7 @@ class FluorescenceImage(Image2D):
     quantum_yield: Optional[QuantityValue] = Field(default=None, description="""Quantum yield of the fluorophore""", json_schema_extra = { "linkml_meta": {'alias': 'quantum_yield', 'domain_of': ['FluorescenceImage']} })
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
-    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['Image2D']} })
+    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['TiltSeriesAlignment', 'Image2D']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
                       'angle from tilt-series alignment belongs with the alignment, '
@@ -7670,7 +7734,7 @@ class OpticalImage(Image2D):
     contrast_method: Optional[str] = Field(default=None, description="""Contrast enhancement method used""", json_schema_extra = { "linkml_meta": {'alias': 'contrast_method', 'domain_of': ['OpticalImage']} })
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
-    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['Image2D']} })
+    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['TiltSeriesAlignment', 'Image2D']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
                       'angle from tilt-series alignment belongs with the alignment, '
@@ -7747,7 +7811,7 @@ class XRFImage(Image2D):
     calibration_standard: Optional[str] = Field(default=None, description="""Reference standard used for calibration""", json_schema_extra = { "linkml_meta": {'alias': 'calibration_standard', 'domain_of': ['XRFImage']} })
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
-    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['Image2D']} })
+    tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id', 'domain_of': ['TiltSeriesAlignment', 'Image2D']} })
     tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Nominal stage tilt angle at which this image was acquired, as reported by the microscope, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle',
          'comments': ['This is the raw angle the microscope reported. The refined '
                       'angle from tilt-series alignment belongs with the alignment, '
@@ -8519,7 +8583,8 @@ class StudyWorkflowAssociation(ConfiguredBaseModel):
                        'StudyPersonAssociation',
                        'StudyOrganizationAssociation']} })
     workflow_id: str = Field(default=..., description="""Reference to the workflow run""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_id',
-         'domain_of': ['StudyWorkflowAssociation',
+         'domain_of': ['TiltSeriesAlignment',
+                       'StudyWorkflowAssociation',
                        'WorkflowExperimentAssociation',
                        'WorkflowInputAssociation',
                        'WorkflowOutputAssociation',
@@ -8802,7 +8867,8 @@ class WorkflowExperimentAssociation(ConfiguredBaseModel):
          'related_mappings': ['IHMCIF:_ihm_modeling_protocol_details']})
 
     workflow_id: str = Field(default=..., description="""Reference to the workflow run""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_id',
-         'domain_of': ['StudyWorkflowAssociation',
+         'domain_of': ['TiltSeriesAlignment',
+                       'StudyWorkflowAssociation',
                        'WorkflowExperimentAssociation',
                        'WorkflowInputAssociation',
                        'WorkflowOutputAssociation',
@@ -8825,7 +8891,8 @@ class WorkflowInputAssociation(ConfiguredBaseModel):
                               'IHMCIF:_ihm_dataset_list']})
 
     workflow_id: str = Field(default=..., description="""Reference to the workflow run""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_id',
-         'domain_of': ['StudyWorkflowAssociation',
+         'domain_of': ['TiltSeriesAlignment',
+                       'StudyWorkflowAssociation',
                        'WorkflowExperimentAssociation',
                        'WorkflowInputAssociation',
                        'WorkflowOutputAssociation',
@@ -8847,7 +8914,8 @@ class WorkflowOutputAssociation(ConfiguredBaseModel):
                               'IHMCIF:_ihm_ensemble_info']})
 
     workflow_id: str = Field(default=..., description="""Reference to the workflow run""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_id',
-         'domain_of': ['StudyWorkflowAssociation',
+         'domain_of': ['TiltSeriesAlignment',
+                       'StudyWorkflowAssociation',
                        'WorkflowExperimentAssociation',
                        'WorkflowInputAssociation',
                        'WorkflowOutputAssociation',
@@ -8945,7 +9013,8 @@ class WorkflowPersonAssociation(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://w3id.org/lambda/'})
 
     workflow_id: str = Field(default=..., description="""Reference to the workflow run""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_id',
-         'domain_of': ['StudyWorkflowAssociation',
+         'domain_of': ['TiltSeriesAlignment',
+                       'StudyWorkflowAssociation',
                        'WorkflowExperimentAssociation',
                        'WorkflowInputAssociation',
                        'WorkflowOutputAssociation',
@@ -9075,6 +9144,7 @@ WorkflowRun.model_rebuild()
 DataFile.model_rebuild()
 TiltSeries.model_rebuild()
 TiltSeriesAcquisition.model_rebuild()
+TiltSeriesAlignment.model_rebuild()
 Image.model_rebuild()
 Image2D.model_rebuild()
 Image3D.model_rebuild()
