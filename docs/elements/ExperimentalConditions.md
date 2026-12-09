@@ -170,6 +170,7 @@ attributes:
     domain_of:
     - StorageConditions
     - ExperimentalConditions
+    - MDSimulationParameters
     - MeasurementConditions
     range: QuantityValue
     inlined: true
@@ -192,6 +193,7 @@ attributes:
     rank: 1000
     domain_of:
     - ExperimentalConditions
+    - MDSimulationParameters
     range: QuantityValue
     inlined: true
   atmosphere:
@@ -246,6 +248,7 @@ attributes:
     domain_of:
     - StorageConditions
     - ExperimentalConditions
+    - MDSimulationParameters
     - MeasurementConditions
     range: QuantityValue
     inlined: true
@@ -272,6 +275,7 @@ attributes:
     owner: ExperimentalConditions
     domain_of:
     - ExperimentalConditions
+    - MDSimulationParameters
     range: QuantityValue
     inlined: true
   atmosphere:
@@ -318,6 +322,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

@@ -419,6 +419,7 @@ attributes:
     owner: ProteinProteinInteraction
     domain_of:
     - ProteinConstruct
+    - SampleComponent
     - SampleProteinAssociation
     - ProteinAnnotation
     - ConformationalEnsemble
@@ -560,6 +561,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

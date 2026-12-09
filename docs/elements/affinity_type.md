@@ -3,11 +3,6 @@
 # Slot: affinity_type 
 
 
-_Type of affinity chromatography_
-
-
-
-
 
 URI: [lambda:affinity_type](http://w3id.org/lambda/affinity_type)
 Alias: affinity_type
@@ -23,6 +18,7 @@ Alias: affinity_type
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [SamplePreparation](SamplePreparation.md) | A process that prepares a sample for imaging |  no  |
+| [SampleComponentInteraction](SampleComponentInteraction.md) | A relationship between two components of one sample: this ligand binds that p... |  no  |
 
 
 
@@ -43,13 +39,6 @@ Alias: affinity_type
 
 
 
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
-
-
-
 
 ## Mappings
 
@@ -66,13 +55,10 @@ Alias: affinity_type
 <details>
 ```yaml
 name: affinity_type
-description: Type of affinity chromatography
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: affinity_type
-owner: SamplePreparation
 domain_of:
 - SamplePreparation
+- SampleComponentInteraction
 range: string
 
 ```

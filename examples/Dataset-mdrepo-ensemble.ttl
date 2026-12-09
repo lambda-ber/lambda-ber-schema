@@ -305,3 +305,4 @@ uniprot:P15121 a lambdaber:Protein ;
     lambdaber:description "Computational molecular system represented using Sample; no physical preparation is asserted." ;
     lambdaber:sample_code "MDR00079393" ;
     lambdaber:sample_type "complex" .
+

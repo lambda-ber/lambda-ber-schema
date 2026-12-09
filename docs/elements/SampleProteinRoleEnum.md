@@ -18,6 +18,7 @@ URI: [lambda:SampleProteinRoleEnum](http://w3id.org/lambda/SampleProteinRoleEnum
 | binding_partner | None | A protein present for its interaction with the target, such as a substrate, i... |
 | fusion_partner | None | A solubility or affinity fusion partner left attached (e |
 | chaperone | None | A chaperone or scaffold added to stabilize or reconstitute the target |
+| carrier | None | A membrane scaffold protein or other protein that forms the host a membrane p... |
 | contaminant | None | A protein present unintentionally and identified after the fact |
 | standard | None | A reference protein added for calibration or as a size marker |
 
@@ -71,6 +72,10 @@ permissible_values:
   chaperone:
     text: chaperone
     description: A chaperone or scaffold added to stabilize or reconstitute the target
+  carrier:
+    text: carrier
+    description: A membrane scaffold protein or other protein that forms the host
+      a membrane protein target sits in, as MSP1D1 does for a nanodisc
   contaminant:
     text: contaminant
     description: A protein present unintentionally and identified after the fact

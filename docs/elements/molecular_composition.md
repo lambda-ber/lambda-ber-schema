@@ -3,7 +3,7 @@
 # Slot: molecular_composition 
 
 
-_Description of molecular composition including sequences, modifications, ligands_
+_Free-text description of molecular composition including sequences, modifications, ligands. The structured form is the SampleComponent rows for the sample._
 
 
 
@@ -66,8 +66,8 @@ Alias: molecular_composition
 <details>
 ```yaml
 name: molecular_composition
-description: Description of molecular composition including sequences, modifications,
-  ligands
+description: Free-text description of molecular composition including sequences, modifications,
+  ligands. The structured form is the SampleComponent rows for the sample.
 from_schema: http://w3id.org/lambda/
 rank: 1000
 alias: molecular_composition

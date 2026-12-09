@@ -10,6 +10,7 @@ instruments:
   title: ESRF ID2
   description: 'Detector: MARRESEARCH'
   instrument_code: ESRF-ID2
+  instrument_type: Instrument
 proteins:
 - id: uniprot:P0A405
   title: Photosystem I P700 chlorophyll a apoprotein A1

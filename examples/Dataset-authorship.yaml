@@ -84,6 +84,7 @@ instruments:
 - id: lambdaber:instrument_ssrl_bl12_1
   title: SSRL BL12-1
   instrument_code: SSRL-BL12-1
+  instrument_type: Instrument
   facility_name: SSRL
   facility_ror: https://ror.org/05gzmn429
   facility_organization_id: lambdaber:org_ssrl

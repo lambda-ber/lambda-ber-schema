@@ -17,8 +17,9 @@ Alias: copy_number
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [SampleProteinAssociation](SampleProteinAssociation.md) | M:N link between Sample and Protein |  no  |
+| [SampleComponent](SampleComponent.md) | One constituent of one sample: a protein, a nucleic acid, a small molecule, a... |  no  |
 | [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | M:N link between Sample and NucleicAcid |  no  |
+| [SampleProteinAssociation](SampleProteinAssociation.md) | M:N link between Sample and Protein |  no  |
 
 
 
@@ -57,6 +58,7 @@ Alias: copy_number
 name: copy_number
 alias: copy_number
 domain_of:
+- SampleComponent
 - SampleProteinAssociation
 - SampleNucleicAcidAssociation
 range: string

@@ -61,6 +61,16 @@ URI: [lambda:FileFormatEnum](http://w3id.org/lambda/FileFormatEnum)
 | toml | None | TOML configuration or metadata file |
 | png | None | Portable Network Graphics image |
 | lib | None | Amber residue library file |
+| ome_zarr | None | OME-Zarr (OME-NGFF) chunked, multiscale array, as used for tomograms and segm... |
+| tlt | None | Tilt angle list with one angle per line, as written by IMOD ( |
+| xf | None | IMOD linear transform file, one 2D transform per tilt image ( |
+| aln | None | AreTomo tilt-series alignment file ( |
+| ndjson | None | Newline-delimited JSON, one record per line, as used for point and oriented-p... |
+| imod_model | None | IMOD model file ( |
+| obj | None | Wavefront OBJ mesh |
+| stl | None | STL triangle mesh |
+| vtk | None | VTK mesh or data file |
+| glb | None | glTF binary mesh ( |
 
 
 
@@ -251,6 +261,42 @@ permissible_values:
   lib:
     text: lib
     description: Amber residue library file
+  ome_zarr:
+    text: ome_zarr
+    description: OME-Zarr (OME-NGFF) chunked, multiscale array, as used for tomograms
+      and segmentation masks
+    comments:
+    - Stored as a directory of chunk files, not a single file. Point file_path or
+      storage_uri at the top-level directory; a single checksum does not cover it
+  tlt:
+    text: tlt
+    description: Tilt angle list with one angle per line, as written by IMOD (.tlt
+      for refined angles, .rawtlt for nominal)
+  xf:
+    text: xf
+    description: IMOD linear transform file, one 2D transform per tilt image (.xf)
+  aln:
+    text: aln
+    description: AreTomo tilt-series alignment file (.aln)
+  ndjson:
+    text: ndjson
+    description: Newline-delimited JSON, one record per line, as used for point and
+      oriented-point annotations
+  imod_model:
+    text: imod_model
+    description: IMOD model file (.mod), holding points, contours or meshes
+  obj:
+    text: obj
+    description: Wavefront OBJ mesh
+  stl:
+    text: stl
+    description: STL triangle mesh
+  vtk:
+    text: vtk
+    description: VTK mesh or data file
+  glb:
+    text: glb
+    description: glTF binary mesh (.glb)
 
 ```
 </details>

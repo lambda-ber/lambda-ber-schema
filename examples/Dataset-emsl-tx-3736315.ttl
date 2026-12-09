@@ -31,14 +31,14 @@ emsl:file_64890313 a lambdaber:DataFile ;
             lambdaber:unit "bytes" ] ;
     lambdaber:related_entity "emsl:transaction_3736315" .
 
-emsl:resource_34251 a lambdaber:Instrument ;
-    dcterms:title "PNCC Arctica Cryo-EM (34251)" ;
+emsl:resource_34251 dcterms:title "PNCC Arctica Cryo-EM (34251)" ;
     lambdaber:current_status "offline" ;
     lambdaber:description "EMSL/1095 | 24/7" ;
     lambdaber:facility_name ROR:05h992307 ;
     lambdaber:facility_ror "https://ror.org/05h992307"^^xsd:anyURI ;
     lambdaber:instrument_category "ELECTRON_MICROSCOPE" ;
     lambdaber:instrument_code "EMSL-PNCC_Arctica-34251" ;
+    lambdaber:instrument_type "Instrument" ;
     lambdaber:model "PNCC Arctica" .
 
 emsl:project_160707 a lambdaber:Study ;

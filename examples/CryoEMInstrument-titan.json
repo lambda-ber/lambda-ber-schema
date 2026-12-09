@@ -3,6 +3,7 @@
   "title": "Titan Krios G4",
   "description": "300kV Cryo-EM microscope with Gatan K3 detector",
   "instrument_code": "TK-G4-001",
+  "instrument_type": "CryoEMInstrument",
   "manufacturer": "Thermo Fisher Scientific",
   "model": "Titan Krios G4",
   "installation_date": "2023-03-15",

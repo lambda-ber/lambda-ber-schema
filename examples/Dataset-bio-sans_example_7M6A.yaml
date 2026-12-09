@@ -15,6 +15,7 @@ instruments:
   description: Bio-SANS small-angle neutron scattering instrument at HFIR beamline
     CG-3
   instrument_code: HFIR-CG3
+  instrument_type: Instrument
   instrument_category: NEUTRON_BEAMLINE
   facility_name: HFIR
   facility_ror: https://ror.org/02xn1ny06

@@ -36,6 +36,10 @@ Alias: phase_plate
 
 
 
+## Comments
+
+* This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.phase_plate_used.
+
 ## Identifier and Mapping Information
 
 
@@ -67,6 +71,9 @@ Alias: phase_plate
 ```yaml
 name: phase_plate
 description: Phase plate available
+comments:
+- This is the instrument's capability or default. Record the value actually used in
+  a session on ExperimentRun.phase_plate_used.
 from_schema: http://w3id.org/lambda/
 rank: 1000
 alias: phase_plate

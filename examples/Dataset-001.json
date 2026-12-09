@@ -19,6 +19,7 @@
       "title": "Test Cryo-EM Instrument",
       "description": "Test cryo-EM microscope for validation",
       "instrument_code": "TEST-EM-001",
+      "instrument_type": "Instrument",
       "manufacturer": "Test Manufacturer",
       "model": "Test Model",
       "current_status": "operational"

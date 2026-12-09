@@ -102,6 +102,8 @@ URI: [lambda:SAXSInstrument](http://w3id.org/lambda/SAXSInstrument)
         
       SAXSInstrument : instrument_registry_id
         
+      SAXSInstrument : instrument_type
+        
       SAXSInstrument : manufacturer
         
       SAXSInstrument : model
@@ -167,6 +169,7 @@ URI: [lambda:SAXSInstrument](http://w3id.org/lambda/SAXSInstrument)
 | [detector_distance_max](detector_distance_max.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Maximum detector distance in mm | direct |
 | [sample_changer_capacity](sample_changer_capacity.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Number of samples in automatic sample changer | direct |
 | [temperature_control_range](temperature_control_range.md) | 0..1 <br/> [String](String.md) | Temperature control range in Celsius | direct |
+| [instrument_type](instrument_type.md) | 0..1 <br/> [String](String.md) | Which Instrument class this record is: `Instrument` or the name of one of its... | [Instrument](Instrument.md) |
 | [instrument_code](instrument_code.md) | 1 <br/> [String](String.md) | Human-friendly facility or laboratory identifier for the instrument (e | [Instrument](Instrument.md) |
 | [instrument_registry_id](instrument_registry_id.md) | 0..1 <br/> [String](String.md)&nbsp;or&nbsp;<br />[BeamlineEnum](BeamlineEnum.md) | Controlled-vocabulary identifier linking this instrument to its canonical ent... | [Instrument](Instrument.md) |
 | [instrument_category](instrument_category.md) | 0..1 <br/> [InstrumentCategoryEnum](InstrumentCategoryEnum.md) | Category distinguishing beamlines from laboratory equipment | [Instrument](Instrument.md) |
@@ -367,6 +370,33 @@ attributes:
     domain_of:
     - SAXSInstrument
     range: string
+  instrument_type:
+    name: instrument_type
+    description: 'Which Instrument class this record is: `Instrument` or the name
+      of one of its subclasses, such as `CryoEMInstrument`. A loader uses it to pick
+      the class, so an entry in a collection typed Instrument (Dataset.instruments)
+      can carry the subclass''s fields.'
+    comments:
+    - 'Write it whenever an instrument record uses fields of an Instrument subclass,
+      e.g. `instrument_type: CryoEMInstrument` for an instrument with `cs` or `detector_model`.
+      A record without it loads as a plain Instrument, and the Python loader then
+      rejects the subclass fields.'
+    - 'Code that builds an instrument object need not set it: the generated classes
+      fill it in from the class.'
+    - 'Defined here rather than as an Instrument attribute because LinkML''s Python
+      generator mishandles a type designator declared as an attribute: it emits a
+      stray `unknown_instrument_type` assignment, and the RDF dumper then fails (linkml/linkml#2107,
+      #3663; still present in linkml 1.12.1).'
+    - 'The value is the class name, not a CURIE: a `uriorcurie` designator does not
+      round-trip between the Pydantic and Python generators (linkml/linkml#3836).'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    designates_type: true
+    alias: instrument_type
+    owner: SAXSInstrument
+    domain_of:
+    - Instrument
+    range: string
   instrument_code:
     name: instrument_code
     description: Human-friendly facility or laboratory identifier for the instrument
@@ -554,6 +584,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

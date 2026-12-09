@@ -24,6 +24,13 @@ lambdaber:dataset-sample-components a lambdaber:Dataset ;
             lambdaber:stoichiometry "1:1" ;
             lambdaber:subject_id lambdaber:component-br-protein ],
         [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "The detergent was meant to be removed by Bio-Beads. The scattering profile shows residual micelle contribution, so it stays in the inventory." ;
+            lambdaber:interaction_status "observed" ;
+            lambdaber:interaction_type "solubilized_by" ;
+            lambdaber:object_id lambdaber:component-br-ddm ;
+            lambdaber:sample_id lambdaber:sample-br-nanodisc ;
+            lambdaber:subject_id lambdaber:component-br-protein ],
+        [ a lambdaber:SampleComponentInteraction ;
             lambdaber:affinity [ a nmdc:QuantityValue ;
                     lambdaber:numeric_value "3.0"^^xsd:float ;
                     lambdaber:unit "nanomolar" ] ;
@@ -39,12 +46,28 @@ lambdaber:dataset-sample-components a lambdaber:Dataset ;
             lambdaber:subject_id lambdaber:component-zif-protein ;
             lambdaber:subject_site "recognition helices of fingers 1-3" ],
         [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:interaction_status "designed" ;
+            lambdaber:interaction_type "base_pairs_with" ;
+            lambdaber:object_id lambdaber:component-zif-complementary-strand ;
+            lambdaber:sample_id lambdaber:sample-zif268-dna-zn ;
+            lambdaber:stoichiometry "1:1" ;
+            lambdaber:subject_id lambdaber:component-zif-target-strand ],
+        [ a lambdaber:SampleComponentInteraction ;
             lambdaber:description "Soaked at 5 mM for 2 h. No difference density anywhere on the domain or the DNA." ;
             lambdaber:interaction_status "not_observed" ;
             lambdaber:interaction_type "binds" ;
             lambdaber:object_id lambdaber:component-zif-protein ;
             lambdaber:sample_id lambdaber:sample-zif268-dna-zn ;
             lambdaber:subject_id lambdaber:component-zif-fragment ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:evidence "experimental" ;
+            lambdaber:interaction_status "observed" ;
+            lambdaber:interaction_type "is_coordinated_by" ;
+            lambdaber:object_id lambdaber:component-zif-protein ;
+            lambdaber:object_site "Cys2His2 of each finger" ;
+            lambdaber:sample_id lambdaber:sample-zif268-dna-zn ;
+            lambdaber:stoichiometry "3:1" ;
+            lambdaber:subject_id lambdaber:component-zif-zinc ],
         [ a lambdaber:SampleComponentInteraction ;
             lambdaber:description "Schiff base to Lys216, from the literature; not measured here" ;
             lambdaber:evidence "experimental" ;
@@ -57,34 +80,11 @@ lambdaber:dataset-sample-components a lambdaber:Dataset ;
             lambdaber:subject_id lambdaber:component-br-retinal ],
         [ a lambdaber:SampleComponentInteraction ;
             lambdaber:interaction_status "designed" ;
-            lambdaber:interaction_type "base_pairs_with" ;
-            lambdaber:object_id lambdaber:component-zif-complementary-strand ;
-            lambdaber:sample_id lambdaber:sample-zif268-dna-zn ;
-            lambdaber:stoichiometry "1:1" ;
-            lambdaber:subject_id lambdaber:component-zif-target-strand ],
-        [ a lambdaber:SampleComponentInteraction ;
-            lambdaber:description "The detergent was meant to be removed by Bio-Beads. The scattering profile shows residual micelle contribution, so it stays in the inventory." ;
-            lambdaber:interaction_status "observed" ;
-            lambdaber:interaction_type "solubilized_by" ;
-            lambdaber:object_id lambdaber:component-br-ddm ;
-            lambdaber:sample_id lambdaber:sample-br-nanodisc ;
-            lambdaber:subject_id lambdaber:component-br-protein ],
-        [ a lambdaber:SampleComponentInteraction ;
-            lambdaber:interaction_status "designed" ;
             lambdaber:interaction_type "forms_complex_with" ;
             lambdaber:object_id lambdaber:component-br-nanodisc ;
             lambdaber:sample_id lambdaber:sample-br-nanodisc ;
             lambdaber:stoichiometry "2:1" ;
-            lambdaber:subject_id lambdaber:component-br-msp1d1 ],
-        [ a lambdaber:SampleComponentInteraction ;
-            lambdaber:evidence "experimental" ;
-            lambdaber:interaction_status "observed" ;
-            lambdaber:interaction_type "is_coordinated_by" ;
-            lambdaber:object_id lambdaber:component-zif-protein ;
-            lambdaber:object_site "Cys2His2 of each finger" ;
-            lambdaber:sample_id lambdaber:sample-zif268-dna-zn ;
-            lambdaber:stoichiometry "3:1" ;
-            lambdaber:subject_id lambdaber:component-zif-zinc ] ;
+            lambdaber:subject_id lambdaber:component-br-msp1d1 ] ;
     lambdaber:sample_components lambdaber:component-br-ddm,
         lambdaber:component-br-msp1d1,
         lambdaber:component-br-nanodisc,
@@ -112,9 +112,10 @@ lambdaber:dataset-sample-components a lambdaber:Dataset ;
             lambdaber:source_method "chemical_synthesis" ;
             lambdaber:structural_form "double_stranded" ] ;
     lambdaber:sample_protein_associations [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:copy_number 1 ;
-            lambdaber:protein_id uniprot:P02945 ;
-            lambdaber:role "target" ;
+            lambdaber:copy_number 2 ;
+            lambdaber:modifications "N-terminal His6 tag" ;
+            lambdaber:protein_id lambdaber:protein-msp1d1 ;
+            lambdaber:role "carrier" ;
             lambdaber:sample_id lambdaber:sample-br-nanodisc ],
         [ a lambdaber:SampleProteinAssociation ;
             lambdaber:chain_ids "A" ;
@@ -124,10 +125,9 @@ lambdaber:dataset-sample-components a lambdaber:Dataset ;
             lambdaber:role "target" ;
             lambdaber:sample_id lambdaber:sample-zif268-dna-zn ],
         [ a lambdaber:SampleProteinAssociation ;
-            lambdaber:copy_number 2 ;
-            lambdaber:modifications "N-terminal His6 tag" ;
-            lambdaber:protein_id lambdaber:protein-msp1d1 ;
-            lambdaber:role "carrier" ;
+            lambdaber:copy_number 1 ;
+            lambdaber:protein_id uniprot:P02945 ;
+            lambdaber:role "target" ;
             lambdaber:sample_id lambdaber:sample-br-nanodisc ] ;
     lambdaber:samples lambdaber:sample-br-nanodisc,
         lambdaber:sample-zif268-dna-zn ;

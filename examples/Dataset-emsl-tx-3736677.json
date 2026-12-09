@@ -24,6 +24,7 @@
       "title": "PNCC Krios 1 (34290)",
       "description": "EMSL/1095 | 24/7",
       "instrument_code": "EMSL-PNCC_Krios_1-34290",
+      "instrument_type": "Instrument",
       "instrument_category": "ELECTRON_MICROSCOPE",
       "facility_name": "EMSL",
       "facility_ror": "https://ror.org/05h992307",

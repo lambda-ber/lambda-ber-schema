@@ -3,7 +3,7 @@
 
 
 
-_Tilt scheme used during tomographic or continuous-rotation data collection_
+_Stage tilting scheme used during data collection, including `none` for untilted acquisitions_
 
 
 
@@ -25,7 +25,7 @@ URI: [lambda:TiltingSchemeEnum](http://w3id.org/lambda/TiltingSchemeEnum)
 
 | Name | Description |
 | ---  | --- |
-| [tilting_scheme](tilting_scheme.md) | Tilt scheme used during tomographic data collection |
+| [tilting_scheme](tilting_scheme.md) | Stage tilting scheme used during data collection |
 
 
 
@@ -53,7 +53,8 @@ URI: [lambda:TiltingSchemeEnum](http://w3id.org/lambda/TiltingSchemeEnum)
 <details>
 ```yaml
 name: TiltingSchemeEnum
-description: Tilt scheme used during tomographic or continuous-rotation data collection
+description: Stage tilting scheme used during data collection, including `none` for
+  untilted acquisitions
 from_schema: http://w3id.org/lambda/
 rank: 1000
 permissible_values:

@@ -158,6 +158,7 @@ attributes:
     description: Nature of the person's attachment to the organization
     from_schema: http://w3id.org/lambda/
     domain_of:
+    - SampleComponent
     - StudySampleAssociation
     - ExperimentSampleAssociation
     - SampleProteinAssociation
@@ -231,6 +232,7 @@ attributes:
     alias: role
     owner: PersonOrganizationAssociation
     domain_of:
+    - SampleComponent
     - StudySampleAssociation
     - ExperimentSampleAssociation
     - SampleProteinAssociation

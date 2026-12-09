@@ -36,10 +36,10 @@ lambdaber:dataset_1EE2_horse_adh a lambdaber:Dataset ;
             lambdaber:experiment_id lambdaber:exp_1EE2_xray_001 ;
             lambdaber:workflow_id lambdaber:wf_1EE2_refinement_001 ] ;
     lambdaber:workflow_output_associations [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:file_1EE2_coords ;
+            lambdaber:file_id lambdaber:file_1EE2_sf ;
             lambdaber:workflow_id lambdaber:wf_1EE2_refinement_001 ],
         [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id lambdaber:file_1EE2_sf ;
+            lambdaber:file_id lambdaber:file_1EE2_coords ;
             lambdaber:workflow_id lambdaber:wf_1EE2_refinement_001 ] ;
     lambdaber:workflow_runs lambdaber:wf_1EE2_refinement_001 .
 
@@ -62,11 +62,11 @@ lambdaber:file_1EE2_sf a lambdaber:DataFile ;
     lambdaber:file_format "mmcif" ;
     lambdaber:file_name "1EE2_sf.cif" .
 
-lambdaber:instrument_DESY_BW7B a lambdaber:Instrument ;
-    dcterms:title "DESY BW7B X-ray Beamline" ;
+lambdaber:instrument_DESY_BW7B dcterms:title "DESY BW7B X-ray Beamline" ;
     lambdaber:current_status "operational" ;
     lambdaber:description "X-ray crystallography beamline at DESY Hamburg" ;
     lambdaber:instrument_code "DESY_BW7B" ;
+    lambdaber:instrument_type "Instrument" ;
     lambdaber:manufacturer "DESY" ;
     lambdaber:model "BW7B" .
 

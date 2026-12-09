@@ -6,8 +6,7 @@
 @prefix nmdc: <https://w3id.org/nmdc/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-lambdaber:instrument_ssrl_bl12_2 a lambdaber:XRayInstrument ;
-    dcterms:title "SSRL BL12-2" ;
+lambdaber:instrument_ssrl_bl12_2 dcterms:title "SSRL BL12-2" ;
     lambdaber:beam_size_max [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "200.0"^^xsd:float ;
             lambdaber:unit "micrometers" ] ;
@@ -37,6 +36,7 @@ lambdaber:instrument_ssrl_bl12_2 a lambdaber:XRayInstrument ;
     lambdaber:instrument_category CHMO:0001084 ;
     lambdaber:instrument_code "SSRL-BL12-2" ;
     lambdaber:instrument_registry_id "SSRL_BL122" ;
+    lambdaber:instrument_type "XRayInstrument" ;
     lambdaber:manufacturer "SLAC National Accelerator Laboratory" ;
     lambdaber:model "In-vacuum mini-gap undulator beamline" ;
     lambdaber:monochromator_type "Si(111) double crystal, liquid nitrogen cooled" ;

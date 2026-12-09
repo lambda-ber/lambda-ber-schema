@@ -4,8 +4,7 @@
 @prefix nmdc: <https://w3id.org/nmdc/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-lambdaber:instrument_titan_krios_001 a lambdaber:CryoEMInstrument ;
-    dcterms:title "Titan Krios G4" ;
+lambdaber:instrument_titan_krios_001 dcterms:title "Titan Krios G4" ;
     lambdaber:accelerating_voltage [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "300.0"^^xsd:float ;
             lambdaber:unit "kilovolts" ] ;
@@ -22,6 +21,7 @@ lambdaber:instrument_titan_krios_001 a lambdaber:CryoEMInstrument ;
     lambdaber:detector_technology "direct_electron_detector" ;
     lambdaber:installation_date "2023-03-15" ;
     lambdaber:instrument_code "TK-G4-001" ;
+    lambdaber:instrument_type "CryoEMInstrument" ;
     lambdaber:manufacturer "Thermo Fisher Scientific" ;
     lambdaber:model "Titan Krios G4" ;
     lambdaber:phase_plate false ;

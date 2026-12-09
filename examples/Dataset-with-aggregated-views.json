@@ -15,6 +15,7 @@
       "title": "Titan Krios Cryo-EM",
       "description": "Titan Krios cryo-electron microscope",
       "instrument_code": "TITAN-001",
+      "instrument_type": "Instrument",
       "manufacturer": "Thermo Fisher Scientific",
       "model": "Titan Krios",
       "current_status": "operational"

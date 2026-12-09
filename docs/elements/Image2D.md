@@ -35,7 +35,20 @@ URI: [lambda:Image2D](http://w3id.org/lambda/Image2D)
         click XRFImage href "../XRFImage/"
       
 
+      Image2D : accumulated_dose
+        
+          
+    
+        
+        
+        Image2D --> "0..1" QuantityValue : accumulated_dose
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
       Image2D : acquisition_date
+        
+      Image2D : acquisition_order
         
       Image2D : astigmatism
         
@@ -120,6 +133,19 @@ URI: [lambda:Image2D](http://w3id.org/lambda/Image2D)
     
 
         
+      Image2D : tilt_angle
+        
+          
+    
+        
+        
+        Image2D --> "0..1" QuantityValue : tilt_angle
+        click QuantityValue href "../QuantityValue/"
+    
+
+        
+      Image2D : tilt_index
+        
       Image2D : title
         
       
@@ -147,6 +173,10 @@ URI: [lambda:Image2D](http://w3id.org/lambda/Image2D)
 | ---  | --- | --- | --- |
 | [defocus](defocus.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Defocus value, typically specified in micrometers | direct |
 | [astigmatism](astigmatism.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Astigmatism value, typically specified in Angstroms | direct |
+| [tilt_angle](tilt_angle.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Nominal stage tilt angle at which this image was acquired, as reported by the... | direct |
+| [tilt_index](tilt_index.md) | 0..1 <br/> [Integer](Integer.md) | Zero-based position of this image in the tilt-series stack, as ordered in the... | direct |
+| [acquisition_order](acquisition_order.md) | 0..1 <br/> [Integer](Integer.md) | Position of this image in the order of acquisition within its tilt series, st... | direct |
+| [accumulated_dose](accumulated_dose.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Electron dose the specimen had received before this image was acquired, typic... | direct |
 | [file_name](file_name.md) | 1 <br/> [String](String.md) | Image file name | [Image](Image.md) |
 | [acquisition_date](acquisition_date.md) | 0..1 <br/> [String](String.md) | Date image was acquired | [Image](Image.md) |
 | [pixel_size](pixel_size.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Pixel size, typically specified in Angstroms | [Image](Image.md) |
@@ -227,6 +257,62 @@ attributes:
     - Image2D
     range: QuantityValue
     inlined: true
+  tilt_angle:
+    name: tilt_angle
+    description: Nominal stage tilt angle at which this image was acquired, as reported
+      by the microscope, typically specified in degrees. Data providers may specify
+      alternative units by including the unit in the QuantityValue.
+    comments:
+    - This is the raw angle the microscope reported. The refined angle from tilt-series
+      alignment belongs with the alignment, not here.
+    - For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt
+      instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Image2D
+    range: QuantityValue
+    inlined: true
+  tilt_index:
+    name: tilt_index
+    description: Zero-based position of this image in the tilt-series stack, as ordered
+      in the stack file (usually by tilt angle, not by acquisition time).
+    comments:
+    - Use acquisition_order for the order in which the tilts were collected; in a
+      dose-symmetric scheme the two differ.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Image2D
+    range: integer
+    minimum_value: 0
+  acquisition_order:
+    name: acquisition_order
+    description: Position of this image in the order of acquisition within its tilt
+      series, starting at 0 for the first image collected.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Image2D
+    range: integer
+    minimum_value: 0
+  accumulated_dose:
+    name: accumulated_dose
+    description: Electron dose the specimen had received before this image was acquired,
+      typically specified in e-/Angstrom^2. Data providers may specify alternative
+      units by including the unit in the QuantityValue.
+    comments:
+    - Prior dose only, excluding this image's own exposure (recorded in dose), as
+      in the SerialEM mdoc PriorRecordDose field. It is the input to dose weighting
+      of the tilt series.
+    - Some sources report a cumulative dose that includes the current exposure; subtract
+      the image's own dose when converting from them.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Image2D
+    range: QuantityValue
+    inlined: true
 
 ```
 </details>
@@ -259,6 +345,70 @@ attributes:
     from_schema: http://w3id.org/lambda/
     rank: 1000
     alias: astigmatism
+    owner: Image2D
+    domain_of:
+    - Image2D
+    range: QuantityValue
+    inlined: true
+  tilt_angle:
+    name: tilt_angle
+    description: Nominal stage tilt angle at which this image was acquired, as reported
+      by the microscope, typically specified in degrees. Data providers may specify
+      alternative units by including the unit in the QuantityValue.
+    comments:
+    - This is the raw angle the microscope reported. The refined angle from tilt-series
+      alignment belongs with the alignment, not here.
+    - For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt
+      instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: tilt_angle
+    owner: Image2D
+    domain_of:
+    - Image2D
+    range: QuantityValue
+    inlined: true
+  tilt_index:
+    name: tilt_index
+    description: Zero-based position of this image in the tilt-series stack, as ordered
+      in the stack file (usually by tilt angle, not by acquisition time).
+    comments:
+    - Use acquisition_order for the order in which the tilts were collected; in a
+      dose-symmetric scheme the two differ.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: tilt_index
+    owner: Image2D
+    domain_of:
+    - Image2D
+    range: integer
+    minimum_value: 0
+  acquisition_order:
+    name: acquisition_order
+    description: Position of this image in the order of acquisition within its tilt
+      series, starting at 0 for the first image collected.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: acquisition_order
+    owner: Image2D
+    domain_of:
+    - Image2D
+    range: integer
+    minimum_value: 0
+  accumulated_dose:
+    name: accumulated_dose
+    description: Electron dose the specimen had received before this image was acquired,
+      typically specified in e-/Angstrom^2. Data providers may specify alternative
+      units by including the unit in the QuantityValue.
+    comments:
+    - Prior dose only, excluding this image's own exposure (recorded in dose), as
+      in the SerialEM mdoc PriorRecordDose field. It is the input to dose weighting
+      of the tilt series.
+    - Some sources report a cumulative dose that includes the current exposure; subtract
+      the image's own dose when converting from them.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: accumulated_dose
     owner: Image2D
     domain_of:
     - Image2D
@@ -384,6 +534,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```
