@@ -23,17 +23,21 @@ jobs:
 
     steps:
     - name: Check out repository
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4.2.2
       with:
-        fetch-depth: 0 
-
-    - name: Set up Python3
-      uses: actions/setup-python@v3
-      with:
-        python-version: 3.9
+        fetch-depth: 0
 
     - name: Install uv
-      run: pip install uv
+      uses: astral-sh/setup-uv@v6.4.3
+      with:
+        python-version: "3.12"
+        enable-cache: true
+        cache-dependency-glob: "uv.lock"
+
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5.6.0
+      with:
+        python-version: "3.12"
 
     - name: Setup Just
       uses: extractions/setup-just@v3
