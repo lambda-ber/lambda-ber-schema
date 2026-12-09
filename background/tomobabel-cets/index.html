@@ -204,7 +204,7 @@
 <li class="md-nav__item">
 <a class="md-nav__link" href="../czi-cryoet/">
 <span class="md-ellipsis">
-    CZ cryoET Data Portal
+    Biohub CryoET Data Portal
     
   </span>
 </a>
@@ -403,6 +403,14 @@
 <a class="md-nav__link" href="../../examples/simplescattering-glurs-analysis/">
 <span class="md-ellipsis">
     Simple Scattering GluRS Dataset
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/mdrepo-import/">
+<span class="md-ellipsis">
+    MDRepo Metadata Import
     
   </span>
 </a>
@@ -713,7 +721,7 @@
 <td>Tilt images, coordinate frames, transforms, alignments, annotation geometry, and particle-map references</td>
 </tr>
 <tr>
-<td><strong>CZ cryoET Data Portal</strong></td>
+<td><strong>Biohub CryoET Data Portal</strong></td>
 <td>Data publication and discovery</td>
 <td>Public volumes and annotations, biological object labels, deposition context, annotation methods and authorship</td>
 </tr>
@@ -724,7 +732,7 @@
 </tr>
 </tbody>
 </table>
-<p>These roles follow from the <a href="https://github.com/TomoBabel/cets-data-models/blob/0c8c4e3c7a2885f29caba551ffcaacde45c00101/schema/linkml/entities.yaml">CETS schema</a>, <a href="https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/metadata.yaml">portal schema</a>, and <a href="https://github.com/lambda-ber/lambda-ber-schema/blob/11a36719a79af486d5352b72e1f669bfc41c9575/src/lambda_ber_schema/schema/lambda_ber_schema.yaml">LAMBDA schema</a>. The dedicated <a href="https://github.com/TomoBabel/cets-cryoet-data-portal/tree/1162528d8f96f5616d88fb759472dffcc440165b">portal converter</a> exports portal runs into CETS and creates draft portal-ingestion staging files in the reverse direction. It does not establish that the portal has replaced its API or published metadata schema with CETS. See the separate <a href="../czi-cryoet/">CZ cryoET Data Portal background page</a>.</p>
+<p>These roles follow from the <a href="https://github.com/TomoBabel/cets-data-models/blob/0c8c4e3c7a2885f29caba551ffcaacde45c00101/schema/linkml/entities.yaml">CETS schema</a>, <a href="https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/metadata.yaml">portal schema</a>, and <a href="https://github.com/lambda-ber/lambda-ber-schema/blob/11a36719a79af486d5352b72e1f669bfc41c9575/src/lambda_ber_schema/schema/lambda_ber_schema.yaml">LAMBDA schema</a>. The dedicated <a href="https://github.com/TomoBabel/cets-cryoet-data-portal/tree/1162528d8f96f5616d88fb759472dffcc440165b">portal converter</a> exports portal runs into CETS and creates draft portal-ingestion staging files in the reverse direction. It does not establish that the portal has replaced its API or published metadata schema with CETS. See the separate <a href="../czi-cryoet/">Biohub CryoET Data Portal background page</a>, and its <a href="../czi-cryoet/#relationship-to-tomobabel-cets">summary of which of the two LAMBDA follows for what</a>.</p>
 <h2 id="versions-distinguish-core-from-converter-profiles">Versions: distinguish core from converter profiles</h2>
 <p>The inspected Python package declares version <strong>0.1.0</strong> and <strong>Pre-Alpha</strong> status; its eight LinkML modules declare <strong>0.0.1</strong>. Package and schema versions therefore need separate tracking. <a href="https://github.com/TomoBabel/cets-data-models/blob/0c8c4e3c7a2885f29caba551ffcaacde45c00101/pyproject.toml">Package metadata</a>, <a href="https://github.com/TomoBabel/cets-data-models/tree/0c8c4e3c7a2885f29caba551ffcaacde45c00101/schema/linkml">schema modules</a></p>
 <table>
@@ -866,7 +874,7 @@
 <td>Rigid alignment exchange using the PR #34 model; varying local deformation requires refusal or explicit loss</td>
 </tr>
 <tr>
-<td><a href="https://github.com/TomoBabel/cets-cryoet-data-portal/tree/1162528d8f96f5616d88fb759472dffcc440165b">CZ cryoET Data Portal</a></td>
+<td><a href="https://github.com/TomoBabel/cets-cryoet-data-portal/tree/1162528d8f96f5616d88fb759472dffcc440165b">Biohub CryoET Data Portal</a></td>
 <td>Run export and reverse ingestion staging; companions preserve information outside core CETS</td>
 </tr>
 </tbody>

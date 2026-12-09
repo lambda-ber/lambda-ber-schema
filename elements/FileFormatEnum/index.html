@@ -454,7 +454,7 @@
   
   
   <span class="md-ellipsis">
-    CZ cryoET Data Portal
+    Biohub CryoET Data Portal
     
   </span>
   
@@ -707,6 +707,29 @@
   
   <span class="md-ellipsis">
     Simple Scattering GluRS Dataset
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/mdrepo-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MDRepo Metadata Import
     
   </span>
   
@@ -1485,9 +1508,99 @@
 <td>GROMACS topology file format</td>
 </tr>
 <tr>
+<td>tpr</td>
+<td>None</td>
+<td>GROMACS portable binary run input (topology and simulation parameters)</td>
+</tr>
+<tr>
+<td>itp</td>
+<td>None</td>
+<td>GROMACS include topology file</td>
+</tr>
+<tr>
+<td>mdp</td>
+<td>None</td>
+<td>GROMACS molecular dynamics parameter file</td>
+</tr>
+<tr>
+<td>cpt</td>
+<td>None</td>
+<td>GROMACS checkpoint file</td>
+</tr>
+<tr>
+<td>edr</td>
+<td>None</td>
+<td>GROMACS binary energy file</td>
+</tr>
+<tr>
+<td>mdc</td>
+<td>None</td>
+<td>MDCompress compressed molecular dynamics trajectory</td>
+</tr>
+<tr>
+<td>toml</td>
+<td>None</td>
+<td>TOML configuration or metadata file</td>
+</tr>
+<tr>
+<td>png</td>
+<td>None</td>
+<td>Portable Network Graphics image</td>
+</tr>
+<tr>
 <td>lib</td>
 <td>None</td>
 <td>Amber residue library file</td>
+</tr>
+<tr>
+<td>ome_zarr</td>
+<td>None</td>
+<td>OME-Zarr (OME-NGFF) chunked, multiscale array, as used for tomograms and segm...</td>
+</tr>
+<tr>
+<td>tlt</td>
+<td>None</td>
+<td>Tilt angle list with one angle per line, as written by IMOD (</td>
+</tr>
+<tr>
+<td>xf</td>
+<td>None</td>
+<td>IMOD linear transform file, one 2D transform per tilt image (</td>
+</tr>
+<tr>
+<td>aln</td>
+<td>None</td>
+<td>AreTomo tilt-series alignment file (</td>
+</tr>
+<tr>
+<td>ndjson</td>
+<td>None</td>
+<td>Newline-delimited JSON, one record per line, as used for point and oriented-p...</td>
+</tr>
+<tr>
+<td>imod_model</td>
+<td>None</td>
+<td>IMOD model file (</td>
+</tr>
+<tr>
+<td>obj</td>
+<td>None</td>
+<td>Wavefront OBJ mesh</td>
+</tr>
+<tr>
+<td>stl</td>
+<td>None</td>
+<td>STL triangle mesh</td>
+</tr>
+<tr>
+<td>vtk</td>
+<td>None</td>
+<td>VTK mesh or data file</td>
+</tr>
+<tr>
+<td>glb</td>
+<td>None</td>
+<td>glTF binary mesh (</td>
 </tr>
 </tbody>
 </table>
@@ -1642,9 +1755,69 @@ permissible_values:
   top:
     text: top
     description: GROMACS topology file format
+  tpr:
+    text: tpr
+    description: GROMACS portable binary run input (topology and simulation parameters)
+  itp:
+    text: itp
+    description: GROMACS include topology file
+  mdp:
+    text: mdp
+    description: GROMACS molecular dynamics parameter file
+  cpt:
+    text: cpt
+    description: GROMACS checkpoint file
+  edr:
+    text: edr
+    description: GROMACS binary energy file
+  mdc:
+    text: mdc
+    description: MDCompress compressed molecular dynamics trajectory
+  toml:
+    text: toml
+    description: TOML configuration or metadata file
+  png:
+    text: png
+    description: Portable Network Graphics image
   lib:
     text: lib
     description: Amber residue library file
+  ome_zarr:
+    text: ome_zarr
+    description: OME-Zarr (OME-NGFF) chunked, multiscale array, as used for tomograms
+      and segmentation masks
+    comments:
+    - Stored as a directory of chunk files, not a single file. Point file_path or
+      storage_uri at the top-level directory; a single checksum does not cover it
+  tlt:
+    text: tlt
+    description: Tilt angle list with one angle per line, as written by IMOD (.tlt
+      for refined angles, .rawtlt for nominal)
+  xf:
+    text: xf
+    description: IMOD linear transform file, one 2D transform per tilt image (.xf)
+  aln:
+    text: aln
+    description: AreTomo tilt-series alignment file (.aln)
+  ndjson:
+    text: ndjson
+    description: Newline-delimited JSON, one record per line, as used for point and
+      oriented-point annotations
+  imod_model:
+    text: imod_model
+    description: IMOD model file (.mod), holding points, contours or meshes
+  obj:
+    text: obj
+    description: Wavefront OBJ mesh
+  stl:
+    text: stl
+    description: STL triangle mesh
+  vtk:
+    text: vtk
+    description: VTK mesh or data file
+  glb:
+    text: glb
+    description: glTF binary mesh (.glb)
 
 </code></pre>
 

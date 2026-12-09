@@ -454,7 +454,7 @@
   
   
   <span class="md-ellipsis">
-    CZ cryoET Data Portal
+    Biohub CryoET Data Portal
     
   </span>
   
@@ -707,6 +707,29 @@
   
   <span class="md-ellipsis">
     Simple Scattering GluRS Dataset
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/mdrepo-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MDRepo Metadata Import
     
   </span>
   
@@ -1415,6 +1438,41 @@
 <td>An atomic model inferred directly from particle images, with no reconstructed...</td>
 </tr>
 <tr>
+<td>tilt_series_alignment</td>
+<td>None</td>
+<td>Alignment of the images of a tilt series to a common tilt axis, by fiducial t...</td>
+</tr>
+<tr>
+<td>tomogram_reconstruction</td>
+<td>None</td>
+<td>Reconstruction of a tomogram from an aligned tilt series (e</td>
+</tr>
+<tr>
+<td>ctf_correction</td>
+<td>None</td>
+<td>Correction of images or a tomogram for the contrast transfer function, as dis...</td>
+</tr>
+<tr>
+<td>denoising</td>
+<td>None</td>
+<td>Noise reduction of images or volumes, often by a trained network (e</td>
+</tr>
+<tr>
+<td>segmentation</td>
+<td>None</td>
+<td>Labelling voxels of a tomogram or map as belonging to a structure such as a m...</td>
+</tr>
+<tr>
+<td>template_matching</td>
+<td>None</td>
+<td>Locating copies of a known structure in a tomogram or micrograph by cross-cor...</td>
+</tr>
+<tr>
+<td>subtomogram_averaging</td>
+<td>None</td>
+<td>Alignment and averaging of subvolumes extracted from tomograms to obtain a hi...</td>
+</tr>
+<tr>
 <td>md_system_setup</td>
 <td>None</td>
 <td>MD system preparation - parameterization, solvation, topology building</td>
@@ -1559,6 +1617,42 @@ permissible_values:
       refinement produced
     - Record the particles as input_type particles, the prior as input_type structure_prior,
       and one output per state with conformational_state set
+  tilt_series_alignment:
+    text: tilt_series_alignment
+    description: Alignment of the images of a tilt series to a common tilt axis, by
+      fiducial tracking, patch tracking or projection matching (e.g., IMOD etomo,
+      AreTomo)
+  tomogram_reconstruction:
+    text: tomogram_reconstruction
+    description: Reconstruction of a tomogram from an aligned tilt series (e.g., weighted
+      back-projection, SART, SIRT)
+  ctf_correction:
+    text: ctf_correction
+    description: Correction of images or a tomogram for the contrast transfer function,
+      as distinct from estimating it (e.g., phase flipping, 3D CTF correction in novaCTF)
+    comments:
+    - Use ctf_estimation for fitting the CTF parameters
+  denoising:
+    text: denoising
+    description: Noise reduction of images or volumes, often by a trained network
+      (e.g., cryoCARE, Topaz-Denoise, IsoNet)
+  segmentation:
+    text: segmentation
+    description: Labelling voxels of a tomogram or map as belonging to a structure
+      such as a membrane, filament or organelle (e.g., MemBrain, Amira, membrain-seg)
+  template_matching:
+    text: template_matching
+    description: Locating copies of a known structure in a tomogram or micrograph
+      by cross-correlation with a template (e.g., pytom-match-pick, GAPSTOP, 2DTM)
+    comments:
+    - For template-based picking of single particles as a step toward a reconstruction,
+      particle_picking with ParticlePickingParameters.picking_method template_matching
+      also fits
+  subtomogram_averaging:
+    text: subtomogram_averaging
+    description: Alignment and averaging of subvolumes extracted from tomograms to
+      obtain a higher-resolution map of a repeated structure (e.g., RELION, Warp/M,
+      Dynamo, emClarity)
   md_system_setup:
     text: md_system_setup
     description: MD system preparation - parameterization, solvation, topology building

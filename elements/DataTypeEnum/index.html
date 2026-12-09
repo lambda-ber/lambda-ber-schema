@@ -454,7 +454,7 @@
   
   
   <span class="md-ellipsis">
-    CZ cryoET Data Portal
+    Biohub CryoET Data Portal
     
   </span>
   
@@ -707,6 +707,29 @@
   
   <span class="md-ellipsis">
     Simple Scattering GluRS Dataset
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/mdrepo-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MDRepo Metadata Import
     
   </span>
   
@@ -1474,6 +1497,31 @@
 <td>None</td>
 <td>Energy terms from MD simulation output</td>
 </tr>
+<tr>
+<td>tilt_series</td>
+<td>None</td>
+<td>Stack of images of one specimen area collected over a range of tilt angles</td>
+</tr>
+<tr>
+<td>tomogram</td>
+<td>None</td>
+<td>3D volume reconstructed from a tilt series</td>
+</tr>
+<tr>
+<td>tilt_series_alignment</td>
+<td>None</td>
+<td>Per-tilt shifts, rotations and refined angles that align a tilt series, as in...</td>
+</tr>
+<tr>
+<td>segmentation</td>
+<td>None</td>
+<td>Voxel labels marking structures in a tomogram or map, as a mask or instance s...</td>
+</tr>
+<tr>
+<td>mesh</td>
+<td>None</td>
+<td>Surface mesh of a segmented structure</td>
+</tr>
 </tbody>
 </table>
 <h2 id="slots">Slots</h2>
@@ -1620,6 +1668,24 @@ permissible_values:
   md_energy:
     text: md_energy
     description: Energy terms from MD simulation output
+  tilt_series:
+    text: tilt_series
+    description: Stack of images of one specimen area collected over a range of tilt
+      angles
+  tomogram:
+    text: tomogram
+    description: 3D volume reconstructed from a tilt series
+  tilt_series_alignment:
+    text: tilt_series_alignment
+    description: Per-tilt shifts, rotations and refined angles that align a tilt series,
+      as in IMOD .xf/.tlt or AreTomo .aln files
+  segmentation:
+    text: segmentation
+    description: Voxel labels marking structures in a tomogram or map, as a mask or
+      instance segmentation
+  mesh:
+    text: mesh
+    description: Surface mesh of a segmented structure
 
 </code></pre>
 

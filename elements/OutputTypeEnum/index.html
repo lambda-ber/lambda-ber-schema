@@ -454,7 +454,7 @@
   
   
   <span class="md-ellipsis">
-    CZ cryoET Data Portal
+    Biohub CryoET Data Portal
     
   </span>
   
@@ -707,6 +707,29 @@
   
   <span class="md-ellipsis">
     Simple Scattering GluRS Dataset
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/mdrepo-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MDRepo Metadata Import
     
   </span>
   
@@ -1339,6 +1362,26 @@
 <td>None</td>
 <td>Per-particle poses, state or class assignments, and confidence scores</td>
 </tr>
+<tr>
+<td>tilt_series_alignment</td>
+<td>None</td>
+<td>Per-tilt shifts, rotations and refined angles that align a tilt series</td>
+</tr>
+<tr>
+<td>tomogram</td>
+<td>None</td>
+<td>Tomogram reconstructed from a tilt series, or a processed version of one (den...</td>
+</tr>
+<tr>
+<td>segmentation</td>
+<td>None</td>
+<td>Voxel labels marking structures in a tomogram or map, as a mask or instance s...</td>
+</tr>
+<tr>
+<td>mesh</td>
+<td>None</td>
+<td>Surface mesh of a segmented structure</td>
+</tr>
 </tbody>
 </table>
 <h2 id="slots">Slots</h2>
@@ -1399,6 +1442,22 @@ permissible_values:
   particle_assignments:
     text: particle_assignments
     description: Per-particle poses, state or class assignments, and confidence scores
+  tilt_series_alignment:
+    text: tilt_series_alignment
+    description: Per-tilt shifts, rotations and refined angles that align a tilt series
+  tomogram:
+    text: tomogram
+    description: Tomogram reconstructed from a tilt series, or a processed version
+      of one (denoised, filtered, or an even or odd half)
+  segmentation:
+    text: segmentation
+    description: Voxel labels marking structures in a tomogram or map, as a mask or
+      instance segmentation
+    comments:
+    - Use mesh for a surface representation of a segmented structure
+  mesh:
+    text: mesh
+    description: Surface mesh of a segmented structure
 
 </code></pre>
 

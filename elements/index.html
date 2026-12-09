@@ -596,7 +596,7 @@
   
   
   <span class="md-ellipsis">
-    CZ cryoET Data Portal
+    Biohub CryoET Data Portal
     
   </span>
   
@@ -849,6 +849,29 @@
   
   <span class="md-ellipsis">
     Simple Scattering GluRS Dataset
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/mdrepo-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MDRepo Metadata Import
     
   </span>
   
@@ -1994,12 +2017,20 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Accelerating voltage in kV</td>
 </tr>
 <tr>
+<td><a href="accumulated_dose/">accumulated_dose</a></td>
+<td>Electron dose the specimen had received before this image was acquired, typic...</td>
+</tr>
+<tr>
 <td><a href="acquisition_date/">acquisition_date</a></td>
 <td>Date image was acquired</td>
 </tr>
 <tr>
 <td><a href="acquisition_group/">acquisition_group</a></td>
 <td>Acquisition group identifier (e</td>
+</tr>
+<tr>
+<td><a href="acquisition_order/">acquisition_order</a></td>
+<td>Position of this image in the order of acquisition within its tilt series, st...</td>
 </tr>
 <tr>
 <td><a href="acquisition_software/">acquisition_software</a></td>
@@ -2344,6 +2375,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="cell_type/">cell_type</a></td>
 <td>Cell type if applicable (e</td>
+</tr>
+<tr>
+<td><a href="cellular_component/">cellular_component</a></td>
+<td>The part of the cell this sample consists of or was prepared to target, as a ...</td>
 </tr>
 <tr>
 <td><a href="chain_id/">chain_id</a></td>
@@ -2770,6 +2805,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>List of detectors associated with the instrument</td>
 </tr>
 <tr>
+<td><a href="development_stage/">development_stage</a></td>
+<td>Developmental stage of the organism the sample was taken from (e</td>
+</tr>
+<tr>
 <td><a href="dimensions_x/">dimensions_x</a></td>
 <td>Image width, typically specified in pixels</td>
 </tr>
@@ -2780,6 +2819,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="dimensions_z/">dimensions_z</a></td>
 <td>Image depth, typically specified in pixels or slices</td>
+</tr>
+<tr>
+<td><a href="disease/">disease</a></td>
+<td>Disease or condition of the organism the sample was taken from, as a MONDO te...</td>
 </tr>
 <tr>
 <td><a href="disease_association/">disease_association</a></td>
@@ -3978,6 +4021,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Whether a phase plate was in the beam path for this session</td>
 </tr>
 <tr>
+<td><a href="phase_shift/">phase_shift</a></td>
+<td>Additional phase shift estimated during CTF fitting, as from a phase plate, t...</td>
+</tr>
+<tr>
 <td><a href="phasing_method/">phasing_method</a></td>
 <td>Phasing method used for X-ray crystallography structure determination</td>
 </tr>
@@ -4714,6 +4761,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Storage URI (S3, Globus, etc</td>
 </tr>
 <tr>
+<td><a href="strain_or_cell_line/">strain_or_cell_line</a></td>
+<td>Strain or cell line the sample itself was taken from, for a cellular or tissu...</td>
+</tr>
+<tr>
 <td><a href="strategy_notes/">strategy_notes</a></td>
 <td>Notes about data collection strategy</td>
 </tr>
@@ -4858,6 +4909,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Picking threshold</td>
 </tr>
 <tr>
+<td><a href="tilt_angle/">tilt_angle</a></td>
+<td>Nominal stage tilt angle at which this image was acquired, as reported by the...</td>
+</tr>
+<tr>
 <td><a href="tilt_angle_increment/">tilt_angle_increment</a></td>
 <td>Tilt angle increment between successive tilt steps</td>
 </tr>
@@ -4872,6 +4927,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="tilt_axis_angle/">tilt_axis_angle</a></td>
 <td>In-plane azimuth of the tilt axis relative to the detector x-axis, typically ...</td>
+</tr>
+<tr>
+<td><a href="tilt_index/">tilt_index</a></td>
+<td>Zero-based position of this image in the tilt-series stack, as ordered in the...</td>
 </tr>
 <tr>
 <td><a href="tilting_scheme/">tilting_scheme</a></td>

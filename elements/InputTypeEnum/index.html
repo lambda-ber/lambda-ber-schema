@@ -454,7 +454,7 @@
   
   
   <span class="md-ellipsis">
-    CZ cryoET Data Portal
+    Biohub CryoET Data Portal
     
   </span>
   
@@ -707,6 +707,29 @@
   
   <span class="md-ellipsis">
     Simple Scattering GluRS Dataset
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/mdrepo-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MDRepo Metadata Import
     
   </span>
   
@@ -1324,6 +1347,21 @@
 <td>None</td>
 <td>Per-particle poses, state or class assignments, or confidence scores produced...</td>
 </tr>
+<tr>
+<td>tilt_series</td>
+<td>None</td>
+<td>Tilt series to be aligned or reconstructed into a tomogram</td>
+</tr>
+<tr>
+<td>tilt_series_alignment</td>
+<td>None</td>
+<td>Per-tilt shifts, rotations and refined angles from an earlier alignment, appl...</td>
+</tr>
+<tr>
+<td>tomogram</td>
+<td>None</td>
+<td>Tomogram to be denoised, segmented, searched or averaged from</td>
+</tr>
 </tbody>
 </table>
 <h2 id="slots">Slots</h2>
@@ -1379,6 +1417,16 @@ permissible_values:
     text: particle_assignments
     description: Per-particle poses, state or class assignments, or confidence scores
       produced by an earlier run, used to select or split particles
+  tilt_series:
+    text: tilt_series
+    description: Tilt series to be aligned or reconstructed into a tomogram
+  tilt_series_alignment:
+    text: tilt_series_alignment
+    description: Per-tilt shifts, rotations and refined angles from an earlier alignment,
+      applied during reconstruction
+  tomogram:
+    text: tomogram
+    description: Tomogram to be denoised, segmented, searched or averaged from
 
 </code></pre>
 

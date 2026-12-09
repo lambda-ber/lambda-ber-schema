@@ -10,7 +10,7 @@
 <link href="../tomobabel-cets/" rel="next"/>
 <link href="../../assets/images/favicon.png" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.6.22" name="generator"/>
-<title>CZ cryoET Data Portal - lambda-ber-schema</title>
+<title>Biohub CryoET Data Portal - lambda-ber-schema</title>
 <link href="../../assets/stylesheets/main.84d31ad4.min.css" rel="stylesheet"/>
 <link href="../../assets/stylesheets/palette.06af60db.min.css" rel="stylesheet"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -23,7 +23,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#cz-cryoet-data-portal-schema-research-and-lambda-alignment">
+<a class="md-skip" href="#biohub-cryoet-data-portal-schema-research-and-lambda-alignment">
           Skip to content
         </a>
 </div>
@@ -47,7 +47,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              CZ cryoET Data Portal
+              Biohub CryoET Data Portal
             
           </span>
 </div>
@@ -205,14 +205,14 @@
 <input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
 <label class="md-nav__link md-nav__link--active" for="__toc">
 <span class="md-ellipsis">
-    CZ cryoET Data Portal
+    Biohub CryoET Data Portal
     
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
 <a class="md-nav__link md-nav__link--active" href="./">
 <span class="md-ellipsis">
-    CZ cryoET Data Portal
+    Biohub CryoET Data Portal
     
   </span>
 </a>
@@ -294,9 +294,23 @@
 </nav>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#relationship-to-tomobabel-cets">
+<span class="md-ellipsis">
+      Relationship to TomoBabel / CETS
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#proposed-mapping-to-lambda-ber-schema">
 <span class="md-ellipsis">
       Proposed mapping to lambda-ber-schema
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-lambda-now-covers">
+<span class="md-ellipsis">
+      What LAMBDA now covers
     </span>
 </a>
 </li>
@@ -403,6 +417,14 @@
 <a class="md-nav__link" href="../../examples/simplescattering-glurs-analysis/">
 <span class="md-ellipsis">
     Simple Scattering GluRS Dataset
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/mdrepo-import/">
+<span class="md-ellipsis">
+    MDRepo Metadata Import
     
   </span>
 </a>
@@ -664,9 +686,23 @@
 </nav>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#relationship-to-tomobabel-cets">
+<span class="md-ellipsis">
+      Relationship to TomoBabel / CETS
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#proposed-mapping-to-lambda-ber-schema">
 <span class="md-ellipsis">
       Proposed mapping to lambda-ber-schema
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-lambda-now-covers">
+<span class="md-ellipsis">
+      What LAMBDA now covers
     </span>
 </a>
 </li>
@@ -691,13 +727,13 @@
 </div>
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
-<h1 id="cz-cryoet-data-portal-schema-research-and-lambda-alignment">CZ cryoET Data Portal schema: research and LAMBDA alignment</h1>
+<h1 id="biohub-cryoet-data-portal-schema-research-and-lambda-alignment">Biohub CryoET Data Portal schema: research and LAMBDA alignment</h1>
 <p>LAMBDA focuses on structural biology: connecting proteins and complexes to samples, experiments, and the workflows used to determine their structures. Cryo-electron tomography (cryoET) adds three-dimensional cellular context, imaging structures such as ribosomes, membranes, mitochondria, microtubules, and RubisCO complexes within frozen specimens. Linking LAMBDA's molecular and experimental records to cryoET images and spatial annotations could connect what a structure is with where it occurs and how it is organized in a cell. The <a href="https://cryoetdataportal.czscience.com/datasets/10000">yeast</a> and <a href="https://cryoetdataportal.czscience.com/datasets/10301">algal</a> examples below illustrate this opportunity.</p>
-<p>Research date: 2026-09-15. Scope: the Chan Zuckerberg cryoET Data Portal metadata and API schemas, compared with this repository's current schema. This is a design assessment, not an implemented crosswalk. Selected public metadata and small assets were inspected as described below.</p>
+<p>Research date: 2026-09-15. Scope: the Biohub CryoET Data Portal metadata and API schemas, compared with this repository's current schema. This is a design assessment, not an implemented crosswalk. Selected public metadata and small assets were inspected as described below.</p>
 <h2 id="findings">Findings</h2>
-<p>For the separate CZII-funded interchange effort, see <a href="../tomobabel-cets/">TomoBabel / CETS</a>, which covers coordinate systems, processing-tool converters, spatial annotations, and their relationship to LAMBDA and the portal.</p>
+<p>For the separate CZII-funded interchange effort, see <a href="../tomobabel-cets/">TomoBabel / CETS</a>, which covers coordinate systems, processing-tool converters, spatial annotations, and their relationship to LAMBDA and the portal. How the two fit together, and which one LAMBDA follows for what, is summarized in <a href="#relationship-to-tomobabel-cets">Relationship to TomoBabel / CETS</a>.</p>
 <p>The portal is a useful reference for extending LAMBDA's cryoET support. Both projects use LinkML. LAMBDA already represents acquisition parameters, instruments, preparation, workflows, movies, and 3D images. The biggest opportunities are explicit tilt-series identity, alignment and coordinate-system provenance, and spatial annotation entities.</p>
-<p>The portal's source has several distinct schema layers; “the CZI schema” does not identify a single interchangeable serialization. The backend snapshot inspected was <code>a991047558b09decf1a3f323adc6b24a8e8eef54</code>. The local schema baseline was <code>cdb7221a57c7439cf371847fd6a2989d7cb71678</code>.</p>
+<p>The portal's source has several distinct schema layers; “the Biohub schema” does not identify a single interchangeable serialization. The backend snapshot inspected was <code>a991047558b09decf1a3f323adc6b24a8e8eef54</code>. The local schema baseline was <code>cdb7221a57c7439cf371847fd6a2989d7cb71678</code>.</p>
 <h2 id="authoritative-sources-and-versions">Authoritative sources and versions</h2>
 <table>
 <thead>
@@ -930,6 +966,63 @@ alignment_metadata_path: 10000/TS_026/Alignments/100/alignment_metadata.json
 <li><strong>Protein functional/localization annotation:</strong> a GO assertion about a Protein is a different relationship. A ribosome point alone does not establish the identity, function, or localization of every constituent protein.</li>
 </ul>
 <p>This suggests a useful synergy: connect GO-classified image objects to explicitly supported molecular entities and experimental provenance, while keeping the spatial observation and the biological assertion separately traceable. The algal RubisCO example is particularly relevant to connecting molecular structure with organization in photosynthetic cells.</p>
+<h2 id="relationship-to-tomobabel-cets">Relationship to TomoBabel / CETS</h2>
+<p>The portal and CETS solve different problems and are maintained by different groups:</p>
+<ul>
+<li><strong>The Biohub CryoET Data Portal</strong> publishes cryoET data for discovery and reuse. Its schemas (core metadata, metadata files, API) describe what is deposited: biological context, acquisition, reconstructions, annotations and who made them, laid out in a public object store.</li>
+<li><strong>CETS</strong> (Cryo Electron Tomography Standard), from <a href="../tomobabel-cets/#what-is-tomobabel">TomoBabel</a>, is an interchange format for moving tilt series, alignments, tomograms and annotations between processing tools and archives. Its strength is geometry: named coordinate systems and the transforms between them.</li>
+</ul>
+<p>They meet in TomoBabel's <a href="https://github.com/TomoBabel/cets-cryoet-data-portal/tree/1162528d8f96f5616d88fb759472dffcc440165b">portal converter</a>, which exports a portal run to CETS and drafts portal ingestion files from CETS. What core CETS cannot hold, such as GO object identifiers, annotation methods, authorship and confidence, travels in companion files. The converter pins an unmerged CETS revision (<a href="https://github.com/TomoBabel/cets-data-models/pull/34">PR #34</a>). At inspection the portal had not replaced its own schemas with CETS, so the two remain separate references. Details: <a href="../tomobabel-cets/#versions-distinguish-core-from-converter-profiles">TomoBabel / CETS: versions</a> and <a href="../tomobabel-cets/#converter-ecosystem">converter ecosystem</a>.</p>
+<p>For LAMBDA, the practical rule is: <strong>follow the portal for what was imaged and who said what about it, and CETS for where things are.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>Portal</th>
+<th>CETS</th>
+<th>LAMBDA follows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample and biological context</td>
+<td>Dataset organism, tissue, cell type, strain, cellular component, disease, development stage</td>
+<td>Not in core</td>
+<td>Portal; <code>Sample</code> fields added in <a href="https://github.com/lambda-ber/lambda-ber-schema/pull/155">PR #155</a></td>
+</tr>
+<tr>
+<td>Per-tilt acquisition</td>
+<td><code>PerSectionParameters</code>, <code>Frame</code></td>
+<td>Tilt images and movie stacks; <code>accumulated_dose</code> is pre-exposure</td>
+<td>Both; they agree, and <code>Image2D.accumulated_dose</code> uses the same pre-exposure meaning</td>
+</tr>
+<tr>
+<td>Alignment and coordinates</td>
+<td><code>Alignment</code> with a 4 × 4 affine, per-tilt offsets and rotation</td>
+<td>Coordinate systems and transform sequences; core <code>Affine</code> is 3 × 3, conventions set by profiles</td>
+<td>Portal fields for what is recorded, CETS for frame conventions (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a>)</td>
+</tr>
+<tr>
+<td>Annotations</td>
+<td>Object identity (GO, UniProtKB, CL, ...), method, software, authors, confidence, shape</td>
+<td>Geometry types (points, oriented points, masks, meshes, ...); no ontology or provenance fields</td>
+<td>Portal for meaning and provenance, CETS for geometry (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/153">#153</a>)</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>MRC and multiscale OME-Zarr, S3 and HTTPS paths</td>
+<td>Paths to external files; no checksum or OME-Zarr multiscale model</td>
+<td>LAMBDA <code>DataFile</code></td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Deposition, Dataset, Run</td>
+<td>Nested Dataset, Region, Average</td>
+<td>LAMBDA's flat Dataset with association tables; map each explicitly (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/154">#154</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Where the two disagree, as with the 4 × 4 versus 3 × 3 affine, a LAMBDA record should say which source and convention it follows and not assume they are interchangeable. Mappings to both should pin the upstream version: the portal backend commit, and the CETS core commit plus any converter profile.</p>
 <h2 id="proposed-mapping-to-lambda-ber-schema">Proposed mapping to lambda-ber-schema</h2>
 <p>These are design recommendations inferred from comparison with <code>src/lambda_ber_schema/schema/lambda_ber_schema.yaml</code>, not upstream equivalence assertions.</p>
 <table>
@@ -989,24 +1082,90 @@ alignment_metadata_path: 10000/TS_026/Alignments/100/alignment_metadata.json
 </tbody>
 </table>
 <p>The existing <code>ExperimentRun</code> already has <code>tilting_scheme</code>, <code>tilt_angle_min</code>, <code>tilt_angle_max</code>, <code>tilt_angle_increment</code>, <code>tilt_axis_angle</code>, <code>number_of_tilt_images</code>, <code>dose_per_tilt</code>, and <code>total_dose</code>. <code>Image3D</code> already has <code>dimensions_z</code>, <code>voxel_size</code>, and <code>reconstruction_method</code>, plus inherited image dimensions. Avoid duplicating these without defining ownership and synchronization.</p>
+<h2 id="what-lambda-now-covers">What LAMBDA now covers</h2>
+<p>The first, additive step toward this alignment (<a href="https://github.com/lambda-ber/lambda-ber-schema/pull/155">PR #155</a>) added the fields and vocabulary that need no new entities. Correspondences below are to the portal's API schema; they are design mappings, not yet recorded as <code>exact_mappings</code> in the schema (planned in <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/154">#154</a>).</p>
+<table>
+<thead>
+<tr>
+<th>LAMBDA</th>
+<th>Portal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Image2D.tilt_angle</code></td>
+<td><code>PerSectionParameters.raw_angle</code></td>
+<td>Nominal angle from the microscope; the refined angle belongs with the alignment</td>
+</tr>
+<tr>
+<td><code>Image2D.tilt_index</code></td>
+<td><code>PerSectionParameters.z_index</code></td>
+<td>Zero-based position in the stack</td>
+</tr>
+<tr>
+<td><code>Image2D.acquisition_order</code></td>
+<td><code>frame_acquisition_order</code></td>
+<td>Differs from <code>tilt_index</code> in dose-symmetric schemes</td>
+</tr>
+<tr>
+<td><code>Image2D.accumulated_dose</code></td>
+<td><code>Frame.accumulated_dose</code></td>
+<td>LAMBDA defines it as dose before the image (mdoc <code>PriorRecordDose</code>); the portal's meaning still needs confirming</td>
+</tr>
+<tr>
+<td><code>Micrograph.phase_shift</code></td>
+<td><code>PerSectionParameters.phase_shift</code></td>
+<td>Portal unit is radians</td>
+</tr>
+<tr>
+<td><code>Micrograph.resolution_fit_limit</code></td>
+<td><code>PerSectionParameters.max_resolution</code></td>
+<td>Already present</td>
+</tr>
+<tr>
+<td><code>Sample.strain_or_cell_line</code></td>
+<td><code>Dataset.cell_strain</code></td>
+<td>The imaged material, not an expression host</td>
+</tr>
+<tr>
+<td><code>Sample.cellular_component</code></td>
+<td><code>Dataset.cell_component</code></td>
+<td>A property of the whole sample, not of anything located in an image</td>
+</tr>
+<tr>
+<td><code>Sample.development_stage</code>, <code>Sample.disease</code></td>
+<td><code>Dataset.development_stage</code>, <code>Dataset.disease</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>DetectorModeEnum.correlated_double_sampling</code></td>
+<td><code>cds</code> camera acquire mode</td>
+<td>Already present</td>
+</tr>
+</tbody>
+</table>
+<p>Vocabulary added at the same time: tomography workflow types (<code>tilt_series_alignment</code>, <code>tomogram_reconstruction</code>, <code>ctf_correction</code>, <code>denoising</code>, <code>segmentation</code>, <code>template_matching</code>, <code>subtomogram_averaging</code>); file formats for OME-Zarr, IMOD and AreTomo alignment files, NDJSON point annotations and meshes; and data, input and output types for tilt series, alignments, tomograms, segmentations and meshes.</p>
+<p><a href="https://github.com/lambda-ber/lambda-ber-schema/blob/main/tests/data/valid/Dataset-cryoet-pombe-ts026.yaml"><code>tests/data/valid/Dataset-cryoet-pombe-ts026.yaml</code></a> expresses run TS_026 from the examples above in LAMBDA, with its acquisition values, the IMOD alignment and reconstruction as workflow runs, and their files; <code>Micrograph-cryoet-tilt-image.yaml</code> is its zero-degree tilt.</p>
+<p>What still needs new entities is tracked in issues: tilt series and tomograms (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/151">#151</a>), alignments (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a>), spatial annotations (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/153">#153</a>), and the crosswalk and loader (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/154">#154</a>).</p>
 <h2 id="conversion-pitfalls">Conversion pitfalls</h2>
 <ol>
 <li><strong>Units:</strong> portal accelerating voltage is in volts; pixel/voxel spacing uses angstroms; total flux is electrons per square angstrom. Convert explicitly into LAMBDA <code>QuantityValue</code> values and units. Portal precision/recall are percentages on 0–100. <a href="https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/common.yaml">Common definitions</a></li>
 <li><strong>Tilt range:</strong> file metadata uses a structured min/max range, while the API has a scalar total-range field. A scalar range cannot recover asymmetric endpoints. Prefer sidecars or actual angle lists when needed. <a href="https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/metadata.yaml">Core</a>, <a href="https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/apiv2/schema/schema.yaml">API</a></li>
 <li><strong>Identity:</strong> portal UniProt identifiers use <code>UniProtKB:</code>; this repository requires <code>uniprot:</code> for Protein identifiers. Normalize deliberately, retain source identifiers, and only create Protein records for protein targets. <a href="https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/common.yaml">Identifier patterns</a></li>
 <li><strong>Dates:</strong> portal date fields need explicit serialization into LAMBDA's intentionally string-based date fields. <a href="https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/metadata.yaml">Core</a></li>
-<li><strong>Storage:</strong> the portal has MRC files and multiscale OME-Zarr directories. LAMBDA's current <code>FileFormatEnum</code> includes MRC but lacks Zarr/OME-Zarr. Directory-backed array assets need an explicit representation, not an assumed single-file checksum. <a href="https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/README.md">Storage layout</a></li>
+<li><strong>Storage:</strong> the portal has MRC files and multiscale OME-Zarr directories. <code>FileFormatEnum</code> now has <code>ome_zarr</code>, documented as a directory: point <code>file_path</code> or <code>storage_uri</code> at the top-level directory and do not expect a single-file checksum to cover it. <a href="https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/README.md">Storage layout</a></li>
 <li><strong>Source consistency:</strong> common shape enums include captions, while the inspected <code>AnnotationFileMetadata.format.any_of</code> does not list the caption-format enum. Verify generated validators and actual payloads before promising all shapes round-trip through every layer. <a href="https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/common.yaml">Common</a>, <a href="https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/metadata_files/v2.0.0/metadata_files.yaml">metadata files</a></li>
 </ol>
 <h2 id="recommended-next-steps">Recommended next steps</h2>
 <ol>
-<li>Define a small cryoET profile reusing existing instruments, preparation, acquisition quantities, workflows, and files.</li>
-<li>Add explicit tilt-series and alignment/coordinate records, then spatial annotation records with object identifiers, shapes, provenance, and file applicability.</li>
+<li>~~Define a small cryoET profile reusing existing instruments, preparation, acquisition quantities, workflows, and files.~~ Done for fields and vocabulary; see <a href="#what-lambda-now-covers">What LAMBDA now covers</a>.</li>
+<li>Add explicit tilt-series and alignment/coordinate records (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/151">#151</a>, <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a>), then spatial annotation records with object identifiers, shapes, provenance, and file applicability (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/153">#153</a>).</li>
 <li>Keep new entity collections flat in Dataset; use association tables for M:N relationships, consistent with this repository's design.</li>
-<li>Add OME-Zarr support and explicit units/identifier conversion rules.</li>
-<li>Validate a crosswalk against one real run with multiple reconstruction variants and annotations, checking transforms, spacing, dose units, and source provenance. Pin both upstream schema and client versions.</li>
+<li>~~Add OME-Zarr support~~ (done); write down explicit units/identifier conversion rules (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/154">#154</a>).</li>
+<li>Validate a crosswalk against one real run with multiple reconstruction variants and annotations, checking transforms, spacing, dose units, and source provenance. Pin both upstream schema and client versions (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/154">#154</a>).</li>
 </ol>
-<p>No schema changes or adapter implementation were made as part of this research. Verification covered public JSON metadata, lossless YAML reserialization, all 838 ribosome point records, the preview image, OME-Zarr metadata, and 1,024-byte HTTP range reads of the image/mask MRC headers. Full volumes were not downloaded, and no full upstream-schema or image-overlay validation was performed.</p>
+<p>The research itself made no schema changes or adapter implementation; the schema work since is listed above. Verification covered public JSON metadata, lossless YAML reserialization, all 838 ribosome point records, the preview image, OME-Zarr metadata, and 1,024-byte HTTP range reads of the image/mask MRC headers. Full volumes were not downloaded, and no full upstream-schema or image-overlay validation was performed.</p>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
