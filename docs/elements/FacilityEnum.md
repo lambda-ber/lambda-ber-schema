@@ -19,7 +19,7 @@ URI: [lambda:FacilityEnum](http://w3id.org/lambda/FacilityEnum)
 | ESRF | ROR:02550n020 | High-energy synchrotron facility in Grenoble, France - world's most intense X... |
 | DIAMOND | ROR:05etxs293 | UK's national synchrotron science facility at Harwell Science and Innovation ... |
 | PHOTON_FACTORY | ROR:01g5y5k24 | Synchrotron radiation facility at KEK (High Energy Accelerator Research Organ... |
-| APS | ROR:05gvnxz63 | High-energy synchrotron at Argonne National Laboratory, Lemont, IL, USA |
+| APS | ROR:04qxsr837 | High-energy synchrotron at Argonne National Laboratory, Lemont, IL, USA |
 | SPRING8 | ROR:01xjv7358 | Large-scale synchrotron radiation facility in Harima Science Park City, Hyogo... |
 | PETRA_III | ROR:01js2sh04 | High-brilliance synchrotron radiation source at DESY, Hamburg, Germany |
 | SOLEIL | ROR:01ydb3330 | French national synchrotron facility near Paris, France |
@@ -322,7 +322,7 @@ permissible_values:
     text: APS
     description: High-energy synchrotron at Argonne National Laboratory, Lemont, IL,
       USA
-    meaning: ROR:05gvnxz63
+    meaning: ROR:04qxsr837
     annotations:
       facility_type:
         tag: facility_type
@@ -330,6 +330,9 @@ permissible_values:
       parent_organization:
         tag: parent_organization
         value: Argonne National Laboratory
+      parent_ror:
+        tag: parent_ror
+        value: ROR:05gvnxz63
       location:
         tag: location
         value: Lemont, Illinois, USA

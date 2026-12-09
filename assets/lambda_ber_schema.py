@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-11-02T18:05:01
+# Generation date: 2026-12-09T09:21:02
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -202,7 +202,7 @@ from linkml_runtime.linkml_model.types import Boolean, Curie, Date, Float, Integ
 from linkml_runtime.utils.metamodelcore import Bool, Curie, URI, URIorCURIE, XSDDate
 
 metamodel_version = "1.7.0"
-version = "0.0.0.post448.dev0+2e816ba"
+version = "0.1.2.post389.dev0+6f146a5d"
 
 # Namespaces
 CHEBI = CurieNamespace('CHEBI', 'http://purl.obolibrary.org/obo/CHEBI_')
@@ -6395,7 +6395,7 @@ class FacilityEnum(EnumDefinitionImpl):
         text="APS",
         title="Advanced Photon Source",
         description="High-energy synchrotron at Argonne National Laboratory, Lemont, IL, USA",
-        meaning=ROR["05gvnxz63"])
+        meaning=ROR["04qxsr837"])
     SPRING8 = PermissibleValue(
         text="SPRING8",
         title="SPring-8",
