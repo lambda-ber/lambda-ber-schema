@@ -6,8 +6,7 @@
 @prefix nmdc: <https://w3id.org/nmdc/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-lambdaber:beamline_aps_23id_d a lambdaber:XRayInstrument ;
-    dcterms:title "APS Beamline 23-ID-D (GM/CA)" ;
+lambdaber:beamline_aps_23id_d dcterms:title "APS Beamline 23-ID-D (GM/CA)" ;
     lambdaber:beam_size_max [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "5.0"^^xsd:float ;
             lambdaber:unit "micrometers" ] ;
@@ -27,7 +26,7 @@ lambdaber:beamline_aps_23id_d a lambdaber:XRayInstrument ;
     lambdaber:energy_min [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "6.0"^^xsd:float ;
             lambdaber:unit "kiloelectronvolts" ] ;
-    lambdaber:facility_name ROR:05gvnxz63 ;
+    lambdaber:facility_name ROR:04qxsr837 ;
     lambdaber:facility_ror "https://ror.org/04qxsr837"^^xsd:anyURI ;
     lambdaber:flux_density [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "55000000000000.0"^^xsd:float ;
@@ -37,6 +36,7 @@ lambdaber:beamline_aps_23id_d a lambdaber:XRayInstrument ;
     lambdaber:instrument_category CHMO:0001084 ;
     lambdaber:instrument_code "APS-23-ID-D" ;
     lambdaber:instrument_registry_id "APS_GMCA_23IDD" ;
+    lambdaber:instrument_type "XRayInstrument" ;
     lambdaber:manufacturer "Argonne National Laboratory" ;
     lambdaber:model "APS Beamline 23-ID-D" ;
     lambdaber:monochromator_type "Si(111) double crystal" ;

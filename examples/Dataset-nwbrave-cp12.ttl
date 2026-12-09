@@ -1,0 +1,2882 @@
+@base <http://example.org/> .
+@prefix NCBITaxon: <http://purl.obolibrary.org/obo/NCBITaxon_> .
+@prefix ROR: <https://ror.org/> .
+@prefix chebi: <http://purl.obolibrary.org/obo/CHEBI_> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix go: <http://purl.obolibrary.org/obo/GO_> .
+@prefix lambdaber: <http://w3id.org/lambda/> .
+@prefix nmdc: <https://w3id.org/nmdc/> .
+@prefix ns1: <http://w3id.org/lambda/functional_annotation/> .
+@prefix sio: <http://semanticscience.org/resource/> .
+@prefix uniprot: <http://purl.uniprot.org/uniprot/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+lambdaber:nwbrave-cp12-dataset a lambdaber:Dataset ;
+    dcterms:title "Cyanophage CP12 remodels the Prochlorococcus MED4 dark complex: MD trajectories and analyses" ;
+    lambdaber:data_files lambdaber:nwbrave-cp12-file-agent-skills-for-data-exploration-zip,
+        lambdaber:nwbrave-cp12-file-contact-analysis-zip,
+        lambdaber:nwbrave-cp12-file-contact-condition-summary,
+        lambdaber:nwbrave-cp12-file-contact-per-pair,
+        lambdaber:nwbrave-cp12-file-cp12-protein-family-build-zip,
+        lambdaber:nwbrave-cp12-file-cp12-protein-family-hmm-column-metrics-zip,
+        lambdaber:nwbrave-cp12-file-disclaimer-txt,
+        lambdaber:nwbrave-cp12-file-hm2-0000-ref-pdb,
+        lambdaber:nwbrave-cp12-file-hm2-0000-rep1-xtc,
+        lambdaber:nwbrave-cp12-file-hm2-0000-rep2-xtc,
+        lambdaber:nwbrave-cp12-file-hm2-0000-rep3-xtc,
+        lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb,
+        lambdaber:nwbrave-cp12-file-hm2-0003-rep1-xtc,
+        lambdaber:nwbrave-cp12-file-hm2-0003-rep2-xtc,
+        lambdaber:nwbrave-cp12-file-hm2-0003-rep3-xtc,
+        lambdaber:nwbrave-cp12-file-hm2-model-pdb,
+        lambdaber:nwbrave-cp12-file-md-simulations-zip,
+        lambdaber:nwbrave-cp12-file-med4-0000-ref-pdb,
+        lambdaber:nwbrave-cp12-file-med4-0000-rep1-xtc,
+        lambdaber:nwbrave-cp12-file-med4-0000-rep2-xtc,
+        lambdaber:nwbrave-cp12-file-med4-0000-rep3-xtc,
+        lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb,
+        lambdaber:nwbrave-cp12-file-med4-0003-rep1-xtc,
+        lambdaber:nwbrave-cp12-file-med4-0003-rep2-xtc,
+        lambdaber:nwbrave-cp12-file-med4-0003-rep3-xtc,
+        lambdaber:nwbrave-cp12-file-med4-model-pdb,
+        lambdaber:nwbrave-cp12-file-mmgbsa-zip,
+        lambdaber:nwbrave-cp12-file-pca-zip,
+        lambdaber:nwbrave-cp12-file-physico-chemical-zip,
+        lambdaber:nwbrave-cp12-file-ptm-plots-zip,
+        lambdaber:nwbrave-cp12-file-readme-md,
+        lambdaber:nwbrave-cp12-file-requirements-txt,
+        lambdaber:nwbrave-cp12-file-rmsf-bin-zip,
+        lambdaber:nwbrave-cp12-file-sasa-bsa-tsv,
+        lambdaber:nwbrave-cp12-file-sasa-bsa-zip,
+        lambdaber:nwbrave-cp12-file-static-interface-hmm-mapping-zip,
+        lambdaber:nwbrave-cp12-file-static-interface-tsv,
+        lambdaber:nwbrave-cp12-file-trajectories-zip ;
+    lambdaber:description "Molecular dynamics of the GAP2-CP12-PRK 'dark complex' of Prochlorococcus marinus MED4, with the host CP12 or the cyanophage P-HM2 CP12, in reduced (0000) and oxidized (0003) states, three 100 ns GROMACS replicates each, plus a 1,012-system cysteine PTM combinatorial set per variant. Released as Zenodo record doi:10.5281/zenodo.21536143 (NW-BRaVE community, CC-BY-4.0, 2026-07-24), supporting the bioRxiv preprint doi:10.64898/2026.09.10.750766. Companion data: EMSL project 61054 releases doi:10.25582/data.2026-08.3856177/3407882 (MED4) and doi:10.25582/data.2026-08.3853205/3407881 (MED4 with phage P-HM2), and MassIVE MSV000102848 (proteomics). None of these four links has a home in the schema yet, so they are recorded here as text." ;
+    lambdaber:experiment_instrument_associations [ a lambdaber:ExperimentInstrumentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-perlmutter ;
+            lambdaber:role "primary" ],
+        [ a lambdaber:ExperimentInstrumentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
+            lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-frontier ;
+            lambdaber:role "primary" ],
+        [ a lambdaber:ExperimentInstrumentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-perlmutter ;
+            lambdaber:role "primary" ],
+        [ a lambdaber:ExperimentInstrumentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-perlmutter ;
+            lambdaber:role "primary" ],
+        [ a lambdaber:ExperimentInstrumentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-perlmutter ;
+            lambdaber:role "primary" ],
+        [ a lambdaber:ExperimentInstrumentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
+            lambdaber:instrument_id lambdaber:nwbrave-cp12-instrument-frontier ;
+            lambdaber:role "primary" ] ;
+    lambdaber:experiment_runs lambdaber:nwbrave-cp12-exp-hm2-0000,
+        lambdaber:nwbrave-cp12-exp-hm2-0003,
+        lambdaber:nwbrave-cp12-exp-hm2-ptm-set,
+        lambdaber:nwbrave-cp12-exp-med4-0000,
+        lambdaber:nwbrave-cp12-exp-med4-0003,
+        lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
+    lambdaber:experiment_sample_associations [ a lambdaber:ExperimentSampleAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ],
+        [ a lambdaber:ExperimentSampleAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ],
+        [ a lambdaber:ExperimentSampleAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ],
+        [ a lambdaber:ExperimentSampleAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ],
+        [ a lambdaber:ExperimentSampleAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-ptm-set ],
+        [ a lambdaber:ExperimentSampleAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ] ;
+    lambdaber:instruments lambdaber:nwbrave-cp12-instrument-frontier,
+        lambdaber:nwbrave-cp12-instrument-perlmutter ;
+    lambdaber:keywords "CP12",
+        "Calvin cycle",
+        "NW-BRaVE",
+        "Prochlorococcus",
+        "cyanophage",
+        "dark complex",
+        "molecular dynamics",
+        "post-translational modification",
+        "redox regulation" ;
+    lambdaber:organizations lambdaber:nwbrave-cp12-org-doe_ber,
+        lambdaber:nwbrave-cp12-org-emsl,
+        lambdaber:nwbrave-cp12-org-nersc,
+        lambdaber:nwbrave-cp12-org-olcf,
+        lambdaber:nwbrave-cp12-org-pnnl,
+        lambdaber:nwbrave-cp12-org-tsu ;
+    lambdaber:person_organization_associations [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-tsu ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-widmann ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-li ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-wu ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-emsl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-andersen ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-tsu ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-idowu ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-emsl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-cheung ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-nelson ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-anderson ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-feng ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-emsl ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-george ;
+            lambdaber:role "primary_affiliation" ] ;
+    lambdaber:persons lambdaber:nwbrave-cp12-person-andersen,
+        lambdaber:nwbrave-cp12-person-anderson,
+        lambdaber:nwbrave-cp12-person-cheung,
+        lambdaber:nwbrave-cp12-person-feng,
+        lambdaber:nwbrave-cp12-person-george,
+        lambdaber:nwbrave-cp12-person-idowu,
+        lambdaber:nwbrave-cp12-person-li,
+        lambdaber:nwbrave-cp12-person-nelson,
+        lambdaber:nwbrave-cp12-person-widmann,
+        lambdaber:nwbrave-cp12-person-wu ;
+    lambdaber:proteins uniprot:E3ST77,
+        uniprot:Q7TUI0,
+        uniprot:Q7V1S0,
+        lambdaber:protein-med4-cp12-PMM0220 ;
+    lambdaber:sample_component_interactions [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-GAP2 buried surface area 9438 A^2 over 3 x 100 ns (SASA-BSA). The schema has no slot for it." ;
+            lambdaber:evidence "predicted" ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0003-gap2 ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ;
+            lambdaber:stoichiometry "4:8" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0003-cp12 ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-PRK buried surface area 12670 A^2 over 3 x 100 ns (SASA-BSA)." ;
+            lambdaber:evidence "predicted" ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-hm2-0003-prk ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ;
+            lambdaber:stoichiometry "4:4" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-hm2-0003-cp12 ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "is_cofactor_of" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-hm2-0000-gap2 ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ;
+            lambdaber:stoichiometry "8:8" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-hm2-0000-nad ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "is_cofactor_of" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-hm2-0003-gap2 ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ;
+            lambdaber:stoichiometry "8:8" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-hm2-0003-nad ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-GAP2 buried surface area 8283 A^2 over 3 x 100 ns (SASA-BSA). The schema has no slot for it." ;
+            lambdaber:evidence "predicted" ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-hm2-0000-gap2 ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ;
+            lambdaber:stoichiometry "4:8" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-hm2-0000-cp12 ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-PRK buried surface area 12617 A^2 over 3 x 100 ns (SASA-BSA)." ;
+            lambdaber:evidence "predicted" ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0000-prk ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ;
+            lambdaber:stoichiometry "4:4" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0000-cp12 ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-GAP2 buried surface area 8465 A^2 over 3 x 100 ns (SASA-BSA). The schema has no slot for it." ;
+            lambdaber:evidence "predicted" ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-hm2-0003-gap2 ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ;
+            lambdaber:stoichiometry "4:8" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-hm2-0003-cp12 ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "is_cofactor_of" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0000-gap2 ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ;
+            lambdaber:stoichiometry "8:8" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0000-nad ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-GAP2 buried surface area 9200 A^2 over 3 x 100 ns (SASA-BSA). The schema has no slot for it." ;
+            lambdaber:evidence "predicted" ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0000-gap2 ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ;
+            lambdaber:stoichiometry "4:8" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0000-cp12 ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "is_cofactor_of" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0003-gap2 ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ;
+            lambdaber:stoichiometry "8:8" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0003-nad ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-PRK buried surface area 12695 A^2 over 3 x 100 ns (SASA-BSA)." ;
+            lambdaber:evidence "predicted" ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-med4-0003-prk ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ;
+            lambdaber:stoichiometry "4:4" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-med4-0003-cp12 ],
+        [ a lambdaber:SampleComponentInteraction ;
+            lambdaber:description "Mean CP12-PRK buried surface area 12628 A^2 over 3 x 100 ns (SASA-BSA)." ;
+            lambdaber:evidence "predicted" ;
+            lambdaber:interaction_status "expected" ;
+            lambdaber:interaction_type "binds" ;
+            lambdaber:object_id lambdaber:nwbrave-cp12-component-hm2-0000-prk ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ;
+            lambdaber:stoichiometry "4:4" ;
+            lambdaber:subject_id lambdaber:nwbrave-cp12-component-hm2-0000-cp12 ] ;
+    lambdaber:sample_components lambdaber:nwbrave-cp12-component-hm2-0000-cp12,
+        lambdaber:nwbrave-cp12-component-hm2-0000-gap2,
+        lambdaber:nwbrave-cp12-component-hm2-0000-nad,
+        lambdaber:nwbrave-cp12-component-hm2-0000-prk,
+        lambdaber:nwbrave-cp12-component-hm2-0003-cp12,
+        lambdaber:nwbrave-cp12-component-hm2-0003-gap2,
+        lambdaber:nwbrave-cp12-component-hm2-0003-nad,
+        lambdaber:nwbrave-cp12-component-hm2-0003-prk,
+        lambdaber:nwbrave-cp12-component-med4-0000-cp12,
+        lambdaber:nwbrave-cp12-component-med4-0000-gap2,
+        lambdaber:nwbrave-cp12-component-med4-0000-nad,
+        lambdaber:nwbrave-cp12-component-med4-0000-prk,
+        lambdaber:nwbrave-cp12-component-med4-0003-cp12,
+        lambdaber:nwbrave-cp12-component-med4-0003-gap2,
+        lambdaber:nwbrave-cp12-component-med4-0003-nad,
+        lambdaber:nwbrave-cp12-component-med4-0003-prk ;
+    lambdaber:sample_protein_associations [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "A",
+                "D",
+                "E",
+                "F",
+                "I",
+                "K",
+                "N",
+                "O" ;
+            lambdaber:copy_number 8 ;
+            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "A",
+                "D",
+                "E",
+                "F",
+                "I",
+                "K",
+                "N",
+                "O" ;
+            lambdaber:copy_number 8 ;
+            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "B",
+                "G",
+                "J",
+                "L" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:protein_id uniprot:Q7V1S0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "C",
+                "H",
+                "M",
+                "P" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:protein_id lambdaber:protein-med4-cp12-PMM0220 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "C",
+                "H",
+                "M",
+                "P" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:protein_id uniprot:E3ST77 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-ptm-set ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "B",
+                "G",
+                "J",
+                "L" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:protein_id uniprot:Q7V1S0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-ptm-set ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "C",
+                "H",
+                "M",
+                "P" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys60-Cys69" ;
+            lambdaber:protein_id lambdaber:protein-med4-cp12-PMM0220 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-model ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "A",
+                "D",
+                "E",
+                "F",
+                "I",
+                "K",
+                "N",
+                "O" ;
+            lambdaber:copy_number 8 ;
+            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-ptm-set ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "C",
+                "H",
+                "M",
+                "P" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys56-Cys65" ;
+            lambdaber:protein_id uniprot:E3ST77 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "A",
+                "D",
+                "E",
+                "F",
+                "I",
+                "K",
+                "N",
+                "O" ;
+            lambdaber:copy_number 8 ;
+            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "C",
+                "H",
+                "M",
+                "P" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:protein_id uniprot:E3ST77 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "A",
+                "D",
+                "E",
+                "F",
+                "I",
+                "K",
+                "N",
+                "O" ;
+            lambdaber:copy_number 8 ;
+            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-model ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "C",
+                "H",
+                "M",
+                "P" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys56-Cys65" ;
+            lambdaber:protein_id uniprot:E3ST77 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-model ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "B",
+                "G",
+                "J",
+                "L" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys201-Cys225" ;
+            lambdaber:protein_id uniprot:Q7V1S0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-model ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "A",
+                "D",
+                "E",
+                "F",
+                "I",
+                "K",
+                "N",
+                "O" ;
+            lambdaber:copy_number 8 ;
+            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "B",
+                "G",
+                "J",
+                "L" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys201-Cys225" ;
+            lambdaber:protein_id uniprot:Q7V1S0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-model ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "C",
+                "H",
+                "M",
+                "P" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:protein_id lambdaber:protein-med4-cp12-PMM0220 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "B",
+                "G",
+                "J",
+                "L" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:protein_id uniprot:Q7V1S0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "C",
+                "H",
+                "M",
+                "P" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys60-Cys69" ;
+            lambdaber:protein_id lambdaber:protein-med4-cp12-PMM0220 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "A",
+                "D",
+                "E",
+                "F",
+                "I",
+                "K",
+                "N",
+                "O" ;
+            lambdaber:copy_number 8 ;
+            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-model ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "B",
+                "G",
+                "J",
+                "L" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:protein_id uniprot:Q7V1S0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "A",
+                "D",
+                "E",
+                "F",
+                "I",
+                "K",
+                "N",
+                "O" ;
+            lambdaber:copy_number 8 ;
+            lambdaber:protein_id uniprot:Q7TUI0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "B",
+                "G",
+                "J",
+                "L" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys201-Cys225" ;
+            lambdaber:protein_id uniprot:Q7V1S0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ],
+        [ a lambdaber:SampleProteinAssociation ;
+            lambdaber:chain_ids "B",
+                "G",
+                "J",
+                "L" ;
+            lambdaber:copy_number 4 ;
+            lambdaber:modifications "disulfide Cys201-Cys225" ;
+            lambdaber:protein_id uniprot:Q7V1S0 ;
+            lambdaber:role "subunit" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ] ;
+    lambdaber:samples lambdaber:nwbrave-cp12-sample-hm2-0000,
+        lambdaber:nwbrave-cp12-sample-hm2-0003,
+        lambdaber:nwbrave-cp12-sample-hm2-model,
+        lambdaber:nwbrave-cp12-sample-hm2-ptm-set,
+        lambdaber:nwbrave-cp12-sample-med4-0000,
+        lambdaber:nwbrave-cp12-sample-med4-0003,
+        lambdaber:nwbrave-cp12-sample-med4-model,
+        lambdaber:nwbrave-cp12-sample-med4-ptm-set ;
+    lambdaber:small_molecules chebi:15846 ;
+    lambdaber:studies lambdaber:nwbrave-cp12-study ;
+    lambdaber:study_experiment_associations [ a lambdaber:StudyExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ] ;
+    lambdaber:study_organization_associations [ a lambdaber:StudyOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-tsu ;
+            lambdaber:role "collaborating_institution" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-pnnl ;
+            lambdaber:role "host_institution" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyOrganizationAssociation ;
+            lambdaber:award_number "FWP 81832" ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-doe_ber ;
+            lambdaber:role "funder" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyOrganizationAssociation ;
+            lambdaber:award_number "doi:10.46936/staf.proj.2023.61054/60012367" ;
+            lambdaber:organization_id lambdaber:nwbrave-cp12-org-emsl ;
+            lambdaber:role "operating_institution" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ] ;
+    lambdaber:study_person_associations [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 10 ;
+            lambdaber:corresponding true ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-cheung ;
+            lambdaber:role "principal_investigator" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 8 ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-feng ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 1 ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-nelson ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 9 ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-li ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 4 ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-george ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 6 ;
+            lambdaber:corresponding true ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-andersen ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 3 ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-wu ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 7 ;
+            lambdaber:corresponding true ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-idowu ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 5 ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-widmann ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 2 ;
+            lambdaber:person_id lambdaber:nwbrave-cp12-person-anderson ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ] ;
+    lambdaber:study_sample_associations [ a lambdaber:StudySampleAssociation ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-model ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudySampleAssociation ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-ptm-set ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudySampleAssociation ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudySampleAssociation ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-ptm-set ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudySampleAssociation ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudySampleAssociation ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-model ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudySampleAssociation ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ],
+        [ a lambdaber:StudySampleAssociation ;
+            lambdaber:role "target" ;
+            lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ] ;
+    lambdaber:study_workflow_associations [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-min ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-min ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-ptm-set-prod ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep1 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-min ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-equil ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-equil ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-min ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-mmgbsa ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-equil ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-equil ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep2 ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-ptm-set-prod ],
+        [ a lambdaber:StudyWorkflowAssociation ;
+            lambdaber:study_id lambdaber:nwbrave-cp12-study ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ] ;
+    lambdaber:workflow_experiment_associations [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-equil ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-min ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-mmgbsa ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-equil ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-min ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-min ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-ptm-set-prod ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-equil ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-ptm-set ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-mmgbsa ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-ptm-set ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-ptm-set-prod ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep1 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep2 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-equil ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-med4-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-min ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-pca ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0003 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 ],
+        [ a lambdaber:WorkflowExperimentAssociation ;
+            lambdaber:experiment_id lambdaber:nwbrave-cp12-exp-hm2-0000 ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-rmsf ] ;
+    lambdaber:workflow_input_associations [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb ;
+            lambdaber:input_type "reference" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+        [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-model-pdb ;
+            lambdaber:input_type "structure_prior" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-ptm-set-prod ],
+        [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-model-pdb ;
+            lambdaber:input_type "structure_prior" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-ptm-set-prod ],
+        [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb ;
+            lambdaber:input_type "reference" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ] ;
+    lambdaber:workflow_output_associations [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-rep1-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-rep3-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-rep2-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-rep3-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-contact-per-pair ;
+            lambdaber:output_type "statistics" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-rep3-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-rep2-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-static-interface-tsv ;
+            lambdaber:output_type "statistics" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-static-interface ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-sasa-bsa-tsv ;
+            lambdaber:output_type "statistics" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0000-rep1-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-rep2-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-rep3-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-contact-condition-summary ;
+            lambdaber:output_type "statistics" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-analysis-contacts ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-med4-0003-rep1-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0000-rep1-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep2 ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id lambdaber:nwbrave-cp12-file-hm2-0003-rep2-xtc ;
+            lambdaber:output_type "processed_data" ;
+            lambdaber:workflow_id lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep2 ] ;
+    lambdaber:workflow_runs lambdaber:nwbrave-cp12-wf-analysis-contacts,
+        lambdaber:nwbrave-cp12-wf-analysis-mmgbsa,
+        lambdaber:nwbrave-cp12-wf-analysis-pca,
+        lambdaber:nwbrave-cp12-wf-analysis-rmsf,
+        lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa,
+        lambdaber:nwbrave-cp12-wf-analysis-static-interface,
+        lambdaber:nwbrave-cp12-wf-hm2-0000-equil,
+        lambdaber:nwbrave-cp12-wf-hm2-0000-min,
+        lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1,
+        lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2,
+        lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3,
+        lambdaber:nwbrave-cp12-wf-hm2-0003-equil,
+        lambdaber:nwbrave-cp12-wf-hm2-0003-min,
+        lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1,
+        lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep2,
+        lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3,
+        lambdaber:nwbrave-cp12-wf-hm2-ptm-set-prod,
+        lambdaber:nwbrave-cp12-wf-med4-0000-equil,
+        lambdaber:nwbrave-cp12-wf-med4-0000-min,
+        lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep1,
+        lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2,
+        lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3,
+        lambdaber:nwbrave-cp12-wf-med4-0003-equil,
+        lambdaber:nwbrave-cp12-wf-med4-0003-min,
+        lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1,
+        lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2,
+        lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3,
+        lambdaber:nwbrave-cp12-wf-med4-ptm-set-prod .
+
+lambdaber:nwbrave-cp12-file-agent-skills-for-data-exploration-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file agent_skills_for_data_exploration.zip" ;
+    lambdaber:checksum "md5:9c2c5de9b45450c31dc178b2da04cc4b" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "agent_skills_for_data_exploration.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "49191011.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/agent_skills_for_data_exploration.zip" .
+
+lambdaber:nwbrave-cp12-file-contact-analysis-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file Contact_Analysis.zip" ;
+    lambdaber:checksum "md5:2e53fc3e3ec9e92c3caaa433df89d15f" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "Contact_Analysis.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "5771426.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/Contact_Analysis.zip" .
+
+lambdaber:nwbrave-cp12-file-cp12-protein-family-build-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file CP12_protein_family_build.zip" ;
+    lambdaber:checksum "md5:7c11939e0436eda9f771f5f7e42dee84" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "CP12_protein_family_build.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "288917.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/CP12_protein_family_build.zip" .
+
+lambdaber:nwbrave-cp12-file-cp12-protein-family-hmm-column-metrics-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file CP12_protein_family_HMM_column_metrics.zip" ;
+    lambdaber:checksum "md5:d49b9ef8df4011374807a141c53e8a47" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "CP12_protein_family_HMM_column_metrics.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "233135.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/CP12_protein_family_HMM_column_metrics.zip" .
+
+lambdaber:nwbrave-cp12-file-disclaimer-txt a lambdaber:DataFile ;
+    dcterms:title "Zenodo file DISCLAIMER.txt" ;
+    lambdaber:checksum "md5:b2b0622ed4ac81128eff232a22c8da31" ;
+    lambdaber:data_type "metadata" ;
+    lambdaber:file_format "ascii" ;
+    lambdaber:file_name "DISCLAIMER.txt" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "1193.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/DISCLAIMER.txt" .
+
+lambdaber:nwbrave-cp12-file-md-simulations-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file MD_Simulations.zip" ;
+    lambdaber:checksum "md5:1990f41f86a2a5b53497e1bee642dc21" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "MD_Simulations.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "1280292.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/MD_Simulations.zip" .
+
+lambdaber:nwbrave-cp12-file-mmgbsa-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file MMGBSA.zip" ;
+    lambdaber:checksum "md5:deef8ba96097a19d639d6b94383d77c8" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "MMGBSA.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "22753.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/MMGBSA.zip" .
+
+lambdaber:nwbrave-cp12-file-pca-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file PCA.zip" ;
+    lambdaber:checksum "md5:28cc435bb4d7bc3eea26fc47c3cff572" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "PCA.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "35210.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/PCA.zip" .
+
+lambdaber:nwbrave-cp12-file-physico-chemical-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file Physico-Chemical.zip" ;
+    lambdaber:checksum "md5:e169736db913fd1f534b181c9e805844" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "Physico-Chemical.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "8144.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/Physico-Chemical.zip" .
+
+lambdaber:nwbrave-cp12-file-ptm-plots-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file PTM-plots.zip" ;
+    lambdaber:checksum "md5:a9128f91cdf8f313188e1236bfa326e7" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "PTM-plots.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "33962.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/PTM-plots.zip" .
+
+lambdaber:nwbrave-cp12-file-readme-md a lambdaber:DataFile ;
+    dcterms:title "Zenodo file README.md" ;
+    lambdaber:checksum "md5:6768f3de97f0ca22fea7447b7cd07000" ;
+    lambdaber:data_type "metadata" ;
+    lambdaber:file_format "ascii" ;
+    lambdaber:file_name "README.md" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "9113.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/README.md" .
+
+lambdaber:nwbrave-cp12-file-requirements-txt a lambdaber:DataFile ;
+    dcterms:title "Zenodo file requirements.txt" ;
+    lambdaber:checksum "md5:2ef6c973bc3deb01ee9448359580f021" ;
+    lambdaber:data_type "metadata" ;
+    lambdaber:file_format "ascii" ;
+    lambdaber:file_name "requirements.txt" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "205.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/requirements.txt" .
+
+lambdaber:nwbrave-cp12-file-rmsf-bin-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file RMSF-bin.zip" ;
+    lambdaber:checksum "md5:a598031f55af0da4c17ba680c9b4f5ca" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "RMSF-bin.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "4869.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/RMSF-bin.zip" .
+
+lambdaber:nwbrave-cp12-file-sasa-bsa-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file SASA-BSA.zip" ;
+    lambdaber:checksum "md5:5c87a2257af364b9b98673c443943a83" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "SASA-BSA.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "695422.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/SASA-BSA.zip" .
+
+lambdaber:nwbrave-cp12-file-static-interface-hmm-mapping-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file Static_interface_hmm_mapping.zip" ;
+    lambdaber:checksum "md5:eded82f6b6e3356c2131331ec9a192b4" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "Static_interface_hmm_mapping.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "1917032.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/Static_interface_hmm_mapping.zip" .
+
+lambdaber:nwbrave-cp12-file-trajectories-zip a lambdaber:DataFile ;
+    dcterms:title "Zenodo file trajectories.zip" ;
+    lambdaber:checksum "md5:c535c378432a71e4e1f2810cf69f54dd" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "zip" ;
+    lambdaber:file_name "trajectories.zip" ;
+    lambdaber:file_role "archive" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "2984432463.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-sample-hm2-ptm-set-gap2-glutathionylation a ns1:PostTranslationalModification ;
+    ns1:annotation_method "ptmpsi combinatorial enumeration" ;
+    ns1:modification_type go:0010731 ;
+    ns1:modified_residue "Cys20, Cys78, Cys157, Cys161" ;
+    ns1:protein_id "uniprot:Q7TUI0" .
+
+lambdaber:nwbrave-cp12-sample-hm2-ptm-set-gap2-nitrosylation a ns1:PostTranslationalModification ;
+    ns1:annotation_method "ptmpsi combinatorial enumeration" ;
+    ns1:modification_type go:0017014 ;
+    ns1:modified_residue "Cys20, Cys78, Cys157, Cys161" ;
+    ns1:protein_id "uniprot:Q7TUI0" .
+
+lambdaber:nwbrave-cp12-sample-hm2-ptm-set-prk-glutathionylation a ns1:PostTranslationalModification ;
+    ns1:annotation_method "ptmpsi combinatorial enumeration" ;
+    ns1:modification_type go:0010731 ;
+    ns1:modified_residue "Cys201, Cys225" ;
+    ns1:protein_id "uniprot:Q7V1S0" .
+
+lambdaber:nwbrave-cp12-sample-hm2-ptm-set-prk-nitrosylation a ns1:PostTranslationalModification ;
+    ns1:annotation_method "ptmpsi combinatorial enumeration" ;
+    ns1:modification_type go:0017014 ;
+    ns1:modified_residue "Cys201, Cys225" ;
+    ns1:protein_id "uniprot:Q7V1S0" .
+
+lambdaber:nwbrave-cp12-sample-med4-ptm-set-gap2-glutathionylation a ns1:PostTranslationalModification ;
+    ns1:annotation_method "ptmpsi combinatorial enumeration" ;
+    ns1:modification_type go:0010731 ;
+    ns1:modified_residue "Cys20, Cys78, Cys157, Cys161" ;
+    ns1:protein_id "uniprot:Q7TUI0" .
+
+lambdaber:nwbrave-cp12-sample-med4-ptm-set-gap2-nitrosylation a ns1:PostTranslationalModification ;
+    ns1:annotation_method "ptmpsi combinatorial enumeration" ;
+    ns1:modification_type go:0017014 ;
+    ns1:modified_residue "Cys20, Cys78, Cys157, Cys161" ;
+    ns1:protein_id "uniprot:Q7TUI0" .
+
+lambdaber:nwbrave-cp12-sample-med4-ptm-set-prk-glutathionylation a ns1:PostTranslationalModification ;
+    ns1:annotation_method "ptmpsi combinatorial enumeration" ;
+    ns1:modification_type go:0010731 ;
+    ns1:modified_residue "Cys201, Cys225" ;
+    ns1:protein_id "uniprot:Q7V1S0" .
+
+lambdaber:nwbrave-cp12-sample-med4-ptm-set-prk-nitrosylation a ns1:PostTranslationalModification ;
+    ns1:annotation_method "ptmpsi combinatorial enumeration" ;
+    ns1:modification_type go:0017014 ;
+    ns1:modified_residue "Cys201, Cys225" ;
+    ns1:protein_id "uniprot:Q7V1S0" .
+
+lambdaber:nwbrave-cp12-component-hm2-0000-nad a lambdaber:SampleComponent ;
+    lambdaber:component_type "small_molecule" ;
+    lambdaber:copy_number 8 ;
+    lambdaber:role "cofactor" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 ;
+    lambdaber:small_molecule_id chebi:15846 .
+
+lambdaber:nwbrave-cp12-component-hm2-0000-prk a lambdaber:SampleComponent ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 4 ;
+    lambdaber:protein_id uniprot:Q7V1S0 ;
+    lambdaber:role "subunit" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 .
+
+lambdaber:nwbrave-cp12-component-hm2-0003-nad a lambdaber:SampleComponent ;
+    lambdaber:component_type "small_molecule" ;
+    lambdaber:copy_number 8 ;
+    lambdaber:role "cofactor" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 ;
+    lambdaber:small_molecule_id chebi:15846 .
+
+lambdaber:nwbrave-cp12-component-hm2-0003-prk a lambdaber:SampleComponent ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 4 ;
+    lambdaber:protein_id uniprot:Q7V1S0 ;
+    lambdaber:role "subunit" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 .
+
+lambdaber:nwbrave-cp12-component-med4-0000-nad a lambdaber:SampleComponent ;
+    lambdaber:component_type "small_molecule" ;
+    lambdaber:copy_number 8 ;
+    lambdaber:role "cofactor" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 ;
+    lambdaber:small_molecule_id chebi:15846 .
+
+lambdaber:nwbrave-cp12-component-med4-0000-prk a lambdaber:SampleComponent ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 4 ;
+    lambdaber:protein_id uniprot:Q7V1S0 ;
+    lambdaber:role "subunit" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 .
+
+lambdaber:nwbrave-cp12-component-med4-0003-nad a lambdaber:SampleComponent ;
+    lambdaber:component_type "small_molecule" ;
+    lambdaber:copy_number 8 ;
+    lambdaber:role "cofactor" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 ;
+    lambdaber:small_molecule_id chebi:15846 .
+
+lambdaber:nwbrave-cp12-component-med4-0003-prk a lambdaber:SampleComponent ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 4 ;
+    lambdaber:protein_id uniprot:Q7V1S0 ;
+    lambdaber:role "subunit" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 .
+
+lambdaber:nwbrave-cp12-file-contact-condition-summary a lambdaber:DataFile ;
+    dcterms:title "Interface contact occupancy and kinetics by condition and partner" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "csv" ;
+    lambdaber:file_name "condition_summary.csv" ;
+    lambdaber:file_path "Contact_Analysis/Binary/data/condition_summary.csv" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "2292.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/Contact_Analysis.zip" .
+
+lambdaber:nwbrave-cp12-file-contact-per-pair a lambdaber:DataFile ;
+    dcterms:title "Residue-pair contact frequencies collapsed to PF02672 HMM columns" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "csv" ;
+    lambdaber:file_name "per_pair_hmm_aggregated.csv" ;
+    lambdaber:file_path "Contact_Analysis/Binary/data/per_pair_hmm_aggregated.csv" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "375316.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/Contact_Analysis.zip" .
+
+lambdaber:nwbrave-cp12-file-hm2-0000-rep1-xtc a lambdaber:DataFile ;
+    dcterms:title "HM2-0000 replicate 1 trajectory (solute, PBC-fixed, fitted; 1001 frames at 100 ps)" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "xtc" ;
+    lambdaber:file_name "phm2_0000_solute_fit_rep1.xtc" ;
+    lambdaber:file_path "trajectories/PHM2/0000/phm2_0000_solute_fit_rep1.xtc" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "247866836.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-hm2-0000-rep2-xtc a lambdaber:DataFile ;
+    dcterms:title "HM2-0000 replicate 2 trajectory (solute, PBC-fixed, fitted; 1001 frames at 100 ps)" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "xtc" ;
+    lambdaber:file_name "phm2_0000_solute_fit_rep2.xtc" ;
+    lambdaber:file_path "trajectories/PHM2/0000/phm2_0000_solute_fit_rep2.xtc" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "247929516.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-hm2-0000-rep3-xtc a lambdaber:DataFile ;
+    dcterms:title "HM2-0000 replicate 3 trajectory (solute, PBC-fixed, fitted; 1001 frames at 100 ps)" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "xtc" ;
+    lambdaber:file_name "phm2_0000_solute_fit_rep3.xtc" ;
+    lambdaber:file_path "trajectories/PHM2/0000/phm2_0000_solute_fit_rep3.xtc" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "248002348.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-hm2-0003-rep1-xtc a lambdaber:DataFile ;
+    dcterms:title "HM2-0003 replicate 1 trajectory (solute, PBC-fixed, fitted; 1001 frames at 100 ps)" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "xtc" ;
+    lambdaber:file_name "phm2_0003_solute_fit_rep1.xtc" ;
+    lambdaber:file_path "trajectories/PHM2/0003/phm2_0003_solute_fit_rep1.xtc" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "247786540.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-hm2-0003-rep2-xtc a lambdaber:DataFile ;
+    dcterms:title "HM2-0003 replicate 2 trajectory (solute, PBC-fixed, fitted; 1001 frames at 100 ps)" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "xtc" ;
+    lambdaber:file_name "phm2_0003_solute_fit_rep2.xtc" ;
+    lambdaber:file_path "trajectories/PHM2/0003/phm2_0003_solute_fit_rep2.xtc" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "247788764.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-hm2-0003-rep3-xtc a lambdaber:DataFile ;
+    dcterms:title "HM2-0003 replicate 3 trajectory (solute, PBC-fixed, fitted; 1001 frames at 100 ps)" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "xtc" ;
+    lambdaber:file_name "phm2_0003_solute_fit_rep3.xtc" ;
+    lambdaber:file_path "trajectories/PHM2/0003/phm2_0003_solute_fit_rep3.xtc" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "247860340.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-hm2-model-pdb a lambdaber:DataFile ;
+    dcterms:title "HM2 dark complex homology model (Modeller, disulfide CYX)" ;
+    lambdaber:data_type "model" ;
+    lambdaber:file_format "pdb" ;
+    lambdaber:file_name "hm2_dark_complex_modeller_CYX_250101.pdb" ;
+    lambdaber:file_path "MD_Simulations/PTMs/hm2_dark_complex_modeller_CYX_250101.pdb" ;
+    lambdaber:file_role "input" ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/MD_Simulations.zip" .
+
+lambdaber:nwbrave-cp12-file-med4-0000-rep1-xtc a lambdaber:DataFile ;
+    dcterms:title "MED4-0000 replicate 1 trajectory (solute, PBC-fixed, fitted; 1001 frames at 100 ps)" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "xtc" ;
+    lambdaber:file_name "med4_0000_solute_fit_rep1.xtc" ;
+    lambdaber:file_path "trajectories/MED4/0000/med4_0000_solute_fit_rep1.xtc" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "248755968.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-med4-0000-rep2-xtc a lambdaber:DataFile ;
+    dcterms:title "MED4-0000 replicate 2 trajectory (solute, PBC-fixed, fitted; 1001 frames at 100 ps)" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "xtc" ;
+    lambdaber:file_name "med4_0000_solute_fit_rep2.xtc" ;
+    lambdaber:file_path "trajectories/MED4/0000/med4_0000_solute_fit_rep2.xtc" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "248783588.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-med4-0000-rep3-xtc a lambdaber:DataFile ;
+    dcterms:title "MED4-0000 replicate 3 trajectory (solute, PBC-fixed, fitted; 1001 frames at 100 ps)" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "xtc" ;
+    lambdaber:file_name "med4_0000_solute_fit_rep3.xtc" ;
+    lambdaber:file_path "trajectories/MED4/0000/med4_0000_solute_fit_rep3.xtc" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "248886776.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-med4-0003-rep1-xtc a lambdaber:DataFile ;
+    dcterms:title "MED4-0003 replicate 1 trajectory (solute, PBC-fixed, fitted; 1001 frames at 100 ps)" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "xtc" ;
+    lambdaber:file_name "med4_0003_solute_fit_rep1.xtc" ;
+    lambdaber:file_path "trajectories/MED4/0003/med4_0003_solute_fit_rep1.xtc" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "248715756.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-med4-0003-rep2-xtc a lambdaber:DataFile ;
+    dcterms:title "MED4-0003 replicate 2 trajectory (solute, PBC-fixed, fitted; 1001 frames at 100 ps)" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "xtc" ;
+    lambdaber:file_name "med4_0003_solute_fit_rep2.xtc" ;
+    lambdaber:file_path "trajectories/MED4/0003/med4_0003_solute_fit_rep2.xtc" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "248710960.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-med4-0003-rep3-xtc a lambdaber:DataFile ;
+    dcterms:title "MED4-0003 replicate 3 trajectory (solute, PBC-fixed, fitted; 1001 frames at 100 ps)" ;
+    lambdaber:data_type "trajectory" ;
+    lambdaber:file_format "xtc" ;
+    lambdaber:file_name "med4_0003_solute_fit_rep3.xtc" ;
+    lambdaber:file_path "trajectories/MED4/0003/med4_0003_solute_fit_rep3.xtc" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "248633956.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-med4-model-pdb a lambdaber:DataFile ;
+    dcterms:title "MED4 dark complex homology model (Modeller, disulfide CYX)" ;
+    lambdaber:data_type "model" ;
+    lambdaber:file_format "pdb" ;
+    lambdaber:file_name "med4_dark_complex_modeller_CYX_250101.pdb" ;
+    lambdaber:file_path "MD_Simulations/PTMs/med4_dark_complex_modeller_CYX_250101.pdb" ;
+    lambdaber:file_role "input" ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/MD_Simulations.zip" .
+
+lambdaber:nwbrave-cp12-file-sasa-bsa-tsv a lambdaber:DataFile ;
+    dcterms:title "Per-frame SASA and BSA for every subunit pair, 12 trajectories" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "ascii" ;
+    lambdaber:file_name "complex_sasa_bsa_raw_wide.tsv" ;
+    lambdaber:file_path "SASA-BSA/data/complex_sasa_bsa_raw_wide.tsv" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "5363180.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/SASA-BSA.zip" .
+
+lambdaber:nwbrave-cp12-file-static-interface-tsv a lambdaber:DataFile ;
+    dcterms:title "Static CP12 interface residues mapped to HMM columns, MED4 vs HM2 (rep2, 5 A)" ;
+    lambdaber:data_type "processed_data" ;
+    lambdaber:file_format "ascii" ;
+    lambdaber:file_name "MED4_vs_HM2_cp12_interface_hmm_static_rep2_5A.tsv" ;
+    lambdaber:file_path "Static_interface_hmm_mapping/data/MED4_vs_HM2_cp12_interface_hmm_static_rep2_5A.tsv" ;
+    lambdaber:file_role "final" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "5354.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/Static_interface_hmm_mapping.zip" .
+
+lambdaber:nwbrave-cp12-org-doe_ber a lambdaber:Organization ;
+    dcterms:title "DOE Office of Biological and Environmental Research" ;
+    lambdaber:acronym "BER" ;
+    lambdaber:country "USA" ;
+    lambdaber:location "Washington, DC, USA" ;
+    lambdaber:organization_type "funding_agency" .
+
+lambdaber:nwbrave-cp12-org-nersc a lambdaber:Organization ;
+    dcterms:title "National Energy Research Scientific Computing Center" ;
+    lambdaber:acronym "NERSC" ;
+    lambdaber:country "USA" ;
+    lambdaber:doe_office "Office of Science" ;
+    lambdaber:is_doe_facility true ;
+    lambdaber:location "Berkeley, California, USA" ;
+    lambdaber:organization_type "national_laboratory" ;
+    lambdaber:ror "https://ror.org/05v3mvq14"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-org-olcf a lambdaber:Organization ;
+    dcterms:title "Oak Ridge Leadership Computing Facility" ;
+    lambdaber:acronym "OLCF" ;
+    lambdaber:country "USA" ;
+    lambdaber:doe_office "Office of Science" ;
+    lambdaber:is_doe_facility true ;
+    lambdaber:location "Oak Ridge, Tennessee, USA" ;
+    lambdaber:organization_type "national_laboratory" ;
+    lambdaber:ror "https://ror.org/05p915b28"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-component-hm2-0000-cp12 a lambdaber:SampleComponent ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 4 ;
+    lambdaber:protein_id uniprot:E3ST77 ;
+    lambdaber:role "subunit" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 .
+
+lambdaber:nwbrave-cp12-component-hm2-0000-gap2 a lambdaber:SampleComponent ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 8 ;
+    lambdaber:protein_id uniprot:Q7TUI0 ;
+    lambdaber:role "subunit" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0000 .
+
+lambdaber:nwbrave-cp12-component-hm2-0003-cp12 a lambdaber:SampleComponent ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 4 ;
+    lambdaber:protein_id uniprot:E3ST77 ;
+    lambdaber:role "subunit" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 .
+
+lambdaber:nwbrave-cp12-component-hm2-0003-gap2 a lambdaber:SampleComponent ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 8 ;
+    lambdaber:protein_id uniprot:Q7TUI0 ;
+    lambdaber:role "subunit" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-hm2-0003 .
+
+lambdaber:nwbrave-cp12-component-med4-0000-cp12 a lambdaber:SampleComponent ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 4 ;
+    lambdaber:protein_id lambdaber:protein-med4-cp12-PMM0220 ;
+    lambdaber:role "subunit" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 .
+
+lambdaber:nwbrave-cp12-component-med4-0000-gap2 a lambdaber:SampleComponent ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 8 ;
+    lambdaber:protein_id uniprot:Q7TUI0 ;
+    lambdaber:role "subunit" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0000 .
+
+lambdaber:nwbrave-cp12-component-med4-0003-cp12 a lambdaber:SampleComponent ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 4 ;
+    lambdaber:protein_id lambdaber:protein-med4-cp12-PMM0220 ;
+    lambdaber:role "subunit" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 .
+
+lambdaber:nwbrave-cp12-component-med4-0003-gap2 a lambdaber:SampleComponent ;
+    lambdaber:component_type "protein" ;
+    lambdaber:copy_number 8 ;
+    lambdaber:protein_id uniprot:Q7TUI0 ;
+    lambdaber:role "subunit" ;
+    lambdaber:sample_id lambdaber:nwbrave-cp12-sample-med4-0003 .
+
+lambdaber:nwbrave-cp12-instrument-frontier dcterms:title "OLCF Frontier" ;
+    lambdaber:description "HPE Cray EX, 8 AMD MI250X GCDs per node. Ran the 2 x 1,012-system PTM set, one node per system, under a nested Flux scheduler inside one SLURM allocation." ;
+    lambdaber:facility_organization_id lambdaber:nwbrave-cp12-org-olcf ;
+    lambdaber:facility_ror "https://ror.org/05p915b28"^^xsd:anyURI ;
+    lambdaber:instrument_code "OLCF-FRONTIER" ;
+    lambdaber:instrument_type "Instrument" ;
+    lambdaber:manufacturer "HPE" ;
+    lambdaber:model "Cray EX" .
+
+lambdaber:nwbrave-cp12-person-andersen a lambdaber:Person ;
+    dcterms:title "Amity Andersen" ;
+    lambdaber:affiliation "Environmental Molecular Sciences Laboratory" ;
+    lambdaber:affiliation_ror "https://ror.org/04rc0xn13"^^xsd:anyURI ;
+    lambdaber:family_name "Andersen" ;
+    lambdaber:given_name "Amity" ;
+    lambdaber:orcid "https://orcid.org/0000-0002-6529-0905"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-person-anderson a lambdaber:Person ;
+    dcterms:title "Lindsey N. Anderson" ;
+    lambdaber:affiliation "Pacific Northwest National Laboratory" ;
+    lambdaber:affiliation_ror "https://ror.org/05h992307"^^xsd:anyURI ;
+    lambdaber:family_name "Anderson" ;
+    lambdaber:given_name "Lindsey N." ;
+    lambdaber:orcid "https://orcid.org/0000-0002-8741-7823"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-person-cheung a lambdaber:Person ;
+    dcterms:title "Margaret Cheung" ;
+    lambdaber:affiliation "Environmental Molecular Sciences Laboratory" ;
+    lambdaber:affiliation_ror "https://ror.org/04rc0xn13"^^xsd:anyURI ;
+    lambdaber:family_name "Cheung" ;
+    lambdaber:given_name "Margaret" ;
+    lambdaber:orcid "https://orcid.org/0000-0001-9235-7661"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-person-feng a lambdaber:Person ;
+    dcterms:title "Song Feng" ;
+    lambdaber:affiliation "Pacific Northwest National Laboratory" ;
+    lambdaber:affiliation_ror "https://ror.org/05h992307"^^xsd:anyURI ;
+    lambdaber:family_name "Feng" ;
+    lambdaber:given_name "Song" ;
+    lambdaber:orcid "https://orcid.org/0000-0003-3983-9009"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-person-george a lambdaber:Person ;
+    dcterms:title "August George" ;
+    lambdaber:affiliation "Environmental Molecular Sciences Laboratory" ;
+    lambdaber:affiliation_ror "https://ror.org/04rc0xn13"^^xsd:anyURI ;
+    lambdaber:family_name "George" ;
+    lambdaber:given_name "August" ;
+    lambdaber:orcid "https://orcid.org/0000-0001-7876-4359"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-person-idowu a lambdaber:Person ;
+    dcterms:title "Kehinde Idowu" ;
+    lambdaber:affiliation "Texas Southern University" ;
+    lambdaber:affiliation_ror "https://ror.org/05ch0aw77"^^xsd:anyURI ;
+    lambdaber:family_name "Idowu" ;
+    lambdaber:given_name "Kehinde" ;
+    lambdaber:orcid "https://orcid.org/0000-0002-1983-5927"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-person-li a lambdaber:Person ;
+    dcterms:title "Xiaolu Li" ;
+    lambdaber:affiliation "Pacific Northwest National Laboratory" ;
+    lambdaber:affiliation_ror "https://ror.org/05h992307"^^xsd:anyURI ;
+    lambdaber:family_name "Li" ;
+    lambdaber:given_name "Xiaolu" ;
+    lambdaber:orcid "https://orcid.org/0000-0002-9845-1584"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-person-nelson a lambdaber:Person ;
+    dcterms:title "Malio Nelson" ;
+    lambdaber:affiliation "Pacific Northwest National Laboratory" ;
+    lambdaber:affiliation_ror "https://ror.org/05h992307"^^xsd:anyURI ;
+    lambdaber:family_name "Nelson" ;
+    lambdaber:given_name "Malio" ;
+    lambdaber:orcid "https://orcid.org/0009-0009-5994-1896"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-person-widmann a lambdaber:Person ;
+    dcterms:title "Scott Widmann" ;
+    lambdaber:affiliation "Texas Southern University" ;
+    lambdaber:affiliation_ror "https://ror.org/05ch0aw77"^^xsd:anyURI ;
+    lambdaber:family_name "Widmann" ;
+    lambdaber:given_name "Scott" ;
+    lambdaber:orcid "https://orcid.org/0000-0001-9889-0467"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-person-wu a lambdaber:Person ;
+    dcterms:title "Ruonan Wu" ;
+    lambdaber:affiliation "Pacific Northwest National Laboratory" ;
+    lambdaber:affiliation_ror "https://ror.org/05h992307"^^xsd:anyURI ;
+    lambdaber:family_name "Wu" ;
+    lambdaber:given_name "Ruonan" ;
+    lambdaber:orcid "https://orcid.org/0000-0001-9466-4462"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-wf-hm2-0000-equil a lambdaber:WorkflowRun ;
+    dcterms:title "HM2-0000 two-pass heating and NPT equilibration" ;
+    lambdaber:description "NVT heating 500 ps (gen-vel, unique seed per replicate), restrained NPT 500 ps (C-rescale), unrestrained minimization, second heating and NPT. Run once per replicate." ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "C-rescale" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:equil_restrained_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.5"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:heat_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.5"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:restraint_force_constant [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "kJ/mol/nm^2" ] ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "equilibration_restrained" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/npt.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "HM2-0000-EQUIL" ;
+    lambdaber:workflow_type "md_equilibration" .
+
+lambdaber:nwbrave-cp12-wf-hm2-0000-min a lambdaber:WorkflowRun ;
+    dcterms:title "HM2-0000 restrained minimization cascade" ;
+    lambdaber:description "Steepest descent with Protein position restraints stepped down 1000, 500, 100, 50, 10, 5, 1 kJ/mol/nm^2 (minim1000.mdp ... minim1.mdp). Run once per replicate." ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:minimization_max_cycles [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "cycles" ] ;
+            lambdaber:minimization_steepest_descent_cycles [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "cycles" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:restraint_force_constant [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1000.0"^^xsd:float ;
+                    lambdaber:unit "kJ/mol/nm^2" ] ;
+            lambdaber:restraint_mask "Protein" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "minimization_restrained" ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/minim1000.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "HM2-0000-MIN" ;
+    lambdaber:workflow_type "md_minimization" .
+
+lambdaber:nwbrave-cp12-wf-hm2-0003-equil a lambdaber:WorkflowRun ;
+    dcterms:title "HM2-0003 two-pass heating and NPT equilibration" ;
+    lambdaber:description "NVT heating 500 ps (gen-vel, unique seed per replicate), restrained NPT 500 ps (C-rescale), unrestrained minimization, second heating and NPT. Run once per replicate." ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "C-rescale" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:equil_restrained_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.5"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:heat_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.5"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:restraint_force_constant [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "kJ/mol/nm^2" ] ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "equilibration_restrained" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/npt.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "HM2-0003-EQUIL" ;
+    lambdaber:workflow_type "md_equilibration" .
+
+lambdaber:nwbrave-cp12-wf-hm2-0003-min a lambdaber:WorkflowRun ;
+    dcterms:title "HM2-0003 restrained minimization cascade" ;
+    lambdaber:description "Steepest descent with Protein position restraints stepped down 1000, 500, 100, 50, 10, 5, 1 kJ/mol/nm^2 (minim1000.mdp ... minim1.mdp). Run once per replicate." ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:minimization_max_cycles [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "cycles" ] ;
+            lambdaber:minimization_steepest_descent_cycles [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "cycles" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:restraint_force_constant [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1000.0"^^xsd:float ;
+                    lambdaber:unit "kJ/mol/nm^2" ] ;
+            lambdaber:restraint_mask "Protein" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "minimization_restrained" ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/minim1000.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "HM2-0003-MIN" ;
+    lambdaber:workflow_type "md_minimization" .
+
+lambdaber:nwbrave-cp12-wf-med4-0000-equil a lambdaber:WorkflowRun ;
+    dcterms:title "MED4-0000 two-pass heating and NPT equilibration" ;
+    lambdaber:description "NVT heating 500 ps (gen-vel, unique seed per replicate), restrained NPT 500 ps (C-rescale), unrestrained minimization, second heating and NPT. Run once per replicate." ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "C-rescale" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:equil_restrained_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.5"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:heat_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.5"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:restraint_force_constant [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "kJ/mol/nm^2" ] ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "equilibration_restrained" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/npt.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "MED4-0000-EQUIL" ;
+    lambdaber:workflow_type "md_equilibration" .
+
+lambdaber:nwbrave-cp12-wf-med4-0000-min a lambdaber:WorkflowRun ;
+    dcterms:title "MED4-0000 restrained minimization cascade" ;
+    lambdaber:description "Steepest descent with Protein position restraints stepped down 1000, 500, 100, 50, 10, 5, 1 kJ/mol/nm^2 (minim1000.mdp ... minim1.mdp). Run once per replicate." ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:minimization_max_cycles [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "cycles" ] ;
+            lambdaber:minimization_steepest_descent_cycles [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "cycles" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:restraint_force_constant [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1000.0"^^xsd:float ;
+                    lambdaber:unit "kJ/mol/nm^2" ] ;
+            lambdaber:restraint_mask "Protein" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "minimization_restrained" ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/minim1000.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "MED4-0000-MIN" ;
+    lambdaber:workflow_type "md_minimization" .
+
+lambdaber:nwbrave-cp12-wf-med4-0003-equil a lambdaber:WorkflowRun ;
+    dcterms:title "MED4-0003 two-pass heating and NPT equilibration" ;
+    lambdaber:description "NVT heating 500 ps (gen-vel, unique seed per replicate), restrained NPT 500 ps (C-rescale), unrestrained minimization, second heating and NPT. Run once per replicate." ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "C-rescale" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:equil_restrained_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.5"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:heat_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.5"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:restraint_force_constant [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "kJ/mol/nm^2" ] ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "equilibration_restrained" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/npt.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "MED4-0003-EQUIL" ;
+    lambdaber:workflow_type "md_equilibration" .
+
+lambdaber:nwbrave-cp12-wf-med4-0003-min a lambdaber:WorkflowRun ;
+    dcterms:title "MED4-0003 restrained minimization cascade" ;
+    lambdaber:description "Steepest descent with Protein position restraints stepped down 1000, 500, 100, 50, 10, 5, 1 kJ/mol/nm^2 (minim1000.mdp ... minim1.mdp). Run once per replicate." ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:minimization_max_cycles [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "cycles" ] ;
+            lambdaber:minimization_steepest_descent_cycles [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "cycles" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:restraint_force_constant [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1000.0"^^xsd:float ;
+                    lambdaber:unit "kJ/mol/nm^2" ] ;
+            lambdaber:restraint_mask "Protein" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "minimization_restrained" ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/minim1000.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "MED4-0003-MIN" ;
+    lambdaber:workflow_type "md_minimization" .
+
+lambdaber:nwbrave-cp12-file-hm2-0000-ref-pdb a lambdaber:DataFile ;
+    dcterms:title "HM2-0000 reference structure (solute)" ;
+    lambdaber:data_type "model" ;
+    lambdaber:file_format "pdb" ;
+    lambdaber:file_name "hm2_0000_solute_fixed.pdb" ;
+    lambdaber:file_path "trajectories/PHM2/0000/phm2_0000_solute_fixed.pdb" ;
+    lambdaber:file_role "reference" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "5286186.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-med4-0000-ref-pdb a lambdaber:DataFile ;
+    dcterms:title "MED4-0000 reference structure (solute)" ;
+    lambdaber:data_type "model" ;
+    lambdaber:file_format "pdb" ;
+    lambdaber:file_name "med4_0000_solute_fixed.pdb" ;
+    lambdaber:file_path "trajectories/MED4/0000/med4_0000_solute_fixed.pdb" ;
+    lambdaber:file_role "reference" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "5304006.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-org-tsu a lambdaber:Organization ;
+    dcterms:title "Texas Southern University" ;
+    lambdaber:acronym "TSU" ;
+    lambdaber:country "USA" ;
+    lambdaber:location "Houston, Texas, USA" ;
+    lambdaber:organization_type "university" ;
+    lambdaber:ror "https://ror.org/05ch0aw77"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-wf-analysis-mmgbsa a lambdaber:WorkflowRun ;
+    dcterms:title "MM/GBSA binding energy of CP12 to GAP2-PRK, top 5% PCA-distant PTM systems" ;
+    lambdaber:description "Ligand = 4 CP12 chains; receptor = GAP2 + PRK + NAD. Results are reported as change against each variant's 0003 reference. The schema has no slot for the energies." ;
+    lambdaber:parameters_file_path "MMGBSA/mmpbsa_template.in" ;
+    lambdaber:software_name "gmx_MMPBSA" ;
+    lambdaber:workflow_code "CP12-ANALYSIS-MMGBSA" ;
+    lambdaber:workflow_type "md_analysis" .
+
+lambdaber:nwbrave-cp12-wf-hm2-ptm-set-prod a lambdaber:WorkflowRun ;
+    dcterms:title "HM2 PTM set: setup, equilibration and 100 ns production for 1,012 systems" ;
+    lambdaber:additional_software "ptmpsi, Flux" ;
+    lambdaber:description "ptmpsi Protein.gen_ptm_files with bundling; 500 ps NVT, 500 ps NPT, 100 ns production per system; one Frontier node per system under Flux." ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:equil_free_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.5"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:heat_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.5"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ] ;
+    lambdaber:parameters_file_path "MD_Simulations/PTMs/generate_ptm_combinations_hm2.py" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "HM2-PTM-1012-PROD" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-wf-med4-ptm-set-prod a lambdaber:WorkflowRun ;
+    dcterms:title "MED4 PTM set: setup, equilibration and 100 ns production for 1,012 systems" ;
+    lambdaber:additional_software "ptmpsi, Flux" ;
+    lambdaber:description "ptmpsi Protein.gen_ptm_files with bundling; 500 ps NVT, 500 ps NPT, 100 ns production per system; one Frontier node per system under Flux." ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:equil_free_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.5"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:heat_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "0.5"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ] ;
+    lambdaber:parameters_file_path "MD_Simulations/PTMs/generate_ptm_combinations_med4.py" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "MED4-PTM-1012-PROD" ;
+    lambdaber:workflow_type "md_production" .
+
+chebi:15846 a lambdaber:SmallMolecule ;
+    lambdaber:chebi_id "CHEBI:15846"^^xsd:anyURI ;
+    lambdaber:chemical_class "nucleotide" ;
+    lambdaber:molecular_formula "C21H28N7O14P2" ;
+    lambdaber:pdb_ligand_id "pdb.ligand:NAD"^^xsd:anyURI ;
+    lambdaber:small_molecule_name "NAD(+)" .
+
+lambdaber:nwbrave-cp12-file-hm2-0003-ref-pdb a lambdaber:DataFile ;
+    dcterms:title "HM2-0003 reference structure (solute)" ;
+    lambdaber:data_type "model" ;
+    lambdaber:file_format "pdb" ;
+    lambdaber:file_name "hm2_0003_solute_fixed.pdb" ;
+    lambdaber:file_path "trajectories/PHM2/0003/phm2_0003_solute_fixed.pdb" ;
+    lambdaber:file_role "reference" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "5284890.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-file-med4-0003-ref-pdb a lambdaber:DataFile ;
+    dcterms:title "MED4-0003 reference structure (solute)" ;
+    lambdaber:data_type "model" ;
+    lambdaber:file_format "pdb" ;
+    lambdaber:file_name "med4_0003_solute_fixed.pdb" ;
+    lambdaber:file_path "trajectories/MED4/0003/med4_0003_solute_fixed.pdb" ;
+    lambdaber:file_role "reference" ;
+    lambdaber:file_size_bytes [ a nmdc:QuantityValue ;
+            lambdaber:numeric_value "5302710.0"^^xsd:float ;
+            lambdaber:unit "bytes" ] ;
+    lambdaber:storage_uri "https://zenodo.org/records/21536143/files/trajectories.zip" .
+
+lambdaber:nwbrave-cp12-instrument-perlmutter dcterms:title "NERSC Perlmutter GPU partition" ;
+    lambdaber:description "HPE Cray EX, 4 NVIDIA A100 GPUs per node. Ran the 12 reference replicates (1 node, 4 GPUs, 30 h walltime per replicate)." ;
+    lambdaber:facility_organization_id lambdaber:nwbrave-cp12-org-nersc ;
+    lambdaber:facility_ror "https://ror.org/05v3mvq14"^^xsd:anyURI ;
+    lambdaber:instrument_code "NERSC-PERLMUTTER-GPU" ;
+    lambdaber:instrument_type "Instrument" ;
+    lambdaber:manufacturer "HPE" ;
+    lambdaber:model "Cray EX" .
+
+lambdaber:nwbrave-cp12-org-emsl a lambdaber:Organization ;
+    dcterms:title "Environmental Molecular Sciences Laboratory" ;
+    lambdaber:acronym "EMSL" ;
+    lambdaber:country "USA" ;
+    lambdaber:doe_office "Office of Science" ;
+    lambdaber:facility_code ROR:05h992307 ;
+    lambdaber:is_doe_facility true ;
+    lambdaber:location "Richland, Washington, USA" ;
+    lambdaber:organization_type "national_laboratory" ;
+    lambdaber:parent_organization_id lambdaber:nwbrave-cp12-org-pnnl ;
+    lambdaber:ror "https://ror.org/04rc0xn13"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep1 a lambdaber:WorkflowRun ;
+    dcterms:title "HM2-0000 production, replicate 1" ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "Parrinello-Rahman" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ;
+            lambdaber:total_steps [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ;
+            lambdaber:trajectory_output_interval [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/md.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "HM2-0000-PROD-REP1" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep2 a lambdaber:WorkflowRun ;
+    dcterms:title "HM2-0000 production, replicate 2" ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "Parrinello-Rahman" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ;
+            lambdaber:total_steps [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ;
+            lambdaber:trajectory_output_interval [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/md.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "HM2-0000-PROD-REP2" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-wf-hm2-0000-prod-rep3 a lambdaber:WorkflowRun ;
+    dcterms:title "HM2-0000 production, replicate 3" ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "Parrinello-Rahman" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ;
+            lambdaber:total_steps [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ;
+            lambdaber:trajectory_output_interval [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/md.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "HM2-0000-PROD-REP3" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep1 a lambdaber:WorkflowRun ;
+    dcterms:title "HM2-0003 production, replicate 1" ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "Parrinello-Rahman" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ;
+            lambdaber:total_steps [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ;
+            lambdaber:trajectory_output_interval [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/md.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "HM2-0003-PROD-REP1" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep2 a lambdaber:WorkflowRun ;
+    dcterms:title "HM2-0003 production, replicate 2" ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "Parrinello-Rahman" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ;
+            lambdaber:total_steps [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ;
+            lambdaber:trajectory_output_interval [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/md.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "HM2-0003-PROD-REP2" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-wf-hm2-0003-prod-rep3 a lambdaber:WorkflowRun ;
+    dcterms:title "HM2-0003 production, replicate 3" ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "Parrinello-Rahman" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ;
+            lambdaber:total_steps [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ;
+            lambdaber:trajectory_output_interval [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/md.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "HM2-0003-PROD-REP3" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep1 a lambdaber:WorkflowRun ;
+    dcterms:title "MED4-0000 production, replicate 1" ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "Parrinello-Rahman" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ;
+            lambdaber:total_steps [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ;
+            lambdaber:trajectory_output_interval [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/md.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "MED4-0000-PROD-REP1" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep2 a lambdaber:WorkflowRun ;
+    dcterms:title "MED4-0000 production, replicate 2" ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "Parrinello-Rahman" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ;
+            lambdaber:total_steps [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ;
+            lambdaber:trajectory_output_interval [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/md.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "MED4-0000-PROD-REP2" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-wf-med4-0000-prod-rep3 a lambdaber:WorkflowRun ;
+    dcterms:title "MED4-0000 production, replicate 3" ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "Parrinello-Rahman" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ;
+            lambdaber:total_steps [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ;
+            lambdaber:trajectory_output_interval [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/md.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "MED4-0000-PROD-REP3" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep1 a lambdaber:WorkflowRun ;
+    dcterms:title "MED4-0003 production, replicate 1" ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "Parrinello-Rahman" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ;
+            lambdaber:total_steps [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ;
+            lambdaber:trajectory_output_interval [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/md.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "MED4-0003-PROD-REP1" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep2 a lambdaber:WorkflowRun ;
+    dcterms:title "MED4-0003 production, replicate 2" ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "Parrinello-Rahman" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ;
+            lambdaber:total_steps [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ;
+            lambdaber:trajectory_output_interval [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/md.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "MED4-0003-PROD-REP2" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-wf-med4-0003-prod-rep3 a lambdaber:WorkflowRun ;
+    dcterms:title "MED4-0003 production, replicate 3" ;
+    lambdaber:md_simulation_params [ a lambdaber:MDSimulationParameters ;
+            lambdaber:barostat "Parrinello-Rahman" ;
+            lambdaber:barostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "5.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:constraint_algorithm "LINCS (h-bonds)" ;
+            lambdaber:ensemble "npt" ;
+            lambdaber:nonbonded_cutoff [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.2"^^xsd:float ;
+                    lambdaber:unit "nm" ] ;
+            lambdaber:pressure [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "bar" ] ;
+            lambdaber:production_duration_ns [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "100.0"^^xsd:float ;
+                    lambdaber:unit "ns" ] ;
+            lambdaber:protein_force_field "AMBER99SB" ;
+            lambdaber:simulation_engine "GROMACS" ;
+            lambdaber:simulation_engine_version "2025.0" ;
+            lambdaber:simulation_stage "production" ;
+            lambdaber:temperature [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "300.0"^^xsd:float ;
+                    lambdaber:unit "kelvin" ] ;
+            lambdaber:thermostat "V-rescale" ;
+            lambdaber:thermostat_coupling [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "1.0"^^xsd:float ;
+                    lambdaber:unit "ps" ] ;
+            lambdaber:timestep [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "2.0"^^xsd:float ;
+                    lambdaber:unit "femtosecond" ] ;
+            lambdaber:total_steps [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ;
+            lambdaber:trajectory_output_interval [ a nmdc:QuantityValue ;
+                    lambdaber:numeric_value "50000.0"^^xsd:float ;
+                    lambdaber:unit "steps" ] ] ;
+    lambdaber:parameters_file_path "MD_Simulations/0000_0003/md.mdp" ;
+    lambdaber:software_name "GROMACS" ;
+    lambdaber:software_version "2025.0" ;
+    lambdaber:workflow_code "MED4-0003-PROD-REP3" ;
+    lambdaber:workflow_type "md_production" .
+
+lambdaber:nwbrave-cp12-exp-hm2-ptm-set a lambdaber:ExperimentRun ;
+    dcterms:title "HM2 PTM combinatorial set: 1,012 x 100 ns" ;
+    lambdaber:description "Trajectories for the PTM set are not in the release; only the analyses derived from them are." ;
+    lambdaber:experiment_code "HM2-PTM-1012-MD" ;
+    lambdaber:processing_status "completed" ;
+    lambdaber:technique sio:000983 .
+
+lambdaber:nwbrave-cp12-exp-med4-ptm-set a lambdaber:ExperimentRun ;
+    dcterms:title "MED4 PTM combinatorial set: 1,012 x 100 ns" ;
+    lambdaber:description "Trajectories for the PTM set are not in the release; only the analyses derived from them are." ;
+    lambdaber:experiment_code "MED4-PTM-1012-MD" ;
+    lambdaber:processing_status "completed" ;
+    lambdaber:technique sio:000983 .
+
+lambdaber:nwbrave-cp12-sample-hm2-ptm-set a lambdaber:Sample ;
+    dcterms:title "HM2 cysteine PTM combinatorial set (1,012 systems)" ;
+    lambdaber:description "46 GAP2 states x 11 PRK states x 2 CP12 states = 1,012 systems, including 0000 and 0003. GAP2 Cys20/78/157/161: reduced or SNO/SOH/SSG on any non-empty subset; PRK Cys201/225: reduced, disulfide, or SNO/SOH/SSG; CP12: reduced or disulfide. Each state is applied identically to every chain of that subunit. One sample row stands for all 1,012 because the schema has no way to enumerate variants compactly. Sulfenylation (SOH) and disulfide have no PTMTypeEnum term." ;
+    lambdaber:parent_sample_id lambdaber:nwbrave-cp12-sample-hm2-model ;
+    lambdaber:ptm_annotations lambdaber:nwbrave-cp12-sample-hm2-ptm-set-gap2-glutathionylation,
+        lambdaber:nwbrave-cp12-sample-hm2-ptm-set-gap2-nitrosylation,
+        lambdaber:nwbrave-cp12-sample-hm2-ptm-set-prk-glutathionylation,
+        lambdaber:nwbrave-cp12-sample-hm2-ptm-set-prk-nitrosylation ;
+    lambdaber:sample_code "HM2-PTM-1012" ;
+    lambdaber:sample_type "complex" .
+
+lambdaber:nwbrave-cp12-sample-med4-ptm-set a lambdaber:Sample ;
+    dcterms:title "MED4 cysteine PTM combinatorial set (1,012 systems)" ;
+    lambdaber:description "46 GAP2 states x 11 PRK states x 2 CP12 states = 1,012 systems, including 0000 and 0003. GAP2 Cys20/78/157/161: reduced or SNO/SOH/SSG on any non-empty subset; PRK Cys201/225: reduced, disulfide, or SNO/SOH/SSG; CP12: reduced or disulfide. Each state is applied identically to every chain of that subunit. One sample row stands for all 1,012 because the schema has no way to enumerate variants compactly. Sulfenylation (SOH) and disulfide have no PTMTypeEnum term." ;
+    lambdaber:organism NCBITaxon:59919 ;
+    lambdaber:parent_sample_id lambdaber:nwbrave-cp12-sample-med4-model ;
+    lambdaber:ptm_annotations lambdaber:nwbrave-cp12-sample-med4-ptm-set-gap2-glutathionylation,
+        lambdaber:nwbrave-cp12-sample-med4-ptm-set-gap2-nitrosylation,
+        lambdaber:nwbrave-cp12-sample-med4-ptm-set-prk-glutathionylation,
+        lambdaber:nwbrave-cp12-sample-med4-ptm-set-prk-nitrosylation ;
+    lambdaber:sample_code "MED4-PTM-1012" ;
+    lambdaber:sample_type "complex" .
+
+lambdaber:nwbrave-cp12-wf-analysis-pca a lambdaber:WorkflowRun ;
+    dcterms:title "Structural PCA of the dark complex" ;
+    lambdaber:additional_software "GROMACS 2025.0, MDAnalysis" ;
+    lambdaber:software_name "run_pca_analysis.py" ;
+    lambdaber:workflow_code "CP12-ANALYSIS-PCA" ;
+    lambdaber:workflow_type "md_analysis" .
+
+lambdaber:nwbrave-cp12-wf-analysis-rmsf a lambdaber:WorkflowRun ;
+    dcterms:title "CP12 C-alpha RMSF by interface region" ;
+    lambdaber:additional_software "GROMACS 2025.0, MDAnalysis" ;
+    lambdaber:software_name "interface_rmsf_by_region.py" ;
+    lambdaber:workflow_code "CP12-ANALYSIS-RMSF" ;
+    lambdaber:workflow_type "md_analysis" .
+
+uniprot:E3ST77 a lambdaber:Protein ;
+    dcterms:title "CP12 (cyanophage P-HM2)" ;
+    lambdaber:amino_acid_sequence "MKTIEEHIEKDHAILDDPTTSPAARRHYKEELHELEVYHNHHPEDHHDPNALELFCEMHPDEPECLVYDD" ;
+    lambdaber:gene_name "PHM2_227" ;
+    lambdaber:organism NCBITaxon:445696 ;
+    lambdaber:organism_name "Prochlorococcus phage P-HM2" ;
+    lambdaber:protein_name "CP12" ;
+    lambdaber:sequence_length 70 ;
+    lambdaber:uniprot_id "uniprot:E3ST77"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-wf-analysis-sasa-bsa a lambdaber:WorkflowRun ;
+    dcterms:title "Solvent-accessible and buried surface area per subunit pair" ;
+    lambdaber:additional_software "GROMACS 2025.0, MDAnalysis" ;
+    lambdaber:software_name "complex_sasa_bsa_gmx.py" ;
+    lambdaber:workflow_code "CP12-ANALYSIS-SASA-BSA" ;
+    lambdaber:workflow_type "md_analysis" .
+
+lambdaber:protein-med4-cp12-PMM0220 a lambdaber:Protein ;
+    dcterms:title "CP12 (MED4)" ;
+    lambdaber:amino_acid_sequence "MKKKSIDEHIQKDQSEIASAKEEGNLPKVRHLTEELKDLEGYKDHHPEDKHDPNALELFCDANPDEPECLVYDD" ;
+    lambdaber:description "Host CP12, locus PMM0220. It has no UniProtKB entry, only UniParc UPI0000D9F8C8, so it takes a lambda id. The sequence is read from chain C of the released reference structures." ;
+    lambdaber:gene_name "PMM0220" ;
+    lambdaber:organism NCBITaxon:59919 ;
+    lambdaber:organism_name "Prochlorococcus marinus subsp. pastoris str. CCMP1986 (MED4)" ;
+    lambdaber:protein_name "Calvin cycle protein CP12" ;
+    lambdaber:sequence_length 74 .
+
+lambdaber:nwbrave-cp12-org-pnnl a lambdaber:Organization ;
+    dcterms:title "Pacific Northwest National Laboratory" ;
+    lambdaber:acronym "PNNL" ;
+    lambdaber:country "USA" ;
+    lambdaber:doe_office "Office of Science" ;
+    lambdaber:is_doe_facility false ;
+    lambdaber:location "Richland, Washington, USA" ;
+    lambdaber:organization_type "national_laboratory" ;
+    lambdaber:ror "https://ror.org/05h992307"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-sample-hm2-model a lambdaber:Sample ;
+    dcterms:title "HM2 dark complex homology model" ;
+    lambdaber:description "Modeller homology model of the GAP2(8)-PRK(4)-CP12(4) dark complex with 8 NAD+, built from host GAP2 and host PRK with the cyanophage P-HM2 CP12 in place of the host CP12. Starting structure for every simulation of this variant (MD_Simulations/PTMs/hm2_dark_complex_modeller_CYX_250101.pdb)." ;
+    lambdaber:oligomeric_state "GAP2 octamer, PRK tetramer, CP12 tetramer" ;
+    lambdaber:sample_code "HM2-MODEL-250101" ;
+    lambdaber:sample_type "complex" .
+
+lambdaber:nwbrave-cp12-sample-med4-model a lambdaber:Sample ;
+    dcterms:title "MED4 dark complex homology model" ;
+    lambdaber:description "Modeller homology model of the GAP2(8)-PRK(4)-CP12(4) dark complex with 8 NAD+, built from host GAP2, host PRK and host (MED4) CP12. Starting structure for every simulation of this variant (MD_Simulations/PTMs/med4_dark_complex_modeller_CYX_250101.pdb)." ;
+    lambdaber:oligomeric_state "GAP2 octamer, PRK tetramer, CP12 tetramer" ;
+    lambdaber:organism NCBITaxon:59919 ;
+    lambdaber:sample_code "MED4-MODEL-250101" ;
+    lambdaber:sample_type "complex" .
+
+lambdaber:nwbrave-cp12-wf-analysis-contacts a lambdaber:WorkflowRun ;
+    dcterms:title "Interface contact frequency, dwell and rewiring analysis" ;
+    lambdaber:additional_software "GROMACS 2025.0, MDAnalysis" ;
+    lambdaber:software_name "analyze_cp12_contact_pairs.py" ;
+    lambdaber:workflow_code "CP12-ANALYSIS-CONTACTS" ;
+    lambdaber:workflow_type "md_analysis" .
+
+lambdaber:nwbrave-cp12-wf-analysis-static-interface a lambdaber:WorkflowRun ;
+    dcterms:title "Static CP12 interface mapped to PF02672 HMM columns" ;
+    lambdaber:additional_software "GROMACS 2025.0, MDAnalysis" ;
+    lambdaber:software_name "phase2_extract_contacts.py" ;
+    lambdaber:workflow_code "CP12-ANALYSIS-STATIC-INTERFACE" ;
+    lambdaber:workflow_type "md_analysis" .
+
+uniprot:Q7TUI0 a lambdaber:Protein ;
+    dcterms:title "GAP2 (MED4)" ;
+    lambdaber:amino_acid_sequence "MTLRVAINGFGRIGRNFMRCWLSRGAYTNIEVVGINVTSDPKTNAHLLKYDSVLGKLDGVDIQYTDDTFVINNKTIKCFSDRNPMNLPWKDWGVDLVIESTGVFNTDIGASKHLEVGAKKVILTAPGKGSGVGTYVVGVNADQYKHSDYDILSNASCTTNCLAPVVKVLDQTFGINKGLMTTIHSYTGDQRILDNSHRDLRRARAAATNIVPTSTGAAKAVALVYPEMTGKLTGIAMRVPTPNVSAVDFVFESSKSVTSQEVNNALKESSLGSMKGIIKYGDEPLVSSDYAGTNESSIVDSDLTMSIGDNLVKVLAWYDNEWGYSQRVVDLAEIVAQKWE" ;
+    lambdaber:ec_numbers "1.2.1.-" ;
+    lambdaber:gene_name "gap2" ;
+    lambdaber:organism NCBITaxon:59919 ;
+    lambdaber:organism_name "Prochlorococcus marinus subsp. pastoris str. CCMP1986 (MED4)" ;
+    lambdaber:protein_name "Glyceraldehyde-3-phosphate dehydrogenase" ;
+    lambdaber:sequence_length 340 ;
+    lambdaber:uniprot_id "uniprot:Q7TUI0"^^xsd:anyURI .
+
+uniprot:Q7V1S0 a lambdaber:Protein ;
+    dcterms:title "PRK (MED4)" ;
+    lambdaber:amino_acid_sequence "MSKRHPVVAVTGSSGAGTSTVKRAFEHIFAREDIVPAVVEGDSYHRFERMPMKKAMAEALSKGENFSHFGPEANLFDKLEELFKIYGESGGGKKRYYLHSTEEAQEHNARLGTSLEPGQFTPWEDIPNGTDVLFYEGLHGGVEGEGYNVSSYADLLVGVVPITNLEWIQKIHRDNAERGYSAETIVDTILRRMPDYINHICPQFSKTDINFQRIPTIDTSNPFICRNIPTPDESFVIIHFRKGAREKWGIDFQYLLGMIHDSFMSSPTSIVVNGGKMGFAMELILTPIIHKMIEEKKHS" ;
+    lambdaber:ec_numbers "2.7.1.19" ;
+    lambdaber:gene_name "prk" ;
+    lambdaber:organism NCBITaxon:59919 ;
+    lambdaber:organism_name "Prochlorococcus marinus subsp. pastoris str. CCMP1986 (MED4)" ;
+    lambdaber:protein_name "Phosphoribulokinase" ;
+    lambdaber:sequence_length 299 ;
+    lambdaber:uniprot_id "uniprot:Q7V1S0"^^xsd:anyURI .
+
+lambdaber:nwbrave-cp12-sample-hm2-0000 a lambdaber:Sample ;
+    dcterms:title "HM2 dark complex, reduced (0000)" ;
+    lambdaber:description "System 0000: all cysteines reduced, no modification. Host gap2 and host prk with the cyanophage p-hm2 cp12 in place of the host cp12. Solvent stripped from the released trajectories." ;
+    lambdaber:parent_sample_id lambdaber:nwbrave-cp12-sample-hm2-model ;
+    lambdaber:sample_code "HM2-0000" ;
+    lambdaber:sample_type "complex" .
+
+lambdaber:nwbrave-cp12-sample-hm2-0003 a lambdaber:Sample ;
+    dcterms:title "HM2 dark complex, oxidized (0003)" ;
+    lambdaber:description "System 0003: disulfides on CP12 and PRK, no other modification (oxidized reference). Host gap2 and host prk with the cyanophage p-hm2 cp12 in place of the host cp12. Solvent stripped from the released trajectories." ;
+    lambdaber:parent_sample_id lambdaber:nwbrave-cp12-sample-hm2-model ;
+    lambdaber:sample_code "HM2-0003" ;
+    lambdaber:sample_type "complex" .
+
+lambdaber:nwbrave-cp12-sample-med4-0000 a lambdaber:Sample ;
+    dcterms:title "MED4 dark complex, reduced (0000)" ;
+    lambdaber:description "System 0000: all cysteines reduced, no modification. Host gap2, host prk and host (med4) cp12. Solvent stripped from the released trajectories." ;
+    lambdaber:organism NCBITaxon:59919 ;
+    lambdaber:parent_sample_id lambdaber:nwbrave-cp12-sample-med4-model ;
+    lambdaber:sample_code "MED4-0000" ;
+    lambdaber:sample_type "complex" .
+
+lambdaber:nwbrave-cp12-sample-med4-0003 a lambdaber:Sample ;
+    dcterms:title "MED4 dark complex, oxidized (0003)" ;
+    lambdaber:description "System 0003: disulfides on CP12 and PRK, no other modification (oxidized reference). Host gap2, host prk and host (med4) cp12. Solvent stripped from the released trajectories." ;
+    lambdaber:organism NCBITaxon:59919 ;
+    lambdaber:parent_sample_id lambdaber:nwbrave-cp12-sample-med4-model ;
+    lambdaber:sample_code "MED4-0003" ;
+    lambdaber:sample_type "complex" .
+
+lambdaber:nwbrave-cp12-exp-hm2-0000 a lambdaber:ExperimentRun ;
+    dcterms:title "HM2 0000 (reduced): 3 x 100 ns replicates" ;
+    lambdaber:experiment_code "HM2-0000-MD" ;
+    lambdaber:processing_status "completed" ;
+    lambdaber:raw_data_location "https://zenodo.org/records/21536143/files/trajectories.zip" ;
+    lambdaber:technique sio:000983 .
+
+lambdaber:nwbrave-cp12-exp-hm2-0003 a lambdaber:ExperimentRun ;
+    dcterms:title "HM2 0003 (oxidized): 3 x 100 ns replicates" ;
+    lambdaber:experiment_code "HM2-0003-MD" ;
+    lambdaber:processing_status "completed" ;
+    lambdaber:raw_data_location "https://zenodo.org/records/21536143/files/trajectories.zip" ;
+    lambdaber:technique sio:000983 .
+
+lambdaber:nwbrave-cp12-exp-med4-0000 a lambdaber:ExperimentRun ;
+    dcterms:title "MED4 0000 (reduced): 3 x 100 ns replicates" ;
+    lambdaber:experiment_code "MED4-0000-MD" ;
+    lambdaber:processing_status "completed" ;
+    lambdaber:raw_data_location "https://zenodo.org/records/21536143/files/trajectories.zip" ;
+    lambdaber:technique sio:000983 .
+
+lambdaber:nwbrave-cp12-exp-med4-0003 a lambdaber:ExperimentRun ;
+    dcterms:title "MED4 0003 (oxidized): 3 x 100 ns replicates" ;
+    lambdaber:experiment_code "MED4-0003-MD" ;
+    lambdaber:processing_status "completed" ;
+    lambdaber:raw_data_location "https://zenodo.org/records/21536143/files/trajectories.zip" ;
+    lambdaber:technique sio:000983 .
+
+lambdaber:nwbrave-cp12-study a lambdaber:Study ;
+    dcterms:title "Cyanophage CP12 Rewires Host Carbon Regulation through Interface Remodeling and Redox Buffering" ;
+    lambdaber:description "How the cyanophage P-HM2 CP12 changes the interfaces CP12 makes with GAP2 and PRK in the Prochlorococcus MED4 dark complex, across redox states and cysteine PTM states." ;
+    lambdaber:keywords "carbon fixation",
+        "molecular dynamics",
+        "virus-host interaction" ;
+    lambdaber:proposal_id "EMSL-61054" .
+

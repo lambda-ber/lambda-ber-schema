@@ -182,6 +182,8 @@ URI: [lambda:SamplePreparation](http://w3id.org/lambda/SamplePreparation)
         
       SamplePreparation : protocol_description
         
+      SamplePreparation : protocol_references
+        
       SamplePreparation : purification_steps
         
           
@@ -251,6 +253,7 @@ URI: [lambda:SamplePreparation](http://w3id.org/lambda/SamplePreparation)
 | [preparation_date](preparation_date.md) | 0..1 <br/> [String](String.md) | Date of sample preparation | direct |
 | [operator_id](operator_id.md) | 0..1 <br/> [String](String.md) | Identifier or name of the person who performed the sample preparation (e | direct |
 | [protocol_description](protocol_description.md) | 0..1 <br/> [String](String.md) | Detailed protocol description | direct |
+| [protocol_references](protocol_references.md) | * <br/> [Uriorcurie](Uriorcurie.md) | Where the protocol this preparation followed is published or hosted, as a DOI... | direct |
 | [expression_system](expression_system.md) | 0..1 <br/> [ExpressionSystemEnum](ExpressionSystemEnum.md) | Expression system used for recombinant protein production | direct |
 | [host_strain_or_cell_line](host_strain_or_cell_line.md) | 0..1 <br/> [String](String.md) | Specific strain or cell line used (e | direct |
 | [culture_volume_l](culture_volume_l.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Culture volume, typically specified in liters (L) | direct |
@@ -362,13 +365,14 @@ attributes:
     name: sample_id
     description: Reference to the sample being prepared
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     domain_of:
+    - SampleComponent
     - SamplePreparation
     - StudySampleAssociation
     - ExperimentSampleAssociation
     - SampleProteinAssociation
     - SampleNucleicAcidAssociation
+    - SampleComponentInteraction
     range: string
     required: true
   preparation_date:
@@ -395,6 +399,28 @@ attributes:
     rank: 1000
     domain_of:
     - SamplePreparation
+  protocol_references:
+    name: protocol_references
+    description: Where the protocol this preparation followed is published or hosted,
+      as a DOI CURIE (doi:10.17504/protocols.io.n2bvj3dexlk5/v1 for a protocols.io
+      protocol, doi:10.1038/nprot.2007.452 for a methods paper) or a URL (a lab wiki
+      page, a facility SOP). protocol_description says what was done; this says where
+      the authoritative version lives.
+    comments:
+    - 'Prefer the DOI CURIE when one exists: protocols.io, Nature Protocols, STAR
+      Protocols, Bio-protocol and MethodsX all issue DOIs, and a DOI outlives the
+      URL it resolves to'
+    - List each protocol the preparation followed, e.g. a protocols.io expression
+      protocol and the methods paper it adapts. Record departures from a cited protocol
+      in protocol_description
+    from_schema: http://w3id.org/lambda/
+    related_mappings:
+    - prov:hadPlan
+    rank: 1000
+    domain_of:
+    - SamplePreparation
+    range: uriorcurie
+    multivalued: true
   expression_system:
     name: expression_system
     description: Expression system used for recombinant protein production
@@ -527,6 +553,7 @@ attributes:
     rank: 1000
     domain_of:
     - SamplePreparation
+    - SampleComponentInteraction
   affinity_column:
     name: affinity_column
     description: Affinity column specifications
@@ -713,15 +740,16 @@ attributes:
     name: sample_id
     description: Reference to the sample being prepared
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: sample_id
     owner: SamplePreparation
     domain_of:
+    - SampleComponent
     - SamplePreparation
     - StudySampleAssociation
     - ExperimentSampleAssociation
     - SampleProteinAssociation
     - SampleNucleicAcidAssociation
+    - SampleComponentInteraction
     range: string
     required: true
   preparation_date:
@@ -756,6 +784,30 @@ attributes:
     domain_of:
     - SamplePreparation
     range: string
+  protocol_references:
+    name: protocol_references
+    description: Where the protocol this preparation followed is published or hosted,
+      as a DOI CURIE (doi:10.17504/protocols.io.n2bvj3dexlk5/v1 for a protocols.io
+      protocol, doi:10.1038/nprot.2007.452 for a methods paper) or a URL (a lab wiki
+      page, a facility SOP). protocol_description says what was done; this says where
+      the authoritative version lives.
+    comments:
+    - 'Prefer the DOI CURIE when one exists: protocols.io, Nature Protocols, STAR
+      Protocols, Bio-protocol and MethodsX all issue DOIs, and a DOI outlives the
+      URL it resolves to'
+    - List each protocol the preparation followed, e.g. a protocols.io expression
+      protocol and the methods paper it adapts. Record departures from a cited protocol
+      in protocol_description
+    from_schema: http://w3id.org/lambda/
+    related_mappings:
+    - prov:hadPlan
+    rank: 1000
+    alias: protocol_references
+    owner: SamplePreparation
+    domain_of:
+    - SamplePreparation
+    range: uriorcurie
+    multivalued: true
   expression_system:
     name: expression_system
     description: Expression system used for recombinant protein production
@@ -928,6 +980,7 @@ attributes:
     owner: SamplePreparation
     domain_of:
     - SamplePreparation
+    - SampleComponentInteraction
     range: string
   affinity_column:
     name: affinity_column
@@ -1180,6 +1233,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

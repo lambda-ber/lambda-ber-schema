@@ -3,11 +3,6 @@
 # Slot: conformational_state 
 
 
-_Conformational state descriptor_
-
-
-
-
 
 URI: [lambda:conformational_state](http://w3id.org/lambda/conformational_state)
 Alias: conformational_state
@@ -23,6 +18,7 @@ Alias: conformational_state
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [StructuralFeature](StructuralFeature.md) | Structural features and properties of protein regions |  no  |
+| [WorkflowOutputAssociation](WorkflowOutputAssociation.md) | Links output DataFiles to WorkflowRun |  no  |
 
 
 
@@ -31,7 +27,7 @@ Alias: conformational_state
 
 ## Properties
 
-* Range: [ConformationalStateEnum](ConformationalStateEnum.md)
+* Range: [String](String.md)
 
 
 
@@ -40,13 +36,6 @@ Alias: conformational_state
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -66,14 +55,11 @@ Alias: conformational_state
 <details>
 ```yaml
 name: conformational_state
-description: Conformational state descriptor
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: conformational_state
-owner: StructuralFeature
 domain_of:
+- WorkflowOutputAssociation
 - StructuralFeature
-range: ConformationalStateEnum
+range: string
 
 ```
 </details>

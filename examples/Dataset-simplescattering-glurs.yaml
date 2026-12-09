@@ -27,6 +27,7 @@ instruments:
   title: SIBYLS Beamline 12.3.1
   description: SAXS/WAXS beamline at Advanced Light Source for biological samples
   instrument_code: SIBYLS-BL12.3.1
+  instrument_type: Instrument
   manufacturer: Lawrence Berkeley National Laboratory
   model: SIBYLS Beamline 12.3.1
   current_status: operational

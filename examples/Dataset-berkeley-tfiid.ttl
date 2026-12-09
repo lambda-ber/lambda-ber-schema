@@ -82,12 +82,12 @@ lambdaber:file_map_001 a lambdaber:DataFile ;
             lambdaber:numeric_value "536870912.0"^^xsd:float ;
             lambdaber:unit "bytes" ] .
 
-lambdaber:instrument_titan_krios_001 a lambdaber:Instrument ;
-    dcterms:title "Titan Krios G4" ;
+lambdaber:instrument_titan_krios_001 dcterms:title "Titan Krios G4" ;
     lambdaber:current_status "operational" ;
     lambdaber:description "300kV Cryo-EM microscope with Gatan K3 detector" ;
     lambdaber:installation_date "2023-03-15" ;
     lambdaber:instrument_code "TK-G4-001" ;
+    lambdaber:instrument_type "Instrument" ;
     lambdaber:manufacturer "Thermo Fisher Scientific" ;
     lambdaber:model "Titan Krios G4" .
 

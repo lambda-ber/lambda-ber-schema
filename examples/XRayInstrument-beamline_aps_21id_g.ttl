@@ -6,8 +6,7 @@
 @prefix nmdc: <https://w3id.org/nmdc/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-lambdaber:beamline_aps_21id_g a lambdaber:XRayInstrument ;
-    dcterms:title "APS Beamline 21-ID-G (LS-CAT)" ;
+lambdaber:beamline_aps_21id_g dcterms:title "APS Beamline 21-ID-G (LS-CAT)" ;
     lambdaber:beam_size_max [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "50.0"^^xsd:float ;
             lambdaber:unit "micrometers" ] ;
@@ -27,7 +26,7 @@ lambdaber:beamline_aps_21id_g a lambdaber:XRayInstrument ;
     lambdaber:energy_min [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "12.7"^^xsd:float ;
             lambdaber:unit "kiloelectronvolts" ] ;
-    lambdaber:facility_name ROR:05gvnxz63 ;
+    lambdaber:facility_name ROR:04qxsr837 ;
     lambdaber:facility_ror "https://ror.org/04qxsr837"^^xsd:anyURI ;
     lambdaber:flux_density [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "1000000000000.0"^^xsd:float ;
@@ -37,6 +36,7 @@ lambdaber:beamline_aps_21id_g a lambdaber:XRayInstrument ;
     lambdaber:instrument_category CHMO:0001084 ;
     lambdaber:instrument_code "APS-21-ID-G" ;
     lambdaber:instrument_registry_id "APS_LSCAT_21IDG" ;
+    lambdaber:instrument_type "XRayInstrument" ;
     lambdaber:manufacturer "Argonne National Laboratory" ;
     lambdaber:model "APS Beamline 21-ID-G (LS-CAT)" ;
     lambdaber:monochromator_type "Si(111) double crystal" ;

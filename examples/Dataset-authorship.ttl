@@ -25,12 +25,12 @@ lambdaber:dataset_authorship a lambdaber:Dataset ;
         lambdaber:org_ssrl,
         lambdaber:org_utoronto ;
     lambdaber:person_organization_associations [ a lambdaber:PersonOrganizationAssociation ;
-            lambdaber:organization_id lambdaber:org_pnnl ;
-            lambdaber:person_id lambdaber:person_garry_buchko ;
-            lambdaber:role "primary_affiliation" ],
-        [ a lambdaber:PersonOrganizationAssociation ;
             lambdaber:organization_id lambdaber:org_utoronto ;
             lambdaber:person_id lambdaber:person_emma_master ;
+            lambdaber:role "primary_affiliation" ],
+        [ a lambdaber:PersonOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:org_pnnl ;
+            lambdaber:person_id lambdaber:person_garry_buchko ;
             lambdaber:role "primary_affiliation" ],
         [ a lambdaber:PersonOrganizationAssociation ;
             lambdaber:organization_id lambdaber:org_ssrl ;
@@ -46,6 +46,10 @@ lambdaber:dataset_authorship a lambdaber:Dataset ;
             lambdaber:experiment_id lambdaber:exp_xa_x16 ;
             lambdaber:study_id lambdaber:study_expansin ] ;
     lambdaber:study_organization_associations [ a lambdaber:StudyOrganizationAssociation ;
+            lambdaber:organization_id lambdaber:org_ssrl ;
+            lambdaber:role "operating_institution" ;
+            lambdaber:study_id lambdaber:study_expansin ],
+        [ a lambdaber:StudyOrganizationAssociation ;
             lambdaber:award_number "DE-SC0000000" ;
             lambdaber:organization_id lambdaber:org_doe_ber ;
             lambdaber:role "funder" ;
@@ -53,17 +57,8 @@ lambdaber:dataset_authorship a lambdaber:Dataset ;
         [ a lambdaber:StudyOrganizationAssociation ;
             lambdaber:organization_id lambdaber:org_pnnl ;
             lambdaber:role "collaborating_institution" ;
-            lambdaber:study_id lambdaber:study_expansin ],
-        [ a lambdaber:StudyOrganizationAssociation ;
-            lambdaber:organization_id lambdaber:org_ssrl ;
-            lambdaber:role "operating_institution" ;
             lambdaber:study_id lambdaber:study_expansin ] ;
     lambdaber:study_person_associations [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 2 ;
-            lambdaber:person_id lambdaber:person_garry_buchko ;
-            lambdaber:role "co_investigator" ;
-            lambdaber:study_id lambdaber:study_expansin ],
-        [ a lambdaber:StudyPersonAssociation ;
             lambdaber:author_position 3 ;
             lambdaber:person_id lambdaber:person_clyde_smith ;
             lambdaber:role "author" ;
@@ -77,6 +72,11 @@ lambdaber:dataset_authorship a lambdaber:Dataset ;
         [ a lambdaber:StudyPersonAssociation ;
             lambdaber:person_id lambdaber:person_unnamed_curator ;
             lambdaber:role "data_curator" ;
+            lambdaber:study_id lambdaber:study_expansin ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 2 ;
+            lambdaber:person_id lambdaber:person_garry_buchko ;
+            lambdaber:role "co_investigator" ;
             lambdaber:study_id lambdaber:study_expansin ] ;
     lambdaber:study_workflow_associations [ a lambdaber:StudyWorkflowAssociation ;
             lambdaber:study_id lambdaber:study_expansin ;
@@ -87,13 +87,13 @@ lambdaber:dataset_authorship a lambdaber:Dataset ;
             lambdaber:workflow_id lambdaber:wf_xa_x16_autoproc ] ;
     lambdaber:workflow_runs lambdaber:wf_xa_x16_autoproc .
 
-lambdaber:instrument_ssrl_bl12_1 a lambdaber:Instrument ;
-    dcterms:title "SSRL BL12-1" ;
+lambdaber:instrument_ssrl_bl12_1 dcterms:title "SSRL BL12-1" ;
     lambdaber:beamline_id "BL12-1" ;
     lambdaber:facility_name ROR:05gzmn429 ;
     lambdaber:facility_organization_id lambdaber:org_ssrl ;
     lambdaber:facility_ror "https://ror.org/05gzmn429"^^xsd:anyURI ;
-    lambdaber:instrument_code "SSRL-BL12-1" .
+    lambdaber:instrument_code "SSRL-BL12-1" ;
+    lambdaber:instrument_type "Instrument" .
 
 lambdaber:org_doe_ber a lambdaber:Organization ;
     dcterms:title "DOE Office of Biological and Environmental Research" ;

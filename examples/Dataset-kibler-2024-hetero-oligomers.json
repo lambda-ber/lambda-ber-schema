@@ -28,6 +28,7 @@
       "title": "ALS SIBYLS Beamline 12.3.1",
       "description": "SAXS/WAXS beamline at Advanced Light Source for biological samples",
       "instrument_code": "ALS-SIBYLS-12.3.1",
+      "instrument_type": "Instrument",
       "manufacturer": "Lawrence Berkeley National Laboratory",
       "model": "SIBYLS Beamline 12.3.1",
       "current_status": "operational"
@@ -37,6 +38,7 @@
       "title": "Talos L120C Microscope",
       "description": "120kV TEM for negative stain electron microscopy",
       "instrument_code": "TALOS-L120C-001",
+      "instrument_type": "Instrument",
       "manufacturer": "Thermo Fisher Scientific",
       "model": "Talos L120C",
       "current_status": "operational"
@@ -46,6 +48,7 @@
       "title": "Q Exactive UHMR Mass Spectrometer",
       "description": "Ultra-high mass range mass spectrometer for native MS",
       "instrument_code": "QE-UHMR-001",
+      "instrument_type": "Instrument",
       "manufacturer": "Thermo Fisher Scientific",
       "model": "Q Exactive UHMR",
       "current_status": "operational"

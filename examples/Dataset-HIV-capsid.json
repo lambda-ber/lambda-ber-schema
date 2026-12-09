@@ -21,6 +21,7 @@
       "title": "Cryo-EM Microscope",
       "description": "Cryo-electron microscope for HIV capsid structural analysis",
       "instrument_code": "CRYOEM-001",
+      "instrument_type": "Instrument",
       "manufacturer": "FEI/Thermo Fisher",
       "model": "Titan Krios",
       "current_status": "operational"

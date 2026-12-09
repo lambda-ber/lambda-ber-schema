@@ -49,7 +49,7 @@ URI: [lambda:MolecularComposition](http://w3id.org/lambda/MolecularComposition)
 | ---  | --- | --- | --- |
 | [sequences](sequences.md) | * <br/> [String](String.md) | Amino acid or nucleotide sequences | direct |
 | [modifications](modifications.md) | * <br/> [String](String.md) | Post-translational modifications or chemical modifications | direct |
-| [ligands](ligands.md) | * <br/> [String](String.md) | Bound ligands or cofactors | direct |
+| [ligands](ligands.md) | * <br/> [String](String.md) | Bound ligands or cofactors, as free text | direct |
 | [description](description.md) | 0..1 <br/> [String](String.md) |  | [AttributeGroup](AttributeGroup.md) |
 
 
@@ -134,7 +134,8 @@ attributes:
     multivalued: true
   ligands:
     name: ligands
-    description: Bound ligands or cofactors
+    description: Bound ligands or cofactors, as free text. The structured form is
+      SampleComponent.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     domain_of:
@@ -183,7 +184,8 @@ attributes:
     multivalued: true
   ligands:
     name: ligands
-    description: Bound ligands or cofactors
+    description: Bound ligands or cofactors, as free text. The structured form is
+      SampleComponent.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     alias: ligands
@@ -200,6 +202,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

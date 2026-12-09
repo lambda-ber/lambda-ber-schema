@@ -37,8 +37,7 @@ lambdaber:dataset_biosans_sample_xylanase a lambdaber:Dataset ;
             lambdaber:workflow_id lambdaber:workflow_biosans_sample_xylanase ] ;
     lambdaber:workflow_runs lambdaber:workflow_biosans_sample_xylanase .
 
-lambdaber:instrument_biosans_hfir_cg3 a lambdaber:Instrument ;
-    dcterms:title "Biological Small Angle Neutron Scattering (Bio-SANS) Instrument at HFIR" ;
+lambdaber:instrument_biosans_hfir_cg3 dcterms:title "Biological Small Angle Neutron Scattering (Bio-SANS) Instrument at HFIR" ;
     lambdaber:beamline_id "CG-3" ;
     lambdaber:current_status "operational" ;
     lambdaber:facility_name ROR:01qz5mb56 ;
@@ -46,6 +45,7 @@ lambdaber:instrument_biosans_hfir_cg3 a lambdaber:Instrument ;
     lambdaber:installation_date "2007-05-01" ;
     lambdaber:instrument_category "NEUTRON_BEAMLINE" ;
     lambdaber:instrument_code "HFIR-CG3" ;
+    lambdaber:instrument_type "Instrument" ;
     lambdaber:manufacturer "Oak Ridge National Laboratory" ;
     lambdaber:model "Bio-SANS" .
 

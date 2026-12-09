@@ -27,12 +27,6 @@ URI: [lambda:InteractionTypeEnum](http://w3id.org/lambda/InteractionTypeEnum)
 
 
 
-## Slots
-
-| Name | Description |
-| ---  | --- |
-| [interaction_type](interaction_type.md) | Type of interaction |
-
 
 
 

@@ -3,11 +3,6 @@
 # Slot: interaction_type 
 
 
-_Type of interaction_
-
-
-
-
 
 URI: [lambda:interaction_type](http://w3id.org/lambda/interaction_type)
 Alias: interaction_type
@@ -23,6 +18,7 @@ Alias: interaction_type
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [LigandInteraction](LigandInteraction.md) | Small molecule/ligand interactions with proteins |  no  |
+| [SampleComponentInteraction](SampleComponentInteraction.md) | A relationship between two components of one sample: this ligand binds that p... |  no  |
 
 
 
@@ -31,7 +27,7 @@ Alias: interaction_type
 
 ## Properties
 
-* Range: [InteractionTypeEnum](InteractionTypeEnum.md)
+* Range: [String](String.md)
 
 
 
@@ -40,13 +36,6 @@ Alias: interaction_type
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -66,14 +55,11 @@ Alias: interaction_type
 <details>
 ```yaml
 name: interaction_type
-description: Type of interaction
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: interaction_type
-owner: LigandInteraction
 domain_of:
+- SampleComponentInteraction
 - LigandInteraction
-range: InteractionTypeEnum
+range: string
 
 ```
 </details>

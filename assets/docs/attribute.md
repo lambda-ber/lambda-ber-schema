@@ -3,7 +3,7 @@
 
 A domain, measurement, attribute, property, or any descriptor for additional properties to be added to an entity. Where available, please use OBO Foundry ontologies or other controlled vocabularies for attributes; the label should be the term name from the ontology and the id should be the fully-qualified CURIE.
 
-URI: [lambda:Attribute](http://w3id.org/lambda/Attribute)
+URI: [lambdaber:Attribute](https://w3id.org/lambda-ber-schema/Attribute)
 
 
 [![img](https://yuml.me/diagram/nofunky;dir:TB/class/[AttributeValue]++-%20attribute%200..1>[Attribute&#124;id:string%20%3F;label:string],[AttributeValue])](https://yuml.me/diagram/nofunky;dir:TB/class/[AttributeValue]++-%20attribute%200..1>[Attribute&#124;id:string%20%3F;label:string],[AttributeValue])

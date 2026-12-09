@@ -3,7 +3,7 @@
 # Slot: tilting_scheme 
 
 
-_Tilt scheme used during tomographic data collection_
+_Stage tilting scheme used during data collection. Use `none` for untilted acquisitions such as single-particle collection; the other values describe tomographic and continuous-rotation (MicroED) collection._
 
 
 
@@ -66,7 +66,9 @@ Alias: tilting_scheme
 <details>
 ```yaml
 name: tilting_scheme
-description: Tilt scheme used during tomographic data collection
+description: Stage tilting scheme used during data collection. Use `none` for untilted
+  acquisitions such as single-particle collection; the other values describe tomographic
+  and continuous-rotation (MicroED) collection.
 from_schema: http://w3id.org/lambda/
 rank: 1000
 alias: tilting_scheme

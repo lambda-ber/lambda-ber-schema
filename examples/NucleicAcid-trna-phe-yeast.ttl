@@ -10,12 +10,12 @@
 rnacentral:URS000011107D a lambdaber:NucleicAcid ;
     dcterms:title "Yeast phenylalanine tRNA" ;
     lambdaber:cross_references [ a ns1:DatabaseCrossReference ;
-            ns1:database_id "tRNA-Phe-GAA-Saccharomyces_cerevisiae" ;
-            ns1:database_name "modomics" ],
-        [ a ns1:DatabaseCrossReference ;
             ns1:database_id "tRNA-Phe-GAA-1-1" ;
             ns1:database_name "gtrnadb" ;
-            ns1:database_url "https://gtrnadb.ucsc.edu/genomes/eukaryota/Scere3/genes/tRNA-Phe-GAA-1-1.html"^^xsd:anyURI ] ;
+            ns1:database_url "https://gtrnadb.ucsc.edu/genomes/eukaryota/Scere3/genes/tRNA-Phe-GAA-1-1.html"^^xsd:anyURI ],
+        [ a ns1:DatabaseCrossReference ;
+            ns1:database_id "tRNA-Phe-GAA-Saccharomyces_cerevisiae" ;
+            ns1:database_name "modomics" ] ;
     lambdaber:description "Mature cytoplasmic tRNA-Phe of Saccharomyces cerevisiae, 76 nucleotides. The first tRNA structure solved and the reference L-shaped fold. Carries fourteen modified nucleosides, among them D16, D17, m2,2G26, Cm32, Gm34, wybutosine at 37, m5C40, m7G46, m5C49, T54, psi55 and m1A58; each is written as its parent base in nucleotide_sequence." ;
     lambdaber:function_description "Adaptor that reads UUC and UUU codons and delivers phenylalanine to the ribosome." ;
     lambdaber:gene_name "tF(GAA)" ;

@@ -81,8 +81,13 @@ URI: [lambda:OntologyTerm](http://w3id.org/lambda/OntologyTerm)
 | [Sample](Sample.md) | [organism](organism.md) | range | [OntologyTerm](OntologyTerm.md) |
 | [Sample](Sample.md) | [anatomy](anatomy.md) | range | [OntologyTerm](OntologyTerm.md) |
 | [Sample](Sample.md) | [cell_type](cell_type.md) | range | [OntologyTerm](OntologyTerm.md) |
+| [Sample](Sample.md) | [strain_or_cell_line](strain_or_cell_line.md) | range | [OntologyTerm](OntologyTerm.md) |
+| [Sample](Sample.md) | [cellular_component](cellular_component.md) | range | [OntologyTerm](OntologyTerm.md) |
+| [Sample](Sample.md) | [development_stage](development_stage.md) | range | [OntologyTerm](OntologyTerm.md) |
+| [Sample](Sample.md) | [disease](disease.md) | range | [OntologyTerm](OntologyTerm.md) |
 | [Protein](Protein.md) | [organism](organism.md) | range | [OntologyTerm](OntologyTerm.md) |
 | [NucleicAcid](NucleicAcid.md) | [organism](organism.md) | range | [OntologyTerm](OntologyTerm.md) |
+| [SampleComponent](SampleComponent.md) | [ontology_term](ontology_term.md) | range | [OntologyTerm](OntologyTerm.md) |
 | [ImageFeature](ImageFeature.md) | [terms](terms.md) | range | [OntologyTerm](OntologyTerm.md) |
 | [OntologyTerm](OntologyTerm.md) | [terms](terms.md) | range | [OntologyTerm](OntologyTerm.md) |
 
@@ -263,6 +268,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 
 ```

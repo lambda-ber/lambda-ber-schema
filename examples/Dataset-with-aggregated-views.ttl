@@ -70,11 +70,11 @@ lambdaber:data-file-001 a lambdaber:DataFile ;
     lambdaber:file_name "p53_mdm2_reconstruction.mrc" ;
     lambdaber:file_path "/data/structures/p53_mdm2.mrc" .
 
-lambdaber:instrument-titan-001 a lambdaber:Instrument ;
-    dcterms:title "Titan Krios Cryo-EM" ;
+lambdaber:instrument-titan-001 dcterms:title "Titan Krios Cryo-EM" ;
     lambdaber:current_status "operational" ;
     lambdaber:description "Titan Krios cryo-electron microscope" ;
     lambdaber:instrument_code "TITAN-001" ;
+    lambdaber:instrument_type "Instrument" ;
     lambdaber:manufacturer "Thermo Fisher Scientific" ;
     lambdaber:model "Titan Krios" .
 

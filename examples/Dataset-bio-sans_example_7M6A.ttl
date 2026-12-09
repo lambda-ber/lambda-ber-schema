@@ -29,8 +29,7 @@ lambdaber:dataset_biosans_7m6a a lambdaber:Dataset ;
             lambdaber:sample_id lambdaber:sample_biosans_7m6a ;
             lambdaber:study_id lambdaber:study_biosans_7m6a ] .
 
-lambdaber:instrument_biosans_hfir_cg3 a lambdaber:Instrument ;
-    dcterms:title "Biological Small Angle Neutron Scattering (Bio-SANS) Instrument at HFIR" ;
+lambdaber:instrument_biosans_hfir_cg3 dcterms:title "Biological Small Angle Neutron Scattering (Bio-SANS) Instrument at HFIR" ;
     lambdaber:beamline_id "CG-3" ;
     lambdaber:current_status "operational" ;
     lambdaber:description "Bio-SANS small-angle neutron scattering instrument at HFIR beamline CG-3" ;
@@ -39,6 +38,7 @@ lambdaber:instrument_biosans_hfir_cg3 a lambdaber:Instrument ;
     lambdaber:installation_date "2007-05-01" ;
     lambdaber:instrument_category "NEUTRON_BEAMLINE" ;
     lambdaber:instrument_code "HFIR-CG3" ;
+    lambdaber:instrument_type "Instrument" ;
     lambdaber:manufacturer "Oak Ridge National Laboratory" ;
     lambdaber:model "Bio-SANS" .
 

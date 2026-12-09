@@ -171,6 +171,28 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
     
 
         
+      Dataset : sample_component_interactions
+        
+          
+    
+        
+        
+        Dataset --> "*" SampleComponentInteraction : sample_component_interactions
+        click SampleComponentInteraction href "../SampleComponentInteraction/"
+    
+
+        
+      Dataset : sample_components
+        
+          
+    
+        
+        
+        Dataset --> "*" SampleComponent : sample_components
+        click SampleComponent href "../SampleComponent/"
+    
+
+        
       Dataset : sample_nucleic_acid_associations
         
           
@@ -212,6 +234,17 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
         
         Dataset --> "*" Sample : samples
         click Sample href "../Sample/"
+    
+
+        
+      Dataset : small_molecules
+        
+          
+    
+        
+        
+        Dataset --> "*" SmallMolecule : small_molecules
+        click SmallMolecule href "../SmallMolecule/"
     
 
         
@@ -363,7 +396,9 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
 | [proteins](proteins.md) | * <br/> [Protein](Protein.md) | All proteins referenced by samples in this dataset, one record per protein | direct |
 | [protein_constructs](protein_constructs.md) | * <br/> [ProteinConstruct](ProteinConstruct.md) | All protein constructs | direct |
 | [nucleic_acids](nucleic_acids.md) | * <br/> [NucleicAcid](NucleicAcid.md) | All nucleic acids referenced by samples in this dataset, one record per stran... | direct |
+| [small_molecules](small_molecules.md) | * <br/> [SmallMolecule](SmallMolecule.md) | All small molecules referenced by samples in this dataset, one record per com... | direct |
 | [samples](samples.md) | * <br/> [Sample](Sample.md) | All samples across all studies | direct |
+| [sample_components](sample_components.md) | * <br/> [SampleComponent](SampleComponent.md) | What each sample contains, one row per constituent: the inventory behind samp... | direct |
 | [sample_preparations](sample_preparations.md) | * <br/> [SamplePreparation](SamplePreparation.md) | All sample preparations | direct |
 | [experiment_runs](experiment_runs.md) | * <br/> [ExperimentRun](ExperimentRun.md) | All experiment runs (data collection sessions) | direct |
 | [workflow_runs](workflow_runs.md) | * <br/> [WorkflowRun](WorkflowRun.md) | All workflow runs (computational processing) | direct |
@@ -376,6 +411,7 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
 | [experiment_instrument_associations](experiment_instrument_associations.md) | * <br/> [ExperimentInstrumentAssociation](ExperimentInstrumentAssociation.md) | Links between experiments and instruments (M:N) | direct |
 | [sample_protein_associations](sample_protein_associations.md) | * <br/> [SampleProteinAssociation](SampleProteinAssociation.md) | Links between samples and the proteins they contain (M:N with role, copy numb... | direct |
 | [sample_nucleic_acid_associations](sample_nucleic_acid_associations.md) | * <br/> [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | Links between samples and the nucleic acids they contain (M:N with role, copy... | direct |
+| [sample_component_interactions](sample_component_interactions.md) | * <br/> [SampleComponentInteraction](SampleComponentInteraction.md) | Relationships between the components of a sample: which binds, inhibits, pair... | direct |
 | [workflow_experiment_associations](workflow_experiment_associations.md) | * <br/> [WorkflowExperimentAssociation](WorkflowExperimentAssociation.md) | Links between workflows and source experiments (M:N) | direct |
 | [workflow_input_associations](workflow_input_associations.md) | * <br/> [WorkflowInputAssociation](WorkflowInputAssociation.md) | Links between workflows and input files | direct |
 | [workflow_output_associations](workflow_output_associations.md) | * <br/> [WorkflowOutputAssociation](WorkflowOutputAssociation.md) | Links between workflows and output files | direct |
@@ -531,6 +567,18 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  small_molecules:
+    name: small_molecules
+    description: All small molecules referenced by samples in this dataset, one record
+      per compound
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: SmallMolecule
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   samples:
     name: samples
     description: All samples across all studies
@@ -539,6 +587,18 @@ attributes:
     domain_of:
     - Dataset
     range: Sample
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  sample_components:
+    name: sample_components
+    description: 'What each sample contains, one row per constituent: the inventory
+      behind sample_type'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: SampleComponent
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -673,6 +733,18 @@ attributes:
     domain_of:
     - Dataset
     range: SampleNucleicAcidAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  sample_component_interactions:
+    name: sample_component_interactions
+    description: 'Relationships between the components of a sample: which binds, inhibits,
+      pairs with or sits in which'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: SampleComponentInteraction
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -888,6 +960,20 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  small_molecules:
+    name: small_molecules
+    description: All small molecules referenced by samples in this dataset, one record
+      per compound
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: small_molecules
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: SmallMolecule
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   samples:
     name: samples
     description: All samples across all studies
@@ -898,6 +984,20 @@ attributes:
     domain_of:
     - Dataset
     range: Sample
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  sample_components:
+    name: sample_components
+    description: 'What each sample contains, one row per constituent: the inventory
+      behind sample_type'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: sample_components
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: SampleComponent
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -1059,6 +1159,20 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  sample_component_interactions:
+    name: sample_component_interactions
+    description: 'Relationships between the components of a sample: which binds, inhibits,
+      pairs with or sits in which'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: sample_component_interactions
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: SampleComponentInteraction
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   workflow_experiment_associations:
     name: workflow_experiment_associations
     description: Links between workflows and source experiments (M:N)
@@ -1200,6 +1314,7 @@ attributes:
     domain_of:
     - NamedThing
     - AttributeGroup
+    - SampleComponentInteraction
     range: string
 tree_root: true
 
