@@ -16076,7 +16076,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": "Offset along x of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                    "description": "Offset along x of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
                 },
                 "offset_y": {
                     "anyOf": [
@@ -16087,7 +16087,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": "Offset along y of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                    "description": "Offset along y of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
                 },
                 "offset_z": {
                     "anyOf": [
@@ -16098,7 +16098,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": "Offset along z of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                    "description": "Offset along z of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
                 },
                 "pixel_size": {
                     "anyOf": [

@@ -3381,17 +3381,17 @@ classes:
         description: "Whether the tomogram was corrected for the contrast transfer function"
         range: boolean
       offset_x:
-        description: "Offset along x of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+        description: "Offset along x of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         comments:
           - "The portal reports offsets as whole pixels; record them with unit voxels."
       offset_y:
-        description: "Offset along y of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+        description: "Offset along y of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
       offset_z:
-        description: "Offset along z of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+        description: "Offset along z of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
       is_author_submitted:

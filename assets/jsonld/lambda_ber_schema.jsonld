@@ -15669,7 +15669,7 @@
     },
     {
       "name": "tomogram__offset_x",
-      "description": "Offset along x of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "description": "Offset along x of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "comments": [
         "The portal reports offsets as whole pixels; record them with unit voxels."
       ],
@@ -15686,7 +15686,7 @@
     },
     {
       "name": "tomogram__offset_y",
-      "description": "Offset along y of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "description": "Offset along y of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
       "slot_uri": "http://w3id.org/lambda/offset_y",
       "alias": "offset_y",
@@ -15700,7 +15700,7 @@
     },
     {
       "name": "tomogram__offset_z",
-      "description": "Offset along z of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "description": "Offset along z of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
       "slot_uri": "http://w3id.org/lambda/offset_z",
       "alias": "offset_z",
@@ -28820,7 +28820,7 @@
         },
         {
           "name": "offset_x",
-          "description": "Offset along x of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "description": "Offset along x of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "comments": [
             "The portal reports offsets as whole pixels; record them with unit voxels."
           ],
@@ -28830,14 +28830,14 @@
         },
         {
           "name": "offset_y",
-          "description": "Offset along y of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "description": "Offset along y of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
         },
         {
           "name": "offset_z",
-          "description": "Offset along z of this tomogram relative to the canonical tomogram of its run, typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "description": "Offset along z of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -33861,9 +33861,9 @@
   ],
   "metamodel_version": "1.7.0",
   "source_file": "lambda_ber_schema.yaml",
-  "source_file_date": "2026-12-09T13:53:00",
-  "source_file_size": 328931,
-  "generation_date": "2026-12-09T13:53:03",
+  "source_file_date": "2026-12-10T15:39:28",
+  "source_file_size": 329006,
+  "generation_date": "2026-12-10T15:39:31",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/jsonld/lambda_ber_schema.context.jsonld",
