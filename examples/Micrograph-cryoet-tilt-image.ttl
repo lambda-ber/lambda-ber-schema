@@ -4,8 +4,7 @@
 @prefix nmdc: <https://w3id.org/nmdc/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-lambdaber:tilt_ts026_z22 a lambdaber:Micrograph ;
-    dcterms:title "TS_026 tilt image at 0 degrees" ;
+lambdaber:tilt_ts026_z22 dcterms:title "TS_026 tilt image at 0 degrees" ;
     lambdaber:accumulated_dose [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "0.0"^^xsd:float ;
             lambdaber:unit "electrons per Angstrom squared" ] ;
@@ -18,11 +17,13 @@ lambdaber:tilt_ts026_z22 a lambdaber:Micrograph ;
             lambdaber:numeric_value "3838.0"^^xsd:float ;
             lambdaber:unit "pixels" ] ;
     lambdaber:file_name "TS_026.mrc" ;
+    lambdaber:image_type "Micrograph" ;
     lambdaber:pixel_size [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "3.3702"^^xsd:float ;
             lambdaber:unit "Angstroms" ] ;
     lambdaber:tilt_angle [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "-0.00499939"^^xsd:float ;
             lambdaber:unit "degrees" ] ;
-    lambdaber:tilt_index 22 .
+    lambdaber:tilt_index 22 ;
+    lambdaber:tilt_series_id lambdaber:tilt_series_ts026 .
 

@@ -2,7 +2,7 @@
 #mapping_set_id: http://w3id.org/lambda/
 #mapping_tool: https://w3id.org/linkml/
 #creator_id: linkml_user
-#mapping_date: 2026-12-09
+#mapping_date: 2026-12-10
 #curie_map: 
 # lambda: http://w3id.org/lambda/
 # lambdaber: http://w3id.org/lambda/
@@ -333,6 +333,13 @@ lambda:molecular_formula	smallMolecule__molecular_formula	skos:exactMatch		mmCIF
 lambda:molecular_weight_theoretical	smallMolecule__molecular_weight_theoretical	skos:exactMatch		mmCIF:_chem_comp.formula_weight		skos:exactMatch	http://w3id.org/lambda/									
 lambda:pdb_ligand_id	smallMolecule__pdb_ligand_id	skos:exactMatch		mmCIF:_chem_comp.id		skos:exactMatch	http://w3id.org/lambda/									
 lambda:small_molecule_name	smallMolecule__small_molecule_name	skos:exactMatch		mmCIF:_chem_comp.name		skos:exactMatch	http://w3id.org/lambda/									
+lambda:dose_per_tilt	tiltSeriesAcquisition__dose_per_tilt	skos:closeMatch		mmCIF:_em_image_recording.avg_electron_dose_per_image		skos:closeMatch	http://w3id.org/lambda/									
+lambda:dual_tilt_axis_rotation	tiltSeriesAcquisition__dual_tilt_axis_rotation	skos:exactMatch		mmCIF:_em_tomography.dual_tilt_axis_rotation		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_increment	tiltSeriesAcquisition__tilt_angle_increment	skos:exactMatch		mmCIF:_em_tomography.axis1_angle_increment		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_max	tiltSeriesAcquisition__tilt_angle_max	skos:exactMatch		mmCIF:_em_imaging.tilt_angle_max		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_max	tiltSeriesAcquisition__tilt_angle_max	skos:exactMatch		mmCIF:_em_tomography.axis1_max_angle		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_min	tiltSeriesAcquisition__tilt_angle_min	skos:exactMatch		mmCIF:_em_imaging.tilt_angle_min		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_min	tiltSeriesAcquisition__tilt_angle_min	skos:exactMatch		mmCIF:_em_tomography.axis1_min_angle		skos:exactMatch	http://w3id.org/lambda/									
 lambda:conformational_state	workflowOutputAssociation__conformational_state	skos:relatedMatch		IHMCIF:_ihm_ensemble_info.ensemble_name		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:conformational_state	workflowOutputAssociation__conformational_state	skos:relatedMatch		IHMCIF:_ihm_model_group.name		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:number_of_particles	workflowOutputAssociation__number_of_particles	skos:relatedMatch		mmCIF:_em_3d_reconstruction.num_particles		skos:relatedMatch	http://w3id.org/lambda/									

@@ -321,6 +321,8 @@ message Dataset
  repeated  sampleComponent sampleComponents = 0
  repeated  samplePreparation samplePreparations = 0
  repeated  experimentRun experimentRuns = 0
+ repeated  tiltSeries tiltSeries = 0
+ repeated  tiltSeriesAlignment tiltSeriesAlignments = 0
  repeated  workflowRun workflowRuns = 0
  repeated  dataFile dataFiles = 0
  repeated  image images = 0
@@ -501,6 +503,7 @@ message FluorescenceImage
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -510,6 +513,7 @@ message FluorescenceImage
   quantityValue dose = 0
   quantityValue defocus = 0
   quantityValue astigmatism = 0
+  tiltSeries tiltSeriesId = 0
   quantityValue tiltAngle = 0
   integer tiltIndex = 0
   integer acquisitionOrder = 0
@@ -541,6 +545,7 @@ message FTIRImage
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -587,6 +592,7 @@ message Image
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -601,6 +607,7 @@ message Image2D
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -610,6 +617,7 @@ message Image2D
   quantityValue dose = 0
   quantityValue defocus = 0
   quantityValue astigmatism = 0
+  tiltSeries tiltSeriesId = 0
   quantityValue tiltAngle = 0
   integer tiltIndex = 0
   integer acquisitionOrder = 0
@@ -621,6 +629,7 @@ message Image3D
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -733,6 +742,7 @@ message Micrograph
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -741,6 +751,7 @@ message Micrograph
   quantityValue exposureTime = 0
   quantityValue defocus = 0
   quantityValue astigmatism = 0
+  tiltSeries tiltSeriesId = 0
   quantityValue tiltAngle = 0
   integer tiltIndex = 0
   integer acquisitionOrder = 0
@@ -781,6 +792,7 @@ message Movie
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -790,6 +802,7 @@ message Movie
   quantityValue dose = 0
   quantityValue defocus = 0
   quantityValue astigmatism = 0
+  tiltSeries tiltSeriesId = 0
   quantityValue tiltAngle = 0
   integer tiltIndex = 0
   integer acquisitionOrder = 0
@@ -901,6 +914,7 @@ message OpticalImage
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -910,6 +924,7 @@ message OpticalImage
   quantityValue dose = 0
   quantityValue defocus = 0
   quantityValue astigmatism = 0
+  tiltSeries tiltSeriesId = 0
   quantityValue tiltAngle = 0
   integer tiltIndex = 0
   integer acquisitionOrder = 0
@@ -1604,6 +1619,83 @@ message TextValue
   string value = 0
   curie valueCvId = 0
  }
+// One tilt series: the stack of images of one specimen area recorded over a range of stage tilts, from which a tomogram is reconstructed. An experiment run (a session) can hold several. The images in it point back with Image2D.tilt_series_id.
+message TiltSeries
+ {
+  uriorcurie id = 0
+  string title = 0
+  string description = 0
+  experimentRun experimentId = 0
+  string runName = 0
+  tiltSeriesAcquisition acquisition = 0
+  dataFile fileId = 0
+  quantityValue pixelSize = 0
+  quantityValue dimensionsX = 0
+  quantityValue dimensionsY = 0
+  quantityValue dimensionsZ = 0
+  float binningFromFrames = 0
+  integer alignedTiltSeriesBinning = 0
+  boolean isAligned = 0
+  integer tiltSeriesQuality = 0
+  string microscopeImageCorrector = 0
+  string relatedEmpiarEntry = 0
+ }
+// How one electron tilt series was collected: the tilt range, increment, scheme and axis, and the dose. The same fields sit on ExperimentRun for a run described without TiltSeries rows.
+message TiltSeriesAcquisition
+ {
+  string description = 0
+  tiltingSchemeEnum tiltingScheme = 0
+  quantityValue tiltAngleMin = 0
+  quantityValue tiltAngleMax = 0
+  quantityValue tiltAngleIncrement = 0
+  quantityValue tiltAxisAngle = 0
+  quantityValue numberOfTiltImages = 0
+  quantityValue dosePerTilt = 0
+  quantityValue totalDose = 0
+  quantityValue dualTiltAxisRotation = 0
+ }
+// One alignment of a tilt series: the transforms that register its images to a common frame so a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.
+message TiltSeriesAlignment
+ {
+  uriorcurie id = 0
+  string title = 0
+  string description = 0
+  tiltSeries tiltSeriesId = 0
+  alignmentTypeEnum alignmentType = 0
+  alignmentMethodEnum alignmentMethod = 0
+  string softwareName = 0
+  workflowRun workflowId = 0
+ repeated  dataFile fileIds = 0
+ }
+// A 3D volume reconstructed from an aligned tilt series. One tilt series can yield several, such as a raw and a denoised tomogram, or tomograms from its even and odd frames.
+message Tomogram
+ {
+  uriorcurie id = 0
+  string title = 0
+  string description = 0
+  string imageType = 0
+  string fileName = 0
+  string acquisitionDate = 0
+  quantityValue pixelSize = 0
+  quantityValue dimensionsX = 0
+  quantityValue dimensionsY = 0
+  quantityValue exposureTime = 0
+  quantityValue dose = 0
+  quantityValue dimensionsZ = 0
+  quantityValue voxelSize = 0
+  tiltSeries tiltSeriesId = 0
+  tiltSeriesAlignment alignmentId = 0
+  tomogramReconstructionMethodEnum reconstructionMethod = 0
+  string reconstructionSoftware = 0
+  fiducialAlignmentStatusEnum fiducialAlignmentStatus = 0
+  tomogramProcessingEnum processing = 0
+  string processingSoftware = 0
+  boolean ctfCorrected = 0
+  quantityValue offsetX = 0
+  quantityValue offsetY = 0
+  quantityValue offsetZ = 0
+  boolean isAuthorSubmitted = 0
+ }
 // M:N link between WorkflowRun and source ExperimentRuns
 message WorkflowExperimentAssociation
  {
@@ -1782,6 +1874,7 @@ message XRFImage
   uriorcurie id = 0
   string title = 0
   string description = 0
+  string imageType = 0
   string fileName = 0
   string acquisitionDate = 0
   quantityValue pixelSize = 0
@@ -1791,6 +1884,7 @@ message XRFImage
   quantityValue dose = 0
   quantityValue defocus = 0
   quantityValue astigmatism = 0
+  tiltSeries tiltSeriesId = 0
   quantityValue tiltAngle = 0
   integer tiltIndex = 0
   integer acquisitionOrder = 0

@@ -9,6 +9,20 @@ enum AffinityUnitEnum
     picomolar
   }
 
+enum AlignmentMethodEnum
+  {
+    fiducial_based
+    patch_tracking
+    projection_matching
+    simulated
+  }
+
+enum AlignmentTypeEnum
+  {
+    global_alignment
+    local_alignment
+  }
+
 enum AnnotationSourceEnum
   {
     pdbe
@@ -443,6 +457,12 @@ enum FacilityTypeEnum
     NEUTRON_SOURCE
     FREE_ELECTRON_LASER
     CRYOEM_CENTER
+  }
+
+enum FiducialAlignmentStatusEnum
+  {
+    fiducial
+    non_fiducial
   }
 
 enum FileFormatEnum
@@ -1077,6 +1097,24 @@ enum TiltingSchemeEnum
     continuous
   }
 
+enum TomogramProcessingEnum
+  {
+    raw
+    denoised
+    filtered
+    filtered_even
+    filtered_odd
+  }
+
+enum TomogramReconstructionMethodEnum
+  {
+    wbp
+    sart
+    sirt
+    fourier_space
+    unknown
+  }
+
 enum VitrificationMethodEnum
   {
     plunge_freezing
@@ -1466,6 +1504,8 @@ type Dataset
     sampleComponents: [SampleComponent]
     samplePreparations: [SamplePreparation]
     experimentRuns: [ExperimentRun]
+    tiltSeries: [TiltSeries]
+    tiltSeriesAlignments: [TiltSeriesAlignment]
     workflowRuns: [WorkflowRun]
     dataFiles: [DataFile]
     images: [Image]
@@ -1646,6 +1686,7 @@ type FluorescenceImage
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1655,6 +1696,7 @@ type FluorescenceImage
     dose: QuantityValue
     defocus: QuantityValue
     astigmatism: QuantityValue
+    tiltSeriesId: TiltSeries
     tiltAngle: QuantityValue
     tiltIndex: Integer
     acquisitionOrder: Integer
@@ -1682,6 +1724,7 @@ type FTIRImage
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1728,6 +1771,7 @@ type Image
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1742,6 +1786,7 @@ type Image2D
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1751,6 +1796,7 @@ type Image2D
     dose: QuantityValue
     defocus: QuantityValue
     astigmatism: QuantityValue
+    tiltSeriesId: TiltSeries
     tiltAngle: QuantityValue
     tiltIndex: Integer
     acquisitionOrder: Integer
@@ -1762,6 +1808,7 @@ type Image3D
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1874,6 +1921,7 @@ type Micrograph
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1882,6 +1930,7 @@ type Micrograph
     exposureTime: QuantityValue
     defocus: QuantityValue
     astigmatism: QuantityValue
+    tiltSeriesId: TiltSeries
     tiltAngle: QuantityValue
     tiltIndex: Integer
     acquisitionOrder: Integer
@@ -1922,6 +1971,7 @@ type Movie
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -1931,6 +1981,7 @@ type Movie
     dose: QuantityValue
     defocus: QuantityValue
     astigmatism: QuantityValue
+    tiltSeriesId: TiltSeries
     tiltAngle: QuantityValue
     tiltIndex: Integer
     acquisitionOrder: Integer
@@ -2049,6 +2100,7 @@ type OpticalImage
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -2058,6 +2110,7 @@ type OpticalImage
     dose: QuantityValue
     defocus: QuantityValue
     astigmatism: QuantityValue
+    tiltSeriesId: TiltSeries
     tiltAngle: QuantityValue
     tiltIndex: Integer
     acquisitionOrder: Integer
@@ -2757,6 +2810,83 @@ type TextValue
     valueCvId: Curie
   }
 
+type TiltSeries
+  {
+    id: Uriorcurie!
+    title: String
+    description: String
+    experimentId: ExperimentRun!
+    runName: String
+    acquisition: TiltSeriesAcquisition
+    fileId: DataFile
+    pixelSize: QuantityValue
+    dimensionsX: QuantityValue
+    dimensionsY: QuantityValue
+    dimensionsZ: QuantityValue
+    binningFromFrames: Float
+    alignedTiltSeriesBinning: Integer
+    isAligned: Boolean
+    tiltSeriesQuality: Integer
+    microscopeImageCorrector: String
+    relatedEmpiarEntry: String
+  }
+
+type TiltSeriesAcquisition
+  {
+    description: String
+    tiltingScheme: TiltingSchemeEnum
+    tiltAngleMin: QuantityValue
+    tiltAngleMax: QuantityValue
+    tiltAngleIncrement: QuantityValue
+    tiltAxisAngle: QuantityValue
+    numberOfTiltImages: QuantityValue
+    dosePerTilt: QuantityValue
+    totalDose: QuantityValue
+    dualTiltAxisRotation: QuantityValue
+  }
+
+type TiltSeriesAlignment
+  {
+    id: Uriorcurie!
+    title: String
+    description: String
+    tiltSeriesId: TiltSeries!
+    alignmentType: AlignmentTypeEnum
+    alignmentMethod: AlignmentMethodEnum
+    softwareName: String
+    workflowId: WorkflowRun
+    fileIds: [DataFile]
+  }
+
+type Tomogram
+  {
+    id: Uriorcurie!
+    title: String
+    description: String
+    imageType: String
+    fileName: String!
+    acquisitionDate: String
+    pixelSize: QuantityValue
+    dimensionsX: QuantityValue
+    dimensionsY: QuantityValue
+    exposureTime: QuantityValue
+    dose: QuantityValue
+    dimensionsZ: QuantityValue
+    voxelSize: QuantityValue
+    tiltSeriesId: TiltSeries
+    alignmentId: TiltSeriesAlignment
+    reconstructionMethod: TomogramReconstructionMethodEnum
+    reconstructionSoftware: String
+    fiducialAlignmentStatus: FiducialAlignmentStatusEnum
+    processing: TomogramProcessingEnum
+    processingSoftware: String
+    ctfCorrected: Boolean
+    offsetX: QuantityValue
+    offsetY: QuantityValue
+    offsetZ: QuantityValue
+    isAuthorSubmitted: Boolean
+  }
+
 type WorkflowExperimentAssociation
   {
     workflowId: WorkflowRun!
@@ -2934,6 +3064,7 @@ type XRFImage
     id: Uriorcurie!
     title: String
     description: String
+    imageType: String
     fileName: String!
     acquisitionDate: String
     pixelSize: QuantityValue
@@ -2943,6 +3074,7 @@ type XRFImage
     dose: QuantityValue
     defocus: QuantityValue
     astigmatism: QuantityValue
+    tiltSeriesId: TiltSeries
     tiltAngle: QuantityValue
     tiltIndex: Integer
     acquisitionOrder: Integer

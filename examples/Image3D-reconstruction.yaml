@@ -2,6 +2,7 @@ id: lambdaber:img3d_map_ribosome_001
 title: Human 80S ribosome reconstruction
 description: 3D reconstruction of human 80S ribosome at 2.9A resolution
 file_name: ribosome_80S_final_sharpened.mrc
+image_type: Image3D
 acquisition_date: '2024-04-28T14:30:00'
 pixel_size:
   unit: Angstroms

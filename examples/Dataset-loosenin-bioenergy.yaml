@@ -310,11 +310,13 @@ images:
   title: SAXS Guinier plots
   description: Guinier analysis plots for pH series
   file_name: saxs_guinier_plots.png
+  image_type: Image
   acquisition_date: '2025-02-12'
 - id: lambdaber:img-sans-001
   title: SANS model fit
   description: Model fitting results for SANS data
   file_name: sans_model_fit.png
+  image_type: Image
   acquisition_date: '2025-02-25'
 study_sample_associations:
 - study_id: lambdaber:study-loosenin-2025

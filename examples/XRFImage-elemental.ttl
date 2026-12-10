@@ -4,8 +4,7 @@
 @prefix nmdc: <https://w3id.org/nmdc/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-lambdaber:xrf_img_001 a lambdaber:XRFImage ;
-    dcterms:title "Synchrotron XRF elemental map of leaf tissue" ;
+lambdaber:xrf_img_001 dcterms:title "Synchrotron XRF elemental map of leaf tissue" ;
     lambdaber:acquisition_date "2024-05-25T16:00:00" ;
     lambdaber:astigmatism [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "0.0"^^xsd:float ;
@@ -50,6 +49,7 @@ lambdaber:xrf_img_001 a lambdaber:XRFImage ;
     lambdaber:flux [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "1000000000000.0"^^xsd:float ;
             lambdaber:unit "photons per second" ] ;
+    lambdaber:image_type "XRFImage" ;
     lambdaber:pixel_size [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "2.0"^^xsd:float ;
             lambdaber:unit "Angstroms" ] ;

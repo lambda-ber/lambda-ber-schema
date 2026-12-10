@@ -102,25 +102,25 @@ Data collected at SIBYLS beamline BL12.3.1 at Advanced Light Source.
             lambdaber:numeric_value "1310256.0"^^xsd:float ;
             lambdaber:unit "bytes" ] .
 
-<https://simplescattering.com/img/guinier-plot> a lambdaber:Image ;
-    lambdaber:description "Guinier analysis for Rg determination" ;
+<https://simplescattering.com/img/guinier-plot> lambdaber:description "Guinier analysis for Rg determination" ;
     lambdaber:dimensions_x [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "800.0"^^xsd:float ;
             lambdaber:unit "pixels" ] ;
     lambdaber:dimensions_y [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "600.0"^^xsd:float ;
             lambdaber:unit "pixels" ] ;
-    lambdaber:file_name "GluRS_Guinier_plot.png" .
+    lambdaber:file_name "GluRS_Guinier_plot.png" ;
+    lambdaber:image_type "Image" .
 
-<https://simplescattering.com/img/sec-chromatogram> a lambdaber:Image ;
-    lambdaber:description "SEC elution profile with SAXS intensity" ;
+<https://simplescattering.com/img/sec-chromatogram> lambdaber:description "SEC elution profile with SAXS intensity" ;
     lambdaber:dimensions_x [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "1200.0"^^xsd:float ;
             lambdaber:unit "pixels" ] ;
     lambdaber:dimensions_y [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "800.0"^^xsd:float ;
             lambdaber:unit "pixels" ] ;
-    lambdaber:file_name "GluRS_SEC_chromatogram.png" .
+    lambdaber:file_name "GluRS_SEC_chromatogram.png" ;
+    lambdaber:image_type "Image" .
 
 <https://simplescattering.com/prep/glurs-expression> a lambdaber:SamplePreparation ;
     lambdaber:preparation_date "2023-10-01" ;

@@ -249,6 +249,26 @@
             "title": "AggregatedProteinView",
             "type": "object"
         },
+        "AlignmentMethodEnum": {
+            "description": "What a tilt-series alignment was computed from",
+            "enum": [
+                "fiducial_based",
+                "patch_tracking",
+                "projection_matching",
+                "simulated"
+            ],
+            "title": "AlignmentMethodEnum",
+            "type": "string"
+        },
+        "AlignmentTypeEnum": {
+            "description": "Whether a tilt-series alignment is global or local",
+            "enum": [
+                "global_alignment",
+                "local_alignment"
+            ],
+            "title": "AlignmentTypeEnum",
+            "type": "string"
+        },
         "AnnotationSourceEnum": {
             "description": "Sources of functional annotations",
             "enum": [
@@ -3366,7 +3386,38 @@
                 "images": {
                     "description": "All images",
                     "items": {
-                        "$ref": "#/$defs/Image"
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/Image"
+                            },
+                            {
+                                "$ref": "#/$defs/Image2D"
+                            },
+                            {
+                                "$ref": "#/$defs/Image3D"
+                            },
+                            {
+                                "$ref": "#/$defs/FTIRImage"
+                            },
+                            {
+                                "$ref": "#/$defs/Tomogram"
+                            },
+                            {
+                                "$ref": "#/$defs/Movie"
+                            },
+                            {
+                                "$ref": "#/$defs/Micrograph"
+                            },
+                            {
+                                "$ref": "#/$defs/FluorescenceImage"
+                            },
+                            {
+                                "$ref": "#/$defs/OpticalImage"
+                            },
+                            {
+                                "$ref": "#/$defs/XRFImage"
+                            }
+                        ]
                     },
                     "type": [
                         "array",
@@ -3640,6 +3691,26 @@
                     "description": "Links between studies and workflows (M:N)",
                     "items": {
                         "$ref": "#/$defs/StudyWorkflowAssociation"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "tilt_series": {
+                    "description": "All tilt series, each acquired during one experiment run",
+                    "items": {
+                        "$ref": "#/$defs/TiltSeries"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "tilt_series_alignments": {
+                    "description": "All tilt-series alignments",
+                    "items": {
+                        "$ref": "#/$defs/TiltSeriesAlignment"
                     },
                     "type": [
                         "array",
@@ -5803,6 +5874,16 @@
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "FTIRImage"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "molecular_signatures": {
                     "description": "Identified molecular signatures or peaks",
                     "items": {
@@ -5913,6 +5994,15 @@
                 "CRYOEM_CENTER"
             ],
             "title": "FacilityTypeEnum",
+            "type": "string"
+        },
+        "FiducialAlignmentStatusEnum": {
+            "description": "Whether a tomogram's alignment used fiducial markers",
+            "enum": [
+                "fiducial",
+                "non_fiducial"
+            ],
+            "title": "FiducialAlignmentStatusEnum",
             "type": "string"
         },
         "FileFormatEnum": {
@@ -6143,6 +6233,16 @@
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "FluorescenceImage"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "laser_power": {
                     "anyOf": [
                         {
@@ -6203,6 +6303,13 @@
                     "minimum": 0,
                     "type": [
                         "integer",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this image is one tilt of",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
@@ -6555,6 +6662,16 @@
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "Image"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "pixel_size": {
                     "anyOf": [
                         {
@@ -6692,6 +6809,16 @@
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "Image2D"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "pixel_size": {
                     "anyOf": [
                         {
@@ -6719,6 +6846,13 @@
                     "minimum": 0,
                     "type": [
                         "integer",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this image is one tilt of",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
@@ -6817,6 +6951,16 @@
                 "id": {
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
+                },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "Image3D"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "pixel_size": {
                     "anyOf": [
@@ -7960,6 +8104,16 @@
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "Micrograph"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "origin_movie_id": {
                     "description": "Reference to original movie file",
                     "type": [
@@ -8016,6 +8170,13 @@
                     "minimum": 0,
                     "type": [
                         "integer",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this image is one tilt of",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
@@ -8390,6 +8551,16 @@
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "Movie"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "nominal_defocus": {
                     "anyOf": [
                         {
@@ -8479,6 +8650,13 @@
                     "minimum": 0,
                     "type": [
                         "integer",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this image is one tilt of",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
@@ -9353,6 +9531,16 @@
                     "$ref": "#/$defs/IlluminationTypeEnum",
                     "description": "Type of illumination (brightfield, darkfield, phase contrast, DIC)"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "OpticalImage"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "magnification": {
                     "anyOf": [
                         {
@@ -9402,6 +9590,13 @@
                     "minimum": 0,
                     "type": [
                         "integer",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this image is one tilt of",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
@@ -15423,6 +15618,328 @@
             "title": "TextValue",
             "type": "object"
         },
+        "TiltSeries": {
+            "additionalProperties": false,
+            "description": "One tilt series: the stack of images of one specimen area recorded over a range of stage tilts, from which a tomogram is reconstructed. An experiment run (a session) can hold several. The images in it point back with Image2D.tilt_series_id.",
+            "properties": {
+                "acquisition": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/TiltSeriesAcquisition"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "How the tilt series was collected: tilt range, increment, scheme, axis and dose"
+                },
+                "aligned_tilt_series_binning": {
+                    "description": "Binning factor of the aligned tilt series derived from this one, where the source reports it",
+                    "minimum": 1,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "binning_from_frames": {
+                    "description": "Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)",
+                    "minimum": 1,
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "A detailed textual description of this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "dimensions_x": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Width of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "dimensions_y": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Height of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "dimensions_z": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Number of images in the stack file, typically specified in images. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "experiment_id": {
+                    "description": "The experiment run (data collection session) during which this tilt series was acquired",
+                    "type": "string"
+                },
+                "file_id": {
+                    "description": "The file holding the image stack of this tilt series",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
+                    "type": "string"
+                },
+                "is_aligned": {
+                    "description": "Whether the images in this stack have already been aligned to one another",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "microscope_image_corrector": {
+                    "description": "Image corrector setup used for this tilt series, where there was one",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "pixel_size": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Pixel size of the tilt series stack, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "related_empiar_entry": {
+                    "description": "EMPIAR entry the raw data for this tilt series was deposited in (e.g., EMPIAR-10988)",
+                    "pattern": "^EMPIAR-\\d+$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "run_name": {
+                    "description": "Name the source gives the imaging location or run this tilt series belongs to, such as a portal run name (e.g., TS_026)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "tilt_series_quality": {
+                    "description": "The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)",
+                    "maximum": 5,
+                    "minimum": 1,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "description": "A human-readable name or title for this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "experiment_id",
+                "id"
+            ],
+            "title": "TiltSeries",
+            "type": "object"
+        },
+        "TiltSeriesAcquisition": {
+            "additionalProperties": false,
+            "description": "How one electron tilt series was collected: the tilt range, increment, scheme and axis, and the dose. The same fields sit on ExperimentRun for a run described without TiltSeries rows.",
+            "properties": {
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "dose_per_tilt": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "dual_tilt_axis_rotation": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Rotation between the two tilt axes in a dual-axis acquisition, typically specified in degrees. Omit for the far more common single-axis case."
+                },
+                "number_of_tilt_images": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Number of images collected in the tilt series"
+                },
+                "tilt_angle_increment": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Tilt angle increment between successive tilt steps, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "tilt_angle_max": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "tilt_angle_min": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "tilt_axis_angle": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction."
+                },
+                "tilting_scheme": {
+                    "$ref": "#/$defs/TiltingSchemeEnum",
+                    "description": "Stage tilting scheme used to collect the tilt series"
+                },
+                "total_dose": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Total electron dose over the whole tilt series, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue."
+                }
+            },
+            "title": "TiltSeriesAcquisition",
+            "type": "object"
+        },
+        "TiltSeriesAlignment": {
+            "additionalProperties": false,
+            "description": "One alignment of a tilt series: the transforms that register its images to a common frame so a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.",
+            "properties": {
+                "alignment_method": {
+                    "$ref": "#/$defs/AlignmentMethodEnum",
+                    "description": "What the alignment was computed from"
+                },
+                "alignment_type": {
+                    "$ref": "#/$defs/AlignmentTypeEnum",
+                    "description": "Whether only a rigid alignment of each image is available (global_alignment) or a non-rigid one too (local_alignment)"
+                },
+                "description": {
+                    "description": "A detailed textual description of this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "file_ids": {
+                    "description": "Files holding the alignment, such as IMOD .xf and .tlt or an AreTomo .aln",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
+                    "type": "string"
+                },
+                "software_name": {
+                    "description": "Software that produced the alignment (e.g., IMOD, AreTomo)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this alignment registers",
+                    "type": "string"
+                },
+                "title": {
+                    "description": "A human-readable name or title for this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "workflow_id": {
+                    "description": "The workflow run that produced this alignment",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "tilt_series_id",
+                "id"
+            ],
+            "title": "TiltSeriesAlignment",
+            "type": "object"
+        },
         "TiltingSchemeEnum": {
             "description": "Stage tilting scheme used during data collection, including `none` for untilted acquisitions",
             "enum": [
@@ -15432,6 +15949,245 @@
                 "continuous"
             ],
             "title": "TiltingSchemeEnum",
+            "type": "string"
+        },
+        "Tomogram": {
+            "additionalProperties": false,
+            "description": "A 3D volume reconstructed from an aligned tilt series. One tilt series can yield several, such as a raw and a denoised tomogram, or tomograms from its even and odd frames.",
+            "properties": {
+                "acquisition_date": {
+                    "description": "Date image was acquired",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "alignment_id": {
+                    "description": "The alignment of the tilt series this tomogram was reconstructed from. Tomograms that share an alignment share a coordinate frame.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ctf_corrected": {
+                    "description": "Whether the tomogram was corrected for the contrast transfer function",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "A detailed textual description of this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "dimensions_x": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Image width, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "dimensions_y": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "dimensions_z": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Image depth, typically specified in pixels or slices. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "dose": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Electron dose in e-/\u00c5\u00b2"
+                },
+                "exposure_time": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Exposure time, typically specified in seconds. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "fiducial_alignment_status": {
+                    "$ref": "#/$defs/FiducialAlignmentStatusEnum",
+                    "description": "Whether the alignment the tomogram was reconstructed from used fiducial markers"
+                },
+                "file_name": {
+                    "description": "Image file name",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
+                    "type": "string"
+                },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "Tomogram"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "is_author_submitted": {
+                    "description": "Whether the dataset's authors deposited this tomogram, as opposed to an archive or portal reconstructing it from the deposited tilt series",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "offset_x": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Offset along x of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "offset_y": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Offset along y of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "offset_z": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Offset along z of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "pixel_size": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Pixel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "processing": {
+                    "$ref": "#/$defs/TomogramProcessingEnum",
+                    "description": "Processing applied after reconstruction"
+                },
+                "processing_software": {
+                    "description": "Software used for that processing, where there was any",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reconstruction_method": {
+                    "$ref": "#/$defs/TomogramReconstructionMethodEnum",
+                    "description": "Algorithm used to reconstruct the tomogram from the aligned tilt series"
+                },
+                "reconstruction_software": {
+                    "description": "Software used for reconstruction (e.g., IMOD, AreTomo)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this tomogram was reconstructed from",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "description": "A human-readable name or title for this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "voxel_size": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Voxel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                }
+            },
+            "required": [
+                "file_name",
+                "id"
+            ],
+            "title": "Tomogram",
+            "type": "object"
+        },
+        "TomogramProcessingEnum": {
+            "description": "Processing applied to a tomogram after reconstruction",
+            "enum": [
+                "raw",
+                "denoised",
+                "filtered",
+                "filtered_even",
+                "filtered_odd"
+            ],
+            "title": "TomogramProcessingEnum",
+            "type": "string"
+        },
+        "TomogramReconstructionMethodEnum": {
+            "description": "Algorithm used to reconstruct a tomogram",
+            "enum": [
+                "wbp",
+                "sart",
+                "sirt",
+                "fourier_space",
+                "unknown"
+            ],
+            "title": "TomogramReconstructionMethodEnum",
             "type": "string"
         },
         "VitrificationMethodEnum": {
@@ -16754,6 +17510,16 @@
                     "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
                     "type": "string"
                 },
+                "image_type": {
+                    "description": "Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.",
+                    "enum": [
+                        "XRFImage"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "pixel_size": {
                     "anyOf": [
                         {
@@ -16785,6 +17551,13 @@
                     "minimum": 0,
                     "type": [
                         "integer",
+                        "null"
+                    ]
+                },
+                "tilt_series_id": {
+                    "description": "The tilt series this image is one tilt of",
+                    "type": [
+                        "string",
                         "null"
                     ]
                 },
