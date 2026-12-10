@@ -164,9 +164,9 @@ The following is a proposed crosswalk, not an implemented adapter:
 
 | CETS concept | Existing LAMBDA support | Integration work |
 | --- | --- | --- |
-| Region and TiltSeries | ExperimentRun, Sample, experiment/sample associations | Preserve imaging-location and series identity without assuming one run equals one series |
-| Tomogram and movie products | Image3D, Movie, DataFile | Connect image identity and file provenance to CETS geometry |
-| Coordinate systems and alignments | No equivalent general transform graph | Strong candidate for selective model reuse; specify frame conventions and reconstruction/alignment links |
+| Region and TiltSeries | TiltSeries (under a session ExperimentRun), Sample, experiment/sample associations | Series identity exists since [#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151); a CETS Region (imaging location) has no record of its own beyond `TiltSeries.run_name` |
+| Tomogram and movie products | Tomogram (with `tilt_series_id` and `alignment_id`), Movie, DataFile | Connect image identity and file provenance to CETS geometry |
+| Coordinate systems and alignments | TiltSeriesAlignment records which alignment a tomogram used, but no general transform graph | Strong candidate for selective model reuse; specify frame conventions and reconstruction/alignment links |
 | Spatial annotation | ImageFeature, OntologyTerm | Link semantic assertions to identified geometries, source images, methods, and evidence |
 | ParticleMap references | Workflow and file provenance | Retain source annotation and coordinate index, and validate index stability |
 | Nested Dataset | Flat Dataset collections and association tables | Build an explicit crosswalk instead of equating identically named classes |

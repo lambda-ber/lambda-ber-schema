@@ -8,7 +8,7 @@ Research date: 2026-09-15. Scope: the Biohub CryoET Data Portal metadata and API
 
 For the separate CZII-funded interchange effort, see [TomoBabel / CETS](tomobabel-cets.md), which covers coordinate systems, processing-tool converters, spatial annotations, and their relationship to LAMBDA and the portal. How the two fit together, and which one LAMBDA follows for what, is summarized in [Relationship to TomoBabel / CETS](#relationship-to-tomobabel-cets).
 
-The portal is a useful reference for extending LAMBDA's cryoET support. Both projects use LinkML. LAMBDA already represents acquisition parameters, instruments, preparation, workflows, movies, and 3D images. The biggest opportunities are explicit tilt-series identity, alignment and coordinate-system provenance, and spatial annotation entities.
+The portal is a useful reference for extending LAMBDA's cryoET support. Both projects use LinkML. LAMBDA already represents acquisition parameters, instruments, preparation, workflows, movies, 3D images and, since [#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151), tilt series, alignments and tomograms as their own records. The biggest remaining opportunities are alignment and coordinate-system provenance, and spatial annotation entities.
 
 The portal's source has several distinct schema layers; “the Biohub schema” does not identify a single interchangeable serialization. The backend snapshot inspected was `a991047558b09decf1a3f323adc6b24a8e8eef54`. The local schema baseline was `cdb7221a57c7439cf371847fd6a2989d7cb71678`.
 
@@ -263,7 +263,7 @@ What still needs new entities is tracked in issues: alignment parameters ([#152]
 ## Recommended next steps
 
 1. ~~Define a small cryoET profile reusing existing instruments, preparation, acquisition quantities, workflows, and files.~~ Done for fields and vocabulary; see [What LAMBDA now covers](#what-lambda-now-covers).
-2. Add explicit tilt-series and alignment/coordinate records ([#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151), [#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152)), then spatial annotation records with object identifiers, shapes, provenance, and file applicability ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)).
+2. ~~Add explicit tilt-series records~~ Done ([#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151)); see [Tilt series, alignments and tomograms](#tilt-series-alignments-and-tomograms-151). Complete the alignment and coordinate records ([#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152)), then add spatial annotation records with object identifiers, shapes, provenance, and file applicability ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)).
 3. Keep new entity collections flat in Dataset; use association tables for M:N relationships, consistent with this repository's design.
 4. ~~Add OME-Zarr support~~ (done); write down explicit units/identifier conversion rules ([#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154)).
 5. Validate a crosswalk against one real run with multiple reconstruction variants and annotations, checking transforms, spacing, dose units, and source provenance. Pin both upstream schema and client versions ([#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154)).
