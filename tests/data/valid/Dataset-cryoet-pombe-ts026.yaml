@@ -78,9 +78,9 @@ tilt_series:
     tilt_axis_angle:
       numeric_value: 84.7
       unit: degrees
-    number_of_tilt_images:
-      numeric_value: 44
-      unit: images
+    # number_of_tilt_images (tilts collected) is left out: the stack holds 44
+    # (dimensions_z), but the portal also reports frames_count 51, which its
+    # schema does not define, so the collected count is not known.
     total_dose:
       numeric_value: 122
       unit: electrons per Angstrom squared

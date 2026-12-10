@@ -109,7 +109,7 @@ def test_ts026_links_tilt_series_alignment_and_tomogram():
     (series,) = dataset.tilt_series
     assert series.experiment_id in runs
     assert series.file_id in files
-    assert series.acquisition.number_of_tilt_images.numeric_value == 44
+    assert series.dimensions_z.numeric_value == 44
 
     (alignment,) = dataset.tilt_series_alignments
     assert alignment.tilt_series_id == series.id

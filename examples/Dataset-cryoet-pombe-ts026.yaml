@@ -70,9 +70,6 @@ tilt_series:
     tilt_axis_angle:
       unit: degrees
       numeric_value: 84.7
-    number_of_tilt_images:
-      unit: images
-      numeric_value: 44.0
     total_dose:
       unit: electrons per Angstrom squared
       numeric_value: 122.0
