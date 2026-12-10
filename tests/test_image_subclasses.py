@@ -117,6 +117,8 @@ def test_ts026_links_tilt_series_alignment_and_tomogram():
     assert set(alignment.file_ids) <= files
 
     tilt_series_images = {"lambdaber:tomogram_ts026_raw", "lambdaber:tilt_ts026_z22"}
+    checked = {i.id for i in dataset.images} & tilt_series_images
+    assert checked == tilt_series_images, "the example's tilt-series images were renamed"
     for image in dataset.images:
         if image.id in tilt_series_images:
             assert image.tilt_series_id == series.id
