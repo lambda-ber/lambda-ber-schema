@@ -122,10 +122,10 @@ data_files:
   data_type: tilt_series
   storage_uri: s3://cryoet-data-portal-public/10000/TS_026/TiltSeries/100/TS_026.mrc
 - id: lambdaber:file_ts026_rawtlt
-  file_name: TS_026_vali.rawtlt
+  file_name: TS_026.rawtlt
   file_format: tlt
   data_type: metadata
-  storage_uri: s3://cryoet-data-portal-public/10000/TS_026/TiltSeries/100/TS_026_vali.rawtlt
+  storage_uri: s3://cryoet-data-portal-public/10000/TS_026/TiltSeries/100/TS_026.rawtlt
 - id: lambdaber:file_ts026_xf
   file_name: TS_026.xf
   file_format: xf
