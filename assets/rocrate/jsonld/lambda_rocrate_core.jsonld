@@ -5167,7 +5167,7 @@
       "definition_uri": "http://w3id.org/lambda/AlignmentMethodEnum",
       "description": "What a tilt-series alignment was computed from",
       "comments": [
-        "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+        "Values are those of the Biohub CryoET Data Portal's alignment method enum. The portal defines patch_tracking and projection_matching by the tool that produced them (IMOD without fiducials, AreTomo); these definitions say what the method does."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "permissible_values": [
@@ -5194,7 +5194,7 @@
       "definition_uri": "http://w3id.org/lambda/FiducialAlignmentStatusEnum",
       "description": "Whether a tomogram's alignment used fiducial markers",
       "comments": [
-        "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+        "Values are the Biohub CryoET Data Portal's FIDUCIAL and NON_FIDUCIAL, lower-cased, with its definitions paraphrased."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "permissible_values": [
@@ -5213,7 +5213,7 @@
       "definition_uri": "http://w3id.org/lambda/TomogramProcessingEnum",
       "description": "Processing applied to a tomogram after reconstruction",
       "comments": [
-        "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+        "Values are the Biohub CryoET Data Portal's, with its definitions paraphrased."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "permissible_values": [
@@ -5244,7 +5244,7 @@
       "definition_uri": "http://w3id.org/lambda/TomogramReconstructionMethodEnum",
       "description": "Algorithm used to reconstruct a tomogram",
       "comments": [
-        "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+        "Values are the Biohub CryoET Data Portal's (SART, Fourier Space, SIRT, WBP, Unknown), lower-cased with underscores, with its definitions."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "permissible_values": [
@@ -39912,7 +39912,7 @@
   "source_file": "lambda_rocrate_core.yaml",
   "source_file_date": "2026-12-09T10:11:22",
   "source_file_size": 94945,
-  "generation_date": "2026-12-10T15:43:36",
+  "generation_date": "2026-12-10T15:51:25",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/rocrate/jsonld/lambda_rocrate_core.context.jsonld",

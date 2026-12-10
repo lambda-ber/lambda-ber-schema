@@ -7397,7 +7397,7 @@ enums:
   AlignmentMethodEnum:
     description: "What a tilt-series alignment was computed from"
     comments:
-      - "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+      - "Values are those of the Biohub CryoET Data Portal's alignment method enum. The portal defines patch_tracking and projection_matching by the tool that produced them (IMOD without fiducials, AreTomo); these definitions say what the method does."
     permissible_values:
       fiducial_based:
         description: "Computed from fiducial markers"
@@ -7411,7 +7411,7 @@ enums:
   FiducialAlignmentStatusEnum:
     description: "Whether a tomogram's alignment used fiducial markers"
     comments:
-      - "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+      - "Values are the Biohub CryoET Data Portal's FIDUCIAL and NON_FIDUCIAL, lower-cased, with its definitions paraphrased."
     permissible_values:
       fiducial:
         description: "Aligned with fiducial markers"
@@ -7421,7 +7421,7 @@ enums:
   TomogramProcessingEnum:
     description: "Processing applied to a tomogram after reconstruction"
     comments:
-      - "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+      - "Values are the Biohub CryoET Data Portal's, with its definitions paraphrased."
     permissible_values:
       raw:
         description: "Not processed after reconstruction"
@@ -7437,7 +7437,7 @@ enums:
   TomogramReconstructionMethodEnum:
     description: "Algorithm used to reconstruct a tomogram"
     comments:
-      - "Values and definitions follow the Biohub CryoET Data Portal's enum of the same purpose, lower-cased."
+      - "Values are the Biohub CryoET Data Portal's (SART, Fourier Space, SIRT, WBP, Unknown), lower-cased with underscores, with its definitions."
     permissible_values:
       wbp:
         description: "Weighted back-projection"
