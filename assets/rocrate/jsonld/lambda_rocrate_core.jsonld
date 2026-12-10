@@ -16267,7 +16267,7 @@
       "name": "experimentRun__total_dose",
       "description": "Total electron dose, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "comments": [
-        "For a tilt series described with a TiltSeries row, record its total dose on TiltSeries.acquisition instead; where both are set they must agree."
+        "For a run described with TiltSeries rows, record each tilt series's total dose on TiltSeries.acquisition. If the run has one tilt series and this is also set here, the two must agree; with several, this is not a per-series value."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
@@ -16483,7 +16483,7 @@
       "name": "experimentRun__tilting_scheme",
       "description": "Stage tilting scheme used during data collection. Use `none` for untilted acquisitions such as single-particle collection; the other values describe tomographic and continuous-rotation (MicroED) collection.",
       "comments": [
-        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "slot_uri": "http://w3id.org/lambda/tilting_scheme",
@@ -16499,7 +16499,7 @@
       "name": "experimentRun__tilt_angle_min",
       "description": "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "comments": [
-        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
@@ -16520,7 +16520,7 @@
       "name": "experimentRun__tilt_angle_max",
       "description": "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "comments": [
-        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
@@ -16541,7 +16541,7 @@
       "name": "experimentRun__tilt_angle_increment",
       "description": "Tilt angle increment between successive tilt steps. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "comments": [
-        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
@@ -16561,7 +16561,7 @@
       "name": "experimentRun__tilt_axis_angle",
       "description": "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.",
       "comments": [
-        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "slot_uri": "http://w3id.org/lambda/tilt_axis_angle",
@@ -16579,7 +16579,7 @@
       "description": "Number of images collected in the tilt series",
       "comments": [
         "For a symmetric series this is usually (tilt_angle_max - tilt_angle_min) / tilt_angle_increment + 1, but record the actual count since tilts are often skipped or discarded.",
-        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "slot_uri": "http://w3id.org/lambda/number_of_tilt_images",
@@ -16597,7 +16597,7 @@
       "description": "Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "comments": [
         "Use total_dose for the accumulated dose across the whole tilt series.",
-        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "close_mappings": [
@@ -16617,7 +16617,7 @@
       "name": "experimentRun__dual_tilt_axis_rotation",
       "description": "Rotation between the two tilt axes in a dual-axis tomography acquisition, typically specified in degrees. Omit for the far more common single-axis case.",
       "comments": [
-        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+        "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
@@ -18519,7 +18519,7 @@
       "name": "tiltSeries__acquisition",
       "description": "How the tilt series was collected: tilt range, increment, scheme, axis and dose",
       "comments": [
-        "ExperimentRun carries the same fields for a run described without TiltSeries rows. Where a run has TiltSeries rows, record the values here; where both are set they must agree."
+        "ExperimentRun carries the same fields for a run described without TiltSeries rows. Where a run has TiltSeries rows, record the values here. A run with one tilt series may repeat them, and then the two must agree; a run with several leaves its own tilt fields unset."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "slot_uri": "http://w3id.org/lambda/acquisition",
@@ -32634,7 +32634,7 @@
           "name": "total_dose",
           "description": "Total electron dose, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "comments": [
-            "For a tilt series described with a TiltSeries row, record its total dose on TiltSeries.acquisition instead; where both are set they must agree."
+            "For a run described with TiltSeries rows, record each tilt series's total dose on TiltSeries.acquisition. If the run has one tilt series and this is also set here, the two must agree; with several, this is not a per-series value."
           ],
           "exact_mappings": [
             "mmCIF:_em_image_recording.avg_electron_dose_per_image"
@@ -32752,7 +32752,7 @@
           "name": "tilting_scheme",
           "description": "Stage tilting scheme used during data collection. Use `none` for untilted acquisitions such as single-particle collection; the other values describe tomographic and continuous-rotation (MicroED) collection.",
           "comments": [
-            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
           ],
           "range": "TiltingSchemeEnum",
           "@type": "SlotDefinition"
@@ -32761,7 +32761,7 @@
           "name": "tilt_angle_min",
           "description": "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "comments": [
-            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
           ],
           "exact_mappings": [
             "mmCIF:_em_imaging.tilt_angle_min",
@@ -32775,7 +32775,7 @@
           "name": "tilt_angle_max",
           "description": "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "comments": [
-            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
           ],
           "exact_mappings": [
             "mmCIF:_em_imaging.tilt_angle_max",
@@ -32789,7 +32789,7 @@
           "name": "tilt_angle_increment",
           "description": "Tilt angle increment between successive tilt steps. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "comments": [
-            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
           ],
           "exact_mappings": [
             "mmCIF:_em_tomography.axis1_angle_increment"
@@ -32802,7 +32802,7 @@
           "name": "tilt_axis_angle",
           "description": "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.",
           "comments": [
-            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
           ],
           "range": "QuantityValue",
           "inlined": true,
@@ -32813,7 +32813,7 @@
           "description": "Number of images collected in the tilt series",
           "comments": [
             "For a symmetric series this is usually (tilt_angle_max - tilt_angle_min) / tilt_angle_increment + 1, but record the actual count since tilts are often skipped or discarded.",
-            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
           ],
           "range": "QuantityValue",
           "inlined": true,
@@ -32824,7 +32824,7 @@
           "description": "Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "comments": [
             "Use total_dose for the accumulated dose across the whole tilt series.",
-            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
           ],
           "close_mappings": [
             "mmCIF:_em_image_recording.avg_electron_dose_per_image"
@@ -32837,7 +32837,7 @@
           "name": "dual_tilt_axis_rotation",
           "description": "Rotation between the two tilt axes in a dual-axis tomography acquisition, typically specified in degrees. Omit for the far more common single-axis case.",
           "comments": [
-            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+            "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
           ],
           "exact_mappings": [
             "mmCIF:_em_tomography.dual_tilt_axis_rotation"
@@ -34041,7 +34041,7 @@
           "name": "acquisition",
           "description": "How the tilt series was collected: tilt range, increment, scheme, axis and dose",
           "comments": [
-            "ExperimentRun carries the same fields for a run described without TiltSeries rows. Where a run has TiltSeries rows, record the values here; where both are set they must agree."
+            "ExperimentRun carries the same fields for a run described without TiltSeries rows. Where a run has TiltSeries rows, record the values here. A run with one tilt series may repeat them, and then the two must agree; a run with several leaves its own tilt fields unset."
           ],
           "range": "TiltSeriesAcquisition",
           "inlined": true,
@@ -39912,7 +39912,7 @@
   "source_file": "lambda_rocrate_core.yaml",
   "source_file_date": "2026-12-09T10:11:22",
   "source_file_size": 94945,
-  "generation_date": "2026-12-10T15:41:05",
+  "generation_date": "2026-12-10T15:43:36",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/rocrate/jsonld/lambda_rocrate_core.context.jsonld",

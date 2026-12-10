@@ -210,7 +210,7 @@ These are design recommendations inferred from comparison with `src/lambda_ber_s
 | Annotation/Shape/File | DataFile | File storage alone cannot express object identity, geometry, applicability, and annotation provenance. |
 | Deposition | Study and generic metadata | No dedicated deposition entity; retain independent submission provenance. |
 
-`ExperimentRun` has `tilting_scheme`, `tilt_angle_min`, `tilt_angle_max`, `tilt_angle_increment`, `tilt_axis_angle`, `number_of_tilt_images`, `dose_per_tilt`, and `total_dose`. Since #151 the same fields also sit on `TiltSeriesAcquisition`, and ownership is defined: for a run with `TiltSeries` rows, the values go on each tilt series's `acquisition`, and where both are set they must agree. The flat run fields remain for a run described without tilt-series rows.
+`ExperimentRun` has `tilting_scheme`, `tilt_angle_min`, `tilt_angle_max`, `tilt_angle_increment`, `tilt_axis_angle`, `number_of_tilt_images`, `dose_per_tilt`, and `total_dose`. Since #151 the same fields also sit on `TiltSeriesAcquisition`, and ownership is defined: for a run with `TiltSeries` rows, the values go on each tilt series's `acquisition`. A run with one tilt series may repeat them, and then the two must agree; a run with several leaves its own tilt fields unset. The flat run fields remain for a run described without tilt-series rows.
 
 ## What LAMBDA now covers
 

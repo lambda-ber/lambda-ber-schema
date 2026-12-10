@@ -7535,9 +7535,10 @@ class ExperimentRun(NamedThing):
          'exact_mappings': ['mmCIF:_em_image_recording.num_frames_per_image']} })
     total_exposure_time: Optional[QuantityValue] = Field(default=None, description="""Total exposure time. Data providers may specify alternative units (e.g., seconds, milliseconds) by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'total_exposure_time', 'domain_of': ['ExperimentRun']} })
     total_dose: Optional[QuantityValue] = Field(default=None, description="""Total electron dose, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'total_dose',
-         'comments': ['For a tilt series described with a TiltSeries row, record its '
-                      'total dose on TiltSeries.acquisition instead; where both are '
-                      'set they must agree.'],
+         'comments': ['For a run described with TiltSeries rows, record each tilt '
+                      "series's total dose on TiltSeries.acquisition. If the run has "
+                      'one tilt series and this is also set here, the two must agree; '
+                      'with several, this is not a per-series value.'],
          'domain_of': ['ExperimentRun',
                        'TiltSeriesAcquisition',
                        'DataCollectionStrategy'],
@@ -7568,54 +7569,62 @@ class ExperimentRun(NamedThing):
          'domain_of': ['ExperimentRun']} })
     tilting_scheme: Optional[TiltingSchemeEnum] = Field(default=None, description="""Stage tilting scheme used during data collection. Use `none` for untilted acquisitions such as single-particle collection; the other values describe tomographic and continuous-rotation (MicroED) collection.""", json_schema_extra = { "linkml_meta": {'alias': 'tilting_scheme',
          'comments': ['For a run described with TiltSeries rows, record this on '
-                      'TiltSeries.acquisition instead; where both are set they must '
-                      'agree.'],
+                      'TiltSeries.acquisition instead. If the run has one tilt series '
+                      'and this is also set here, the two must agree; with several '
+                      'tilt series, leave it unset here.'],
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
     tilt_angle_min: Optional[QuantityValue] = Field(default=None, description="""Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle_min',
          'comments': ['For a run described with TiltSeries rows, record this on '
-                      'TiltSeries.acquisition instead; where both are set they must '
-                      'agree.'],
+                      'TiltSeries.acquisition instead. If the run has one tilt series '
+                      'and this is also set here, the two must agree; with several '
+                      'tilt series, leave it unset here.'],
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
          'exact_mappings': ['mmCIF:_em_imaging.tilt_angle_min',
                             'mmCIF:_em_tomography.axis1_min_angle']} })
     tilt_angle_max: Optional[QuantityValue] = Field(default=None, description="""Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle_max',
          'comments': ['For a run described with TiltSeries rows, record this on '
-                      'TiltSeries.acquisition instead; where both are set they must '
-                      'agree.'],
+                      'TiltSeries.acquisition instead. If the run has one tilt series '
+                      'and this is also set here, the two must agree; with several '
+                      'tilt series, leave it unset here.'],
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
          'exact_mappings': ['mmCIF:_em_imaging.tilt_angle_max',
                             'mmCIF:_em_tomography.axis1_max_angle']} })
     tilt_angle_increment: Optional[QuantityValue] = Field(default=None, description="""Tilt angle increment between successive tilt steps. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle_increment',
          'comments': ['For a run described with TiltSeries rows, record this on '
-                      'TiltSeries.acquisition instead; where both are set they must '
-                      'agree.'],
+                      'TiltSeries.acquisition instead. If the run has one tilt series '
+                      'and this is also set here, the two must agree; with several '
+                      'tilt series, leave it unset here.'],
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
          'exact_mappings': ['mmCIF:_em_tomography.axis1_angle_increment']} })
     tilt_axis_angle: Optional[QuantityValue] = Field(default=None, description="""In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_axis_angle',
          'comments': ['For a run described with TiltSeries rows, record this on '
-                      'TiltSeries.acquisition instead; where both are set they must '
-                      'agree.'],
+                      'TiltSeries.acquisition instead. If the run has one tilt series '
+                      'and this is also set here, the two must agree; with several '
+                      'tilt series, leave it unset here.'],
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
     number_of_tilt_images: Optional[QuantityValue] = Field(default=None, description="""Number of images collected in the tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'number_of_tilt_images',
          'comments': ['For a symmetric series this is usually (tilt_angle_max - '
                       'tilt_angle_min) / tilt_angle_increment + 1, but record the '
                       'actual count since tilts are often skipped or discarded.',
                       'For a run described with TiltSeries rows, record this on '
-                      'TiltSeries.acquisition instead; where both are set they must '
-                      'agree.'],
+                      'TiltSeries.acquisition instead. If the run has one tilt series '
+                      'and this is also set here, the two must agree; with several '
+                      'tilt series, leave it unset here.'],
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
     dose_per_tilt: Optional[QuantityValue] = Field(default=None, description="""Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dose_per_tilt',
          'close_mappings': ['mmCIF:_em_image_recording.avg_electron_dose_per_image'],
          'comments': ['Use total_dose for the accumulated dose across the whole tilt '
                       'series.',
                       'For a run described with TiltSeries rows, record this on '
-                      'TiltSeries.acquisition instead; where both are set they must '
-                      'agree.'],
+                      'TiltSeries.acquisition instead. If the run has one tilt series '
+                      'and this is also set here, the two must agree; with several '
+                      'tilt series, leave it unset here.'],
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
     dual_tilt_axis_rotation: Optional[QuantityValue] = Field(default=None, description="""Rotation between the two tilt axes in a dual-axis tomography acquisition, typically specified in degrees. Omit for the far more common single-axis case.""", json_schema_extra = { "linkml_meta": {'alias': 'dual_tilt_axis_rotation',
          'comments': ['For a run described with TiltSeries rows, record this on '
-                      'TiltSeries.acquisition instead; where both are set they must '
-                      'agree.'],
+                      'TiltSeries.acquisition instead. If the run has one tilt series '
+                      'and this is also set here, the two must agree; with several '
+                      'tilt series, leave it unset here.'],
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
          'exact_mappings': ['mmCIF:_em_tomography.dual_tilt_axis_rotation']} })
     fiducial_size: Optional[QuantityValue] = Field(default=None, description="""Size of fiducial markers used for tomographic alignment. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'fiducial_size', 'domain_of': ['ExperimentRun']} })
@@ -7988,7 +7997,9 @@ class TiltSeries(NamedThing):
     acquisition: Optional[TiltSeriesAcquisition] = Field(default=None, description="""How the tilt series was collected: tilt range, increment, scheme, axis and dose""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition',
          'comments': ['ExperimentRun carries the same fields for a run described '
                       'without TiltSeries rows. Where a run has TiltSeries rows, '
-                      'record the values here; where both are set they must agree.'],
+                      'record the values here. A run with one tilt series may repeat '
+                      'them, and then the two must agree; a run with several leaves '
+                      'its own tilt fields unset.'],
          'domain_of': ['TiltSeries']} })
     file_id: Optional[str] = Field(default=None, description="""The file holding the image stack of this tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'file_id',
          'domain_of': ['TiltSeries',

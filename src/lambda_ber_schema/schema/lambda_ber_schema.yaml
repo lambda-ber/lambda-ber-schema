@@ -2225,7 +2225,7 @@ classes:
         exact_mappings:
           - mmCIF:_em_image_recording.avg_electron_dose_per_image
         comments:
-          - "For a tilt series described with a TiltSeries row, record its total dose on TiltSeries.acquisition instead; where both are set they must agree."
+          - "For a run described with TiltSeries rows, record each tilt series's total dose on TiltSeries.acquisition. If the run has one tilt series and this is also set here, the two must agree; with several, this is not a per-series value."
       dose_rate:
         description: "Dose rate, typically specified in e-/pixel/s or e-/Angstrom^2/s. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -2291,7 +2291,7 @@ classes:
         description: "Stage tilting scheme used during data collection. Use `none` for untilted acquisitions such as single-particle collection; the other values describe tomographic and continuous-rotation (MicroED) collection."
         range: TiltingSchemeEnum
         comments:
-          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       tilt_angle_min:
         description: "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -2300,7 +2300,7 @@ classes:
           - mmCIF:_em_imaging.tilt_angle_min
           - mmCIF:_em_tomography.axis1_min_angle
         comments:
-          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       tilt_angle_max:
         description: "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -2309,7 +2309,7 @@ classes:
           - mmCIF:_em_imaging.tilt_angle_max
           - mmCIF:_em_tomography.axis1_max_angle
         comments:
-          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       tilt_angle_increment:
         description: "Tilt angle increment between successive tilt steps. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -2317,27 +2317,27 @@ classes:
         exact_mappings:
           - mmCIF:_em_tomography.axis1_angle_increment
         comments:
-          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       tilt_axis_angle:
         description: "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction."
         range: QuantityValue
         inlined: true
         comments:
-          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       number_of_tilt_images:
         description: "Number of images collected in the tilt series"
         range: QuantityValue
         inlined: true
         comments:
           - "For a symmetric series this is usually (tilt_angle_max - tilt_angle_min) / tilt_angle_increment + 1, but record the actual count since tilts are often skipped or discarded."
-          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       dose_per_tilt:
         description: "Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         comments:
           - "Use total_dose for the accumulated dose across the whole tilt series."
-          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
         close_mappings:
           - mmCIF:_em_image_recording.avg_electron_dose_per_image
       dual_tilt_axis_rotation:
@@ -2347,7 +2347,7 @@ classes:
         exact_mappings:
           - mmCIF:_em_tomography.dual_tilt_axis_rotation
         comments:
-          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead; where both are set they must agree."
+          - "For a run described with TiltSeries rows, record this on TiltSeries.acquisition instead. If the run has one tilt series and this is also set here, the two must agree; with several tilt series, leave it unset here."
       fiducial_size:
         description: "Size of fiducial markers used for tomographic alignment. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -3008,7 +3008,7 @@ classes:
         range: TiltSeriesAcquisition
         inlined: true
         comments:
-          - "ExperimentRun carries the same fields for a run described without TiltSeries rows. Where a run has TiltSeries rows, record the values here; where both are set they must agree."
+          - "ExperimentRun carries the same fields for a run described without TiltSeries rows. Where a run has TiltSeries rows, record the values here. A run with one tilt series may repeat them, and then the two must agree; a run with several leaves its own tilt fields unset."
       file_id:
         description: "The file holding the image stack of this tilt series"
         range: DataFile
