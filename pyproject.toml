@@ -52,6 +52,11 @@ dev = [
     "pytest-mock>=3.14.0",
     "responses>=0.25.0",
 ]
+# Technique animations in media/animations/ (MP4 output also needs ffmpeg on PATH)
+media = [
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
