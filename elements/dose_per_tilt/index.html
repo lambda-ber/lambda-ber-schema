@@ -1271,35 +1271,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#comments" class="md-nav__link">
-    <span class="md-ellipsis">
-      Comments
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       Identifier and Mapping Information
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      Schema Source
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1341,7 +1317,6 @@
 
 
 <h1 id="slot-dose_per_tilt">Slot: dose_per_tilt</h1>
-<p><em>Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.</em></p>
 <p>URI: <a href="http://w3id.org/lambda/dose_per_tilt">lambda:dose_per_tilt</a>
 Alias: dose_per_tilt</p>
 <!-- no inheritance hierarchy -->
@@ -1357,6 +1332,11 @@ Alias: dose_per_tilt</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="../TiltSeriesAcquisition/">TiltSeriesAcquisition</a></td>
+<td>How one electron tilt series was collected: the tilt range, increment, scheme...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../ExperimentRun/">ExperimentRun</a></td>
 <td>An experimental data collection session</td>
 <td>no</td>
@@ -1365,17 +1345,9 @@ Alias: dose_per_tilt</p>
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../QuantityValue/">QuantityValue</a></li>
-</ul>
-<h2 id="comments">Comments</h2>
-<ul>
-<li>Use total_dose for the accumulated dose across the whole tilt series.</li>
+<li>Range: <a href="../String/">String</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: http://w3id.org/lambda/</li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -1393,30 +1365,17 @@ Alias: dose_per_tilt</p>
 <td>native</td>
 <td>lambda:dose_per_tilt</td>
 </tr>
-<tr>
-<td>close</td>
-<td>mmCIF:_em_image_recording.avg_electron_dose_per_image</td>
-</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 
 <pre><code class="language-yaml">name: dose_per_tilt
-description: Electron dose applied at each tilt step, typically specified in e-/Angstrom^2.
-  Data providers may specify alternative units by including the unit in the QuantityValue.
-comments:
-- Use total_dose for the accumulated dose across the whole tilt series.
-from_schema: http://w3id.org/lambda/
-close_mappings:
-- mmCIF:_em_image_recording.avg_electron_dose_per_image
-rank: 1000
 alias: dose_per_tilt
-owner: ExperimentRun
 domain_of:
 - ExperimentRun
-range: QuantityValue
-inlined: true
+- TiltSeriesAcquisition
+range: string
 
 </code></pre>
 

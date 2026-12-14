@@ -1277,21 +1277,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      Schema Source
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1332,7 +1317,6 @@
 
 
 <h1 id="slot-tilt_axis_angle">Slot: tilt_axis_angle</h1>
-<p><em>In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.</em></p>
 <p>URI: <a href="http://w3id.org/lambda/tilt_axis_angle">lambda:tilt_axis_angle</a>
 Alias: tilt_axis_angle</p>
 <!-- no inheritance hierarchy -->
@@ -1348,6 +1332,11 @@ Alias: tilt_axis_angle</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="../TiltSeriesAcquisition/">TiltSeriesAcquisition</a></td>
+<td>How one electron tilt series was collected: the tilt range, increment, scheme...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../ExperimentRun/">ExperimentRun</a></td>
 <td>An experimental data collection session</td>
 <td>no</td>
@@ -1356,13 +1345,9 @@ Alias: tilt_axis_angle</p>
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../QuantityValue/">QuantityValue</a></li>
+<li>Range: <a href="../String/">String</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: http://w3id.org/lambda/</li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -1386,16 +1371,11 @@ Alias: tilt_axis_angle</p>
 <details>
 
 <pre><code class="language-yaml">name: tilt_axis_angle
-description: In-plane azimuth of the tilt axis relative to the detector x-axis, typically
-  specified in degrees. Required for tilt series alignment and reconstruction.
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: tilt_axis_angle
-owner: ExperimentRun
 domain_of:
 - ExperimentRun
-range: QuantityValue
-inlined: true
+- TiltSeriesAcquisition
+range: string
 
 </code></pre>
 

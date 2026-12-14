@@ -900,6 +900,28 @@
 
 
 
+      Dataset : tilt_series
+
+
+
+
+
+        Dataset --&gt; "*" TiltSeries : tilt_series
+        click TiltSeries href "../TiltSeries/"
+
+
+
+      Dataset : tilt_series_alignments
+
+
+
+
+
+        Dataset --&gt; "*" TiltSeriesAlignment : tilt_series_alignments
+        click TiltSeriesAlignment href "../TiltSeriesAlignment/"
+
+
+
       Dataset : title
 
       Dataset : workflow_experiment_associations
@@ -1083,6 +1105,18 @@
 <td><a href="../experiment_runs/">experiment_runs</a></td>
 <td>* <br/> <a href="../ExperimentRun/">ExperimentRun</a></td>
 <td>All experiment runs (data collection sessions)</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../tilt_series/">tilt_series</a></td>
+<td>* <br/> <a href="../TiltSeries/">TiltSeries</a></td>
+<td>All tilt series, each acquired during one experiment run</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../tilt_series_alignments/">tilt_series_alignments</a></td>
+<td>* <br/> <a href="../TiltSeriesAlignment/">TiltSeriesAlignment</a></td>
+<td>All tilt-series alignments</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -1457,6 +1491,28 @@ attributes:
     domain_of:
     - Dataset
     range: ExperimentRun
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  tilt_series:
+    name: tilt_series
+    description: All tilt series, each acquired during one experiment run
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: TiltSeries
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  tilt_series_alignments:
+    name: tilt_series_alignments
+    description: All tilt-series alignments
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: TiltSeriesAlignment
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -1927,6 +1983,32 @@ attributes:
     domain_of:
     - Dataset
     range: ExperimentRun
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  tilt_series:
+    name: tilt_series
+    description: All tilt series, each acquired during one experiment run
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: tilt_series
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: TiltSeries
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  tilt_series_alignments:
+    name: tilt_series_alignments
+    description: All tilt-series alignments
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: tilt_series_alignments
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: TiltSeriesAlignment
     multivalued: true
     inlined: true
     inlined_as_list: true

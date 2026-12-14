@@ -1785,6 +1785,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>X-ray crystallography specific preparation</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="TiltSeriesAcquisition/">TiltSeriesAcquisition</a></td>
+<td>How one electron tilt series was collected: the tilt range, increment, scheme...</td>
+</tr>
+<tr>
 <td><a href="AttributeValue/">AttributeValue</a></td>
 <td>The value for any attribute of an entity</td>
 </tr>
@@ -1871,6 +1875,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Image3D/">Image3D</a></td>
 <td>A 3D volume or tomogram</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Tomogram/">Tomogram</a></td>
+<td>A 3D volume reconstructed from an aligned tilt series</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Instrument/">Instrument</a></td>
@@ -1981,6 +1989,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>A logical grouping of related experiments investigating a research question</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="TiltSeries/">TiltSeries</a></td>
+<td>One tilt series: the stack of images of one specimen area recorded over a ran...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="TiltSeriesAlignment/">TiltSeriesAlignment</a></td>
+<td>One alignment of a tilt series: the transforms that register its images to a ...</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="WorkflowRun/">WorkflowRun</a></td>
 <td>A computational processing workflow execution</td>
 </tr>
@@ -2060,6 +2076,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Electron dose the specimen had received before this image was acquired, typic...</td>
 </tr>
 <tr>
+<td><a href="acquisition/">acquisition</a></td>
+<td>How the tilt series was collected: tilt range, increment, scheme, axis and do...</td>
+</tr>
+<tr>
 <td><a href="acquisition_date/">acquisition_date</a></td>
 <td>Date image was acquired</td>
 </tr>
@@ -2124,8 +2144,24 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Assessment of protein aggregation state</td>
 </tr>
 <tr>
+<td><a href="aligned_tilt_series_binning/">aligned_tilt_series_binning</a></td>
+<td>Binning factor of the aligned tilt series derived from this one, where the so...</td>
+</tr>
+<tr>
 <td><a href="alignment_depth/">alignment_depth</a></td>
 <td>Number of sequences in alignment</td>
+</tr>
+<tr>
+<td><a href="alignment_id/">alignment_id</a></td>
+<td>The alignment of the tilt series this tomogram was reconstructed from</td>
+</tr>
+<tr>
+<td><a href="alignment_method/">alignment_method</a></td>
+<td>What the alignment was computed from</td>
+</tr>
+<tr>
+<td><a href="alignment_type/">alignment_type</a></td>
+<td>Whether only a rigid alignment of each image is available (global_alignment) ...</td>
 </tr>
 <tr>
 <td><a href="aliquoting/">aliquoting</a></td>
@@ -2346,6 +2382,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="binning/">binning</a></td>
 <td>Binning factor applied during motion correction</td>
+</tr>
+<tr>
+<td><a href="binning_from_frames/">binning_from_frames</a></td>
+<td>Binning factor applied going from the recorded movie frames to the images in ...</td>
 </tr>
 <tr>
 <td><a href="biological_assembly/">biological_assembly</a></td>
@@ -2720,6 +2760,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Spherical aberration (Cs) value used during CTF estimation, typically specifi...</td>
 </tr>
 <tr>
+<td><a href="ctf_corrected/">ctf_corrected</a></td>
+<td>Whether the tomogram was corrected for the contrast transfer function</td>
+</tr>
+<tr>
 <td><a href="ctf_estimation_params/">ctf_estimation_params</a></td>
 <td>CTF estimation specific parameters</td>
 </tr>
@@ -2897,15 +2941,15 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 </tr>
 <tr>
 <td><a href="dimensions_x/">dimensions_x</a></td>
-<td>Image width, typically specified in pixels</td>
+<td>Width of each image in the stack, typically specified in pixels</td>
 </tr>
 <tr>
 <td><a href="dimensions_y/">dimensions_y</a></td>
-<td>Image height, typically specified in pixels</td>
+<td>Height of each image in the stack, typically specified in pixels</td>
 </tr>
 <tr>
 <td><a href="dimensions_z/">dimensions_z</a></td>
-<td>Image depth, typically specified in pixels or slices</td>
+<td>Number of images in the stack file, typically specified in images</td>
 </tr>
 <tr>
 <td><a href="disease/">disease</a></td>
@@ -3141,7 +3185,7 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 </tr>
 <tr>
 <td><a href="experiment_id/">experiment_id</a></td>
-<td>Reference to the experiment run</td>
+<td>The experiment run (data collection session) during which this tilt series wa...</td>
 </tr>
 <tr>
 <td><a href="experiment_instrument_associations/">experiment_instrument_associations</a></td>
@@ -3208,6 +3252,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Type of structural feature</td>
 </tr>
 <tr>
+<td><a href="fiducial_alignment_status/">fiducial_alignment_status</a></td>
+<td>Whether the alignment the tomogram was reconstructed from used fiducial marke...</td>
+</tr>
+<tr>
 <td><a href="fiducial_size/">fiducial_size</a></td>
 <td>Size of fiducial markers used for tomographic alignment</td>
 </tr>
@@ -3221,7 +3269,11 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 </tr>
 <tr>
 <td><a href="file_id/">file_id</a></td>
-<td>Reference to the input data file</td>
+<td>The file holding the image stack of this tilt series</td>
+</tr>
+<tr>
+<td><a href="file_ids/">file_ids</a></td>
+<td>Files holding the alignment, such as IMOD</td>
 </tr>
 <tr>
 <td><a href="file_name/">file_name</a></td>
@@ -3484,6 +3536,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Type of illumination (brightfield, darkfield, phase contrast, DIC)</td>
 </tr>
 <tr>
+<td><a href="image_type/">image_type</a></td>
+<td>Which Image class this record is: <code>Image</code> or the name of one of its subclasse...</td>
+</tr>
+<tr>
 <td><a href="images/">images</a></td>
 <td>All images</td>
 </tr>
@@ -3602,6 +3658,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="ionic_strength/">ionic_strength</a></td>
 <td>Ionic strength, typically specified in molar (mol/L)</td>
+</tr>
+<tr>
+<td><a href="is_aligned/">is_aligned</a></td>
+<td>Whether the images in this stack have already been aligned to one another</td>
+</tr>
+<tr>
+<td><a href="is_author_submitted/">is_author_submitted</a></td>
+<td>Whether the dataset's authors deposited this tomogram, as opposed to an archi...</td>
 </tr>
 <tr>
 <td><a href="is_cofactor/">is_cofactor</a></td>
@@ -3782,6 +3846,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="method/">method</a></td>
 <td>Crystallization method used</td>
+</tr>
+<tr>
+<td><a href="microscope_image_corrector/">microscope_image_corrector</a></td>
+<td>Image corrector setup used for this tilt series, where there was one</td>
 </tr>
 <tr>
 <td><a href="microscope_software/">microscope_software</a></td>
@@ -4016,6 +4084,18 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Optical density at 600nm when induction was started</td>
 </tr>
 <tr>
+<td><a href="offset_x/">offset_x</a></td>
+<td>Offset along x of this tomogram relative to the canonical tomogram of its til...</td>
+</tr>
+<tr>
+<td><a href="offset_y/">offset_y</a></td>
+<td>Offset along y of this tomogram relative to the canonical tomogram of its til...</td>
+</tr>
+<tr>
+<td><a href="offset_z/">offset_z</a></td>
+<td>Offset along z of this tomogram relative to the canonical tomogram of its til...</td>
+</tr>
+<tr>
 <td><a href="oligomeric_state/">oligomeric_state</a></td>
 <td>Oligomeric state of the sample (e</td>
 </tr>
@@ -4209,7 +4289,7 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 </tr>
 <tr>
 <td><a href="pixel_size/">pixel_size</a></td>
-<td>Pixel size, typically specified in Angstroms</td>
+<td>Pixel size of the tilt series stack, typically specified in Angstroms</td>
 </tr>
 <tr>
 <td><a href="pixel_size_calibrated/">pixel_size_calibrated</a></td>
@@ -4272,6 +4352,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Description of principal motions</td>
 </tr>
 <tr>
+<td><a href="processing/">processing</a></td>
+<td>Processing applied after reconstruction</td>
+</tr>
+<tr>
 <td><a href="processing_level/">processing_level</a></td>
 <td>Processing level (0=raw, 1=corrected, 2=derived, 3=model)</td>
 </tr>
@@ -4282,6 +4366,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="processing_parameters/">processing_parameters</a></td>
 <td>Parameters used in processing</td>
+</tr>
+<tr>
+<td><a href="processing_software/">processing_software</a></td>
+<td>Software used for that processing, where there was any</td>
 </tr>
 <tr>
 <td><a href="processing_status/">processing_status</a></td>
@@ -4472,6 +4560,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Method used for 3D reconstruction</td>
 </tr>
 <tr>
+<td><a href="reconstruction_software/">reconstruction_software</a></td>
+<td>Software used for reconstruction (e</td>
+</tr>
+<tr>
 <td><a href="refinement_params/">refinement_params</a></td>
 <td>3D refinement specific parameters</td>
 </tr>
@@ -4482,6 +4574,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="regulatory_role/">regulatory_role</a></td>
 <td>Role in regulation</td>
+</tr>
+<tr>
+<td><a href="related_empiar_entry/">related_empiar_entry</a></td>
+<td>EMPIAR entry the raw data for this tilt series was deposited in (e</td>
 </tr>
 <tr>
 <td><a href="related_entity/">related_entity</a></td>
@@ -4622,6 +4718,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="rpim/">rpim</a></td>
 <td>Rpim - precision-indicating merging R-factor</td>
+</tr>
+<tr>
+<td><a href="run_name/">run_name</a></td>
+<td>Name the source gives the imaging location or run this tilt series belongs to...</td>
 </tr>
 <tr>
 <td><a href="rwork/">rwork</a></td>
@@ -5156,6 +5256,22 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Zero-based position of this image in the tilt-series stack, as ordered in the...</td>
 </tr>
 <tr>
+<td><a href="tilt_series/">tilt_series</a></td>
+<td>All tilt series, each acquired during one experiment run</td>
+</tr>
+<tr>
+<td><a href="tilt_series_alignments/">tilt_series_alignments</a></td>
+<td>All tilt-series alignments</td>
+</tr>
+<tr>
+<td><a href="tilt_series_id/">tilt_series_id</a></td>
+<td>The tilt series this alignment registers</td>
+</tr>
+<tr>
+<td><a href="tilt_series_quality/">tilt_series_quality</a></td>
+<td>The authors' rating of this tilt series relative to others in the same datase...</td>
+</tr>
+<tr>
 <td><a href="tilting_scheme/">tilting_scheme</a></td>
 <td>Stage tilting scheme used during data collection</td>
 </tr>
@@ -5373,7 +5489,7 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 </tr>
 <tr>
 <td><a href="workflow_id/">workflow_id</a></td>
-<td>Reference to the workflow run</td>
+<td>The workflow run that produced this alignment</td>
 </tr>
 <tr>
 <td><a href="workflow_input_associations/">workflow_input_associations</a></td>
@@ -5429,6 +5545,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="AffinityUnitEnum/">AffinityUnitEnum</a></td>
 <td>Units for affinity measurements</td>
+</tr>
+<tr>
+<td><a href="AlignmentMethodEnum/">AlignmentMethodEnum</a></td>
+<td>What a tilt-series alignment was computed from</td>
+</tr>
+<tr>
+<td><a href="AlignmentTypeEnum/">AlignmentTypeEnum</a></td>
+<td>Whether a tilt-series alignment is global or local</td>
 </tr>
 <tr>
 <td><a href="AnnotationSourceEnum/">AnnotationSourceEnum</a></td>
@@ -5529,6 +5653,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="FacilityTypeEnum/">FacilityTypeEnum</a></td>
 <td>Types of research facilities</td>
+</tr>
+<tr>
+<td><a href="FiducialAlignmentStatusEnum/">FiducialAlignmentStatusEnum</a></td>
+<td>Whether a tomogram's alignment used fiducial markers</td>
 </tr>
 <tr>
 <td><a href="FileFormatEnum/">FileFormatEnum</a></td>
@@ -5709,6 +5837,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="TiltingSchemeEnum/">TiltingSchemeEnum</a></td>
 <td>Stage tilting scheme used during data collection, including <code>none</code> for untilt...</td>
+</tr>
+<tr>
+<td><a href="TomogramProcessingEnum/">TomogramProcessingEnum</a></td>
+<td>Processing applied to a tomogram after reconstruction</td>
+</tr>
+<tr>
+<td><a href="TomogramReconstructionMethodEnum/">TomogramReconstructionMethodEnum</a></td>
+<td>Algorithm used to reconstruct a tomogram</td>
 </tr>
 <tr>
 <td><a href="VitrificationMethodEnum/">VitrificationMethodEnum</a></td>

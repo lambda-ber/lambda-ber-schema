@@ -901,17 +901,17 @@
 <tbody>
 <tr>
 <td>Region and TiltSeries</td>
-<td>ExperimentRun, Sample, experiment/sample associations</td>
-<td>Preserve imaging-location and series identity without assuming one run equals one series</td>
+<td>TiltSeries (under a session ExperimentRun), Sample, experiment/sample associations</td>
+<td>Series identity exists since <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/151">#151</a>; a CETS Region (imaging location) has no record of its own beyond <code>TiltSeries.run_name</code></td>
 </tr>
 <tr>
 <td>Tomogram and movie products</td>
-<td>Image3D, Movie, DataFile</td>
+<td>Tomogram (with <code>tilt_series_id</code> and <code>alignment_id</code>), Movie, DataFile</td>
 <td>Connect image identity and file provenance to CETS geometry</td>
 </tr>
 <tr>
 <td>Coordinate systems and alignments</td>
-<td>No equivalent general transform graph</td>
+<td>TiltSeriesAlignment records which alignment a tomogram used, but no general transform graph</td>
 <td>Strong candidate for selective model reuse; specify frame conventions and reconstruction/alignment links</td>
 </tr>
 <tr>

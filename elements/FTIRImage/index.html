@@ -634,6 +634,8 @@
 
       FTIRImage : id
 
+      FTIRImage : image_type
+
       FTIRImage : molecular_signatures
 
       FTIRImage : number_of_scans
@@ -757,6 +759,12 @@
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>Method used for background correction</td>
 <td>direct</td>
+</tr>
+<tr>
+<td><a href="../image_type/">image_type</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>Which Image class this record is: <code>Image</code> or the name of one of its subclasse...</td>
+<td><a href="../Image/">Image</a></td>
 </tr>
 <tr>
 <td><a href="../file_name/">file_name</a></td>
@@ -1007,6 +1015,29 @@ attributes:
     domain_of:
     - FTIRImage
     range: string
+  image_type:
+    name: image_type
+    description: 'Which Image class this record is: `Image` or the name of one of
+      its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick
+      the class, so an entry in a collection typed Image (Dataset.images) can carry
+      the subclass''s fields.'
+    comments:
+    - 'Write it whenever an image record uses fields of an Image subclass, e.g. `image_type:
+      Micrograph` for an image with `defocus_u`, or `image_type: Tomogram` for one
+      with `processing`. A record without it loads as a plain Image, and the Python
+      loader then rejects the subclass fields.'
+    - 'Code that builds an image object need not set it: the generated classes fill
+      it in from the class.'
+    - A schema-wide slot rather than an Image attribute for the same reason as instrument_type
+      (linkml/linkml#2107), and its value is the class name for the same reason (linkml/linkml#3836).
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    designates_type: true
+    alias: image_type
+    owner: FTIRImage
+    domain_of:
+    - Image
+    range: string
   file_name:
     name: file_name
     description: Image file name
@@ -1033,10 +1064,10 @@ attributes:
     description: Pixel size, typically specified in Angstroms. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: pixel_size
     owner: FTIRImage
     domain_of:
+    - TiltSeries
     - Image
     - RefinementParameters
     range: QuantityValue
@@ -1046,10 +1077,10 @@ attributes:
     description: Image width, typically specified in pixels. Data providers may specify
       alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: dimensions_x
     owner: FTIRImage
     domain_of:
+    - TiltSeries
     - Image
     range: QuantityValue
     inlined: true
@@ -1058,10 +1089,10 @@ attributes:
     description: Image height, typically specified in pixels. Data providers may specify
       alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: dimensions_y
     owner: FTIRImage
     domain_of:
+    - TiltSeries
     - Image
     range: QuantityValue
     inlined: true

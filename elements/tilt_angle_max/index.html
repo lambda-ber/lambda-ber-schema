@@ -1277,21 +1277,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      Schema Source
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1332,7 +1317,6 @@
 
 
 <h1 id="slot-tilt_angle_max">Slot: tilt_angle_max</h1>
-<p><em>Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.</em></p>
 <p>URI: <a href="http://w3id.org/lambda/tilt_angle_max">lambda:tilt_angle_max</a>
 Alias: tilt_angle_max</p>
 <!-- no inheritance hierarchy -->
@@ -1348,6 +1332,11 @@ Alias: tilt_angle_max</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="../TiltSeriesAcquisition/">TiltSeriesAcquisition</a></td>
+<td>How one electron tilt series was collected: the tilt range, increment, scheme...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../ExperimentRun/">ExperimentRun</a></td>
 <td>An experimental data collection session</td>
 <td>no</td>
@@ -1356,13 +1345,9 @@ Alias: tilt_angle_max</p>
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../QuantityValue/">QuantityValue</a></li>
+<li>Range: <a href="../String/">String</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: http://w3id.org/lambda/</li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -1380,30 +1365,17 @@ Alias: tilt_angle_max</p>
 <td>native</td>
 <td>lambda:tilt_angle_max</td>
 </tr>
-<tr>
-<td>exact</td>
-<td>mmCIF:_em_imaging.tilt_angle_max, mmCIF:_em_tomography.axis1_max_angle</td>
-</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 
 <pre><code class="language-yaml">name: tilt_angle_max
-description: Highest (most positive) tilt angle in the tilt series, typically specified
-  in degrees. Data providers may specify alternative units by including the unit in
-  the QuantityValue.
-from_schema: http://w3id.org/lambda/
-exact_mappings:
-- mmCIF:_em_imaging.tilt_angle_max
-- mmCIF:_em_tomography.axis1_max_angle
-rank: 1000
 alias: tilt_angle_max
-owner: ExperimentRun
 domain_of:
 - ExperimentRun
-range: QuantityValue
-inlined: true
+- TiltSeriesAcquisition
+range: string
 
 </code></pre>
 

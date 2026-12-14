@@ -1632,6 +1632,12 @@
 <td><a href="./">WorkflowRun</a></td>
 </tr>
 <tr>
+<td><a href="../TiltSeriesAlignment/">TiltSeriesAlignment</a></td>
+<td><a href="../workflow_id/">workflow_id</a></td>
+<td>range</td>
+<td><a href="./">WorkflowRun</a></td>
+</tr>
+<tr>
 <td><a href="../StudyWorkflowAssociation/">StudyWorkflowAssociation</a></td>
 <td><a href="../workflow_id/">workflow_id</a></td>
 <td>range</td>
@@ -1751,6 +1757,7 @@ attributes:
     rank: 1000
     domain_of:
     - WorkflowRun
+    - TiltSeriesAlignment
     required: true
   software_version:
     name: software_version
@@ -2465,6 +2472,7 @@ attributes:
     owner: WorkflowRun
     domain_of:
     - WorkflowRun
+    - TiltSeriesAlignment
     range: string
     required: true
   software_version:

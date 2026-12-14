@@ -1332,13 +1332,18 @@ Alias: file_id</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../WorkflowInputAssociation/">WorkflowInputAssociation</a></td>
-<td>Links input DataFiles to WorkflowRun</td>
+<td><a href="../TiltSeries/">TiltSeries</a></td>
+<td>One tilt series: the stack of images of one specimen area recorded over a ran...</td>
 <td>no</td>
 </tr>
 <tr>
 <td><a href="../WorkflowOutputAssociation/">WorkflowOutputAssociation</a></td>
 <td>Links output DataFiles to WorkflowRun</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../WorkflowInputAssociation/">WorkflowInputAssociation</a></td>
+<td>Links input DataFiles to WorkflowRun</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1373,6 +1378,7 @@ Alias: file_id</p>
 <pre><code class="language-yaml">name: file_id
 alias: file_id
 domain_of:
+- TiltSeries
 - WorkflowInputAssociation
 - WorkflowOutputAssociation
 range: string

@@ -1337,8 +1337,18 @@ Alias: workflow_id</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../WorkflowExperimentAssociation/">WorkflowExperimentAssociation</a></td>
-<td>M:N link between WorkflowRun and source ExperimentRuns</td>
+<td><a href="../WorkflowOutputAssociation/">WorkflowOutputAssociation</a></td>
+<td>Links output DataFiles to WorkflowRun</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../WorkflowInputAssociation/">WorkflowInputAssociation</a></td>
+<td>Links input DataFiles to WorkflowRun</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../TiltSeriesAlignment/">TiltSeriesAlignment</a></td>
+<td>One alignment of a tilt series: the transforms that register its images to a ...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1347,13 +1357,8 @@ Alias: workflow_id</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../WorkflowOutputAssociation/">WorkflowOutputAssociation</a></td>
-<td>Links output DataFiles to WorkflowRun</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../WorkflowInputAssociation/">WorkflowInputAssociation</a></td>
-<td>Links input DataFiles to WorkflowRun</td>
+<td><a href="../WorkflowExperimentAssociation/">WorkflowExperimentAssociation</a></td>
+<td>M:N link between WorkflowRun and source ExperimentRuns</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1388,6 +1393,7 @@ Alias: workflow_id</p>
 <pre><code class="language-yaml">name: workflow_id
 alias: workflow_id
 domain_of:
+- TiltSeriesAlignment
 - StudyWorkflowAssociation
 - WorkflowExperimentAssociation
 - WorkflowInputAssociation
