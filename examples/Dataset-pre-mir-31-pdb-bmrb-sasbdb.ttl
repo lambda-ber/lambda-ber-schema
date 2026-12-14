@@ -25,11 +25,11 @@ lambdaber:dataset_pre_mir_31 a lambdaber:Dataset ;
             lambdaber:experiment_id <https://www.rcsb.org/structure/8FCS/experiment> ;
             lambdaber:instrument_id lambdaber:instrument_bruker_avance_neo_800_8fcs ],
         [ a lambdaber:ExperimentInstrumentAssociation ;
-            lambdaber:experiment_id <https://www.rcsb.org/structure/8FCS/experiment> ;
-            lambdaber:instrument_id lambdaber:instrument_bruker_avance_neo_600_8fcs ],
-        [ a lambdaber:ExperimentInstrumentAssociation ;
             lambdaber:experiment_id <https://www.sasbdb.org/data/SASDRF9/experiment> ;
-            lambdaber:instrument_id lambdaber:instrument_aps_biocat_18id ] ;
+            lambdaber:instrument_id lambdaber:instrument_aps_biocat_18id ],
+        [ a lambdaber:ExperimentInstrumentAssociation ;
+            lambdaber:experiment_id <https://www.rcsb.org/structure/8FCS/experiment> ;
+            lambdaber:instrument_id lambdaber:instrument_bruker_avance_neo_600_8fcs ] ;
     lambdaber:experiment_person_associations [ a lambdaber:ExperimentPersonAssociation ;
             lambdaber:experiment_id <https://www.sasbdb.org/data/SASDRF9/experiment> ;
             lambdaber:person_id lambdaber:person_ian_hall ;
@@ -87,19 +87,14 @@ lambdaber:dataset_pre_mir_31 a lambdaber:Dataset ;
         <https://www.sasbdb.org/data/SASDRF9/sample> ;
     lambdaber:studies lambdaber:study_pre_mir_31 ;
     lambdaber:study_experiment_associations [ a lambdaber:StudyExperimentAssociation ;
-            lambdaber:experiment_id <https://www.rcsb.org/structure/8FCS/experiment> ;
+            lambdaber:experiment_id <https://www.sasbdb.org/data/SASDRF9/experiment> ;
             lambdaber:study_id lambdaber:study_pre_mir_31 ],
         [ a lambdaber:StudyExperimentAssociation ;
-            lambdaber:experiment_id <https://www.sasbdb.org/data/SASDRF9/experiment> ;
+            lambdaber:experiment_id <https://www.rcsb.org/structure/8FCS/experiment> ;
             lambdaber:study_id lambdaber:study_pre_mir_31 ] ;
     lambdaber:study_person_associations [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 1 ;
-            lambdaber:person_id lambdaber:person_sicong_ma ;
-            lambdaber:role "author" ;
-            lambdaber:study_id lambdaber:study_pre_mir_31 ],
-        [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 3 ;
-            lambdaber:person_id lambdaber:person_ian_hall ;
+            lambdaber:author_position 2 ;
+            lambdaber:person_id lambdaber:person_anita_kotar ;
             lambdaber:role "author" ;
             lambdaber:study_id lambdaber:study_pre_mir_31 ],
         [ a lambdaber:StudyPersonAssociation ;
@@ -108,34 +103,39 @@ lambdaber:dataset_pre_mir_31 a lambdaber:Dataset ;
             lambdaber:role "principal_investigator" ;
             lambdaber:study_id lambdaber:study_pre_mir_31 ],
         [ a lambdaber:StudyPersonAssociation ;
-            lambdaber:author_position 2 ;
-            lambdaber:person_id lambdaber:person_anita_kotar ;
+            lambdaber:author_position 3 ;
+            lambdaber:person_id lambdaber:person_ian_hall ;
+            lambdaber:role "author" ;
+            lambdaber:study_id lambdaber:study_pre_mir_31 ],
+        [ a lambdaber:StudyPersonAssociation ;
+            lambdaber:author_position 1 ;
+            lambdaber:person_id lambdaber:person_sicong_ma ;
             lambdaber:role "author" ;
             lambdaber:study_id lambdaber:study_pre_mir_31 ] ;
     lambdaber:study_sample_associations [ a lambdaber:StudySampleAssociation ;
-            lambdaber:sample_id <https://www.sasbdb.org/data/SASDRF9/sample> ;
+            lambdaber:sample_id <https://bmrb.io/data_library/summary/index.php?bmrbId=31061/sample/6> ;
             lambdaber:study_id lambdaber:study_pre_mir_31 ],
         [ a lambdaber:StudySampleAssociation ;
-            lambdaber:sample_id <https://bmrb.io/data_library/summary/index.php?bmrbId=31061/sample/6> ;
+            lambdaber:sample_id <https://www.sasbdb.org/data/SASDRF9/sample> ;
             lambdaber:study_id lambdaber:study_pre_mir_31 ],
         [ a lambdaber:StudySampleAssociation ;
             lambdaber:sample_id <https://bmrb.io/data_library/summary/index.php?bmrbId=31061/sample/1> ;
             lambdaber:study_id lambdaber:study_pre_mir_31 ] ;
     lambdaber:workflow_experiment_associations [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id <https://www.sasbdb.org/data/SASDRF9/experiment> ;
-            lambdaber:workflow_id <https://www.sasbdb.org/data/SASDRF9/workflow/fit1> ],
+            lambdaber:workflow_id <https://www.sasbdb.org/data/SASDRF9/workflow/denss> ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id <https://www.sasbdb.org/data/SASDRF9/experiment> ;
-            lambdaber:workflow_id <https://www.sasbdb.org/data/SASDRF9/workflow/denss> ],
+            lambdaber:workflow_id <https://www.sasbdb.org/data/SASDRF9/workflow/fit1> ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id <https://www.sasbdb.org/data/SASDRF9/experiment> ;
             lambdaber:workflow_id <https://www.sasbdb.org/data/SASDRF9/workflow/pddf> ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id <https://www.rcsb.org/structure/8FCS/experiment> ;
-            lambdaber:workflow_id <https://www.rcsb.org/structure/8FCS/workflow/structure_calculation> ],
+            lambdaber:workflow_id <https://www.rcsb.org/structure/8FCS/workflow/refinement> ],
         [ a lambdaber:WorkflowExperimentAssociation ;
             lambdaber:experiment_id <https://www.rcsb.org/structure/8FCS/experiment> ;
-            lambdaber:workflow_id <https://www.rcsb.org/structure/8FCS/workflow/refinement> ] ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/8FCS/workflow/structure_calculation> ] ;
     lambdaber:workflow_input_associations [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id <https://www.sasbdb.org/data/SASDRF9/file/fit1_model> ;
             lambdaber:input_type "reference" ;
@@ -144,20 +144,20 @@ lambdaber:dataset_pre_mir_31 a lambdaber:Dataset ;
             lambdaber:file_id <https://www.rcsb.org/structure/8FCS/file/restraints> ;
             lambdaber:workflow_id <https://www.rcsb.org/structure/8FCS/workflow/structure_calculation> ],
         [ a lambdaber:WorkflowInputAssociation ;
-            lambdaber:file_id <https://www.sasbdb.org/data/SASDRF9/file/pddf> ;
-            lambdaber:workflow_id <https://www.sasbdb.org/data/SASDRF9/workflow/denss> ],
-        [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id <https://www.sasbdb.org/data/SASDRF9/file/intensities> ;
             lambdaber:input_type "raw_data" ;
-            lambdaber:workflow_id <https://www.sasbdb.org/data/SASDRF9/workflow/fit1> ],
+            lambdaber:workflow_id <https://www.sasbdb.org/data/SASDRF9/workflow/pddf> ],
         [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id <https://bmrb.io/data_library/summary/index.php?bmrbId=31061/file/nmr_star> ;
             lambdaber:input_type "raw_data" ;
             lambdaber:workflow_id <https://www.rcsb.org/structure/8FCS/workflow/structure_calculation> ],
         [ a lambdaber:WorkflowInputAssociation ;
+            lambdaber:file_id <https://www.sasbdb.org/data/SASDRF9/file/pddf> ;
+            lambdaber:workflow_id <https://www.sasbdb.org/data/SASDRF9/workflow/denss> ],
+        [ a lambdaber:WorkflowInputAssociation ;
             lambdaber:file_id <https://www.sasbdb.org/data/SASDRF9/file/intensities> ;
             lambdaber:input_type "raw_data" ;
-            lambdaber:workflow_id <https://www.sasbdb.org/data/SASDRF9/workflow/pddf> ] ;
+            lambdaber:workflow_id <https://www.sasbdb.org/data/SASDRF9/workflow/fit1> ] ;
     lambdaber:workflow_output_associations [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id <https://www.sasbdb.org/data/SASDRF9/file/fit1> ;
             lambdaber:output_type "statistics" ;
@@ -167,13 +167,13 @@ lambdaber:dataset_pre_mir_31 a lambdaber:Dataset ;
             lambdaber:output_type "model" ;
             lambdaber:workflow_id <https://www.rcsb.org/structure/8FCS/workflow/refinement> ],
         [ a lambdaber:WorkflowOutputAssociation ;
-            lambdaber:file_id <https://www.rcsb.org/structure/8FCS/file/pdb> ;
-            lambdaber:output_type "model" ;
-            lambdaber:workflow_id <https://www.rcsb.org/structure/8FCS/workflow/refinement> ],
-        [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id <https://www.sasbdb.org/data/SASDRF9/file/pddf> ;
             lambdaber:output_type "processed_data" ;
             lambdaber:workflow_id <https://www.sasbdb.org/data/SASDRF9/workflow/pddf> ],
+        [ a lambdaber:WorkflowOutputAssociation ;
+            lambdaber:file_id <https://www.rcsb.org/structure/8FCS/file/pdb> ;
+            lambdaber:output_type "model" ;
+            lambdaber:workflow_id <https://www.rcsb.org/structure/8FCS/workflow/refinement> ],
         [ a lambdaber:WorkflowOutputAssociation ;
             lambdaber:file_id <https://www.sasbdb.org/data/SASDRF9/file/fit1_density> ;
             lambdaber:output_type "map" ;
@@ -191,7 +191,7 @@ lambdaber:dataset_pre_mir_31 a lambdaber:Dataset ;
 lambdaber:instrument_aps_biocat_18id dcterms:title "APS BioCAT 18-ID" ;
     lambdaber:beamline_id "18-ID" ;
     lambdaber:description "SEC-SAXS beamline. Detector: Pilatus 100K" ;
-    lambdaber:facility_name ROR:05gvnxz63 ;
+    lambdaber:facility_name ROR:04qxsr837 ;
     lambdaber:instrument_category CHMO:0001084 ;
     lambdaber:instrument_code "APS-18-ID-BioCAT" ;
     lambdaber:instrument_registry_id "APS_BIOCAT_18ID" ;

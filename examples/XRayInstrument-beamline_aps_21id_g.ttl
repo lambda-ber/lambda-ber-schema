@@ -26,7 +26,7 @@ lambdaber:beamline_aps_21id_g dcterms:title "APS Beamline 21-ID-G (LS-CAT)" ;
     lambdaber:energy_min [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "12.7"^^xsd:float ;
             lambdaber:unit "kiloelectronvolts" ] ;
-    lambdaber:facility_name ROR:05gvnxz63 ;
+    lambdaber:facility_name ROR:04qxsr837 ;
     lambdaber:facility_ror "https://ror.org/04qxsr837"^^xsd:anyURI ;
     lambdaber:flux_density [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "1000000000000.0"^^xsd:float ;

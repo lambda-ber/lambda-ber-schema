@@ -60,7 +60,7 @@ lambda:FacilityEnum#SSRL	SSRL	skos:exactMatch		ROR:05gzmn429		skos:exactMatch	ht
 lambda:FacilityEnum#ESRF	ESRF	skos:exactMatch		ROR:02550n020		skos:exactMatch	http://w3id.org/lambda/						FacilityEnum			
 lambda:FacilityEnum#DIAMOND	DIAMOND	skos:exactMatch		ROR:05etxs293		skos:exactMatch	http://w3id.org/lambda/						FacilityEnum			
 lambda:FacilityEnum#PHOTON_FACTORY	PHOTON_FACTORY	skos:exactMatch		ROR:01g5y5k24		skos:exactMatch	http://w3id.org/lambda/						FacilityEnum			
-lambda:FacilityEnum#APS	APS	skos:exactMatch		ROR:05gvnxz63		skos:exactMatch	http://w3id.org/lambda/						FacilityEnum			
+lambda:FacilityEnum#APS	APS	skos:exactMatch		ROR:04qxsr837		skos:exactMatch	http://w3id.org/lambda/						FacilityEnum			
 lambda:FacilityEnum#SPRING8	SPRING8	skos:exactMatch		ROR:01xjv7358		skos:exactMatch	http://w3id.org/lambda/						FacilityEnum			
 lambda:FacilityEnum#PETRA_III	PETRA_III	skos:exactMatch		ROR:01js2sh04		skos:exactMatch	http://w3id.org/lambda/						FacilityEnum			
 lambda:FacilityEnum#SOLEIL	SOLEIL	skos:exactMatch		ROR:01ydb3330		skos:exactMatch	http://w3id.org/lambda/						FacilityEnum			
