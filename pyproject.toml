@@ -55,6 +55,7 @@ dev = [
 # Technique animations in media/animations/ (MP4 output also needs ffmpeg on PATH)
 media = [
     "matplotlib>=3.8",
+    "numpy>=1.23",
     "pillow>=10.0",
 ]
 

@@ -57,9 +57,11 @@ for py in particle_ys:
     ax_setup.add_patch(dot)
     particle_dots.append(dot)
 
-# Active beam focus indicator on current particle
-active_ring = patches.Circle((grid_x, 3.0), 0.22, fill=False, edgecolor="#e63946", lw=1.8, ls="--", zorder=6)
+# Beam footprint: one exposure illuminates many particles at once; they are
+# picked from the micrograph afterwards (highlighted one by one below).
+active_ring = patches.Ellipse((grid_x, 3.0), 0.55, 2.45, fill=False, edgecolor="#e63946", lw=1.8, ls="--", zorder=6)
 ax_setup.add_patch(active_ring)
+ax_setup.text(grid_x + 0.42, 1.55, "Beam\nfootprint", ha="left", fontsize=7.5, color="#e63946", fontweight="bold")
 
 # Scattered electrons to Direct Electron Detector on right
 for y_scat in (1.55, 2.25, 3.75, 4.45):
@@ -138,11 +140,8 @@ proj_small = (
 def update(frame):
     frac = (frame + 1) / n_frames
     p_idx = frame % len(particle_ys)
-    py_curr = tuple(particle_ys)[p_idx]
 
-    active_ring.center = (grid_x, py_curr)
-
-    # Highlight active particle dot
+    # Highlight the particle being picked from the exposure
     for idx_d, dot in enumerate(particle_dots):
         if idx_d == p_idx:
             dot.set_facecolor("#ff2a00")
@@ -161,7 +160,7 @@ def update(frame):
     avg_frame = np.clip(0.58 - proj_small + noise_scale * rng.standard_normal((64, 64)), 0.0, 0.8)
     inset_im.set_data(avg_frame)
 
-    status_banner.set_text(f"Particle #{p_idx + 1}   |   Averaged Views: {frame + 1} / {n_frames}")
+    status_banner.set_text(f"Picking particle #{p_idx + 1} from the exposure   |   Averaged Views: {frame + 1} / {n_frames}")
 
     return [active_ring, inset_im, status_banner, *particle_dots]
 

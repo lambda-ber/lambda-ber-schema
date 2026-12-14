@@ -47,7 +47,7 @@ dewar_box = patches.FancyBboxPatch(
     facecolor="#eef3f8", edgecolor="#3b6998", lw=1.6, zorder=2
 )
 ax_setup.add_patch(dewar_box)
-ax_setup.text(2.67, 2.78, "Cryo-Dewar Puck (Fragment Library)", ha="center", fontsize=8.3, fontweight="bold", color="#1b3b5c")
+ax_setup.text(2.67, 2.78, "Puck (Fragment-Soaked Crystals)", ha="center", fontsize=8.3, fontweight="bold", color="#1b3b5c")
 
 n_frags = 12
 hit_indices = (2, 6, 9)
@@ -77,7 +77,7 @@ r_det = np.sqrt(gx ** 2 + gy ** 2)
 
 diff_im = ax_diff.imshow(np.zeros((det_res, det_res)), cmap="gray_r", vmin=0.0, vmax=1.0, extent=(-1.0, 1.0, -1.0, 1.0), origin="lower")
 ax_diff.add_patch(patches.Circle((0, 0), 0.08, facecolor="#222222", edgecolor="black", lw=0.8, zorder=5))
-for r_ring, lbl in ((0.44, "2.5 A"), (0.82, "1.5 A")):
+for r_ring, lbl in ((0.44, "2.5 Å"), (0.82, "1.5 Å")):
     ax_diff.add_patch(patches.Circle((0, 0), r_ring, fill=False, edgecolor="#888888", ls=":", lw=0.8, zorder=4))
     ax_diff.text(0.03, r_ring + 0.02, lbl, color="#555555", fontsize=7)
 
@@ -92,7 +92,7 @@ hkl = hkl[np.linalg.norm(hkl, axis=1) > 0.5]
 q_base = hkl * np.array((0.14, 0.155, 0.17))
 f_base = rng.uniform(0.4, 1.0, size=len(q_base)) * np.exp(-0.85 * np.linalg.norm(q_base, axis=1) ** 2)
 
-def render_crystal_diff(seed_idx, is_hit):
+def render_crystal_diff(seed_idx):
     lrng = np.random.default_rng(100 + seed_idx)
     ang = lrng.uniform(0, 2 * np.pi)
     ca, sa = np.cos(ang), np.sin(ang)
@@ -103,7 +103,9 @@ def render_crystal_diff(seed_idx, is_hit):
     mask = (ewald < 0.027) & (q_perp2 > 0.015) & (q_perp2 < 0.94)
     img = 0.05 + 0.06 * np.exp(-((r_det - 0.36) / 0.15) ** 2)
     active_q = q_rot[mask]
-    scale = 0.28 if is_hit else 0.04
+    # Partial-occupancy fragments change intensities by only a few percent; hits
+    # are found in the maps, not by eye in a single diffraction image.
+    scale = 0.04
     perturb = 1.0 + scale * lrng.standard_normal(len(active_q))
     active_i = np.maximum(0.1, f_base[mask] * perturb) * np.exp(-(ewald[mask] / 0.014) ** 2)
     for (qx, qy, _), inten in zip(active_q, active_i):
@@ -132,9 +134,14 @@ hit_banner = ax_dens.text(
     0.5, 0.91, "", transform=ax_dens.transAxes, ha="center", va="center", fontsize=8.8, fontweight="bold",
     bbox=dict(boxstyle="round,pad=0.25", facecolor="#ffffff", edgecolor="#cccccc")
 )
-ax_dens.set_title("Difference Map (Fo - Fc / PanDDA)", fontsize=10.2, fontweight="bold")
-ax_dens.set_xlabel("Pocket X (A)", fontsize=8.5)
-ax_dens.set_ylabel("Pocket Y (A)", fontsize=8.5)
+ax_dens.set_title("Difference Map (Fo-Fc / PanDDA event map)", fontsize=10.2, fontweight="bold")
+ax_dens.set_xlabel("Pocket X (Å)", fontsize=8.5)
+ax_dens.set_ylabel("Pocket Y (Å)", fontsize=8.5)
+# Map coordinates run -1..1; one unit is 8 Å, so the pocket is ~10-15 Å across
+# and the fragment ring (radius 0.18) is ~2.9 Å across, about a benzene ring.
+_ticks = (-1.0, -0.5, 0.0, 0.5, 1.0)
+ax_dens.set_xticks(_ticks, [f"{8 * t:g}" for t in _ticks])
+ax_dens.set_yticks(_ticks, [f"{8 * t:g}" for t in _ticks])
 ax_dens.tick_params(labelsize=7.5)
 
 def make_hit_density(frag_idx):
@@ -169,7 +176,7 @@ def update(frame):
         else:
             dot.set_facecolor("#78909c")
 
-    diff_im.set_data(render_crystal_diff(frag_idx, is_hit))
+    diff_im.set_data(render_crystal_diff(frag_idx))
 
     if is_hit:
         fo_fc_im.set_data(make_hit_density(frag_idx))

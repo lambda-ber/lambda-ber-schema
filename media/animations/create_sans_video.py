@@ -134,7 +134,9 @@ def update(frame):
     det_im.set_data(disp_2d)
 
     # Update noisy-to-converging 1D I(q) curve in inset
-    total_counts = (frame + 1) * events_per_frame
+    # Each simulated event stands for 100 detected neutrons; a real SANS frame
+    # collects ~10^5-10^7 counts.
+    total_counts = (frame + 1) * events_per_frame * 100
     rel_noise = 0.35 / np.sqrt(1.0 + frame * 0.8)
     iq_measured = np.maximum(0.05, iq_true * (1.0 + rel_noise * rng.standard_normal(len(q_bins))))
     iq_live_line.set_data(q_bins, iq_measured)

@@ -31,14 +31,22 @@ To render them all at once, use `render_all.sh`:
 ./render_all.sh --fps 10 --dpi 80        # same override applied to every script
 ```
 
-It runs 4 scripts in parallel by default. It prints `ok`/`FAIL` for each
+From the repository root, `make animations` runs `render_all.sh` with its
+defaults; pass options with `make animations ANIM_ARGS="--format mp4 -j 8"`.
+It is not part of `make test`.
+
+`render_all.sh` uses `python` if it is on PATH, else `python3`; `--python`
+overrides both. It runs 4 scripts in parallel by default. It prints `ok`/`FAIL` for each
 render, saves a log for every failure under `<outdir>/logs/`, and exits
 non-zero if any render failed.
 
-GIFs are written with Pillow. MP4s are written with ffmpeg using
-`libopenh264` and `yuv420p`, so they
-play in browsers and PowerPoint. H.264 needs even frame dimensions; if a
-`--dpi` value gives an odd width or height, the encoder trims one pixel.
+GIFs are written with Pillow. MP4s are written with ffmpeg, which must be
+on PATH; a script asked for MP4 without it stops with a message saying so.
+The codec is H.264: ffmpeg uses whichever H.264 encoder it was built with
+(`libx264`, `libopenh264`, ...), in `yuv420p` so the files play in browsers
+and PowerPoint. H.264 needs even frame dimensions; matplotlib rounds the
+figure to the nearest even pixel size when a `--dpi` value would give an
+odd width or height.
 GIF frame timing is stored in 10 ms steps, so e.g. 15 fps plays as ~16.7 fps.
 
 Renders written into this folder are git-ignored. The published example

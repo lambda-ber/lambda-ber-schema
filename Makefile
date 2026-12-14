@@ -64,5 +64,10 @@ test-rocrate:
 validate-rocrate:
 	$(RUN) lambda-ber-schema rocrate validate $(CRATE)
 
+# Technique animations in media/animations/ (needs: uv sync --group media; MP4 also needs ffmpeg).
+# Not part of `make test`. Pass options through, e.g. make animations ANIM_ARGS="--format mp4 -j 8"
+animations:
+	$(RUN) --group media media/animations/render_all.sh $(ANIM_ARGS)
+
 serve:
 	$(RUN) mkdocs serve

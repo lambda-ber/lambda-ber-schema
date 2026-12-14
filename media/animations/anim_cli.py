@@ -18,6 +18,7 @@ import os
 import sys
 
 import matplotlib.pyplot as plt
+from matplotlib.animation import writers
 
 FORMATS = ("gif", "mp4")
 
@@ -56,6 +57,9 @@ def parse_args(description, fps, gif_dpi=100, mp4_dpi=150, argv=None):
                         help=f"resolution in dots per inch "
                              f"(default: {gif_dpi} for gif, {mp4_dpi} for mp4)")
     args = parser.parse_args(argv)
+    if args.format == "mp4" and not writers.is_available("ffmpeg"):
+        parser.exit(2, "error: MP4 output needs ffmpeg on PATH "
+                       "(or use --format gif)\n")
     args.fps = args.fps or fps
     args.dpi = args.dpi or (mp4_dpi if args.format == "mp4" else gif_dpi)
     return args
@@ -64,8 +68,10 @@ def parse_args(description, fps, gif_dpi=100, mp4_dpi=150, argv=None):
 def save(ani, fig, args, name):
     """Write ``ani`` to <outdir>/<name>.<format> and close ``fig``.
 
-    GIFs use Pillow. MP4s use ffmpeg with libopenh264 (the local ffmpeg has
-    no libx264) and yuv420p so they play in browsers and PowerPoint.
+    GIFs use Pillow. MP4s use ffmpeg with the "h264" codec, so ffmpeg picks
+    whichever H.264 encoder it was built with (libx264, libopenh264, ...).
+    For h264, matplotlib rounds the frame to even dimensions and adds
+    ``-pix_fmt yuv420p``, so the files play in browsers and PowerPoint.
     Returns the output path.
     """
     out_dir = args.outdir or _script_dir()
@@ -74,8 +80,8 @@ def save(ani, fig, args, name):
     print(f"Saving {args.format.upper()} ({args.fps} fps, {args.dpi} dpi) to:",
           out_path, flush=True)
     if args.format == "mp4":
-        ani.save(out_path, writer="ffmpeg", codec="libopenh264",
-                 fps=args.fps, dpi=args.dpi, extra_args=["-pix_fmt", "yuv420p"])
+        ani.save(out_path, writer="ffmpeg", codec="h264",
+                 fps=args.fps, dpi=args.dpi)
     else:
         ani.save(out_path, writer="pillow", fps=args.fps, dpi=args.dpi)
     plt.close(fig)

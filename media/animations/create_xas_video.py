@@ -118,7 +118,7 @@ ax_spec.set_xlim(energy.min(), energy.max())
 ax_spec.set_ylim(0.05, 1.55)
 ax_spec.set_xlabel("Photon Energy (eV)")
 ax_spec.set_ylabel(r"Normalized Absorption $\mu(E)$")
-ax_spec.set_title(r"Absorption Spectrum $\ln(I_0 / I_t)$", fontsize=11, fontweight="bold")
+ax_spec.set_title(r"Absorption Spectrum $\mu(E)$", fontsize=11, fontweight="bold")
 ax_spec.grid(True, alpha=0.25)
 
 cmap = plt.get_cmap("plasma")

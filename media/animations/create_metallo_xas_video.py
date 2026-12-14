@@ -138,18 +138,20 @@ ft_shell2 = 0.58 * np.exp(-((r_grid - 2.08) / 0.15) ** 2)
 ft_outer  = 0.26 * np.exp(-((r_grid - 2.88) / 0.22) ** 2)
 ft_target = ft_shell1 + ft_shell2 + ft_outer
 
-ax_exafs.plot(r_grid, ft_target, color="#e2e8f0", lw=1.2, ls="--")
-exafs_line, = ax_exafs.plot(r_grid, np.zeros_like(r_grid), color="#0284c7", lw=2.3)
+# EXAFS needs data far above the edge (to k ~ 12 Å⁻¹, ~550 eV), much longer than
+# the XANES scan animated here, so this panel shows the result of a separate scan.
+exafs_line, = ax_exafs.plot(r_grid, ft_target, color="#0284c7", lw=2.3)
 
-ax_exafs.text(1.42, 0.91, "M-N/O\n(2.02 A)", ha="center", fontsize=7.2, fontweight="bold", color="#1e3a8a")
-ax_exafs.text(2.32, 0.64, "M-S(Cys)\n(2.32 A)", ha="center", fontsize=7.2, fontweight="bold", color="#92400e")
+ax_exafs.text(1.42, 0.91, "M-N/O\n(2.02 Å)", ha="center", fontsize=7.2, fontweight="bold", color="#1e3a8a")
+ax_exafs.text(2.32, 0.64, "M-S(Cys)\n(2.32 Å)", ha="center", fontsize=7.2, fontweight="bold", color="#92400e")
 ax_exafs.text(3.05, 0.31, "His Ring", ha="center", fontsize=6.8, color="#475569")
 
 ax_exafs.set_xlim(0.5, 4.3)
-ax_exafs.set_ylim(0.0, 1.08)
-ax_exafs.set_xlabel("Radial Distance R' (A, phase-uncorrected)", fontsize=8.2)
+ax_exafs.set_ylim(0.0, 1.22)
+ax_exafs.set_xlabel("Radial Distance R' (Å, phase-uncorrected)", fontsize=8.2)
 ax_exafs.set_ylabel("FT Magnitude |chi(R)|", fontsize=8.5)
 ax_exafs.set_title("EXAFS FT: Ligand Bond Lengths", fontsize=10.0, fontweight="bold")
+ax_exafs.text(0.5, 0.97, "separate EXAFS scan to k ≈ 12 Å⁻¹", transform=ax_exafs.transAxes, ha="center", va="top", fontsize=7.2, style="italic", color="#475569")
 ax_exafs.tick_params(labelsize=7.5)
 ax_exafs.grid(True, alpha=0.25)
 
@@ -164,15 +166,6 @@ def update(frame):
     # Update XANES trace
     xanes_line.set_data(energy[:idx], mu_ox[:idx])
     xanes_dot.set_data((e_curr,), (mu_curr,))
-
-    # Update EXAFS FT resolution & amplitude as k-range increases
-    broadening = 1.0 + 1.8 * (1.0 - frac)
-    ft_now = frac * (
-        0.85 * np.exp(-((r_grid - 1.62) / (0.16 * broadening)) ** 2)
-        + 0.58 * np.exp(-((r_grid - 2.08) / (0.15 * broadening)) ** 2)
-        + 0.26 * np.exp(-((r_grid - 2.88) / (0.22 * broadening)) ** 2)
-    )
-    exafs_line.set_data(r_grid, ft_now)
 
     # Update beam color & fluorescence detector glow across K-edge
     beam_col = cmap(0.18 + 0.68 * frac)

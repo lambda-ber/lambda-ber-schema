@@ -11,7 +11,7 @@
 #   --format {gif,mp4,both}  output format (default: gif)
 #   --outdir DIR             output directory (default: this folder)
 #   -j, --jobs N             scripts to run in parallel (default: 4)
-#   --python EXE             Python interpreter (default: python)
+#   --python EXE             Python interpreter (default: python, else python3)
 #   --fps N                  frame rate for every script (default: each script's own)
 #   --dpi N                  resolution for every script (default: each script's own)
 #
@@ -23,7 +23,7 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 format=gif
 outdir="$here"
 jobs=4
-python=python
+python="$(command -v python || command -v python3 || echo python)"
 extra=()
 
 usage() { sed -n '2,19p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }

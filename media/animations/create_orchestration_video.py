@@ -15,7 +15,7 @@ ax.set_ylim(0, 8.2)
 ax.set_aspect("equal")
 ax.axis("off")
 ax.set_title(
-    "Federated Scientific Data Architecture: Labs → LAMBDA → BRIDGE → Apps & HPC",
+    "Proposed Federated Data Architecture: Labs → LAMBDA → BRIDGE → Apps & HPC",
     fontsize=12.5, fontweight="bold", pad=10
 )
 

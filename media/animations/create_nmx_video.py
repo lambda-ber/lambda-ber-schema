@@ -113,13 +113,14 @@ center_stop = patches.Circle((0, 0), 0.08, facecolor="#222222", edgecolor="black
 ax_det.add_patch(center_stop)
 
 # Resolution rings (typical NMX high-resolution shells)
-for r_ring, label in ((0.44, "2.5 Å"), (0.80, "1.6 Å")):
+# r × d = 2.0, so spots at the detector edge reach ~2.0 Å
+for r_ring, label in ((0.57, "3.5 Å"), (0.80, "2.5 Å")):
     ring = patches.Circle((0, 0), r_ring, fill=False, edgecolor="#7f8c8d", ls=":", lw=0.9, zorder=4)
     ax_det.add_patch(ring)
     ax_det.text(0.03, r_ring + 0.02, label, color="#555555", fontsize=7.5)
 
 ax_det.set_title("Quasi-Laue Diffraction Image", fontsize=10.5, fontweight="bold")
-ax_det.set_xlabel("Detector X (Unwrapped Cylindrical)")
+ax_det.set_xlabel("Detector X")
 ax_det.set_ylabel("Detector Y")
 
 # Generate 3D reciprocal lattice points (h, k, l)

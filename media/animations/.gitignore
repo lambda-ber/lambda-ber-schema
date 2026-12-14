@@ -3,3 +3,5 @@
 *.mp4
 # ...except the published example GIFs.
 !examples/*.gif
+# Failure logs from render_all.sh
+logs/

@@ -92,7 +92,7 @@ status_text = ax_setup.text(
     bbox=dict(boxstyle="round,pad=0.35", facecolor="#f7f7f7", edgecolor="#cccccc")
 )
 
-# --- Top-Right Panel: Live SEC Elution Chromatogram (I(0) / UV) ---
+# --- Top-Right Panel: Live SEC Elution Chromatogram (UV A280) ---
 peak_agg = 0.42 * np.exp(-((elution_t - 2.5) / 0.45) ** 2)
 peak_dim = 0.72 * np.exp(-((elution_t - 5.0) / 0.55) ** 2)
 peak_mon = 1.00 * np.exp(-((elution_t - 7.5) / 0.60) ** 2)
@@ -109,7 +109,7 @@ ax_chrom.text(7.5, 1.10, "Monomer", ha="center", fontsize=7.5, color="#0096c7", 
 ax_chrom.set_xlim(0, 10)
 ax_chrom.set_ylim(0, 1.25)
 ax_chrom.set_xlabel("Elution Time (min)", fontsize=8.5)
-ax_chrom.set_ylabel("Forward I(0)", fontsize=8.5)
+ax_chrom.set_ylabel("UV A280 (a.u.)", fontsize=8.5)
 ax_chrom.set_title("SEC Elution Chromatogram", fontsize=9.8, fontweight="bold")
 ax_chrom.tick_params(labelsize=7.5)
 ax_chrom.grid(True, alpha=0.25)
