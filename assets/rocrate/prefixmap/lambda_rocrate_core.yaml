@@ -359,6 +359,18 @@
    "TextValue": {
       "@id": "nmdc:TextValue"
    },
+   "TiltSeries": {
+      "@id": "lambda:TiltSeries"
+   },
+   "TiltSeriesAcquisition": {
+      "@id": "lambda:TiltSeriesAcquisition"
+   },
+   "TiltSeriesAlignment": {
+      "@id": "lambda:TiltSeriesAlignment"
+   },
+   "Tomogram": {
+      "@id": "lambda:Tomogram"
+   },
    "WorkflowExperimentAssociation": {
       "@id": "lambda:WorkflowExperimentAssociation"
    },

@@ -204,6 +204,7 @@ images:
 - id: https://simplescattering.com/img/sec-chromatogram
   description: SEC elution profile with SAXS intensity
   file_name: GluRS_SEC_chromatogram.png
+  image_type: Image
   dimensions_x:
     unit: pixels
     numeric_value: 1200.0
@@ -213,6 +214,7 @@ images:
 - id: https://simplescattering.com/img/guinier-plot
   description: Guinier analysis for Rg determination
   file_name: GluRS_Guinier_plot.png
+  image_type: Image
   dimensions_x:
     unit: pixels
     numeric_value: 800.0

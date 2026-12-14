@@ -3,6 +3,10 @@
 # reconstructed by weighted back-projection in IMOD. Values come from the
 # portal's dataset, tilt-series, alignment and tomogram metadata; see
 # src/docs/background/czi-cryoet-examples/. Credit: de Teresa Trueba et al.
+#
+# The experiment run is the session; the portal run TS_026 is its one tilt
+# series, which carries the tilt acquisition values. The tomogram and one
+# tilt image sit in images, typed by image_type.
 id: lambdaber:dataset_cryoet_pombe_ts026
 title: S. pombe cells with defocus, run TS_026
 description: Defocus cryo-ET of S. pombe cryo-FIB lamellae, one run with its alignment and tomogram
@@ -41,7 +45,7 @@ samples:
   strain_or_cell_line: NCBITaxon:284812
 experiment_runs:
 - id: lambdaber:exp_cdp_ts026
-  title: Tilt series TS_026
+  title: DS-10000 acquisition session for run TS_026
   experiment_code: DS-10000-TS_026
   technique: cryo_et
   accelerating_voltage:
@@ -53,26 +57,60 @@ experiment_runs:
   calibrated_pixel_size:
     numeric_value: 3.3702
     unit: Angstroms per pixel
-  total_dose:
-    numeric_value: 122
-    unit: electrons per Angstrom squared
-  tilting_scheme: dose_symmetric
-  tilt_angle_min:
-    numeric_value: -43.9991
-    unit: degrees
-  tilt_angle_max:
-    numeric_value: 42.0004
-    unit: degrees
-  tilt_angle_increment:
-    numeric_value: 2
-    unit: degrees
-  tilt_axis_angle:
-    numeric_value: 84.7
-    unit: degrees
-  number_of_tilt_images:
+  acquisition_software: SerialEM
+tilt_series:
+- id: lambdaber:tilt_series_ts026
+  title: Tilt series TS_026
+  experiment_id: lambdaber:exp_cdp_ts026
+  run_name: TS_026
+  file_id: lambdaber:file_ts026_tiltseries
+  acquisition:
+    tilting_scheme: dose_symmetric
+    tilt_angle_min:
+      numeric_value: -43.9991
+      unit: degrees
+    tilt_angle_max:
+      numeric_value: 42.0004
+      unit: degrees
+    tilt_angle_increment:
+      numeric_value: 2
+      unit: degrees
+    tilt_axis_angle:
+      numeric_value: 84.7
+      unit: degrees
+    # number_of_tilt_images (tilts collected) is left out: the stack holds 44
+    # (dimensions_z), but the portal also reports frames_count 51, which its
+    # schema does not define, so the collected count is not known.
+    total_dose:
+      numeric_value: 122
+      unit: electrons per Angstrom squared
+  pixel_size:
+    numeric_value: 3.3702
+    unit: Angstroms
+  dimensions_x:
+    numeric_value: 3708
+    unit: pixels
+  dimensions_y:
+    numeric_value: 3838
+    unit: pixels
+  dimensions_z:
     numeric_value: 44
     unit: images
-  acquisition_software: SerialEM
+  binning_from_frames: 1
+  is_aligned: false
+  tilt_series_quality: 5
+  related_empiar_entry: EMPIAR-10988
+tilt_series_alignments:
+- id: lambdaber:alignment_ts026
+  title: TS_026 global patch-tracking alignment
+  tilt_series_id: lambdaber:tilt_series_ts026
+  alignment_type: global_alignment
+  alignment_method: patch_tracking
+  software_name: IMOD
+  workflow_id: lambdaber:workflow_ts026_alignment
+  file_ids:
+  - lambdaber:file_ts026_xf
+  - lambdaber:file_ts026_tlt
 workflow_runs:
 - id: lambdaber:workflow_ts026_alignment
   title: TS_026 tilt-series alignment
@@ -93,10 +131,10 @@ data_files:
   data_type: tilt_series
   storage_uri: s3://cryoet-data-portal-public/10000/TS_026/TiltSeries/100/TS_026.mrc
 - id: lambdaber:file_ts026_rawtlt
-  file_name: TS_026_vali.rawtlt
+  file_name: TS_026.rawtlt
   file_format: tlt
   data_type: metadata
-  storage_uri: s3://cryoet-data-portal-public/10000/TS_026/TiltSeries/100/TS_026_vali.rawtlt
+  storage_uri: s3://cryoet-data-portal-public/10000/TS_026/TiltSeries/100/TS_026.rawtlt
 - id: lambdaber:file_ts026_xf
   file_name: TS_026.xf
   file_format: xf
@@ -117,6 +155,60 @@ data_files:
   file_format: mrc
   data_type: tomogram
   storage_uri: s3://cryoet-data-portal-public/10000/TS_026/Reconstructions/VoxelSpacing13.480/Tomograms/100/TS_026.mrc
+images:
+# Image has no reference to a DataFile yet, so the tomogram names its file by
+# file_name; file_ts026_tomogram_mrc and _zarr above are the same volume.
+- id: lambdaber:tomogram_ts026_raw
+  image_type: Tomogram
+  title: TS_026 tomogram, raw, 13.48 Angstrom voxels
+  file_name: TS_026.mrc
+  dimensions_x:
+    numeric_value: 960
+    unit: voxels
+  dimensions_y:
+    numeric_value: 928
+    unit: voxels
+  dimensions_z:
+    numeric_value: 1000
+    unit: voxels
+  voxel_size:
+    numeric_value: 13.48
+    unit: Angstroms
+  tilt_series_id: lambdaber:tilt_series_ts026
+  alignment_id: lambdaber:alignment_ts026
+  reconstruction_method: wbp
+  reconstruction_software: IMOD
+  fiducial_alignment_status: non_fiducial
+  processing: raw
+  ctf_corrected: false
+  offset_x:
+    numeric_value: 0
+    unit: voxels
+  offset_y:
+    numeric_value: 0
+    unit: voxels
+  offset_z:
+    numeric_value: 0
+    unit: voxels
+# tilt_index is zero-based in stack (angle) order, so the 0-degree tilt of 44
+# is at 22; it was collected first (acquisition_order 0) in the dose-symmetric
+# scheme. The portal's z_index for it is also 22.
+- id: lambdaber:tilt_ts026_z22
+  image_type: Micrograph
+  title: TS_026 tilt image at 0 degrees
+  file_name: TS_026.mrc
+  pixel_size:
+    numeric_value: 3.3702
+    unit: Angstroms
+  tilt_series_id: lambdaber:tilt_series_ts026
+  tilt_angle:
+    numeric_value: -0.00499939
+    unit: degrees
+  tilt_index: 22
+  acquisition_order: 0
+  accumulated_dose:
+    numeric_value: 0
+    unit: electrons per Angstrom squared
 study_sample_associations:
 - study_id: lambdaber:study_cdp_ds10000
   sample_id: lambdaber:sample_pombe_972h_lamella

@@ -49,8 +49,7 @@ lambdaber:dataset_berkeley_tfiid_2024 a lambdaber:Dataset ;
             lambdaber:workflow_id lambdaber:workflow_motion_001 ] ;
     lambdaber:workflow_runs lambdaber:workflow_motion_001 .
 
-lambdaber:img_mic_001 a lambdaber:Image ;
-    dcterms:title "Representative micrograph" ;
+lambdaber:img_mic_001 dcterms:title "Representative micrograph" ;
     lambdaber:acquisition_date "2024-03-20T10:15:00" ;
     lambdaber:dimensions_x [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "5760.0"^^xsd:float ;
@@ -65,6 +64,7 @@ lambdaber:img_mic_001 a lambdaber:Image ;
             lambdaber:numeric_value "2.5"^^xsd:float ;
             lambdaber:unit "seconds" ] ;
     lambdaber:file_name "mic_001.mrc" ;
+    lambdaber:image_type "Image" ;
     lambdaber:pixel_size [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "0.85"^^xsd:float ;
             lambdaber:unit "Angstroms" ] .

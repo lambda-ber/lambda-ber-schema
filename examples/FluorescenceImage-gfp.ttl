@@ -4,8 +4,7 @@
 @prefix nmdc: <https://w3id.org/nmdc/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-lambdaber:fluor_img_gfp_001 a lambdaber:FluorescenceImage ;
-    dcterms:title "GFP fluorescence image of stress response proteins" ;
+lambdaber:fluor_img_gfp_001 dcterms:title "GFP fluorescence image of stress response proteins" ;
     lambdaber:acquisition_date "2024-05-22T09:15:00" ;
     lambdaber:astigmatism [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "0.0"^^xsd:float ;
@@ -37,6 +36,7 @@ lambdaber:fluor_img_gfp_001 a lambdaber:FluorescenceImage ;
             lambdaber:unit "seconds" ] ;
     lambdaber:file_name "hsp70_gfp_z042.tif" ;
     lambdaber:fluorophore "Enhanced GFP (EGFP)" ;
+    lambdaber:image_type "FluorescenceImage" ;
     lambdaber:laser_power [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "2.5"^^xsd:float ;
             lambdaber:unit "milliwatts" ] ;

@@ -43,9 +43,9 @@ lambdaber:dataset_1EE2_horse_adh a lambdaber:Dataset ;
             lambdaber:workflow_id lambdaber:wf_1EE2_refinement_001 ] ;
     lambdaber:workflow_runs lambdaber:wf_1EE2_refinement_001 .
 
-lambdaber:img_1EE2_diffraction_001 a lambdaber:Image ;
-    lambdaber:acquisition_date "1998-11-23" ;
+lambdaber:img_1EE2_diffraction_001 lambdaber:acquisition_date "1998-11-23" ;
     lambdaber:file_name "1ee2_diffraction_pattern.img" ;
+    lambdaber:image_type "Image" ;
     lambdaber:pixel_size [ a nmdc:QuantityValue ;
             lambdaber:numeric_value "0.15"^^xsd:float ;
             lambdaber:unit "Angstroms" ] .
