@@ -3,6 +3,7 @@
   "title": "FTIR spectroscopic image of protein sample",
   "description": "FTIR image showing protein secondary structure and lipid distribution",
   "file_name": "sample_ftir_map_001.h5",
+  "image_type": "FTIRImage",
   "acquisition_date": "2024-05-20T14:30:00",
   "pixel_size": {
     "unit": "Angstroms",

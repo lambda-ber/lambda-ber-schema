@@ -88,6 +88,7 @@ data_files:
 images:
 - id: lambdaber:img_1EE2_diffraction_001
   file_name: 1ee2_diffraction_pattern.img
+  image_type: Image
   acquisition_date: '1998-11-23'
   pixel_size:
     unit: Angstroms

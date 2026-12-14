@@ -2,7 +2,7 @@
 #mapping_set_id: http://w3id.org/lambda/rocrate/core
 #mapping_tool: https://w3id.org/linkml/
 #creator_id: linkml_user
-#mapping_date: 2026-12-09
+#mapping_date: 2026-12-10
 #curie_map: 
 # lambda: http://w3id.org/lambda/
 # lambdarc: http://w3id.org/lambda/rocrate/
@@ -461,6 +461,13 @@ lambda:subject_id	subject_id	skos:closeMatch		lambda:subject_id		skos:closeMatch
 lambda:technique	technique	skos:exactMatch		lambda:technique		skos:exactMatch	http://w3id.org/lambda/rocrate/core									
 lambda:tilt_angle_increment	tilt_angle_increment	skos:exactMatch		lambda:tilt_angle_increment		skos:exactMatch	http://w3id.org/lambda/rocrate/core									
 lambda:tilting_scheme	tilting_scheme	skos:exactMatch		lambda:tilting_scheme		skos:exactMatch	http://w3id.org/lambda/rocrate/core									
+lambda:dose_per_tilt	tiltSeriesAcquisition__dose_per_tilt	skos:closeMatch		mmCIF:_em_image_recording.avg_electron_dose_per_image		skos:closeMatch	http://w3id.org/lambda/									
+lambda:dual_tilt_axis_rotation	tiltSeriesAcquisition__dual_tilt_axis_rotation	skos:exactMatch		mmCIF:_em_tomography.dual_tilt_axis_rotation		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_increment	tiltSeriesAcquisition__tilt_angle_increment	skos:exactMatch		mmCIF:_em_tomography.axis1_angle_increment		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_max	tiltSeriesAcquisition__tilt_angle_max	skos:exactMatch		mmCIF:_em_imaging.tilt_angle_max		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_max	tiltSeriesAcquisition__tilt_angle_max	skos:exactMatch		mmCIF:_em_tomography.axis1_max_angle		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_min	tiltSeriesAcquisition__tilt_angle_min	skos:exactMatch		mmCIF:_em_imaging.tilt_angle_min		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_min	tiltSeriesAcquisition__tilt_angle_min	skos:exactMatch		mmCIF:_em_tomography.axis1_min_angle		skos:exactMatch	http://w3id.org/lambda/									
 lambda:total_dose	total_dose	skos:exactMatch		lambda:total_dose		skos:exactMatch	http://w3id.org/lambda/rocrate/core									
 lambda:total_exposure_time	total_exposure_time	skos:exactMatch		lambda:total_exposure_time		skos:exactMatch	http://w3id.org/lambda/rocrate/core									
 lambda:uniprot_id	uniprot_id	skos:exactMatch		lambda:uniprot_id		skos:exactMatch	http://w3id.org/lambda/rocrate/core									

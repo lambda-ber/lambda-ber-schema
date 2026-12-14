@@ -413,6 +413,7 @@
       "title": "SAXS Guinier plots",
       "description": "Guinier analysis plots for pH series",
       "file_name": "saxs_guinier_plots.png",
+      "image_type": "Image",
       "acquisition_date": "2025-02-12"
     },
     {
@@ -420,6 +421,7 @@
       "title": "SANS model fit",
       "description": "Model fitting results for SANS data",
       "file_name": "sans_model_fit.png",
+      "image_type": "Image",
       "acquisition_date": "2025-02-25"
     }
   ],
