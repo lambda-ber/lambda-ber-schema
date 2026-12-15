@@ -30,7 +30,7 @@ The main schema definition is located at `src/lambda_ber_schema/schema/lambda_be
 - **Instrument**: Equipment specifications for CryoEM, XRay, SAXS instruments
 - **ExperimentRun**: Data collection sessions with quality metrics
 - **TiltSeries**: One cryo-ET tilt series, pointing at its ExperimentRun (`experiment_id`); a session can hold several. Tilt range, scheme, axis and dose go in its inlined `acquisition` (TiltSeriesAcquisition). Tilt images point at it with `Image2D.tilt_series_id`
-- **TiltSeriesAlignment**: One alignment of a tilt series (type, method, software, producing workflow, files); offsets, matrix and per-tilt parameters are #152
+- **TiltSeriesAlignment**: One alignment of a tilt series (type, method, software, producing workflow, files), with the reconstruction volume's dimensions and offsets, `x_rotation_offset`, `tilt_offset` and a 4×4 `affine_transformation_matrix`. Tomograms name theirs in `Tomogram.alignment_id`
 - **WorkflowRun**: Computational processing workflows
 - **DataFile**: File metadata with checksums
 - **Image/Image2D/Image3D**: Image acquisition data. **Tomogram** (`is_a: Image3D`) is a reconstruction from a tilt series, with `tilt_series_id`, `alignment_id`, `processing` and an enum `reconstruction_method`
@@ -40,6 +40,7 @@ The main schema definition is located at `src/lambda_ber_schema/schema/lambda_be
 - **ExperimentSampleAssociation**, **ExperimentInstrumentAssociation**, **SampleProteinAssociation** (role, copy number, residue range, observed mass, construct), **SampleNucleicAcidAssociation** (role, copy number, structural form, source method, modifications, observed mass)
 - **SampleComponentInteraction**: subject component → object component within one sample, with `interaction_type` (binds, inhibits, is_coordinated_by, base_pairs_with, embedded_in, ...), `interaction_status` (designed, expected, observed, not_observed), stoichiometry, sites, affinity, evidence. Both ends are SampleComponent rows
 - **WorkflowExperimentAssociation**, **WorkflowInputAssociation**, **WorkflowOutputAssociation**
+- **TiltSeriesAlignmentParameters**: the per-tilt rows of one alignment (in-plane shift, `in_plane_rotation`, `volume_x_rotation`, `alignment_tilt_angle`), keyed by `alignment_id` and `tilt_index` (the same numbering as `Image2D.tilt_index`). No `id`
 
 **Supporting classes**: MolecularComposition, BufferComposition, StorageConditions, ExperimentalConditions, etc.
 
@@ -132,6 +133,7 @@ Each major class has minimal required fields to ensure data integrity:
 - **ExperimentRun**: `experiment_code`, `technique`
 - **TiltSeries**: `id`, `experiment_id`
 - **TiltSeriesAlignment**: `id`, `tilt_series_id`
+- **TiltSeriesAlignmentParameters**: `alignment_id`, `tilt_index`. One row per pair
 - **WorkflowRun**: `workflow_code`, `workflow_type`, `software_name`
 - **DataFile**: `file_name`, `file_format`
 - **Image** (and Tomogram): `file_name`
@@ -175,3 +177,4 @@ The `tests/data/valid/` directory contains comprehensive examples covering all s
 11. **Values with no named slot go in `additional_metrics` / `additional_properties`**, each keyed by the source item it came from (`mmCIF:_refine.B_iso_max`). Use them only after checking no named slot fits
 12. **Name an image's class when it uses subclass fields**: an entry in `Dataset.images` with `Micrograph`, `Movie`, `Tomogram` or other subclass fields needs `image_type: <ClassName>`, the same rule and the same reasons as `instrument_type` in pitfall 10. After adding an Image subclass, regenerate `src/lambda_ber_schema/pydantic.py` (`make gen-pydantic`); `tests/test_image_subclasses.py` fails until `Dataset.images` admits it
 13. **Tilt values live in one place**: for a run with TiltSeries rows, put tilt range, scheme, axis and dose on `TiltSeries.acquisition`, not on the ExperimentRun as well. The flat ExperimentRun tilt fields are for a run described without TiltSeries rows. A run with one tilt series may repeat them, and then the two must agree; a run with several tilt series leaves them unset, since no single value fits
+14. **Matrices are named cells, not lists**: write a matrix as an inlined `Matrix4x4` or `Matrix2x2` with every cell set (`m11`, `m12`, … row then column), converting a source's nested list row by row. Don't model a new matrix as a multivalued float slot or with the LinkML `array:` extension: the Turtle and SQL outputs lose a list's order and repeated values, and `make test`'s dataclass loader rejects arrays (linkml/linkml#4375). Revisit once that is fixed

@@ -8,7 +8,7 @@ Research date: 2026-09-15. Scope: the Biohub CryoET Data Portal metadata and API
 
 For the separate CZII-funded interchange effort, see [TomoBabel / CETS](tomobabel-cets.md), which covers coordinate systems, processing-tool converters, spatial annotations, and their relationship to LAMBDA and the portal. How the two fit together, and which one LAMBDA follows for what, is summarized in [Relationship to TomoBabel / CETS](#relationship-to-tomobabel-cets).
 
-The portal is a useful reference for extending LAMBDA's cryoET support. Both projects use LinkML. LAMBDA already represents acquisition parameters, instruments, preparation, workflows, movies, 3D images and, since [#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151), tilt series, alignments and tomograms as their own records. The biggest remaining opportunities are alignment and coordinate-system provenance, and spatial annotation entities.
+The portal is a useful reference for extending LAMBDA's cryoET support. Both projects use LinkML. LAMBDA already represents acquisition parameters, instruments, preparation, workflows, movies, 3D images and, since [#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151), tilt series, alignments and tomograms as their own records, and since [#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152) the alignment's volume, matrix and per-tilt parameters. The biggest remaining opportunities are coordinate-frame conventions and spatial annotation entities.
 
 The portal's source has several distinct schema layers; “the Biohub schema” does not identify a single interchangeable serialization. The backend snapshot inspected was `a991047558b09decf1a3f323adc6b24a8e8eef54`. The local schema baseline was `cdb7221a57c7439cf371847fd6a2989d7cb71678`.
 
@@ -187,7 +187,7 @@ For LAMBDA, the practical rule is: **follow the portal for what was imaged and w
 | --- | --- | --- | --- |
 | Sample and biological context | Dataset organism, tissue, cell type, strain, cellular component, disease, development stage | Not in core | Portal; `Sample` fields added in [PR #155](https://github.com/lambda-ber/lambda-ber-schema/pull/155) |
 | Per-tilt acquisition | `PerSectionParameters`, `Frame` | Tilt images and movie stacks; `accumulated_dose` is pre-exposure | Both; they agree, and `Image2D.accumulated_dose` uses the same pre-exposure meaning |
-| Alignment and coordinates | `Alignment` with a 4 × 4 affine, per-tilt offsets and rotation | Coordinate systems and transform sequences; core `Affine` is 3 × 3, conventions set by profiles | Portal fields for what is recorded, CETS for frame conventions ([#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152)) |
+| Alignment and coordinates | `Alignment` with a 4 × 4 affine, per-tilt offsets and rotation | Coordinate systems and transform sequences; core `Affine` is 3 × 3, conventions set by profiles | Portal fields for what is recorded ([#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152)); CETS for frame conventions, still to map |
 | Annotations | Object identity (GO, UniProtKB, CL, ...), method, software, authors, confidence, shape | Geometry types (points, oriented points, masks, meshes, ...); no ontology or provenance fields | Portal for meaning and provenance, CETS for geometry ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)) |
 | Files | MRC and multiscale OME-Zarr, S3 and HTTPS paths | Paths to external files; no checksum or OME-Zarr multiscale model | LAMBDA `DataFile` |
 | Grouping | Deposition, Dataset, Run | Nested Dataset, Region, Average | LAMBDA's flat Dataset with association tables; map each explicitly ([#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154)) |
@@ -206,7 +206,7 @@ These are design recommendations inferred from comparison with `src/lambda_ber_s
 | TiltSeries | TiltSeries, TiltSeriesAcquisition, DataFile | Covered since #151; see below. |
 | Frame and gain/acquisition files | Movie, DataFile | Partial fit; tilt-series membership (`Image2D.tilt_series_id`) and tilt order exist, gain-reference relationships still need design. |
 | Tomogram | Tomogram (`is_a: Image3D`), WorkflowRun, DataFile | Covered since #151, including its alignment and processing variant; see below. |
-| Alignment and per-section parameters | TiltSeriesAlignment, WorkflowRun | `TiltSeriesAlignment` records what was aligned, how, and in which files; volume offsets, the affine matrix and per-section parameters are [#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152). |
+| Alignment and per-section parameters | TiltSeriesAlignment, WorkflowRun | Covered since [#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152): `TiltSeriesAlignment` records what was aligned, how, in which files, the volume, offsets and affine matrix; `TiltSeriesAlignmentParameters` holds the per-section rows. See below. |
 | Annotation/Shape/File | DataFile | File storage alone cannot express object identity, geometry, applicability, and annotation provenance. |
 | Deposition | Study and generic metadata | No dedicated deposition entity; retain independent submission provenance. |
 
@@ -244,12 +244,30 @@ The second step ([#151](https://github.com/lambda-ber/lambda-ber-schema/issues/1
 | `TiltSeries.pixel_size`, `dimensions_x/y/z` | `pixel_spacing`, `size_x/y/z` | |
 | `TiltSeries.tilt_series_quality`, `is_aligned`, `binning_from_frames`, `aligned_tilt_series_binning`, `microscope_image_corrector`, `related_empiar_entry` | same names (`aligned_tiltseries_binning`) | |
 | `Image2D.tilt_series_id` | `PerSectionParameters.tiltseries` | Each tilt image names its tilt series |
-| `TiltSeriesAlignment` (in `Dataset.tilt_series_alignments`) | `Alignment` | `alignment_type` (`global_alignment`, `local_alignment`), `alignment_method`, software, producing workflow and files. The rest is [#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152) |
+| `TiltSeriesAlignment` (in `Dataset.tilt_series_alignments`) | `Alignment` | `alignment_type` (`global_alignment`, `local_alignment`), `alignment_method`, software, producing workflow and files. Volume, offsets, matrix and per-section parameters since [#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152); see below |
 | `Tomogram` (`is_a: Image3D`, in `Dataset.images` with `image_type: Tomogram`) | `Tomogram` | `tilt_series_id`, `alignment_id`, `reconstruction_method` (enum), `reconstruction_software`, `fiducial_alignment_status`, `processing`, `processing_software`, `ctf_corrected`, `offset_x/y/z`, `is_author_submitted`. Size and voxel spacing are the inherited `dimensions_x/y/z` and `voxel_size` |
 
 `Dataset.images` now takes an `image_type` designator, as `Dataset.instruments` takes `instrument_type`, so a `Tomogram` or `Micrograph` in it keeps its own fields. The TS_026 example now carries its tilt series, alignment, tomogram and zero-degree tilt image, with the tilt values on the tilt series rather than the run.
 
-What still needs new entities is tracked in issues: alignment parameters ([#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152)), spatial annotations ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)), and the crosswalk and loader ([#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154)). A probe-neutral acquisition group shared with X-ray micro-CT is [#146](https://github.com/lambda-ber/lambda-ber-schema/issues/146).
+### Alignment parameters (#152)
+
+The third step ([#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152)) completed the alignment record:
+
+| LAMBDA | Portal | Notes |
+| --- | --- | --- |
+| `TiltSeriesAlignment.volume_dimension_x/y/z`, `volume_offset_x/y/z` | `volume_x_dimension` … `volume_z_offset` | `QuantityValue`, in Å. The portal's class text says voxels, but its fields and data are Å: TS_026's 12940.8 is 960 voxels × 13.48 Å |
+| `TiltSeriesAlignment.x_rotation_offset`, `tilt_offset` | same names | `QuantityValue`, in degrees |
+| `TiltSeriesAlignment.affine_transformation_matrix` (`Matrix4x4`) | `affine_transformation_matrix` | Copied as given; neither schema fixes its direction, axis order, origin or handedness |
+| `TiltSeriesAlignmentParameters` (in `Dataset.tilt_series_alignment_parameters`) | `PerSectionAlignmentParameters` | One row per image, keyed by `alignment_id` and `tilt_index` (the portal's `z_index`); no `id`, like the association tables |
+| `TiltSeriesAlignmentParameters.x_offset`, `y_offset`, `volume_x_rotation` | same names | Å and degrees |
+| `TiltSeriesAlignmentParameters.in_plane_rotation` (`Matrix2x2`) | `in_plane_rotation` | A 2 × 2 matrix, as in the portal's core schema and data; its API slot text calls it an angle in degrees |
+| `TiltSeriesAlignmentParameters.alignment_tilt_angle` | `tilt_angle` | The angle the alignment used, kept apart from the nominal `Image2D.tilt_angle` |
+
+Matrices are `Matrix4x4` and `Matrix2x2`, with one required float slot per cell (`m11` … `m44`, row then column). A flat list of floats would be compact, but the Turtle output turns it into an unordered set (an identity matrix becomes {0, 1}) and the SQL output cannot store repeated values. The LinkML array extension (`array:`, the NDArray form), which the portal's core schema uses, loads in the generated Pydantic models but not in the Python dataclasses that `make test` uses (tried at LinkML 1.9.4 and 1.12.1; reported as [linkml/linkml#4375](https://github.com/linkml/linkml/issues/4375)). The portal's API schema gives the 4 × 4 matrix `range: string` as a placeholder, and the 2 × 2 a custom `Array2dFloat` type based on `float`, which rejects a nested list when validated.
+
+The portal sidecar's `format` (e.g., `IMOD`) and `is_portal_standard`, and the core schema's per-section `beam_tilt`, are not carried: the first is `software_name` plus the file formats of the alignment files, the second is portal bookkeeping, and the third is in neither the portal's API nor the TS_026 data. The TS_026 example carries its alignment's values and all 44 per-section rows.
+
+What still needs new entities is tracked in issues: spatial annotations ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)), and the crosswalk and loader ([#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154)). A probe-neutral acquisition group shared with X-ray micro-CT is [#146](https://github.com/lambda-ber/lambda-ber-schema/issues/146).
 
 ## Conversion pitfalls
 
@@ -263,7 +281,7 @@ What still needs new entities is tracked in issues: alignment parameters ([#152]
 ## Recommended next steps
 
 1. ~~Define a small cryoET profile reusing existing instruments, preparation, acquisition quantities, workflows, and files.~~ Done for fields and vocabulary; see [What LAMBDA now covers](#what-lambda-now-covers).
-2. ~~Add explicit tilt-series records~~ Done ([#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151)); see [Tilt series, alignments and tomograms](#tilt-series-alignments-and-tomograms-151). Complete the alignment and coordinate records ([#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152)), then add spatial annotation records with object identifiers, shapes, provenance, and file applicability ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)).
+2. ~~Add explicit tilt-series records~~ Done ([#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151)); see [Tilt series, alignments and tomograms](#tilt-series-alignments-and-tomograms-151). ~~Complete the alignment records~~ Done ([#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152)). Add spatial annotation records with object identifiers, shapes, provenance, and file applicability ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)).
 3. Keep new entity collections flat in Dataset; use association tables for M:N relationships, consistent with this repository's design.
 4. ~~Add OME-Zarr support~~ (done); write down explicit units/identifier conversion rules ([#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154)).
 5. Validate a crosswalk against one real run with multiple reconstruction variants and annotations, checking transforms, spacing, dose units, and source provenance. Pin both upstream schema and client versions ([#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154)).
