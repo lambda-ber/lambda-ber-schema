@@ -323,6 +323,7 @@ message Dataset
  repeated  experimentRun experimentRuns = 0
  repeated  tiltSeries tiltSeries = 0
  repeated  tiltSeriesAlignment tiltSeriesAlignments = 0
+ repeated  tiltSeriesAlignmentParameters tiltSeriesAlignmentParameters = 0
  repeated  workflowRun workflowRuns = 0
  repeated  dataFile dataFiles = 0
  repeated  image images = 0
@@ -1703,6 +1704,17 @@ message TiltSeriesAlignment
   quantityValue xRotationOffset = 0
   quantityValue tiltOffset = 0
   matrix4x4 affineTransformationMatrix = 0
+ }
+// The alignment parameters for one image of an aligned tilt series: its in-plane shift and rotation, and the tilt angle the alignment used. One row per image, keyed by the alignment and the image's tilt_index.
+message TiltSeriesAlignmentParameters
+ {
+  tiltSeriesAlignment alignmentId = 0
+  integer tiltIndex = 0
+  quantityValue xOffset = 0
+  quantityValue yOffset = 0
+  matrix2x2 inPlaneRotation = 0
+  quantityValue volumeXRotation = 0
+  quantityValue alignmentTiltAngle = 0
  }
 // A 3D volume reconstructed from an aligned tilt series. One tilt series can yield several, such as a raw and a denoised tomogram, or tomograms from its even and odd frames.
 message Tomogram

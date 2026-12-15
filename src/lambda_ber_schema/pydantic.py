@@ -5387,6 +5387,7 @@ class Dataset(NamedThing):
     experiment_runs: Optional[list[ExperimentRun]] = Field(default=None, description="""All experiment runs (data collection sessions)""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_runs', 'domain_of': ['Dataset']} })
     tilt_series: Optional[list[TiltSeries]] = Field(default=None, description="""All tilt series, each acquired during one experiment run""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series', 'domain_of': ['Dataset']} })
     tilt_series_alignments: Optional[list[TiltSeriesAlignment]] = Field(default=None, description="""All tilt-series alignments""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_alignments', 'domain_of': ['Dataset']} })
+    tilt_series_alignment_parameters: Optional[list[TiltSeriesAlignmentParameters]] = Field(default=None, description="""Per-tilt parameters of tilt-series alignments, one row per image of the aligned stack""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_alignment_parameters', 'domain_of': ['Dataset']} })
     workflow_runs: Optional[list[WorkflowRun]] = Field(default=None, description="""All workflow runs (computational processing)""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_runs', 'domain_of': ['Dataset']} })
     data_files: Optional[list[DataFile]] = Field(default=None, description="""All data files""", json_schema_extra = { "linkml_meta": {'alias': 'data_files', 'domain_of': ['Dataset']} })
     images: Optional[list[Union[Image,Image2D,Image3D,FTIRImage,Tomogram,Movie,Micrograph,FluorescenceImage,OpticalImage,XRFImage]]] = Field(default=None, description="""All images""", json_schema_extra = { "linkml_meta": {'alias': 'images', 'domain_of': ['Dataset']} })
@@ -8096,7 +8097,9 @@ class TiltSeriesAlignment(NamedThing):
     """
     One alignment of a tilt series: the transforms that register its images to a common frame so a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Corresponds to a Biohub CryoET Data Portal Alignment.',
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Corresponds to a Biohub CryoET Data Portal Alignment. Its '
+                      'per-section parameters are TiltSeriesAlignmentParameters rows '
+                      'that name this alignment in alignment_id.',
                       "The portal's alignment sidecar also gives a format (e.g., "
                       'IMOD): record the producing tool in software_name and the file '
                       'conventions in the file_format of the files in file_ids.',
@@ -8147,6 +8150,46 @@ class TiltSeriesAlignment(NamedThing):
     title: Optional[str] = Field(default=None, description="""A human-readable name or title for this entity""", json_schema_extra = { "linkml_meta": {'alias': 'title', 'domain_of': ['NamedThing'], 'slot_uri': 'dcterms:title'} })
     description: Optional[str] = Field(default=None, description="""A detailed textual description of this entity""", json_schema_extra = { "linkml_meta": {'alias': 'description',
          'domain_of': ['NamedThing', 'AttributeGroup', 'SampleComponentInteraction']} })
+
+
+class TiltSeriesAlignmentParameters(ConfiguredBaseModel):
+    """
+    The alignment parameters for one image of an aligned tilt series: its in-plane shift and rotation, and the tilt angle the alignment used. One row per image, keyed by the alignment and the image's tilt_index.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Corresponds to a Biohub CryoET Data Portal '
+                      'PerSectionAlignmentParameters, whose z_index is tilt_index '
+                      'here.',
+                      "The portal's core schema also lists a per-section beam_tilt; "
+                      'its API and the TS_026 data do not carry one, so neither does '
+                      'this class.',
+                      'No id: like the association tables, it is keyed by alignment_id '
+                      'and tilt_index together, and a dataset should not hold two rows '
+                      'with the same pair.',
+                      'The image the row describes is the Image2D with the same '
+                      "tilt_index whose tilt_series_id is the alignment's tilt "
+                      'series.'],
+         'from_schema': 'http://w3id.org/lambda/'})
+
+    alignment_id: str = Field(default=..., description="""The alignment these parameters belong to""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_id',
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Tomogram']} })
+    tilt_index: int = Field(default=..., description="""Zero-based position of the image in the tilt-series stack, as ordered in the stack file; the same numbering as Image2D.tilt_index""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
+    x_offset: Optional[QuantityValue] = Field(default=None, description="""In-plane shift along x of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'x_offset', 'domain_of': ['TiltSeriesAlignmentParameters']} })
+    y_offset: Optional[QuantityValue] = Field(default=None, description="""In-plane shift along y of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'y_offset', 'domain_of': ['TiltSeriesAlignmentParameters']} })
+    in_plane_rotation: Optional[Matrix2x2] = Field(default=None, description="""In-plane rotation of this image, as a 2x2 rotation matrix""", json_schema_extra = { "linkml_meta": {'alias': 'in_plane_rotation',
+         'comments': ["A matrix, as in the portal's core schema and its data; the "
+                      "portal's API slot text calls it an angle in degrees. In TS_026 "
+                      'it encodes a rotation of about 85 degrees, close to the '
+                      'tilt-axis angle, so it is not a small correction.'],
+         'domain_of': ['TiltSeriesAlignmentParameters']} })
+    volume_x_rotation: Optional[QuantityValue] = Field(default=None, description="""Rotation about the x-axis for this image, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_x_rotation', 'domain_of': ['TiltSeriesAlignmentParameters']} })
+    alignment_tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Tilt angle of this image as the alignment used it, refined or as given to the alignment, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_tilt_angle',
+         'comments': ['Corresponds to tilt_angle on a portal '
+                      'PerSectionAlignmentParameters. Image2D.tilt_angle is the '
+                      'nominal angle the microscope reported; this one belongs to the '
+                      'alignment, and tomograms reconstructed from different '
+                      'alignments may use different values.'],
+         'domain_of': ['TiltSeriesAlignmentParameters']} })
 
 
 class Matrix4x4(ConfiguredBaseModel):
@@ -8250,7 +8293,7 @@ class Image2D(Image):
     tilt_index: Optional[int] = Field(default=None, description="""Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'comments': ['Use acquisition_order for the order in which the tilts were '
                       'collected; in a dose-symmetric scheme the two differ.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
     acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order', 'domain_of': ['Image2D']} })
     accumulated_dose: Optional[QuantityValue] = Field(default=None, description="""Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'accumulated_dose',
          'comments': ["Prior dose only, excluding this image's own exposure (recorded "
@@ -8370,7 +8413,7 @@ class Movie(Image2D):
     tilt_index: Optional[int] = Field(default=None, description="""Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'comments': ['Use acquisition_order for the order in which the tilts were '
                       'collected; in a dose-symmetric scheme the two differ.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
     acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order', 'domain_of': ['Image2D']} })
     accumulated_dose: Optional[QuantityValue] = Field(default=None, description="""Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'accumulated_dose',
          'comments': ["Prior dose only, excluding this image's own exposure (recorded "
@@ -8444,7 +8487,7 @@ class Micrograph(Image2D):
     tilt_index: Optional[int] = Field(default=None, description="""Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'comments': ['Use acquisition_order for the order in which the tilts were '
                       'collected; in a dose-symmetric scheme the two differ.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
     acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order', 'domain_of': ['Image2D']} })
     accumulated_dose: Optional[QuantityValue] = Field(default=None, description="""Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'accumulated_dose',
          'comments': ["Prior dose only, excluding this image's own exposure (recorded "
@@ -8497,7 +8540,8 @@ class Tomogram(Image3D):
 
     tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this tomogram was reconstructed from""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id',
          'domain_of': ['TiltSeriesAlignment', 'Image2D', 'Tomogram']} })
-    alignment_id: Optional[str] = Field(default=None, description="""The alignment of the tilt series this tomogram was reconstructed from. Tomograms that share an alignment share a coordinate frame.""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_id', 'domain_of': ['Tomogram']} })
+    alignment_id: Optional[str] = Field(default=None, description="""The alignment of the tilt series this tomogram was reconstructed from. Tomograms that share an alignment share a coordinate frame.""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_id',
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Tomogram']} })
     reconstruction_method: Optional[TomogramReconstructionMethodEnum] = Field(default=None, description="""Algorithm used to reconstruct the tomogram from the aligned tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'reconstruction_method',
          'comments': ['Image3D.reconstruction_method is free text; a Tomogram takes a '
                       'value from the enum.'],
@@ -8622,7 +8666,7 @@ class FluorescenceImage(Image2D):
     tilt_index: Optional[int] = Field(default=None, description="""Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'comments': ['Use acquisition_order for the order in which the tilts were '
                       'collected; in a dose-symmetric scheme the two differ.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
     acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order', 'domain_of': ['Image2D']} })
     accumulated_dose: Optional[QuantityValue] = Field(default=None, description="""Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'accumulated_dose',
          'comments': ["Prior dose only, excluding this image's own exposure (recorded "
@@ -8691,7 +8735,7 @@ class OpticalImage(Image2D):
     tilt_index: Optional[int] = Field(default=None, description="""Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'comments': ['Use acquisition_order for the order in which the tilts were '
                       'collected; in a dose-symmetric scheme the two differ.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
     acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order', 'domain_of': ['Image2D']} })
     accumulated_dose: Optional[QuantityValue] = Field(default=None, description="""Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'accumulated_dose',
          'comments': ["Prior dose only, excluding this image's own exposure (recorded "
@@ -8771,7 +8815,7 @@ class XRFImage(Image2D):
     tilt_index: Optional[int] = Field(default=None, description="""Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'comments': ['Use acquisition_order for the order in which the tilts were '
                       'collected; in a dose-symmetric scheme the two differ.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
     acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order', 'domain_of': ['Image2D']} })
     accumulated_dose: Optional[QuantityValue] = Field(default=None, description="""Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'accumulated_dose',
          'comments': ["Prior dose only, excluding this image's own exposure (recorded "
@@ -10188,6 +10232,7 @@ DataFile.model_rebuild()
 TiltSeries.model_rebuild()
 TiltSeriesAcquisition.model_rebuild()
 TiltSeriesAlignment.model_rebuild()
+TiltSeriesAlignmentParameters.model_rebuild()
 Matrix4x4.model_rebuild()
 Matrix2x2.model_rebuild()
 Image.model_rebuild()

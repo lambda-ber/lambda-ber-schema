@@ -3707,6 +3707,16 @@
                         "null"
                     ]
                 },
+                "tilt_series_alignment_parameters": {
+                    "description": "Per-tilt parameters of tilt-series alignments, one row per image of the aligned stack",
+                    "items": {
+                        "$ref": "#/$defs/TiltSeriesAlignmentParameters"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "tilt_series_alignments": {
                     "description": "All tilt-series alignments",
                     "items": {
@@ -16157,6 +16167,82 @@
                 "id"
             ],
             "title": "TiltSeriesAlignment",
+            "type": "object"
+        },
+        "TiltSeriesAlignmentParameters": {
+            "additionalProperties": false,
+            "description": "The alignment parameters for one image of an aligned tilt series: its in-plane shift and rotation, and the tilt angle the alignment used. One row per image, keyed by the alignment and the image's tilt_index.",
+            "properties": {
+                "alignment_id": {
+                    "description": "The alignment these parameters belong to",
+                    "type": "string"
+                },
+                "alignment_tilt_angle": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Tilt angle of this image as the alignment used it, refined or as given to the alignment, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "in_plane_rotation": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Matrix2x2"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "In-plane rotation of this image, as a 2x2 rotation matrix"
+                },
+                "tilt_index": {
+                    "description": "Zero-based position of the image in the tilt-series stack, as ordered in the stack file; the same numbering as Image2D.tilt_index",
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "volume_x_rotation": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Rotation about the x-axis for this image, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "x_offset": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "In-plane shift along x of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "y_offset": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "In-plane shift along y of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                }
+            },
+            "required": [
+                "alignment_id",
+                "tilt_index"
+            ],
+            "title": "TiltSeriesAlignmentParameters",
             "type": "object"
         },
         "TiltingSchemeEnum": {

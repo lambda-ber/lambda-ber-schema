@@ -1,6 +1,6 @@
 id: http://w3id.org/lambda/
 name: lambda-ber-schema
-version: "0.1.2.post438.dev0+5f9cf2d1" # Managed by uv-dynamic-versioning
+version: "0.1.2.post439.dev0+5f9bd3a8" # Managed by uv-dynamic-versioning
 description: |
   lambda-ber-schema is a comprehensive schema for representing multimodal structural biology imaging data, 
   from atomic-resolution structures to tissue-level organization. It supports diverse experimental 
@@ -380,6 +380,11 @@ classes:
       tilt_series_alignments:
         description: "All tilt-series alignments"
         range: TiltSeriesAlignment
+        multivalued: true
+        inlined_as_list: true
+      tilt_series_alignment_parameters:
+        description: "Per-tilt parameters of tilt-series alignments, one row per image of the aligned stack"
+        range: TiltSeriesAlignmentParameters
         multivalued: true
         inlined_as_list: true
       workflow_runs:
@@ -3129,7 +3134,7 @@ classes:
       a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the
       one it was reconstructed from in Tomogram.alignment_id.
     comments:
-      - "Corresponds to a Biohub CryoET Data Portal Alignment."
+      - "Corresponds to a Biohub CryoET Data Portal Alignment. Its per-section parameters are TiltSeriesAlignmentParameters rows that name this alignment in alignment_id."
       - "The portal's alignment sidecar also gives a format (e.g., IMOD): record the producing tool in software_name and the file conventions in the file_format of the files in file_ids."
       - "The CETS standard (TomoBabel) models an alignment as an ordered sequence of transforms between named coordinate systems, and its core Affine is 3x3, so the 4x4 matrix here does not map onto it directly. A CETS mapping is left until its converter profiles settle; see docs/background/tomobabel-cets.md."
     attributes:
@@ -3195,6 +3200,51 @@ classes:
         inlined: true
         comments:
           - "Copied as the source gives it. Neither the portal nor this schema fixes the direction of the mapping, the axis order, the origin or the handedness, so two matrices from different sources are not comparable on their values alone."
+
+  TiltSeriesAlignmentParameters:
+    description: >-
+      The alignment parameters for one image of an aligned tilt series: its in-plane shift and
+      rotation, and the tilt angle the alignment used. One row per image, keyed by the alignment and
+      the image's tilt_index.
+    comments:
+      - "Corresponds to a Biohub CryoET Data Portal PerSectionAlignmentParameters, whose z_index is tilt_index here."
+      - "The portal's core schema also lists a per-section beam_tilt; its API and the TS_026 data do not carry one, so neither does this class."
+      - "No id: like the association tables, it is keyed by alignment_id and tilt_index together, and a dataset should not hold two rows with the same pair."
+      - "The image the row describes is the Image2D with the same tilt_index whose tilt_series_id is the alignment's tilt series."
+    attributes:
+      alignment_id:
+        description: "The alignment these parameters belong to"
+        range: TiltSeriesAlignment
+        required: true
+      tilt_index:
+        description: "Zero-based position of the image in the tilt-series stack, as ordered in the stack file; the same numbering as Image2D.tilt_index"
+        range: integer
+        required: true
+        minimum_value: 0
+      x_offset:
+        description: "In-plane shift along x of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      y_offset:
+        description: "In-plane shift along y of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      in_plane_rotation:
+        description: "In-plane rotation of this image, as a 2x2 rotation matrix"
+        range: Matrix2x2
+        inlined: true
+        comments:
+          - "A matrix, as in the portal's core schema and its data; the portal's API slot text calls it an angle in degrees. In TS_026 it encodes a rotation of about 85 degrees, close to the tilt-axis angle, so it is not a small correction."
+      volume_x_rotation:
+        description: "Rotation about the x-axis for this image, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      alignment_tilt_angle:
+        description: "Tilt angle of this image as the alignment used it, refined or as given to the alignment, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "Corresponds to tilt_angle on a portal PerSectionAlignmentParameters. Image2D.tilt_angle is the nominal angle the microscope reported; this one belongs to the alignment, and tomograms reconstructed from different alignments may use different values."
 
   Matrix4x4:
     description: >-

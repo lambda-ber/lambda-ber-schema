@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-14T20:30:56
+# Generation date: 2026-12-14T20:33:42
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -547,6 +547,7 @@ class Dataset(NamedThing):
     experiment_runs: Optional[Union[dict[Union[str, ExperimentRunId], Union[dict, "ExperimentRun"]], list[Union[dict, "ExperimentRun"]]]] = empty_dict()
     tilt_series: Optional[Union[dict[Union[str, TiltSeriesId], Union[dict, "TiltSeries"]], list[Union[dict, "TiltSeries"]]]] = empty_dict()
     tilt_series_alignments: Optional[Union[dict[Union[str, TiltSeriesAlignmentId], Union[dict, "TiltSeriesAlignment"]], list[Union[dict, "TiltSeriesAlignment"]]]] = empty_dict()
+    tilt_series_alignment_parameters: Optional[Union[Union[dict, "TiltSeriesAlignmentParameters"], list[Union[dict, "TiltSeriesAlignmentParameters"]]]] = empty_list()
     workflow_runs: Optional[Union[dict[Union[str, WorkflowRunId], Union[dict, "WorkflowRun"]], list[Union[dict, "WorkflowRun"]]]] = empty_dict()
     data_files: Optional[Union[dict[Union[str, DataFileId], Union[dict, "DataFile"]], list[Union[dict, "DataFile"]]]] = empty_dict()
     images: Optional[Union[dict[Union[str, ImageId], Union[dict, "Image"]], list[Union[dict, "Image"]]]] = empty_dict()
@@ -619,6 +620,10 @@ class Dataset(NamedThing):
         self._normalize_inlined_as_list(slot_name="tilt_series", slot_type=TiltSeries, key_name="id", keyed=True)
 
         self._normalize_inlined_as_list(slot_name="tilt_series_alignments", slot_type=TiltSeriesAlignment, key_name="id", keyed=True)
+
+        if not isinstance(self.tilt_series_alignment_parameters, list):
+            self.tilt_series_alignment_parameters = [self.tilt_series_alignment_parameters] if self.tilt_series_alignment_parameters is not None else []
+        self.tilt_series_alignment_parameters = [v if isinstance(v, TiltSeriesAlignmentParameters) else TiltSeriesAlignmentParameters(**as_dict(v)) for v in self.tilt_series_alignment_parameters]
 
         self._normalize_inlined_as_list(slot_name="workflow_runs", slot_type=WorkflowRun, key_name="id", keyed=True)
 
@@ -3572,6 +3577,56 @@ class TiltSeriesAlignment(NamedThing):
 
         if self.affine_transformation_matrix is not None and not isinstance(self.affine_transformation_matrix, Matrix4x4):
             self.affine_transformation_matrix = Matrix4x4(**as_dict(self.affine_transformation_matrix))
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class TiltSeriesAlignmentParameters(YAMLRoot):
+    """
+    The alignment parameters for one image of an aligned tilt series: its in-plane shift and rotation, and the tilt
+    angle the alignment used. One row per image, keyed by the alignment and the image's tilt_index.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["TiltSeriesAlignmentParameters"]
+    class_class_curie: ClassVar[str] = "lambda:TiltSeriesAlignmentParameters"
+    class_name: ClassVar[str] = "TiltSeriesAlignmentParameters"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.TiltSeriesAlignmentParameters
+
+    alignment_id: Union[str, TiltSeriesAlignmentId] = None
+    tilt_index: int = None
+    x_offset: Optional[Union[dict, "QuantityValue"]] = None
+    y_offset: Optional[Union[dict, "QuantityValue"]] = None
+    in_plane_rotation: Optional[Union[dict, "Matrix2x2"]] = None
+    volume_x_rotation: Optional[Union[dict, "QuantityValue"]] = None
+    alignment_tilt_angle: Optional[Union[dict, "QuantityValue"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.alignment_id):
+            self.MissingRequiredField("alignment_id")
+        if not isinstance(self.alignment_id, TiltSeriesAlignmentId):
+            self.alignment_id = TiltSeriesAlignmentId(self.alignment_id)
+
+        if self._is_empty(self.tilt_index):
+            self.MissingRequiredField("tilt_index")
+        if not isinstance(self.tilt_index, int):
+            self.tilt_index = int(self.tilt_index)
+
+        if self.x_offset is not None and not isinstance(self.x_offset, QuantityValue):
+            self.x_offset = QuantityValue(**as_dict(self.x_offset))
+
+        if self.y_offset is not None and not isinstance(self.y_offset, QuantityValue):
+            self.y_offset = QuantityValue(**as_dict(self.y_offset))
+
+        if self.in_plane_rotation is not None and not isinstance(self.in_plane_rotation, Matrix2x2):
+            self.in_plane_rotation = Matrix2x2(**as_dict(self.in_plane_rotation))
+
+        if self.volume_x_rotation is not None and not isinstance(self.volume_x_rotation, QuantityValue):
+            self.volume_x_rotation = QuantityValue(**as_dict(self.volume_x_rotation))
+
+        if self.alignment_tilt_angle is not None and not isinstance(self.alignment_tilt_angle, QuantityValue):
+            self.alignment_tilt_angle = QuantityValue(**as_dict(self.alignment_tilt_angle))
 
         super().__post_init__(**kwargs)
 
@@ -10970,6 +11025,9 @@ slots.dataset__tilt_series = Slot(uri=LAMBDA.tilt_series, name="dataset__tilt_se
 slots.dataset__tilt_series_alignments = Slot(uri=LAMBDA.tilt_series_alignments, name="dataset__tilt_series_alignments", curie=LAMBDA.curie('tilt_series_alignments'),
                    model_uri=LAMBDA.dataset__tilt_series_alignments, domain=None, range=Optional[Union[dict[Union[str, TiltSeriesAlignmentId], Union[dict, TiltSeriesAlignment]], list[Union[dict, TiltSeriesAlignment]]]])
 
+slots.dataset__tilt_series_alignment_parameters = Slot(uri=LAMBDA.tilt_series_alignment_parameters, name="dataset__tilt_series_alignment_parameters", curie=LAMBDA.curie('tilt_series_alignment_parameters'),
+                   model_uri=LAMBDA.dataset__tilt_series_alignment_parameters, domain=None, range=Optional[Union[Union[dict, TiltSeriesAlignmentParameters], list[Union[dict, TiltSeriesAlignmentParameters]]]])
+
 slots.dataset__workflow_runs = Slot(uri=LAMBDA.workflow_runs, name="dataset__workflow_runs", curie=LAMBDA.curie('workflow_runs'),
                    model_uri=LAMBDA.dataset__workflow_runs, domain=None, range=Optional[Union[dict[Union[str, WorkflowRunId], Union[dict, WorkflowRun]], list[Union[dict, WorkflowRun]]]])
 
@@ -12573,6 +12631,27 @@ slots.tiltSeriesAlignment__tilt_offset = Slot(uri=LAMBDA.tilt_offset, name="tilt
 
 slots.tiltSeriesAlignment__affine_transformation_matrix = Slot(uri=LAMBDA.affine_transformation_matrix, name="tiltSeriesAlignment__affine_transformation_matrix", curie=LAMBDA.curie('affine_transformation_matrix'),
                    model_uri=LAMBDA.tiltSeriesAlignment__affine_transformation_matrix, domain=None, range=Optional[Union[dict, Matrix4x4]])
+
+slots.tiltSeriesAlignmentParameters__alignment_id = Slot(uri=LAMBDA.alignment_id, name="tiltSeriesAlignmentParameters__alignment_id", curie=LAMBDA.curie('alignment_id'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__alignment_id, domain=None, range=Union[str, TiltSeriesAlignmentId])
+
+slots.tiltSeriesAlignmentParameters__tilt_index = Slot(uri=LAMBDA.tilt_index, name="tiltSeriesAlignmentParameters__tilt_index", curie=LAMBDA.curie('tilt_index'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__tilt_index, domain=None, range=int)
+
+slots.tiltSeriesAlignmentParameters__x_offset = Slot(uri=LAMBDA.x_offset, name="tiltSeriesAlignmentParameters__x_offset", curie=LAMBDA.curie('x_offset'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__x_offset, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignmentParameters__y_offset = Slot(uri=LAMBDA.y_offset, name="tiltSeriesAlignmentParameters__y_offset", curie=LAMBDA.curie('y_offset'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__y_offset, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignmentParameters__in_plane_rotation = Slot(uri=LAMBDA.in_plane_rotation, name="tiltSeriesAlignmentParameters__in_plane_rotation", curie=LAMBDA.curie('in_plane_rotation'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__in_plane_rotation, domain=None, range=Optional[Union[dict, Matrix2x2]])
+
+slots.tiltSeriesAlignmentParameters__volume_x_rotation = Slot(uri=LAMBDA.volume_x_rotation, name="tiltSeriesAlignmentParameters__volume_x_rotation", curie=LAMBDA.curie('volume_x_rotation'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__volume_x_rotation, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignmentParameters__alignment_tilt_angle = Slot(uri=LAMBDA.alignment_tilt_angle, name="tiltSeriesAlignmentParameters__alignment_tilt_angle", curie=LAMBDA.curie('alignment_tilt_angle'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__alignment_tilt_angle, domain=None, range=Optional[Union[dict, QuantityValue]])
 
 slots.matrix4x4__m11 = Slot(uri=LAMBDA.m11, name="matrix4x4__m11", curie=LAMBDA.curie('m11'),
                    model_uri=LAMBDA.matrix4x4__m11, domain=None, range=float)

@@ -374,6 +374,9 @@
    "TiltSeriesAlignment": {
       "@id": "lambda:TiltSeriesAlignment"
    },
+   "TiltSeriesAlignmentParameters": {
+      "@id": "lambda:TiltSeriesAlignmentParameters"
+   },
    "Tomogram": {
       "@id": "lambda:Tomogram"
    },
