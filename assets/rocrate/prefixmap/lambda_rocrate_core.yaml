@@ -176,6 +176,12 @@
    "LigandInteraction": {
       "@id": "http://w3id.org/lambda/functional_annotation/LigandInteraction"
    },
+   "Matrix2x2": {
+      "@id": "lambda:Matrix2x2"
+   },
+   "Matrix4x4": {
+      "@id": "lambda:Matrix4x4"
+   },
    "MDSimulationParameters": {
       "@id": "lambda:MDSimulationParameters"
    },

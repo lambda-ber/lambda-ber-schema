@@ -6146,6 +6146,126 @@
             "title": "MDStageEnum",
             "type": "string"
         },
+        "Matrix2x2": {
+            "additionalProperties": false,
+            "description": "A 2x2 matrix of floats, one slot per cell: m11 and m12 are the first row, m21 and m22 the second. A source's nested list [[a, b], [c, d]] is m11: a, m12: b, m21: c, m22: d.",
+            "properties": {
+                "m11": {
+                    "description": "Row 1, column 1",
+                    "type": "number"
+                },
+                "m12": {
+                    "description": "Row 1, column 2",
+                    "type": "number"
+                },
+                "m21": {
+                    "description": "Row 2, column 1",
+                    "type": "number"
+                },
+                "m22": {
+                    "description": "Row 2, column 2",
+                    "type": "number"
+                }
+            },
+            "required": [
+                "m11",
+                "m12",
+                "m21",
+                "m22"
+            ],
+            "title": "Matrix2x2",
+            "type": "object"
+        },
+        "Matrix4x4": {
+            "additionalProperties": false,
+            "description": "A 4x4 matrix of floats, one slot per cell: m11 is row 1, column 1, m12 is row 1, column 2, and so on to m44. A source's nested list [[a, b, c, d], ...] fills m11, m12, m13, m14 from its first row.",
+            "properties": {
+                "m11": {
+                    "description": "Row 1, column 1",
+                    "type": "number"
+                },
+                "m12": {
+                    "description": "Row 1, column 2",
+                    "type": "number"
+                },
+                "m13": {
+                    "description": "Row 1, column 3",
+                    "type": "number"
+                },
+                "m14": {
+                    "description": "Row 1, column 4",
+                    "type": "number"
+                },
+                "m21": {
+                    "description": "Row 2, column 1",
+                    "type": "number"
+                },
+                "m22": {
+                    "description": "Row 2, column 2",
+                    "type": "number"
+                },
+                "m23": {
+                    "description": "Row 2, column 3",
+                    "type": "number"
+                },
+                "m24": {
+                    "description": "Row 2, column 4",
+                    "type": "number"
+                },
+                "m31": {
+                    "description": "Row 3, column 1",
+                    "type": "number"
+                },
+                "m32": {
+                    "description": "Row 3, column 2",
+                    "type": "number"
+                },
+                "m33": {
+                    "description": "Row 3, column 3",
+                    "type": "number"
+                },
+                "m34": {
+                    "description": "Row 3, column 4",
+                    "type": "number"
+                },
+                "m41": {
+                    "description": "Row 4, column 1",
+                    "type": "number"
+                },
+                "m42": {
+                    "description": "Row 4, column 2",
+                    "type": "number"
+                },
+                "m43": {
+                    "description": "Row 4, column 3",
+                    "type": "number"
+                },
+                "m44": {
+                    "description": "Row 4, column 4",
+                    "type": "number"
+                }
+            },
+            "required": [
+                "m11",
+                "m12",
+                "m13",
+                "m14",
+                "m21",
+                "m22",
+                "m23",
+                "m24",
+                "m31",
+                "m32",
+                "m33",
+                "m34",
+                "m41",
+                "m42",
+                "m43",
+                "m44"
+            ],
+            "title": "Matrix4x4",
+            "type": "object"
+        },
         "MeasurementConditions": {
             "additionalProperties": false,
             "description": "Conditions under which biophysical measurements were made",
@@ -13063,6 +13183,17 @@
             "additionalProperties": false,
             "description": "One alignment of a tilt series: the transforms that register its images to a common frame so a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.",
             "properties": {
+                "affine_transformation_matrix": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Matrix4x4"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "A 4x4 homogeneous affine transformation of the volume, such as the flip or rotation the portal records for an author-submitted tomogram. Omitted means none was recorded; the portal's default is the identity."
+                },
                 "alignment_method": {
                     "$ref": "#/$defs/AlignmentMethodEnum",
                     "description": "What the alignment was computed from"
@@ -13099,6 +13230,17 @@
                         "null"
                     ]
                 },
+                "tilt_offset": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Additional tilt offset, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
                 "tilt_series_id": {
                     "description": "The tilt series this alignment registers",
                     "type": "string"
@@ -13110,12 +13252,89 @@
                         "null"
                     ]
                 },
+                "volume_dimension_x": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Size along x of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "volume_dimension_y": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Size along y of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "volume_dimension_z": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Size along z of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "volume_offset_x": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Shift along x of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "volume_offset_y": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Shift along y of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
+                "volume_offset_z": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Shift along z of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                },
                 "workflow_id": {
                     "description": "The workflow run that produced this alignment",
                     "type": [
                         "string",
                         "null"
                     ]
+                },
+                "x_rotation_offset": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Additional rotation of the reconstruction volume about its x-axis, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
                 }
             },
             "required": [
@@ -15427,5 +15646,5 @@
     ],
     "title": "lambda-ber-schema",
     "type": "object",
-    "version": "0.1.2.post390.dev0+f48381e065"
+    "version": "0.1.2.post438.dev0+5f9cf2d1"
 }

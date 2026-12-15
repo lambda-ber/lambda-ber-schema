@@ -27,7 +27,7 @@ from pydantic import (
 
 
 metamodel_version = "None"
-version = "0.1.2.post390.dev0+f48381e065"
+version = "0.1.2.post438.dev0+5f9cf2d1"
 
 
 class ConfiguredBaseModel(BaseModel):
@@ -8096,9 +8096,15 @@ class TiltSeriesAlignment(NamedThing):
     """
     One alignment of a tilt series: the transforms that register its images to a common frame so a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['A minimal record for now: what was aligned, how, by which '
-                      'workflow and in which files. Volume offsets, the affine matrix '
-                      'and per-tilt parameters are to follow (#152).'],
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Corresponds to a Biohub CryoET Data Portal Alignment.',
+                      "The portal's alignment sidecar also gives a format (e.g., "
+                      'IMOD): record the producing tool in software_name and the file '
+                      'conventions in the file_format of the files in file_ids.',
+                      'The CETS standard (TomoBabel) models an alignment as an ordered '
+                      'sequence of transforms between named coordinate systems, and '
+                      'its core Affine is 3x3, so the 4x4 matrix here does not map '
+                      'onto it directly. A CETS mapping is left until its converter '
+                      'profiles settle; see docs/background/tomobabel-cets.md.'],
          'from_schema': 'http://w3id.org/lambda/'})
 
     tilt_series_id: str = Field(default=..., description="""The tilt series this alignment registers""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id',
@@ -8114,10 +8120,75 @@ class TiltSeriesAlignment(NamedThing):
                        'WorkflowOutputAssociation',
                        'WorkflowPersonAssociation']} })
     file_ids: Optional[list[str]] = Field(default=None, description="""Files holding the alignment, such as IMOD .xf and .tlt or an AreTomo .aln""", json_schema_extra = { "linkml_meta": {'alias': 'file_ids', 'domain_of': ['TiltSeriesAlignment']} })
+    volume_dimension_x: Optional[QuantityValue] = Field(default=None, description="""Size along x of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_dimension_x',
+         'comments': ['Corresponds to volume_x_dimension (and _y, _z) on a portal '
+                      "Alignment. The portal's class text says voxels, but its fields "
+                      "and data are in Angstroms: TS_026's 12940.8 is its tomogram's "
+                      '960 voxels times 13.48 Angstroms.'],
+         'domain_of': ['TiltSeriesAlignment']} })
+    volume_dimension_y: Optional[QuantityValue] = Field(default=None, description="""Size along y of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_dimension_y', 'domain_of': ['TiltSeriesAlignment']} })
+    volume_dimension_z: Optional[QuantityValue] = Field(default=None, description="""Size along z of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_dimension_z', 'domain_of': ['TiltSeriesAlignment']} })
+    volume_offset_x: Optional[QuantityValue] = Field(default=None, description="""Shift along x of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_offset_x',
+         'comments': ['Corresponds to volume_x_offset (and _y, _z) on a portal '
+                      'Alignment, which describes it as relative to the canonical '
+                      'tomogram.'],
+         'domain_of': ['TiltSeriesAlignment']} })
+    volume_offset_y: Optional[QuantityValue] = Field(default=None, description="""Shift along y of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_offset_y', 'domain_of': ['TiltSeriesAlignment']} })
+    volume_offset_z: Optional[QuantityValue] = Field(default=None, description="""Shift along z of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_offset_z', 'domain_of': ['TiltSeriesAlignment']} })
+    x_rotation_offset: Optional[QuantityValue] = Field(default=None, description="""Additional rotation of the reconstruction volume about its x-axis, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'x_rotation_offset', 'domain_of': ['TiltSeriesAlignment']} })
+    tilt_offset: Optional[QuantityValue] = Field(default=None, description="""Additional tilt offset, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_offset', 'domain_of': ['TiltSeriesAlignment']} })
+    affine_transformation_matrix: Optional[Matrix4x4] = Field(default=None, description="""A 4x4 homogeneous affine transformation of the volume, such as the flip or rotation the portal records for an author-submitted tomogram. Omitted means none was recorded; the portal's default is the identity.""", json_schema_extra = { "linkml_meta": {'alias': 'affine_transformation_matrix',
+         'comments': ['Copied as the source gives it. Neither the portal nor this '
+                      'schema fixes the direction of the mapping, the axis order, the '
+                      'origin or the handedness, so two matrices from different '
+                      'sources are not comparable on their values alone.'],
+         'domain_of': ['TiltSeriesAlignment']} })
     id: str = Field(default=..., description="""Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.""", json_schema_extra = { "linkml_meta": {'alias': 'id', 'domain_of': ['Attribute', 'NamedThing']} })
     title: Optional[str] = Field(default=None, description="""A human-readable name or title for this entity""", json_schema_extra = { "linkml_meta": {'alias': 'title', 'domain_of': ['NamedThing'], 'slot_uri': 'dcterms:title'} })
     description: Optional[str] = Field(default=None, description="""A detailed textual description of this entity""", json_schema_extra = { "linkml_meta": {'alias': 'description',
          'domain_of': ['NamedThing', 'AttributeGroup', 'SampleComponentInteraction']} })
+
+
+class Matrix4x4(ConfiguredBaseModel):
+    """
+    A 4x4 matrix of floats, one slot per cell: m11 is row 1, column 1, m12 is row 1, column 2, and so on to m44. A source's nested list [[a, b, c, d], ...] fills m11, m12, m13, m14 from its first row.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['One named slot per cell rather than a list: in the Turtle and '
+                      'SQL outputs a list of floats loses its order and repeated '
+                      'values, and the LinkML array extension does not load in the '
+                      'Python dataclasses that make test uses (tried at LinkML 1.9.4 '
+                      'and 1.12.1; linkml/linkml#4375).'],
+         'from_schema': 'http://w3id.org/lambda/'})
+
+    m11: float = Field(default=..., description="""Row 1, column 1""", json_schema_extra = { "linkml_meta": {'alias': 'm11', 'domain_of': ['Matrix4x4', 'Matrix2x2']} })
+    m12: float = Field(default=..., description="""Row 1, column 2""", json_schema_extra = { "linkml_meta": {'alias': 'm12', 'domain_of': ['Matrix4x4', 'Matrix2x2']} })
+    m13: float = Field(default=..., description="""Row 1, column 3""", json_schema_extra = { "linkml_meta": {'alias': 'm13', 'domain_of': ['Matrix4x4']} })
+    m14: float = Field(default=..., description="""Row 1, column 4""", json_schema_extra = { "linkml_meta": {'alias': 'm14', 'domain_of': ['Matrix4x4']} })
+    m21: float = Field(default=..., description="""Row 2, column 1""", json_schema_extra = { "linkml_meta": {'alias': 'm21', 'domain_of': ['Matrix4x4', 'Matrix2x2']} })
+    m22: float = Field(default=..., description="""Row 2, column 2""", json_schema_extra = { "linkml_meta": {'alias': 'm22', 'domain_of': ['Matrix4x4', 'Matrix2x2']} })
+    m23: float = Field(default=..., description="""Row 2, column 3""", json_schema_extra = { "linkml_meta": {'alias': 'm23', 'domain_of': ['Matrix4x4']} })
+    m24: float = Field(default=..., description="""Row 2, column 4""", json_schema_extra = { "linkml_meta": {'alias': 'm24', 'domain_of': ['Matrix4x4']} })
+    m31: float = Field(default=..., description="""Row 3, column 1""", json_schema_extra = { "linkml_meta": {'alias': 'm31', 'domain_of': ['Matrix4x4']} })
+    m32: float = Field(default=..., description="""Row 3, column 2""", json_schema_extra = { "linkml_meta": {'alias': 'm32', 'domain_of': ['Matrix4x4']} })
+    m33: float = Field(default=..., description="""Row 3, column 3""", json_schema_extra = { "linkml_meta": {'alias': 'm33', 'domain_of': ['Matrix4x4']} })
+    m34: float = Field(default=..., description="""Row 3, column 4""", json_schema_extra = { "linkml_meta": {'alias': 'm34', 'domain_of': ['Matrix4x4']} })
+    m41: float = Field(default=..., description="""Row 4, column 1""", json_schema_extra = { "linkml_meta": {'alias': 'm41', 'domain_of': ['Matrix4x4']} })
+    m42: float = Field(default=..., description="""Row 4, column 2""", json_schema_extra = { "linkml_meta": {'alias': 'm42', 'domain_of': ['Matrix4x4']} })
+    m43: float = Field(default=..., description="""Row 4, column 3""", json_schema_extra = { "linkml_meta": {'alias': 'm43', 'domain_of': ['Matrix4x4']} })
+    m44: float = Field(default=..., description="""Row 4, column 4""", json_schema_extra = { "linkml_meta": {'alias': 'm44', 'domain_of': ['Matrix4x4']} })
+
+
+class Matrix2x2(ConfiguredBaseModel):
+    """
+    A 2x2 matrix of floats, one slot per cell: m11 and m12 are the first row, m21 and m22 the second. A source's nested list [[a, b], [c, d]] is m11: a, m12: b, m21: c, m22: d.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Named cells for the reason given on Matrix4x4.'],
+         'from_schema': 'http://w3id.org/lambda/'})
+
+    m11: float = Field(default=..., description="""Row 1, column 1""", json_schema_extra = { "linkml_meta": {'alias': 'm11', 'domain_of': ['Matrix4x4', 'Matrix2x2']} })
+    m12: float = Field(default=..., description="""Row 1, column 2""", json_schema_extra = { "linkml_meta": {'alias': 'm12', 'domain_of': ['Matrix4x4', 'Matrix2x2']} })
+    m21: float = Field(default=..., description="""Row 2, column 1""", json_schema_extra = { "linkml_meta": {'alias': 'm21', 'domain_of': ['Matrix4x4', 'Matrix2x2']} })
+    m22: float = Field(default=..., description="""Row 2, column 2""", json_schema_extra = { "linkml_meta": {'alias': 'm22', 'domain_of': ['Matrix4x4', 'Matrix2x2']} })
 
 
 class Image(NamedThing):
@@ -10117,6 +10188,8 @@ DataFile.model_rebuild()
 TiltSeries.model_rebuild()
 TiltSeriesAcquisition.model_rebuild()
 TiltSeriesAlignment.model_rebuild()
+Matrix4x4.model_rebuild()
+Matrix2x2.model_rebuild()
 Image.model_rebuild()
 Image2D.model_rebuild()
 Image3D.model_rebuild()

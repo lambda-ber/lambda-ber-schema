@@ -1,5 +1,5 @@
 # metamodel_version: 1.7.0
-# version: 0.1.2.post390.dev0+f48381e065
+# version: 0.1.2.post438.dev0+5f9cf2d1
 enum AffinityUnitEnum
   {
     molar
@@ -1865,6 +1865,34 @@ type LigandInteraction
     interactionDistance: Float
   }
 
+type Matrix2x2
+  {
+    m11: Float!
+    m12: Float!
+    m21: Float!
+    m22: Float!
+  }
+
+type Matrix4x4
+  {
+    m11: Float!
+    m12: Float!
+    m13: Float!
+    m14: Float!
+    m21: Float!
+    m22: Float!
+    m23: Float!
+    m24: Float!
+    m31: Float!
+    m32: Float!
+    m33: Float!
+    m34: Float!
+    m41: Float!
+    m42: Float!
+    m43: Float!
+    m44: Float!
+  }
+
 type MDSimulationParameters
   {
     description: String
@@ -2856,6 +2884,15 @@ type TiltSeriesAlignment
     softwareName: String
     workflowId: WorkflowRun
     fileIds: [DataFile]
+    volumeDimensionX: QuantityValue
+    volumeDimensionY: QuantityValue
+    volumeDimensionZ: QuantityValue
+    volumeOffsetX: QuantityValue
+    volumeOffsetY: QuantityValue
+    volumeOffsetZ: QuantityValue
+    xRotationOffset: QuantityValue
+    tiltOffset: QuantityValue
+    affineTransformationMatrix: Matrix4x4
   }
 
 type Tomogram

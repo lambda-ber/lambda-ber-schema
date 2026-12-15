@@ -1,6 +1,6 @@
 id: http://w3id.org/lambda/
 name: lambda-ber-schema
-version: "0.1.2.post390.dev0+f48381e065" # Managed by uv-dynamic-versioning
+version: "0.1.2.post438.dev0+5f9cf2d1" # Managed by uv-dynamic-versioning
 description: |
   lambda-ber-schema is a comprehensive schema for representing multimodal structural biology imaging data, 
   from atomic-resolution structures to tissue-level organization. It supports diverse experimental 
@@ -3129,7 +3129,9 @@ classes:
       a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the
       one it was reconstructed from in Tomogram.alignment_id.
     comments:
-      - "A minimal record for now: what was aligned, how, by which workflow and in which files. Volume offsets, the affine matrix and per-tilt parameters are to follow (#152)."
+      - "Corresponds to a Biohub CryoET Data Portal Alignment."
+      - "The portal's alignment sidecar also gives a format (e.g., IMOD): record the producing tool in software_name and the file conventions in the file_format of the files in file_ids."
+      - "The CETS standard (TomoBabel) models an alignment as an ordered sequence of transforms between named coordinate systems, and its core Affine is 3x3, so the 4x4 matrix here does not map onto it directly. A CETS mapping is left until its converter profiles settle; see docs/background/tomobabel-cets.md."
     attributes:
       tilt_series_id:
         description: "The tilt series this alignment registers"
@@ -3151,6 +3153,145 @@ classes:
         description: "Files holding the alignment, such as IMOD .xf and .tlt or an AreTomo .aln"
         range: DataFile
         multivalued: true
+      volume_dimension_x:
+        description: "Size along x of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "Corresponds to volume_x_dimension (and _y, _z) on a portal Alignment. The portal's class text says voxels, but its fields and data are in Angstroms: TS_026's 12940.8 is its tomogram's 960 voxels times 13.48 Angstroms."
+      volume_dimension_y:
+        description: "Size along y of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      volume_dimension_z:
+        description: "Size along z of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      volume_offset_x:
+        description: "Shift along x of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+        comments:
+          - "Corresponds to volume_x_offset (and _y, _z) on a portal Alignment, which describes it as relative to the canonical tomogram."
+      volume_offset_y:
+        description: "Shift along y of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      volume_offset_z:
+        description: "Shift along z of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      x_rotation_offset:
+        description: "Additional rotation of the reconstruction volume about its x-axis, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      tilt_offset:
+        description: "Additional tilt offset, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+      affine_transformation_matrix:
+        description: "A 4x4 homogeneous affine transformation of the volume, such as the flip or rotation the portal records for an author-submitted tomogram. Omitted means none was recorded; the portal's default is the identity."
+        range: Matrix4x4
+        inlined: true
+        comments:
+          - "Copied as the source gives it. Neither the portal nor this schema fixes the direction of the mapping, the axis order, the origin or the handedness, so two matrices from different sources are not comparable on their values alone."
+
+  Matrix4x4:
+    description: >-
+      A 4x4 matrix of floats, one slot per cell: m11 is row 1, column 1, m12 is row 1, column 2, and
+      so on to m44. A source's nested list [[a, b, c, d], ...] fills m11, m12, m13, m14 from its
+      first row.
+    comments:
+      - "One named slot per cell rather than a list: in the Turtle and SQL outputs a list of floats loses its order and repeated values, and the LinkML array extension does not load in the Python dataclasses that make test uses (tried at LinkML 1.9.4 and 1.12.1; linkml/linkml#4375)."
+    attributes:
+      m11:
+        description: "Row 1, column 1"
+        range: float
+        required: true
+      m12:
+        description: "Row 1, column 2"
+        range: float
+        required: true
+      m13:
+        description: "Row 1, column 3"
+        range: float
+        required: true
+      m14:
+        description: "Row 1, column 4"
+        range: float
+        required: true
+      m21:
+        description: "Row 2, column 1"
+        range: float
+        required: true
+      m22:
+        description: "Row 2, column 2"
+        range: float
+        required: true
+      m23:
+        description: "Row 2, column 3"
+        range: float
+        required: true
+      m24:
+        description: "Row 2, column 4"
+        range: float
+        required: true
+      m31:
+        description: "Row 3, column 1"
+        range: float
+        required: true
+      m32:
+        description: "Row 3, column 2"
+        range: float
+        required: true
+      m33:
+        description: "Row 3, column 3"
+        range: float
+        required: true
+      m34:
+        description: "Row 3, column 4"
+        range: float
+        required: true
+      m41:
+        description: "Row 4, column 1"
+        range: float
+        required: true
+      m42:
+        description: "Row 4, column 2"
+        range: float
+        required: true
+      m43:
+        description: "Row 4, column 3"
+        range: float
+        required: true
+      m44:
+        description: "Row 4, column 4"
+        range: float
+        required: true
+
+  Matrix2x2:
+    description: >-
+      A 2x2 matrix of floats, one slot per cell: m11 and m12 are the first row, m21 and m22 the
+      second. A source's nested list [[a, b], [c, d]] is m11: a, m12: b, m21: c, m22: d.
+    comments:
+      - "Named cells for the reason given on Matrix4x4."
+    attributes:
+      m11:
+        description: "Row 1, column 1"
+        range: float
+        required: true
+      m12:
+        description: "Row 1, column 2"
+        range: float
+        required: true
+      m21:
+        description: "Row 2, column 1"
+        range: float
+        required: true
+      m22:
+        description: "Row 2, column 2"
+        range: float
+        required: true
 
   Image:
     is_a: NamedThing
