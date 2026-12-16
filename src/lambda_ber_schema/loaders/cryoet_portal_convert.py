@@ -181,6 +181,16 @@ class RunBuilder:
         self.added: set[str] = set()
         self.warnings: list[str] = []
         self.left_out: Counter[str] = Counter()
+        #: ORCID of each dataset author, by name
+        self.orcids = {
+            row["name"].strip(): match[0]
+            for row in self.rows("DatasetAuthor")
+            if (match := _ORCID.search(row.get("orcid") or ""))
+        }
+        #: DataFile id of each frame, filled by tilt_series
+        self.frame_files: dict[int, str | None] = {}
+        #: TiltSeries id of each alignment, filled by alignments and read by tomograms and place
+        self.series_of: dict[int, str] = {}
 
     # ---- helpers -------------------------------------------------------------------------
 
@@ -262,11 +272,6 @@ class RunBuilder:
     # ---- the whole dataset -----------------------------------------------------------------
 
     def build(self) -> dict:
-        self.orcids = {
-            row["name"].strip(): match[0]
-            for row in self.rows("DatasetAuthor")
-            if (match := _ORCID.search(row.get("orcid") or ""))
-        }
         self.study()
         self.sample()
         self.experiment()
@@ -444,7 +449,6 @@ class RunBuilder:
             self.file(self.run_id, f"gain-{row['id']}", row["s3FilePath"], "gain_reference")
         for row in self.rows("FrameAcquisitionFile"):
             self.file(self.run_id, f"mdoc-{row['id']}", row["s3MdocPath"], "metadata")
-        self.frame_files = {}
         for row in self.rows("Frame"):
             corrected = row["isGainCorrected"]
             self.frame_files[row["id"]] = self.file(
@@ -559,7 +563,6 @@ class RunBuilder:
         known = {self.series_id(row["id"]) for row in series}
         fallback = (f"{self.run_id}/tilt_series" if not series
                     else self.series_id(series[0]["id"]) if len(series) == 1 else None)
-        self.series_of: dict[int, str] = {}
         for row in rows:
             number = row["tiltseriesId"]
             series_id = self.series_id(number) if number else fallback
