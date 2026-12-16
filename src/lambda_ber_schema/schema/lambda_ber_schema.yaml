@@ -6118,22 +6118,43 @@ enums:
         description: "Membrane protein sample"
       virus:
         description: "Viral particle"
+        close_mappings:
+          - cdp:sample_type_enum.virus
       organelle:
         description: "Cellular organelle"
+        close_mappings:
+          - cdp:sample_type_enum.organelle
       cell:
         description: "Whole cell, as for cryo-electron tomography of a lamella"
+        exact_mappings:
+          - cdp:sample_type_enum.cell
+        narrow_mappings:
+          - cdp:sample_type_enum.cell_line
+          - cdp:sample_type_enum.primary_cell_culture
       tissue:
         description: "Tissue or tissue section"
+        exact_mappings:
+          - cdp:sample_type_enum.tissue
       organism:
         description: "Whole small multicellular organism, or sections through one"
+        exact_mappings:
+          - cdp:sample_type_enum.organism
       organoid:
         description: "Organoid, or sections through one"
+        exact_mappings:
+          - cdp:sample_type_enum.organoid
       in_vitro:
         description: "Reconstituted system or mixture made outside a cell, such as purified proteins added to a lysate"
+        exact_mappings:
+          - cdp:sample_type_enum.in_vitro
       in_silico:
         description: "Simulated specimen that never existed physically"
+        exact_mappings:
+          - cdp:sample_type_enum.in_silico
       other:
         description: "Any other kind of sample; say what it is in the description"
+        exact_mappings:
+          - cdp:sample_type_enum.other
 
   PreparationTypeEnum:
     description: "Types of sample preparation"
@@ -6813,6 +6834,8 @@ enums:
         description: "Electron/photon counting mode"
         comments:
           - "Individual electron/photon events are counted"
+        exact_mappings:
+          - cdp:tiltseries_camera_acquire_mode_enum.counting
       integrating:
         description: "Integrating mode (analog)"
         comments:
@@ -6821,10 +6844,16 @@ enums:
         description: "Super-resolution mode with oversampling"
         comments:
           - "Cryo-EM mode with smaller effective pixel size via oversampling"
+        exact_mappings:
+          - cdp:tiltseries_camera_acquire_mode_enum.superresolution
       linear:
         description: "Linear response mode"
+        exact_mappings:
+          - cdp:tiltseries_camera_acquire_mode_enum.linear
       correlated_double_sampling:
         description: "Correlated double sampling mode"
+        exact_mappings:
+          - cdp:tiltseries_camera_acquire_mode_enum.cds
 
   XRaySourceTypeEnum:
     description: "Types of X-ray sources"
@@ -8075,8 +8104,12 @@ enums:
     permissible_values:
       global_alignment:
         description: "Only a rigid alignment of each image is available"
+        exact_mappings:
+          - cdp:alignment_type_enum.GLOBAL
       local_alignment:
         description: "A non-rigid alignment of each image is available"
+        exact_mappings:
+          - cdp:alignment_type_enum.LOCAL
 
   AlignmentMethodEnum:
     description: "What a tilt-series alignment was computed from"
@@ -8085,12 +8118,20 @@ enums:
     permissible_values:
       fiducial_based:
         description: "Computed from fiducial markers"
+        exact_mappings:
+          - cdp:alignment_method_type_enum.fiducial_based
       patch_tracking:
         description: "Computed by tracking patches of the specimen, without fiducials, as IMOD does"
+        close_mappings:
+          - cdp:alignment_method_type_enum.patch_tracking
       projection_matching:
         description: "Computed by matching the images to projections of a reconstruction, as AreTomo does"
+        close_mappings:
+          - cdp:alignment_method_type_enum.projection_matching
       simulated:
         description: "Derived from the known geometry of a simulated tilt series"
+        exact_mappings:
+          - cdp:alignment_method_type_enum.simulated
 
   FiducialAlignmentStatusEnum:
     description: "Whether a tomogram's alignment used fiducial markers"
@@ -8099,8 +8140,12 @@ enums:
     permissible_values:
       fiducial:
         description: "Aligned with fiducial markers"
+        exact_mappings:
+          - cdp:fiducial_alignment_status_enum.FIDUCIAL
       non_fiducial:
         description: "Aligned without fiducial markers"
+        exact_mappings:
+          - cdp:fiducial_alignment_status_enum.NON_FIDUCIAL
 
   TomogramProcessingEnum:
     description: "Processing applied to a tomogram after reconstruction"
@@ -8109,14 +8154,24 @@ enums:
     permissible_values:
       raw:
         description: "Not processed after reconstruction"
+        exact_mappings:
+          - cdp:tomogram_processing_enum.raw
       denoised:
         description: "Denoised"
+        exact_mappings:
+          - cdp:tomogram_processing_enum.denoised
       filtered:
         description: "Filtered"
+        exact_mappings:
+          - cdp:tomogram_processing_enum.filtered
       filtered_even:
         description: "Filtered, and created from the even frames only"
+        exact_mappings:
+          - cdp:tomogram_processing_enum.filtered_even
       filtered_odd:
         description: "Filtered, and created from the odd frames only"
+        exact_mappings:
+          - cdp:tomogram_processing_enum.filtered_odd
 
   TomogramReconstructionMethodEnum:
     description: "Algorithm used to reconstruct a tomogram"
@@ -8125,14 +8180,24 @@ enums:
     permissible_values:
       wbp:
         description: "Weighted back-projection"
+        exact_mappings:
+          - cdp:tomogram_reconstruction_method_enum.WBP
       sart:
         description: "Simultaneous algebraic reconstruction technique"
+        exact_mappings:
+          - cdp:tomogram_reconstruction_method_enum.SART
       sirt:
         description: "Simultaneous iterative reconstruction technique"
+        exact_mappings:
+          - cdp:tomogram_reconstruction_method_enum.SIRT
       fourier_space:
         description: "Fourier-space reconstruction"
+        exact_mappings:
+          - cdp:tomogram_reconstruction_method_enum.Fourier%20Space
       unknown:
         description: "The source states that the method is not known; leave the field unset when the source says nothing"
+        exact_mappings:
+          - cdp:tomogram_reconstruction_method_enum.Unknown
 
   AnnotationMethodTypeEnum:
     description: "How far a spatial annotation was made by hand or by software"
@@ -8141,12 +8206,20 @@ enums:
     permissible_values:
       manual:
         description: "Made by hand"
+        exact_mappings:
+          - cdp:annotation_method_type_enum.manual
       automated:
         description: "Made by software, with no manual step"
+        exact_mappings:
+          - cdp:annotation_method_type_enum.automated
       hybrid:
         description: "Made by software and by hand together, such as a network's prediction that a person corrected"
+        exact_mappings:
+          - cdp:annotation_method_type_enum.hybrid
       simulated:
         description: "Known from a simulation rather than found in an image"
+        exact_mappings:
+          - cdp:annotation_method_type_enum.simulated
 
   AnnotationMethodLinkTypeEnum:
     description: "What a link to an annotation method points at"
@@ -8155,14 +8228,24 @@ enums:
     permissible_values:
       source_code:
         description: "Source code of the method"
+        exact_mappings:
+          - cdp:annotation_method_link_type_enum.source_code
       models_weights:
         description: "Weights of the trained model used"
+        exact_mappings:
+          - cdp:annotation_method_link_type_enum.models_weights
       documentation:
         description: "Documentation of the method"
+        exact_mappings:
+          - cdp:annotation_method_link_type_enum.documentation
       website:
         description: "Website of the method or tool"
+        exact_mappings:
+          - cdp:annotation_method_link_type_enum.website
       other:
         description: "Any other resource"
+        exact_mappings:
+          - cdp:annotation_method_link_type_enum.other
 
   AnnotationShapeTypeEnum:
     description: "Kind of geometry that represents a spatial annotation"
@@ -8172,22 +8255,38 @@ enums:
     permissible_values:
       point:
         description: "A list of positions"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.Point
       oriented_point:
         description: "A list of positions, each with an orientation"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.OrientedPoint
       segmentation_mask:
         description: "A volume marking which voxels belong to the object"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.SegmentationMask
       instance_segmentation_mask:
         description: "A volume in which each instance of the object has its own label"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.InstanceSegmentationMask
       instance_segmentation:
         description: "A list of points, each labelled with the instance it belongs to"
         comments:
           - "The portal's description says a volume, but every file it has published for this shape is NDJSON; its volumes are instance_segmentation_mask."
+        close_mappings:
+          - cdp:annotation_file_shape_type_enum.InstanceSegmentation
       mesh:
         description: "A surface mesh"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.Mesh
       global_caption:
         description: "A text caption for the whole tomogram"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.GlobalCaption
       annotation_caption:
         description: "A text caption for each instance of another shape"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.AnnotationCaption
 
   TiltingSchemeEnum:
     description: "Stage tilting scheme used during data collection, including `none` for untilted acquisitions"
