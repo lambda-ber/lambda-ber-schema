@@ -245,3 +245,57 @@ def test_turtle_keeps_every_cell_including_repeated_values(dataclasses):
     rotation = matrix_cells("in_plane_rotation")
     assert len(rotation) == 4
     assert rotation["m11"] == rotation["m22"]
+
+
+def test_two_alignments_of_one_tilt_series_keep_their_own_rows(dataclasses):
+    """tilt_index repeats across alignments, so a row is found by alignment_id and tilt_index
+    together. Both loaders and the Turtle output must keep the two sets apart."""
+    import rdflib
+    from linkml_runtime.dumpers import rdflib_dumper
+    from linkml_runtime.loaders import yaml_loader
+
+    record = ts026()
+    first = record["tilt_series_alignments"][0]
+    second = copy.deepcopy(first)
+    second["id"] = "lambdaber:alignment_ts026_second"
+    record["tilt_series_alignments"].append(second)
+
+    first_rows = record["tilt_series_alignment_parameters"][:3]
+    second_rows = copy.deepcopy(first_rows)
+    for row in second_rows:
+        row["alignment_id"] = second["id"]
+        row["x_offset"]["numeric_value"] += 1.0
+    record["tilt_series_alignment_parameters"] = first_rows + second_rows
+    expected = {
+        (row["alignment_id"], row["tilt_index"]): row["x_offset"]["numeric_value"]
+        for row in first_rows + second_rows
+    }
+    assert len(expected) == 6
+
+    dataset = yaml_loader.load_any(copy.deepcopy(record), target_class=dataclasses.Dataset)
+    for loaded in (model.Dataset(**record), dataset):
+        assert len(loaded.tilt_series_alignments) == 2
+        assert {a.tilt_series_id for a in loaded.tilt_series_alignments} == {
+            first["tilt_series_id"]
+        }
+        rows = loaded.tilt_series_alignment_parameters
+        assert len(rows) == 6
+        assert {
+            (str(r.alignment_id), r.tilt_index): r.x_offset.numeric_value for r in rows
+        } == expected
+
+    view = SchemaView(str(SCHEMA))
+    graph = rdflib.Graph().parse(data=rdflib_dumper.dumps(dataset, view), format="turtle")
+    row_class = rdflib.URIRef(view.get_uri("TiltSeriesAlignmentParameters", expand=True))
+    in_graph = {}
+    for row in graph.subjects(rdflib.RDF.type, row_class):
+        values = {str(p).rsplit("/", 1)[-1]: o for p, o in graph.predicate_objects(row)}
+        offset = {
+            str(p).rsplit("/", 1)[-1]: o for p, o in graph.predicate_objects(values["x_offset"])
+        }
+        key = (str(values["alignment_id"]), int(values["tilt_index"]))
+        in_graph[key] = float(offset["numeric_value"])
+    assert in_graph == {
+        (view.expand_curie(alignment), index): offset
+        for (alignment, index), offset in expected.items()
+    }
