@@ -93,7 +93,7 @@ CETS defines annotation types for 2D/3D points, vectors and rotations, segmentat
 
 **Core CETS has no dedicated GO or UniProt classification fields**, nor a full annotation method, authorship, evidence, or confidence model. Its Python models reject unknown fields, so adding `ontology_id` directly to core JSON is not a compatible extension. The portal converter preserves biological metadata and provenance in companion files. [Annotations][annotations], [models][models], [portal converter][portal-converter]
 
-LAMBDA already has `ImageFeature.terms` containing `OntologyTerm` values, alongside protein-level GO and UniProt support. A useful extension would link these semantic assertions to explicitly identified CETS geometries and image frames. Keep three identities distinct:
+Since [#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153), LAMBDA's `SpatialAnnotation` carries the object's ontology term, method, authorship and confidence, and links through `AnnotationShape` to the files and the tomogram or alignment whose coordinates they use. A useful extension would map the shapes to CETS geometry types and image frames. Keep three identities distinct:
 
 1. **Object class:** for example, GO's cytosolic ribosome or membrane.
 2. **Observed occurrence:** a particular picked point or segmented region in an image.
@@ -167,7 +167,7 @@ The following is a proposed crosswalk, not an implemented adapter:
 | Region and TiltSeries | TiltSeries (under a session ExperimentRun), Sample, experiment/sample associations | Series identity exists since [#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151); a CETS Region (imaging location) has no record of its own beyond `TiltSeries.run_name` |
 | Tomogram and movie products | Tomogram (with `tilt_series_id` and `alignment_id`), Movie, DataFile | Connect image identity and file provenance to CETS geometry |
 | Coordinate systems and alignments | TiltSeriesAlignment records which alignment a tomogram used, with the portal's volume, 4 × 4 matrix and per-tilt parameters (#152), but no general transform graph | Strong candidate for selective model reuse; specify frame conventions and reconstruction/alignment links |
-| Spatial annotation | ImageFeature, OntologyTerm | Link semantic assertions to identified geometries, source images, methods, and evidence |
+| Spatial annotation | SpatialAnnotation, AnnotationShape, OntologyTerm | Link semantic assertions to identified geometries, source images, methods, and evidence |
 | ParticleMap references | Workflow and file provenance | Retain source annotation and coordinate index, and validate index stability |
 | Nested Dataset | Flat Dataset collections and association tables | Build an explicit crosswalk instead of equating identically named classes |
 

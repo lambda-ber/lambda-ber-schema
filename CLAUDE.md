@@ -31,6 +31,8 @@ The main schema definition is located at `src/lambda_ber_schema/schema/lambda_be
 - **ExperimentRun**: Data collection sessions with quality metrics
 - **TiltSeries**: One cryo-ET tilt series, pointing at its ExperimentRun (`experiment_id`); a session can hold several. Tilt range, scheme, axis and dose go in its inlined `acquisition` (TiltSeriesAcquisition). Tilt images point at it with `Image2D.tilt_series_id`
 - **TiltSeriesAlignment**: One alignment of a tilt series (type, method, software, producing workflow, files), with the reconstruction volume's dimensions and offsets, `x_rotation_offset`, `tilt_offset` and a 4×4 `affine_transformation_matrix`. Tomograms name theirs in `Tomogram.alignment_id`
+- **SpatialAnnotation**: What was located in a tomogram and how: `annotated_object` (an ontology CURIE such as `GO:0022626`), `object_name`, method, confidence, and an optional `sample_component_id` saying which constituent of the sample it is
+- **AnnotationShape**: One geometric representation of a SpatialAnnotation (points, mask, mesh); the coordinates themselves stay in its files
 - **WorkflowRun**: Computational processing workflows
 - **DataFile**: File metadata with checksums
 - **Image/Image2D/Image3D**: Image acquisition data. **Tomogram** (`is_a: Image3D`) is a reconstruction from a tilt series, with `tilt_series_id`, `alignment_id`, `processing` and an enum `reconstruction_method`
@@ -41,6 +43,7 @@ The main schema definition is located at `src/lambda_ber_schema/schema/lambda_be
 - **SampleComponentInteraction**: subject component → object component within one sample, with `interaction_type` (binds, inhibits, is_coordinated_by, base_pairs_with, embedded_in, ...), `interaction_status` (designed, expected, observed, not_observed), stoichiometry, sites, affinity, evidence. Both ends are SampleComponent rows
 - **WorkflowExperimentAssociation**, **WorkflowInputAssociation**, **WorkflowOutputAssociation**
 - **TiltSeriesAlignmentParameters**: the per-tilt rows of one alignment (in-plane shift, `in_plane_rotation`, `volume_x_rotation`, `alignment_tilt_angle`), keyed by `alignment_id` and `tilt_index` (the same numbering as `Image2D.tilt_index`). No `id`
+- **SpatialAnnotationPersonAssociation** (role, author position, `primary_author`), **AnnotationShapeFileAssociation** (shape → file, with `mask_label`), **AnnotationFileReconstructionAssociation** (annotation file → the tomogram, or the alignment and voxel spacing, whose coordinates it uses)
 
 **Supporting classes**: MolecularComposition, BufferComposition, StorageConditions, ExperimentalConditions, etc.
 
@@ -133,6 +136,9 @@ Each major class has minimal required fields to ensure data integrity:
 - **TiltSeries**: `id`, `experiment_id`
 - **TiltSeriesAlignment**: `id`, `tilt_series_id`
 - **TiltSeriesAlignmentParameters**: `alignment_id`, `tilt_index`. One row per pair
+- **SpatialAnnotation**: `id`, `object_name`; `annotated_object` is recommended
+- **AnnotationShape**: `id`, `annotation_id`, `shape_type`
+- **AnnotationFileReconstructionAssociation**: `file_id` and at least one of `tomogram_id`, `alignment_id`; with no `tomogram_id`, `voxel_spacing` is required too
 - **WorkflowRun**: `workflow_code`, `workflow_type`, `software_name`
 - **DataFile**: `file_name`, `file_format`
 - **Image** (and Tomogram): `file_name`
@@ -177,3 +183,5 @@ The `tests/data/valid/` directory contains comprehensive examples covering all s
 12. **Name an image's class when it uses subclass fields**: an entry in `Dataset.images` with `Micrograph`, `Movie`, `Tomogram` or other subclass fields needs `image_type: <ClassName>`, the same rule and the same reasons as `instrument_type` in pitfall 10. After adding an Image subclass, regenerate `src/lambda_ber_schema/pydantic.py` (`make gen-pydantic`); `tests/test_image_subclasses.py` fails until `Dataset.images` admits it
 13. **Tilt values live in one place**: for a run with TiltSeries rows, put tilt range, scheme, axis and dose on `TiltSeries.acquisition`, not on the ExperimentRun as well. The flat ExperimentRun tilt fields are for a run described without TiltSeries rows. A run with one tilt series may repeat them, and then the two must agree; a run with several tilt series leaves them unset, since no single value fits
 14. **Matrices are named cells, not lists**: write a matrix as an inlined `Matrix4x4` or `Matrix2x2` with every cell set (`m11`, `m12`, … row then column), converting a source's nested list row by row. Don't model a new matrix as a multivalued float slot or with the LinkML `array:` extension: the Turtle and SQL outputs lose a list's order and repeated values, and `make test`'s dataclass loader rejects arrays (linkml/linkml#4375). Revisit once that is fixed
+15. **A located object is not a protein annotation**: the GO term in `SpatialAnnotation.annotated_object` classifies what was found in the image. Don't copy it into `ProteinAnnotation`, and don't create a Protein row unless the object is a protein. Use `sample_component_id` to tie the object to the sample's inventory; the component must belong to the imaged sample, which nothing in the schema checks
+16. **The Pydantic models do not enforce a class's `rules:`**: they check required slots, types and enum values, but build a `SampleComponent` of type `protein` with no `protein_id`, or an `AnnotationFileReconstructionAssociation` with neither `tomogram_id` nor `alignment_id`, without complaint. Before trusting data built in Python, serialize it with `dataset_to_dict()` and run `linkml-validate` on the result. Don't write unset fields out as null: the rules count a null `tomogram_id` as present

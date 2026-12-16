@@ -8,7 +8,7 @@ Research date: 2026-09-15. Scope: the Biohub CryoET Data Portal metadata and API
 
 For the separate CZII-funded interchange effort, see [TomoBabel / CETS](tomobabel-cets.md), which covers coordinate systems, processing-tool converters, spatial annotations, and their relationship to LAMBDA and the portal. How the two fit together, and which one LAMBDA follows for what, is summarized in [Relationship to TomoBabel / CETS](#relationship-to-tomobabel-cets).
 
-The portal is a useful reference for extending LAMBDA's cryoET support. Both projects use LinkML. LAMBDA already represents acquisition parameters, instruments, preparation, workflows, movies, 3D images and, since [#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151), tilt series, alignments and tomograms as their own records, and since [#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152) the alignment's volume, matrix and per-tilt parameters. The biggest remaining opportunities are coordinate-frame conventions and spatial annotation entities.
+The portal is a useful reference for extending LAMBDA's cryoET support. Both projects use LinkML. LAMBDA already represents acquisition parameters, instruments, preparation, workflows, movies, 3D images and, since [#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151), tilt series, alignments and tomograms as their own records, and since [#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152) the alignment's volume, matrix and per-tilt parameters, and since [#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153) spatial annotations. The biggest remaining opportunities are coordinate-frame conventions and a loader.
 
 The portal's source has several distinct schema layers; “the Biohub schema” does not identify a single interchangeable serialization. The backend snapshot inspected was `a991047558b09decf1a3f323adc6b24a8e8eef54`. The local schema baseline was `cdb7221a57c7439cf371847fd6a2989d7cb71678`.
 
@@ -66,7 +66,7 @@ The schema separates the annotation's scientific meaning and provenance from its
 
 Current shape enum values are `SegmentationMask`, `OrientedPoint`, `Point`, `InstanceSegmentation`, `InstanceSegmentationMask`, `Mesh`, `GlobalCaption`, and `AnnotationCaption`. Method types include `manual`, `automated`, `hybrid`, and `simulated`. Source formats vary by shape, including MRC/Zarr masks, STAR and other point formats, and mesh formats such as OBJ/STL/VTK/GLB. Do not interpret all source formats as uniform portal download formats. [Common definitions](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/common.yaml)
 
-Object identifiers can use GO, UniProtKB, UBERON, CHEBI, CDPO, CL, or PDB. This is broader than a protein entity: membranes, cellular structures, chemicals, and artifacts can be targets. CDPO supplies terms for support materials, contamination, fiducials, and image artifacts. [Identifier definitions](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/common.yaml), [CDPO documentation](https://chanzuckerberg.github.io/cryoet-data-portal/stable/cdpo.html)
+Object identifiers can use GO, UniProtKB, UBERON, CHEBI, CDPO, CL, or PDB. This is broader than a protein entity: membranes, cellular structures, chemicals, and artifacts can be targets. CDPO supplies terms for support materials, contamination, fiducials, and image artifacts; its identifiers do not resolve (see [Spatial annotations](#spatial-annotations-153)). [Identifier definitions](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/common.yaml), [CDPO documentation](https://chanzuckerberg.github.io/cryoet-data-portal/stable/cdpo.html)
 
 ## Real YAML examples and associated image data
 
@@ -188,7 +188,7 @@ For LAMBDA, the practical rule is: **follow the portal for what was imaged and w
 | Sample and biological context | Dataset organism, tissue, cell type, strain, cellular component, disease, development stage | Not in core | Portal; `Sample` fields added in [PR #155](https://github.com/lambda-ber/lambda-ber-schema/pull/155) |
 | Per-tilt acquisition | `PerSectionParameters`, `Frame` | Tilt images and movie stacks; `accumulated_dose` is pre-exposure | Both; they agree, and `Image2D.accumulated_dose` uses the same pre-exposure meaning |
 | Alignment and coordinates | `Alignment` with a 4 × 4 affine, per-tilt offsets and rotation | Coordinate systems and transform sequences; core `Affine` is 3 × 3, conventions set by profiles | Portal fields for what is recorded ([#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152)); CETS for frame conventions, still to map |
-| Annotations | Object identity (GO, UniProtKB, CL, ...), method, software, authors, confidence, shape | Geometry types (points, oriented points, masks, meshes, ...); no ontology or provenance fields | Portal for meaning and provenance, CETS for geometry ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)) |
+| Annotations | Object identity (GO, UniProtKB, CL, ...), method, software, authors, confidence, shape | Geometry types (points, oriented points, masks, meshes, ...); no ontology or provenance fields | Portal for meaning, provenance and shape types ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)); CETS geometry types still to map |
 | Files | MRC and multiscale OME-Zarr, S3 and HTTPS paths | Paths to external files; no checksum or OME-Zarr multiscale model | LAMBDA `DataFile` |
 | Grouping | Deposition, Dataset, Run | Nested Dataset, Region, Average | LAMBDA's flat Dataset with association tables; map each explicitly ([#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154)) |
 
@@ -207,7 +207,7 @@ These are design recommendations inferred from comparison with `src/lambda_ber_s
 | Frame and gain/acquisition files | Movie, DataFile | Partial fit; tilt-series membership (`Image2D.tilt_series_id`) and tilt order exist, gain-reference relationships still need design. |
 | Tomogram | Tomogram (`is_a: Image3D`), WorkflowRun, DataFile | Covered since #151, including its alignment and processing variant; see below. |
 | Alignment and per-section parameters | TiltSeriesAlignment, WorkflowRun | Covered since [#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152): `TiltSeriesAlignment` records what was aligned, how, in which files, the volume, offsets and affine matrix; `TiltSeriesAlignmentParameters` holds the per-section rows. See below. |
-| Annotation/Shape/File | DataFile | File storage alone cannot express object identity, geometry, applicability, and annotation provenance. |
+| Annotation/Shape/File | SpatialAnnotation, AnnotationShape, DataFile and their link tables | Covered since [#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153); see below. |
 | Deposition | Study and generic metadata | No dedicated deposition entity; retain independent submission provenance. |
 
 `ExperimentRun` has `tilting_scheme`, `tilt_angle_min`, `tilt_angle_max`, `tilt_angle_increment`, `tilt_axis_angle`, `number_of_tilt_images`, `dose_per_tilt`, and `total_dose`. Since #151 the same fields also sit on `TiltSeriesAcquisition`, and ownership is defined: for a run with `TiltSeries` rows, the values go on each tilt series's `acquisition`. A run with one tilt series may repeat them, and then the two must agree; a run with several leaves its own tilt fields unset. The flat run fields remain for a run described without tilt-series rows.
@@ -267,21 +267,52 @@ Matrices are `Matrix4x4` and `Matrix2x2`, with one required float slot per cell 
 
 The portal sidecar's `format` (e.g., `IMOD`) and `is_portal_standard`, and the core schema's per-section `beam_tilt`, are not carried: the first is `software_name` plus the file formats of the alignment files, the second is portal bookkeeping, and the third is in neither the portal's API nor the TS_026 data. The TS_026 example carries its alignment's values and all 44 per-section rows.
 
-What still needs new entities is tracked in issues: spatial annotations ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)), and the crosswalk and loader ([#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154)). A probe-neutral acquisition group shared with X-ray micro-CT is [#146](https://github.com/lambda-ber/lambda-ber-schema/issues/146).
+### Spatial annotations (#153)
+
+The fourth step ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)) added the annotation records, keeping the portal's split of meaning, geometry and storage:
+
+| LAMBDA | Portal | Notes |
+| --- | --- | --- |
+| `SpatialAnnotation` (in `Dataset.spatial_annotations`) | `Annotation` | What was located, how, and how far to trust it |
+| `annotated_object`, `object_name`, `object_description`, `object_state`, `object_count` | `object_id`, then the same names | `annotated_object` is the CURIE of an `OntologyTerm`. Leave `object_count` out for a mask the portal gives 0 |
+| `method_type`, `method_links` (`AnnotationMethodLink`) | same names | |
+| `method_description` | `annotation_method` | |
+| `workflow_id`, or `software_name` | `annotation_software` | Prefer a `WorkflowRun` (`segmentation`, `template_matching`, `particle_picking`) |
+| `ground_truth_status`, `confidence_precision`, `confidence_recall`, `ground_truth_used` | same names | Precision and recall are `QuantityValue`, in percent |
+| `annotation_version` | `version` in the metadata file | |
+| `sample_component_id` | none | What LAMBDA adds: the `SampleComponent` the located object is |
+| `SpatialAnnotationPersonAssociation` | `AnnotationAuthor` | `author_position`, `corresponding`, and `primary_author`, which can be true of several people |
+| `AnnotationShape` | `AnnotationShape` | `shape_type` values are the portal's in snake_case |
+| `AnnotationShapeFileAssociation` | `AnnotationFile` (`annotation_shape`) | Optional `mask_label`, for a mask file that labels several kinds of object |
+| `AnnotationFileReconstructionAssociation` | `AnnotationFile` (`alignment`, `tomogram_voxel_spacing`) | Which tomogram, or which alignment and voxel spacing, the file's coordinates use |
+
+**Which coordinates a file uses.** TS_026's ribosome points are voxel positions: all 838 fit the tomogram's 960 × 928 × 1000 voxels, and the records carry no unit. Reading them needs a frame, which the alignment gives, and a voxel spacing. A `tomogram_id` gives both. Where the dataset has no tomogram at the annotation's spacing, use `alignment_id` with `voxel_spacing`. `linkml-validate` and `make test` require a `tomogram_id`, or both of the other two; the Pydantic models do not.
+
+**Identifiers.** Normalize the portal's object identifiers to this schema's prefixes: `UniProtKB:P03630` to `uniprot:P03630`, and `PDB-7BLG`, which is not a CURIE, to `pdb:7BLG`. GO, UBERON, CHEBI, CL and CDPO stay as they are. Where the source's own spelling has to be kept, put it in `additional_properties`. On 2026-12-16 the portal's annotations used GO (124,903), PDB (36,249), UniProtKB (17,894), CDPO (657), CHEBI (101) and CL (10).
+
+**CDPO.** The `CDPO` prefix expands to `http://purl.obolibrary.org/obo/CDPO_`, the base its [own OWL file](https://github.com/uermel/cdpo) uses. Those addresses do not resolve, and neither the OBO Foundry's PURL server nor the Bioregistry knew the prefix on 2026-12-16. The portal used one CDPO term then, `CDPO:0000001` (sample), for its meshes.
+
+**What the portal publishes, as opposed to what it defines.** Its API on 2026-12-16 held NDJSON files for points, oriented points and instance segmentations, MRC and OME-Zarr pairs for masks, and GLB for meshes. It held no `GlobalCaption` or `AnnotationCaption` shape, so LAMBDA carries those two shape types but does not settle how a caption's text is stored. `ground_truth_used` is defined as a filename, but its published values are text such as "author estimation".
+
+**Not carried:** the curator's flags (`is_curator_recommended`, `is_visualization_default`), the file's `source` (author, community or portal), and the ingestion settings (binning, axis order, thresholds), which are portal bookkeeping; and the per-annotation dates, deposition and publication list, which are left to [#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154).
+
+The TS_026 example carries its cytosolic ribosome points and one of its membrane masks, with their 14 authors, files and workflows. Its ribosome annotation points at a `SampleComponent` that LAMBDA adds; the portal has no equivalent.
+
+What still needs new work is tracked in issues: the crosswalk and loader ([#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154)). A probe-neutral acquisition group shared with X-ray micro-CT is [#146](https://github.com/lambda-ber/lambda-ber-schema/issues/146).
 
 ## Conversion pitfalls
 
 1. **Units:** portal accelerating voltage is in volts; pixel/voxel spacing uses angstroms; total flux is electrons per square angstrom. Convert explicitly into LAMBDA `QuantityValue` values and units. Portal precision/recall are percentages on 0–100. [Common definitions](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/common.yaml)
 2. **Tilt range:** file metadata uses a structured min/max range, while the API has a scalar total-range field. A scalar range cannot recover asymmetric endpoints. Prefer sidecars or actual angle lists when needed. [Core](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/metadata.yaml), [API](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/apiv2/schema/schema.yaml)
-3. **Identity:** portal UniProt identifiers use `UniProtKB:`; this repository requires `uniprot:` for Protein identifiers. Normalize deliberately, retain source identifiers, and only create Protein records for protein targets. [Identifier patterns](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/common.yaml)
+3. **Identity:** portal UniProt identifiers use `UniProtKB:`; this repository requires `uniprot:` for Protein identifiers. Its PDB identifiers (`PDB-7BLG`) are not CURIEs. Normalize deliberately, as in [Spatial annotations](#spatial-annotations-153), and only create Protein records for protein targets. [Identifier patterns](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/common.yaml)
 4. **Dates:** portal date fields need explicit serialization into LAMBDA's intentionally string-based date fields. [Core](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/metadata.yaml)
 5. **Storage:** the portal has MRC files and multiscale OME-Zarr directories. `FileFormatEnum` now has `ome_zarr`, documented as a directory: point `file_path` or `storage_uri` at the top-level directory and do not expect a single-file checksum to cover it. [Storage layout](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/README.md)
-6. **Source consistency:** common shape enums include captions, while the inspected `AnnotationFileMetadata.format.any_of` does not list the caption-format enum. Verify generated validators and actual payloads before promising all shapes round-trip through every layer. [Common](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/common.yaml), [metadata files](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/metadata_files/v2.0.0/metadata_files.yaml)
+6. **Source consistency:** common shape enums include captions, while the inspected `AnnotationFileMetadata.format.any_of` does not list the caption-format enum. No caption shape had been published by 2026-12-16, so caption files remain unverified. [Common](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/common.yaml), [metadata files](https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/metadata_files/v2.0.0/metadata_files.yaml)
 
 ## Recommended next steps
 
 1. ~~Define a small cryoET profile reusing existing instruments, preparation, acquisition quantities, workflows, and files.~~ Done for fields and vocabulary; see [What LAMBDA now covers](#what-lambda-now-covers).
-2. ~~Add explicit tilt-series records~~ Done ([#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151)); see [Tilt series, alignments and tomograms](#tilt-series-alignments-and-tomograms-151). ~~Complete the alignment records~~ Done ([#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152)). Add spatial annotation records with object identifiers, shapes, provenance, and file applicability ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)).
+2. ~~Add explicit tilt-series records~~ Done ([#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151)); see [Tilt series, alignments and tomograms](#tilt-series-alignments-and-tomograms-151). ~~Complete the alignment records~~ Done ([#152](https://github.com/lambda-ber/lambda-ber-schema/issues/152)). ~~Add spatial annotation records with object identifiers, shapes, provenance, and file applicability~~ Done ([#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153)); see [Spatial annotations](#spatial-annotations-153).
 3. Keep new entity collections flat in Dataset; use association tables for M:N relationships, consistent with this repository's design.
 4. ~~Add OME-Zarr support~~ (done); write down explicit units/identifier conversion rules ([#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154)).
 5. Validate a crosswalk against one real run with multiple reconstruction variants and annotations, checking transforms, spacing, dose units, and source provenance. Pin both upstream schema and client versions ([#154](https://github.com/lambda-ber/lambda-ber-schema/issues/154)).

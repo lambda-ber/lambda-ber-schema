@@ -1,5 +1,5 @@
 # metamodel_version: 1.7.0
-# version: 0.1.2.post439.dev0+5f9bd3a8
+# version: 0.1.2.post450.dev0+4d15a93b
 enum AffinityUnitEnum
   {
     molar
@@ -21,6 +21,35 @@ enum AlignmentTypeEnum
   {
     global_alignment
     local_alignment
+  }
+
+enum AnnotationMethodLinkTypeEnum
+  {
+    source_code
+    models_weights
+    documentation
+    website
+    other
+  }
+
+enum AnnotationMethodTypeEnum
+  {
+    manual
+    automated
+    hybrid
+    simulated
+  }
+
+enum AnnotationShapeTypeEnum
+  {
+    point
+    oriented_point
+    segmentation_mask
+    instance_segmentation_mask
+    instance_segmentation
+    mesh
+    global_caption
+    annotation_caption
   }
 
 enum AnnotationSourceEnum
@@ -794,6 +823,7 @@ enum OutputTypeEnum
     statistics
     processed_data
     log
+    particle_coordinates
     particle_assignments
     tilt_series_alignment
     tomogram
@@ -1193,6 +1223,38 @@ type AggregatedProteinView
     crossReferences: [DatabaseCrossReference]
   }
 
+type AnnotationFileReconstructionAssociation
+  {
+    fileId: DataFile!
+    tomogramId: Tomogram
+    alignmentId: TiltSeriesAlignment
+    voxelSpacing: QuantityValue
+  }
+
+type AnnotationMethodLink
+  {
+    description: String
+    linkUrl: Uri!
+    linkType: AnnotationMethodLinkTypeEnum
+    linkName: String
+  }
+
+type AnnotationShape
+  {
+    id: Uriorcurie!
+    title: String
+    description: String
+    annotationId: SpatialAnnotation!
+    shapeType: AnnotationShapeTypeEnum!
+  }
+
+type AnnotationShapeFileAssociation
+  {
+    shapeId: AnnotationShape!
+    fileId: DataFile!
+    maskLabel: Integer
+  }
+
 type Any
   {
   }
@@ -1510,6 +1572,8 @@ type Dataset
     workflowRuns: [WorkflowRun]
     dataFiles: [DataFile]
     images: [Image]
+    spatialAnnotations: [SpatialAnnotation]
+    annotationShapes: [AnnotationShape]
     studySampleAssociations: [StudySampleAssociation]
     studyExperimentAssociations: [StudyExperimentAssociation]
     studyWorkflowAssociations: [StudyWorkflowAssociation]
@@ -1524,6 +1588,9 @@ type Dataset
     studyPersonAssociations: [StudyPersonAssociation]
     experimentPersonAssociations: [ExperimentPersonAssociation]
     workflowPersonAssociations: [WorkflowPersonAssociation]
+    spatialAnnotationPersonAssociations: [SpatialAnnotationPersonAssociation]
+    annotationShapeFileAssociations: [AnnotationShapeFileAssociation]
+    annotationFileReconstructionAssociations: [AnnotationFileReconstructionAssociation]
     studyOrganizationAssociations: [StudyOrganizationAssociation]
     studyPublicationAssociations: [StudyPublicationAssociation]
     personOrganizationAssociations: [PersonOrganizationAssociation]
@@ -2736,6 +2803,41 @@ type SmallMolecule
     inchikey: String
     molecularWeightTheoretical: QuantityValue
     crossReferences: [DatabaseCrossReference]
+  }
+
+type SpatialAnnotation
+  {
+    id: Uriorcurie!
+    title: String
+    description: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
+    annotatedObject: OntologyTerm
+    objectName: String!
+    objectDescription: String
+    objectState: String
+    objectCount: Integer
+    sampleComponentId: SampleComponent
+    methodType: AnnotationMethodTypeEnum
+    methodDescription: String
+    softwareName: String
+    workflowId: WorkflowRun
+    methodLinks: [AnnotationMethodLink]
+    groundTruthStatus: Boolean
+    confidencePrecision: QuantityValue
+    confidenceRecall: QuantityValue
+    groundTruthUsed: String
+    annotationVersion: String
+  }
+
+type SpatialAnnotationPersonAssociation
+  {
+    annotationId: SpatialAnnotation!
+    personId: Person!
+    role: PersonRoleEnum
+    authorPosition: Integer
+    corresponding: Boolean
+    primaryAuthor: Boolean
   }
 
 type StorageConditions
