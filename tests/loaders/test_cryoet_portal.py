@@ -467,6 +467,16 @@ def test_load_refuses_an_incomplete_answer():
 
 
 @responses.activate
+def test_rows_the_portal_adds_during_a_fetch_are_fetched_too(monkeypatch):
+    monkeypatch.setattr("lambda_ber_schema.loaders.cryoet_portal.PAGE_SIZE", 2)
+    for page, count in (([1, 2], 3), ([3, 4], 5), ([5], 5)):
+        responses.add(responses.POST, API_URL, json={"data": {
+            "rows": [{"id": i} for i in page], "total": {"aggregate": [{"count": count}]}}})
+    rows = CryoETPortalLoader()._rows("Frame", "frames", "runId", [1])
+    assert [row["id"] for row in rows] == [1, 2, 3, 4, 5]
+
+
+@responses.activate
 def test_load_by_dataset_and_name_and_missing_runs():
     responses.add(responses.POST, API_URL, json={"data": {"runs": []}})
     with pytest.raises(ValueError, match="dataset 10000 has 0 runs named 'nope'"):
