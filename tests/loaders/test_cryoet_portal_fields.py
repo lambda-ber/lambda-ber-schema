@@ -21,6 +21,11 @@ def test_every_api_field_has_a_disposition(portal_fields):
     }
 
 
+def test_the_field_map_is_read_only():
+    with pytest.raises(TypeError):
+        field_map()["Run"]["extra"] = None
+
+
 def test_field_map_targets_are_real_slots(schema_view):
     for record, rules in field_map().items():
         for name, rule in rules.items():

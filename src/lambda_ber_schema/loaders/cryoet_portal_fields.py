@@ -12,6 +12,8 @@ import re
 from dataclasses import dataclass
 from functools import cache
 from importlib import resources
+from types import MappingProxyType
+from typing import Mapping
 
 import yaml
 
@@ -28,11 +30,11 @@ class FieldRule:
 
 
 @cache
-def field_map() -> dict[str, dict[str, FieldRule]]:
+def field_map() -> Mapping[str, Mapping[str, FieldRule]]:
     """
     The rules for every record the loader fetches: record -> field -> rule.
 
-    Every caller gets the same dictionary, so do not change it.
+    Every caller gets the same one, so it is read-only.
 
     Example:
         >>> field_map()["Tiltseries"]["tiltAxis"].targets
@@ -56,7 +58,7 @@ def field_map() -> dict[str, dict[str, FieldRule]]:
             value = rule[disposition]
             targets = tuple(value) if isinstance(value, list) else (value,)
             rules[record][name] = FieldRule(disposition, targets, rule.get("as"))
-    return rules
+    return MappingProxyType({record: MappingProxyType(fields) for record, fields in rules.items()})
 
 
 def records_not_loaded() -> dict[str, str]:
