@@ -18,6 +18,7 @@ from linkml_runtime.utils.schemaview import SchemaView
 from pydantic import ValidationError
 
 from lambda_ber_schema import pydantic as model
+from lambda_ber_schema.loaders.base import dataset_to_dict
 
 REPO = Path(__file__).resolve().parent.parent
 SCHEMA = REPO / "src" / "lambda_ber_schema" / "schema" / "lambda_ber_schema.yaml"
@@ -209,6 +210,18 @@ def test_validator_rejects_an_alignment_with_no_voxel_spacing(validate):
     row = record["annotation_file_reconstruction_associations"][0]
     del row["tomogram_id"], row["voxel_spacing"]
     assert any("voxel_spacing" in message for message in validate(record))
+
+
+def test_a_null_tomogram_passes_the_rule_until_nulls_are_dropped(validate):
+    """The rule asks whether tomogram_id is present, and a null is. dataset_to_dict leaves unset
+    fields out, so a Dataset written that way is checked properly."""
+    record = ts026()
+    row = record["annotation_file_reconstruction_associations"][0]
+    row["tomogram_id"] = None
+    del row["alignment_id"], row["voxel_spacing"]
+    assert validate(record) == []
+    messages = validate(dataset_to_dict(model.Dataset(**record)))
+    assert any("alignment_id" in message for message in messages)
 
 
 def test_validator_rejects_a_file_with_no_reconstruction(validate):
