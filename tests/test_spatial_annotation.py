@@ -203,6 +203,14 @@ def test_validator_accepts_either_way_of_naming_the_reconstruction(validate):
     assert validate(record) == []
 
 
+def test_validator_rejects_an_alignment_with_no_voxel_spacing(validate):
+    """The alignment gives the frame but not the size of a voxel, so the points could not be placed."""
+    record = ts026()
+    row = record["annotation_file_reconstruction_associations"][0]
+    del row["tomogram_id"], row["voxel_spacing"]
+    assert any("voxel_spacing" in message for message in validate(record))
+
+
 def test_validator_rejects_a_file_with_no_reconstruction(validate):
     record = ts026()
     row = record["annotation_file_reconstruction_associations"][0]

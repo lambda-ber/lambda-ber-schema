@@ -139,7 +139,7 @@ Each major class has minimal required fields to ensure data integrity:
 - **TiltSeriesAlignmentParameters**: `alignment_id`, `tilt_index`. One row per pair
 - **SpatialAnnotation**: `id`, `object_name`; `annotated_object` is recommended
 - **AnnotationShape**: `id`, `annotation_id`, `shape_type`
-- **AnnotationFileReconstructionAssociation**: `file_id` and at least one of `tomogram_id`, `alignment_id`; with `alignment_id` alone, set `voxel_spacing` too
+- **AnnotationFileReconstructionAssociation**: `file_id` and at least one of `tomogram_id`, `alignment_id`; with no `tomogram_id`, `voxel_spacing` is required too
 - **WorkflowRun**: `workflow_code`, `workflow_type`, `software_name`
 - **DataFile**: `file_name`, `file_format`
 - **Image** (and Tomogram): `file_name`

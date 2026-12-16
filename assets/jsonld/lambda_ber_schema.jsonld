@@ -34390,8 +34390,8 @@
       "definition_uri": "http://w3id.org/lambda/AnnotationFileReconstructionAssociation",
       "description": "M:N link between an annotation's DataFile and the reconstruction whose coordinates it uses: a tomogram, or an alignment and voxel spacing that every tomogram made from them shares.",
       "comments": [
-        "At least one of tomogram_id and alignment_id is needed. linkml-validate and make test enforce that; the Pydantic models do not.",
-        "Voxel coordinates need both a frame and a spacing. Tomograms from one alignment share a frame, but a file of voxel positions fits only those with its voxel spacing. A tomogram_id gives both (Tomogram.alignment_id and voxel_size). With alignment_id alone, set voxel_spacing too.",
+        "At least one of tomogram_id and alignment_id is needed, and voxel_spacing too when there is no tomogram_id. linkml-validate and make test enforce that; the Pydantic models do not.",
+        "Voxel coordinates need both a frame and a spacing. Tomograms from one alignment share a frame, but a file of voxel positions fits only those with its voxel spacing. A tomogram_id gives both (Tomogram.alignment_id and voxel_size). An alignment_id alone gives only the frame.",
         "The portal links an annotation file to an alignment and a voxel spacing. Add a row per tomogram where the tomograms are in the dataset."
       ],
       "from_schema": "http://w3id.org/lambda/",
@@ -34452,11 +34452,16 @@
                 "name": "alignment_id",
                 "required": true,
                 "@type": "SlotDefinition"
+              },
+              {
+                "name": "voxel_spacing",
+                "required": true,
+                "@type": "SlotDefinition"
               }
             ],
             "@type": "AnonymousClassExpression"
           },
-          "description": "A file with no tomogram names the alignment its coordinates use",
+          "description": "A file with no tomogram names the alignment and voxel spacing its coordinates use",
           "@type": "ClassRule"
         }
       ],
@@ -35902,9 +35907,9 @@
   ],
   "metamodel_version": "1.7.0",
   "source_file": "lambda_ber_schema.yaml",
-  "source_file_date": "2026-12-16T13:30:34",
-  "source_file_size": 355643,
-  "generation_date": "2026-12-16T13:30:51",
+  "source_file_date": "2026-12-16T13:43:14",
+  "source_file_size": 355765,
+  "generation_date": "2026-12-16T13:43:16",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/jsonld/lambda_ber_schema.context.jsonld",

@@ -10489,22 +10489,24 @@ class AnnotationFileReconstructionAssociation(ConfiguredBaseModel):
     """
     M:N link between an annotation's DataFile and the reconstruction whose coordinates it uses: a tomogram, or an alignment and voxel spacing that every tomogram made from them shares.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['At least one of tomogram_id and alignment_id is needed. '
-                      'linkml-validate and make test enforce that; the Pydantic models '
-                      'do not.',
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['At least one of tomogram_id and alignment_id is needed, and '
+                      'voxel_spacing too when there is no tomogram_id. linkml-validate '
+                      'and make test enforce that; the Pydantic models do not.',
                       'Voxel coordinates need both a frame and a spacing. Tomograms '
                       'from one alignment share a frame, but a file of voxel positions '
                       'fits only those with its voxel spacing. A tomogram_id gives '
-                      'both (Tomogram.alignment_id and voxel_size). With alignment_id '
-                      'alone, set voxel_spacing too.',
+                      'both (Tomogram.alignment_id and voxel_size). An alignment_id '
+                      'alone gives only the frame.',
                       'The portal links an annotation file to an alignment and a voxel '
                       'spacing. Add a row per tomogram where the tomograms are in the '
                       'dataset.'],
          'from_schema': 'http://w3id.org/lambda/',
-         'rules': [{'description': 'A file with no tomogram names the alignment its '
-                                   'coordinates use',
+         'rules': [{'description': 'A file with no tomogram names the alignment and '
+                                   'voxel spacing its coordinates use',
                     'postconditions': {'slot_conditions': {'alignment_id': {'name': 'alignment_id',
-                                                                            'required': True}}},
+                                                                            'required': True},
+                                                           'voxel_spacing': {'name': 'voxel_spacing',
+                                                                             'required': True}}},
                     'preconditions': {'slot_conditions': {'tomogram_id': {'name': 'tomogram_id',
                                                                           'value_presence': 'ABSENT'}}}}]})
 

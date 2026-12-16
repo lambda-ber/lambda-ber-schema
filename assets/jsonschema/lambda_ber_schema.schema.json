@@ -246,10 +246,12 @@
             ],
             "then": {
                 "properties": {
-                    "alignment_id": {}
+                    "alignment_id": {},
+                    "voxel_spacing": {}
                 },
                 "required": [
-                    "alignment_id"
+                    "alignment_id",
+                    "voxel_spacing"
                 ]
             },
             "title": "AnnotationFileReconstructionAssociation",
