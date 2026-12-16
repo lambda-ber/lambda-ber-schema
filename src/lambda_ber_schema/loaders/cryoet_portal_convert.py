@@ -74,6 +74,19 @@ def _split(value: Any) -> list[str]:
     return [part for part in (_text(p) for p in str(value or "").split(",")) if part]
 
 
+def _matrix(rows: list[list[float]], size: int) -> dict:
+    """
+    A nested list as the schema's named cells.
+
+    Example:
+        >>> _matrix([[1, 2], [3, 4]], 2)
+        {'m11': 1, 'm12': 2, 'm21': 3, 'm22': 4}
+    """
+    if len(rows) != size or any(len(row) != size for row in rows):
+        raise ValueError(f"Expected a {size}x{size} matrix, got {rows!r}")
+    return {f"m{r + 1}{c + 1}": rows[r][c] for r in range(size) for c in range(size)}
+
+
 def tilting_scheme(text: str | None) -> str | None:
     """
     The enum value for the portal's free-text tilt scheme, or None when the words do not say.
@@ -205,6 +218,7 @@ class RunBuilder:
         self.sample()
         self.experiment()
         self.tilt_series()
+        self.alignments()
         self.warnings.extend(f"{what}: {count}" for what, count in self.left_out.items())
         organism = _text(self.source["organismName"])
         return {
@@ -487,3 +501,61 @@ class RunBuilder:
             if frame:
                 used.add(frame["id"])
         return used
+
+    def alignments(self) -> None:
+        rows = self.rows("Alignment")
+        series = self.rows("Tiltseries")
+        fallback = self.series_id(series[0]["id"]) if len(series) == 1 else None
+        if rows and not series:
+            fallback = f"{self.run_id}/tilt_series"
+            self.tables["tilt_series"].append({
+                "id": fallback,
+                "title": f"Tilt series {self.run['name']}",
+                "description": "The portal has alignments or tomograms for this run but no tilt series record",
+                "experiment_id": self.experiment_id,
+                "run_name": self.run["name"],
+            })
+            self.warnings.append("The run has no tilt series record; an otherwise empty one stands in for it.")
+        self.series_of: dict[int, str] = {}
+        for row in rows:
+            number = row["tiltseriesId"]
+            series_id = self.series_id(number) if number else fallback
+            if series_id is None:
+                self.warnings.append(f"Alignment {row['id']} left out: it does not say which tilt series it aligns.")
+                continue
+            if series and not number:
+                self.warnings.append(
+                    f"Alignment {row['id']} names no tilt series; the run's only one is used.")
+            alignment_id = f"{self.base}/alignment/{row['id']}"
+            self.series_of[row["id"]] = series_id
+            sidecar = self.file(alignment_id, "metadata", row["s3AlignmentMetadata"], "tilt_series_alignment")
+            alignment: dict[str, Any] = {
+                "id": alignment_id,
+                "title": f"{self.run['name']} alignment {row['id']}",
+                "tilt_series_id": series_id,
+                "alignment_type": f"{row['alignmentType'].lower()}_alignment" if row["alignmentType"] else None,
+                "alignment_method": row["alignmentMethod"],
+                "file_ids": [sidecar] if sidecar else None,
+                "x_rotation_offset": _quantity(row["xRotationOffset"], "degrees"),
+                "tilt_offset": _quantity(row["tiltOffset"], "degrees"),
+            }
+            for axis in "xyz":
+                alignment[f"volume_dimension_{axis}"] = _quantity(row[f"volume{axis.upper()}Dimension"], "Angstroms")
+                alignment[f"volume_offset_{axis}"] = _quantity(row[f"volume{axis.upper()}Offset"], "Angstroms")
+            if text := row["affineTransformationMatrix"]:
+                nested = json.loads(text.replace("{", "[").replace("}", "]"))
+                alignment["affine_transformation_matrix"] = _matrix(nested, 4)
+            self.properties(alignment, "Alignment", row)
+            self.tables["tilt_series_alignments"].append(alignment)
+            for section in sorted(self.rows("PerSectionAlignmentParameters", alignmentId=row["id"]),
+                                  key=lambda s: s["zIndex"]):
+                rotation = section["inPlaneRotation"]
+                self.tables["tilt_series_alignment_parameters"].append({
+                    "alignment_id": alignment_id,
+                    "tilt_index": section["zIndex"],
+                    "x_offset": _quantity(section["xOffset"], "Angstroms"),
+                    "y_offset": _quantity(section["yOffset"], "Angstroms"),
+                    "in_plane_rotation": _matrix(rotation, 2) if rotation else None,
+                    "volume_x_rotation": _quantity(section["volumeXRotation"], "degrees"),
+                    "alignment_tilt_angle": _quantity(section["tiltAngle"], "degrees"),
+                })

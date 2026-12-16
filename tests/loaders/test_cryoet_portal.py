@@ -47,6 +47,11 @@ def validator() -> Validator:
     return Validator(str(SCHEMA), validation_plugins=[JsonschemaValidationPlugin(closed=True)])
 
 
+def one(rows: list[dict], **match) -> dict:
+    [row] = [r for r in rows if all(r.get(k) == v for k, v in match.items())]
+    return row
+
+
 def properties(row: dict) -> dict[str, list[str]]:
     found: dict[str, list[str]] = {}
     for item in row.get("additional_properties", []):
@@ -175,6 +180,28 @@ def test_two_runs_of_a_dataset_share_their_study_level_rows(loaded):
                   "study_person_associations", "study_organization_associations"):
         assert other[table] == loaded[36766][table], table
     assert other["experiment_runs"][0]["id"] != loaded[36766]["experiment_runs"][0]["id"]
+
+
+def test_alignment_that_names_no_tilt_series():
+    raw = saved(36766)
+    assert one(raw["Alignment"], id=38140)["tiltseriesId"] is None
+    result = CryoETPortalLoader().convert(raw)
+    assert {a.tilt_series_id for a in result.dataset.tilt_series_alignments} == {f"{BASE}/tilt_series/36352"}
+    assert any("38140 names no tilt series" in w for w in result.warnings)
+
+
+def test_run_with_no_tilt_series_record(validator):
+    raw = saved(36766)
+    for record in ("Tiltseries", "PerSectionParameters"):
+        raw[record] = []
+    for alignment in raw["Alignment"]:
+        alignment["tiltseriesId"] = None
+    result = CryoETPortalLoader().convert(raw)
+    dataset = dataset_to_dict(result.dataset)
+    assert [s["id"] for s in dataset["tilt_series"]] == [f"{BASE}/run/36766/tilt_series"]
+    assert not any(i["image_type"] == "Micrograph" for i in dataset["images"])
+    assert any("no tilt series record" in w for w in result.warnings)
+    assert not validator.validate(dataset, target_class="Dataset").results
 
 
 # ---- fetching ----------------------------------------------------------------------------------------
