@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache
 from importlib import resources
 
 import yaml
@@ -27,7 +27,7 @@ class FieldRule:
     transformed: str | None = None
 
 
-@lru_cache
+@cache
 def field_map() -> dict[str, dict[str, FieldRule]]:
     """
     The rules for every record the loader fetches: record -> field -> rule.
