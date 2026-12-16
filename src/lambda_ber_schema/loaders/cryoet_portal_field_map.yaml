@@ -1,0 +1,323 @@
+# Where every field of the Biohub CryoET Data Portal's API ends up in a lambda-ber-schema Dataset.
+#
+# The records and fields are the API's own, in its spelling (tiltMin); cryoet_portal_fields.json
+# lists them all. The portal's schema file spells the same names with underscores (tilt_min), and
+# that spelling follows `cdp:` in the schema's mappings and in additional_properties.
+#
+# Each field has exactly one of these keys:
+#
+#   to:           the field is carried in named slots, written Class.slot
+#   property:     the field is carried in additional_properties of the named class, keyed
+#                 cdp:Record.field_name; the loader does this generically from this file
+#   join:         an identifier used to connect records; the loader consumes it
+#   not_carried:  the loader does not ask the API for it (the reason says why)
+#
+# A "to" field may add "as:" when its value is changed on the way. Every other "to" and "property"
+# value found in the test fixtures must appear unchanged in the loader's output
+# (tests/loaders/test_cryoet_portal.py).
+#
+# A record marked not_loaded is never fetched.
+
+Run:
+  id: {property: ExperimentRun}
+  name: {to: [TiltSeries.run_name, ExperimentRun.experiment_code], as: "experiment_code puts the dataset id in front"}
+  datasetId: {join: "the portal dataset, loaded as the Study"}
+  s3Prefix: {to: ExperimentRun.raw_data_location}
+  httpsPrefix: {not_carried: "same folder as s3Prefix, under https://files.cryoetdataportal.cziscience.com/"}
+
+Dataset:
+  id: {to: DatabaseCrossReference.database_id, as: "written DS-<id>"}
+  title: {to: Study.title}
+  description: {to: Study.description}
+  depositionId: {to: DatabaseCrossReference.database_id, as: "written CZCDP-<id>"}
+  depositionDate: {to: Dataset.deposition_date, as: "trimmed to YYYY-MM-DD"}
+  releaseDate: {to: Dataset.release_date, as: "trimmed to YYYY-MM-DD"}
+  lastModifiedDate: {to: Dataset.last_revision_date, as: "trimmed to YYYY-MM-DD"}
+  datasetPublications: {to: [Publication.doi, DatabaseCrossReference.database_id], as: "split on commas; DOIs become doi: CURIEs"}
+  relatedDatabaseEntries: {to: DatabaseCrossReference.database_id, as: "split on commas"}
+  sampleType: {to: Sample.sample_type, as: "primary_cell_culture and cell_line become cell, and the portal's word is kept in additional_properties"}
+  organismName: {property: Sample}
+  organismTaxid: {to: Sample.organism, as: "written NCBITaxon:<id>"}
+  tissueName: {property: Sample}
+  tissueId: {to: Sample.anatomy, as: "only an anatomy term; most datasets repeat the cell type here, which is kept in additional_properties instead"}
+  cellName: {property: Sample}
+  cellTypeId: {to: Sample.cell_type, as: "only a cell type term; anything else is kept in additional_properties"}
+  cellStrainName: {property: Sample}
+  cellStrainId: {to: Sample.strain_or_cell_line, as: "CVCL_0030 becomes CVCL:0030; an identifier of no known kind is kept in additional_properties"}
+  cellComponentName: {property: Sample}
+  cellComponentId: {to: Sample.cellular_component, as: "only a GO term; anything else is kept in additional_properties"}
+  developmentStageName: {property: Sample}
+  developmentStageOntologyId: {to: Sample.development_stage}
+  diseaseName: {property: Sample}
+  diseaseOntologyId: {to: Sample.condition}
+  samplePreparation: {to: SamplePreparation.protocol_description, as: "a labelled paragraph"}
+  gridPreparation: {to: SamplePreparation.protocol_description, as: "a labelled paragraph"}
+  otherSetup: {to: SamplePreparation.protocol_description, as: "a labelled paragraph"}
+  assayLabel: {not_carried: "the same for every dataset (microscopy assay); ExperimentRun.technique says cryo_et"}
+  assayOntologyId: {not_carried: "the same for every dataset (EFO:0002909)"}
+  keyPhotoUrl: {not_carried: "preview picture for the portal's website"}
+  keyPhotoThumbnailUrl: {not_carried: "preview picture for the portal's website"}
+  s3Prefix: {not_carried: "parent folder of Run.s3Prefix"}
+  httpsPrefix: {not_carried: "parent folder of Run.s3Prefix"}
+  fileSize: {not_carried: "size of the whole portal dataset, not of this run"}
+
+DatasetAuthor: &author
+  id: {not_carried: "internal row number, which the portal says may change"}
+  datasetId: {join: "the dataset"}
+  authorListOrder: {to: StudyPersonAssociation.author_position}
+  orcid: {to: Person.orcid, as: "written as a web address"}
+  kaggleId: {not_carried: "account on a competition website"}
+  name: {to: Person.full_name}
+  email: {not_carried: "personal contact detail; deliberately never asked for"}
+  affiliationName: {to: Person.affiliation}
+  affiliationAddress: {not_carried: "postal address of the institution"}
+  affiliationIdentifier: {to: Person.affiliation_ror, as: "kept only when it is a ROR identifier"}
+  correspondingAuthorStatus: {to: StudyPersonAssociation.corresponding}
+  primaryAuthorStatus: {to: StudyPersonAssociation.primary_author}
+
+DatasetFunding:
+  id: {not_carried: "internal row number, which the portal says may change"}
+  datasetId: {join: "the dataset"}
+  fundingAgencyName: {to: Organization.title}
+  grantId: {to: StudyOrganizationAssociation.award_number}
+
+Tiltseries:
+  id: {join: "TiltSeries.id"}
+  runId: {join: "the run"}
+  depositionId: {property: TiltSeries}
+  s3MrcFile: {to: DataFile.storage_uri}
+  fileSizeMrc: {to: DataFile.file_size_bytes}
+  s3OmezarrDir: {to: DataFile.storage_uri}
+  fileSizeOmezarr: {to: DataFile.file_size_bytes}
+  s3AngleList: {to: DataFile.storage_uri}
+  httpsMrcFile: {not_carried: "same file as s3MrcFile"}
+  httpsOmezarrDir: {not_carried: "same folder as s3OmezarrDir"}
+  httpsAngleList: {not_carried: "same file as s3AngleList"}
+  accelerationVoltage: {to: [CryoEMInstrument.accelerating_voltage, ExperimentRun.accelerating_voltage], as: "volts become kilovolts"}
+  sphericalAberrationConstant: {to: [CryoEMInstrument.cs, ExperimentRun.cs]}
+  microscopeManufacturer: {to: CryoEMInstrument.manufacturer, as: "TFS becomes Thermo Fisher Scientific"}
+  microscopeModel: {to: CryoEMInstrument.model}
+  microscopeEnergyFilter: {to: CryoEMInstrument.energy_filter_model, as: "none means energy_filter_present is false"}
+  microscopePhasePlate: {to: CryoEMInstrument.phase_plate_type, as: "none means phase_plate is false"}
+  microscopeImageCorrector: {to: TiltSeries.microscope_image_corrector}
+  microscopeAdditionalInfo: {property: CryoEMInstrument}
+  cameraManufacturer: {to: CryoEMInstrument.detector_manufacturer, as: "TFS becomes Thermo Fisher Scientific"}
+  cameraModel: {to: CryoEMInstrument.detector_model}
+  tiltMin: {to: TiltSeriesAcquisition.tilt_angle_min}
+  tiltMax: {to: TiltSeriesAcquisition.tilt_angle_max}
+  tiltRange: {not_carried: "tiltMax minus tiltMin"}
+  tiltStep: {to: TiltSeriesAcquisition.tilt_angle_increment}
+  tiltingScheme: {to: TiltSeriesAcquisition.tilting_scheme, as: "free text becomes an enum value; the portal's words are kept in additional_properties"}
+  tiltAxis: {to: TiltSeriesAcquisition.tilt_axis_angle}
+  totalFlux: {to: TiltSeriesAcquisition.total_dose}
+  dataAcquisitionSoftware: {to: ExperimentRun.acquisition_software}
+  relatedEmpiarEntry: {to: TiltSeries.related_empiar_entry}
+  binningFromFrames: {to: TiltSeries.binning_from_frames}
+  tiltSeriesQuality: {to: TiltSeries.tilt_series_quality}
+  isAligned: {to: TiltSeries.is_aligned}
+  pixelSpacing: {to: TiltSeries.pixel_size}
+  alignedTiltseriesBinning: {to: TiltSeries.aligned_tilt_series_binning}
+  sizeX: {to: TiltSeries.dimensions_x}
+  sizeY: {to: TiltSeries.dimensions_y}
+  sizeZ: {to: TiltSeries.dimensions_z}
+
+PerSectionParameters:
+  id: {not_carried: "internal row number, which the portal says may change"}
+  runId: {join: "the run"}
+  tiltseriesId: {join: "the tilt series"}
+  frameId: {join: "the frame, whose order and dose go on the same tilt image"}
+  zIndex: {to: Micrograph.tilt_index}
+  rawAngle: {to: Micrograph.tilt_angle}
+  majorDefocus: {to: Micrograph.defocus_u}
+  minorDefocus: {to: Micrograph.defocus_v}
+  astigmaticAngle: {to: Micrograph.astigmatism_angle}
+  phaseShift: {to: Micrograph.phase_shift, as: "0 is left out unless the tilt series names a phase plate"}
+  maxResolution: {to: Micrograph.resolution_fit_limit, as: "0 is left out; it means not estimated"}
+
+Frame:
+  id: {join: "PerSectionParameters.frameId and the id of the frame's DataFile"}
+  runId: {join: "the run"}
+  depositionId: {not_carried: "the deposition that added the run"}
+  acquisitionOrder: {to: [Micrograph.acquisition_order, Movie.acquisition_order]}
+  accumulatedDose: {to: [Micrograph.accumulated_dose, Movie.accumulated_dose]}
+  exposureDose: {to: [Micrograph.dose, Movie.dose]}
+  isGainCorrected: {to: DataFile.description, as: "a sentence"}
+  s3FramePath: {to: DataFile.storage_uri}
+  httpsFramePath: {not_carried: "same file as s3FramePath"}
+  fileSize: {to: DataFile.file_size_bytes}
+
+GainFile:
+  id: {join: "DataFile.id"}
+  runId: {join: "the run"}
+  s3FilePath: {to: DataFile.storage_uri}
+  httpsFilePath: {not_carried: "same file as s3FilePath"}
+
+FrameAcquisitionFile:
+  id: {join: "DataFile.id"}
+  runId: {join: "the run"}
+  s3MdocPath: {to: DataFile.storage_uri}
+  httpsMdocPath: {not_carried: "same file as s3MdocPath"}
+
+Alignment:
+  id: {join: "TiltSeriesAlignment.id"}
+  runId: {join: "the run"}
+  tiltseriesId: {join: "TiltSeriesAlignment.tilt_series_id; where it is empty the run's only tilt series is used"}
+  depositionId: {property: TiltSeriesAlignment}
+  alignmentType: {to: TiltSeriesAlignment.alignment_type, as: "enum value"}
+  alignmentMethod: {to: TiltSeriesAlignment.alignment_method}
+  volumeXDimension: {to: TiltSeriesAlignment.volume_dimension_x}
+  volumeYDimension: {to: TiltSeriesAlignment.volume_dimension_y}
+  volumeZDimension: {to: TiltSeriesAlignment.volume_dimension_z}
+  volumeXOffset: {to: TiltSeriesAlignment.volume_offset_x}
+  volumeYOffset: {to: TiltSeriesAlignment.volume_offset_y}
+  volumeZOffset: {to: TiltSeriesAlignment.volume_offset_z}
+  xRotationOffset: {to: TiltSeriesAlignment.x_rotation_offset}
+  tiltOffset: {to: TiltSeriesAlignment.tilt_offset}
+  affineTransformationMatrix: {to: TiltSeriesAlignment.affine_transformation_matrix, as: "named cells"}
+  s3AlignmentMetadata: {to: DataFile.storage_uri}
+  httpsAlignmentMetadata: {not_carried: "same file as s3AlignmentMetadata"}
+  isPortalStandard: {property: TiltSeriesAlignment}
+
+PerSectionAlignmentParameters:
+  id: {not_carried: "internal row number, which the portal says may change"}
+  alignmentId: {join: "TiltSeriesAlignmentParameters.alignment_id"}
+  zIndex: {to: TiltSeriesAlignmentParameters.tilt_index}
+  xOffset: {to: TiltSeriesAlignmentParameters.x_offset}
+  yOffset: {to: TiltSeriesAlignmentParameters.y_offset}
+  volumeXRotation: {to: TiltSeriesAlignmentParameters.volume_x_rotation}
+  inPlaneRotation: {to: TiltSeriesAlignmentParameters.in_plane_rotation, as: "named cells"}
+  tiltAngle: {to: TiltSeriesAlignmentParameters.alignment_tilt_angle}
+
+TomogramVoxelSpacing:
+  id: {join: "AnnotationFile.tomogramVoxelSpacingId and Tomogram.tomogramVoxelSpacingId"}
+  runId: {join: "the run"}
+  voxelSpacing: {to: AnnotationFileReconstructionAssociation.voxel_spacing}
+  s3Prefix: {not_carried: "folder of the tomograms and annotations, whose own paths are carried"}
+  httpsPrefix: {not_carried: "folder of the tomograms and annotations, whose own paths are carried"}
+
+Tomogram:
+  id: {join: "Tomogram.id"}
+  runId: {join: "the run"}
+  alignmentId: {join: "Tomogram.alignment_id"}
+  tomogramVoxelSpacingId: {join: "with alignmentId, says which annotation files fit this tomogram"}
+  depositionId: {property: Tomogram}
+  name: {to: Tomogram.title, as: "with the processing and voxel spacing"}
+  sizeX: {to: Tomogram.dimensions_x}
+  sizeY: {to: Tomogram.dimensions_y}
+  sizeZ: {to: Tomogram.dimensions_z}
+  voxelSpacing: {to: Tomogram.voxel_size}
+  fiducialAlignmentStatus: {to: Tomogram.fiducial_alignment_status, as: "enum value"}
+  reconstructionMethod: {to: Tomogram.reconstruction_method, as: "enum value"}
+  processing: {to: Tomogram.processing}
+  tomogramVersion: {property: Tomogram}
+  processingSoftware: {to: Tomogram.processing_software}
+  reconstructionSoftware: {to: Tomogram.reconstruction_software}
+  isPortalStandard: {property: Tomogram}
+  isAuthorSubmitted: {to: Tomogram.is_author_submitted}
+  isVisualizationDefault: {not_carried: "which tomogram the portal's viewer opens first"}
+  ctfCorrected: {to: Tomogram.ctf_corrected}
+  offsetX: {to: Tomogram.offset_x}
+  offsetY: {to: Tomogram.offset_y}
+  offsetZ: {to: Tomogram.offset_z}
+  s3MrcFile: {to: DataFile.storage_uri}
+  fileSizeMrc: {to: DataFile.file_size_bytes}
+  s3OmezarrDir: {to: DataFile.storage_uri}
+  fileSizeOmezarr: {to: DataFile.file_size_bytes}
+  httpsMrcFile: {not_carried: "same file as s3MrcFile"}
+  httpsOmezarrDir: {not_carried: "same folder as s3OmezarrDir"}
+  scale0Dimensions: {not_carried: "sizes of the shrunken copies inside the OME-Zarr folder"}
+  scale1Dimensions: {not_carried: "sizes of the shrunken copies inside the OME-Zarr folder"}
+  scale2Dimensions: {not_carried: "sizes of the shrunken copies inside the OME-Zarr folder"}
+  keyPhotoUrl: {not_carried: "preview picture for the portal's website"}
+  keyPhotoThumbnailUrl: {not_carried: "preview picture for the portal's website"}
+  neuroglancerConfig: {not_carried: "settings for the portal's viewer"}
+  publications: {property: Tomogram}
+  relatedDatabaseEntries: {property: Tomogram}
+  depositionDate: {property: Tomogram, as: "trimmed to YYYY-MM-DD"}
+  releaseDate: {property: Tomogram, as: "trimmed to YYYY-MM-DD"}
+  lastModifiedDate: {property: Tomogram, as: "trimmed to YYYY-MM-DD"}
+
+TomogramAuthor:
+  <<: *author
+  datasetId: ~
+  tomogramId: {join: "the tomogram"}
+  authorListOrder: {join: "order of the names"}
+  orcid: {not_carried: "no table links people to tomograms; the names are kept as text"}
+  name: {property: Tomogram}
+  affiliationName: {not_carried: "no table links people to tomograms; the names are kept as text"}
+  affiliationIdentifier: {not_carried: "no table links people to tomograms; the names are kept as text"}
+  correspondingAuthorStatus: {not_carried: "no table links people to tomograms; the names are kept as text"}
+  primaryAuthorStatus: {not_carried: "no table links people to tomograms; the names are kept as text"}
+
+Annotation:
+  id: {join: "SpatialAnnotation.id"}
+  runId: {join: "the run"}
+  depositionId: {property: SpatialAnnotation}
+  tomogramVoxelSpacingId: {not_carried: "each AnnotationFile says this for itself"}
+  s3MetadataPath: {to: DataFile.storage_uri}
+  httpsMetadataPath: {not_carried: "same file as s3MetadataPath"}
+  annotationPublication: {property: SpatialAnnotation}
+  annotationMethod: {to: SpatialAnnotation.method_description}
+  annotationIngestId: {not_carried: "bookkeeping for the portal's import"}
+  groundTruthStatus: {to: SpatialAnnotation.ground_truth_status}
+  objectId: {to: SpatialAnnotation.annotated_object, as: "UniProtKB: becomes uniprot: and PDB- becomes pdb:, with the portal's spelling kept in additional_properties"}
+  objectName: {to: SpatialAnnotation.object_name}
+  objectDescription: {to: SpatialAnnotation.object_description}
+  objectState: {to: SpatialAnnotation.object_state}
+  objectCount: {to: SpatialAnnotation.object_count, as: "0 is left out where the annotation has no points, since masks are not counted"}
+  confidencePrecision: {to: SpatialAnnotation.confidence_precision}
+  confidenceRecall: {to: SpatialAnnotation.confidence_recall}
+  groundTruthUsed: {to: SpatialAnnotation.ground_truth_used}
+  annotationSoftware: {to: SpatialAnnotation.software_name}
+  isCuratorRecommended: {property: SpatialAnnotation}
+  methodType: {to: SpatialAnnotation.method_type}
+  depositionDate: {property: SpatialAnnotation, as: "trimmed to YYYY-MM-DD"}
+  releaseDate: {property: SpatialAnnotation, as: "trimmed to YYYY-MM-DD"}
+  lastModifiedDate: {property: SpatialAnnotation, as: "trimmed to YYYY-MM-DD"}
+
+AnnotationAuthor:
+  <<: *author
+  datasetId: ~
+  annotationId: {join: "the annotation"}
+  authorListOrder: {to: SpatialAnnotationPersonAssociation.author_position}
+  correspondingAuthorStatus: {to: SpatialAnnotationPersonAssociation.corresponding}
+  primaryAuthorStatus: {to: SpatialAnnotationPersonAssociation.primary_author}
+
+AnnotationMethodLink:
+  id: {not_carried: "internal row number, which the portal says may change"}
+  annotationId: {join: "the annotation"}
+  linkType: {to: AnnotationMethodLink.link_type}
+  name: {to: AnnotationMethodLink.link_name}
+  link: {to: AnnotationMethodLink.link_url}
+
+AnnotationShape:
+  id: {join: "AnnotationShape.id"}
+  annotationId: {join: "AnnotationShape.annotation_id"}
+  shapeType: {to: AnnotationShape.shape_type, as: "enum value"}
+
+AnnotationFile:
+  id: {join: "DataFile.id"}
+  annotationShapeId: {join: "AnnotationShapeFileAssociation.shape_id"}
+  alignmentId: {join: "AnnotationFileReconstructionAssociation.alignment_id"}
+  tomogramVoxelSpacingId: {join: "with alignmentId, says which tomograms the file fits"}
+  format: {to: DataFile.file_format, as: "zarr becomes ome_zarr"}
+  s3Path: {to: DataFile.storage_uri}
+  fileSize: {to: DataFile.file_size_bytes}
+  httpsPath: {not_carried: "same file as s3Path"}
+  isVisualizationDefault: {not_carried: "which annotation the portal's viewer opens first"}
+  source: {property: SpatialAnnotation}
+
+IdentifiedObject:
+  id: {not_carried: "internal row number, which the portal says may change"}
+  runId: {join: "the run"}
+  objectId: {to: ExperimentRun.additional_properties, as: "in brackets after the name"}
+  objectName: {to: ExperimentRun.additional_properties, as: "one entry per object: name, identifier, state, description"}
+  objectDescription: {to: ExperimentRun.additional_properties, as: "after the object's name"}
+  objectState: {to: ExperimentRun.additional_properties, as: "after the object's name"}
+
+Deposition:
+  not_loaded: "a submission to the portal; rows name it by id, and its page is https://cryoetdataportal.czscience.com/depositions/<id>"
+DepositionAuthor:
+  not_loaded: "belongs to a Deposition; a dataset's and an annotation's own authors are loaded"
+DepositionType:
+  not_loaded: "belongs to a Deposition"
