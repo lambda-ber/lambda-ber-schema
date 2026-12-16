@@ -3047,6 +3047,9 @@ classes:
       images in it point back with Image2D.tilt_series_id.
     comments:
       - "Corresponds to a Biohub CryoET Data Portal Tiltseries; the portal Run it belongs to (one imaging location) is recorded in run_name."
+    slots:
+      - additional_metrics
+      - additional_properties
     attributes:
       experiment_id:
         description: "The experiment run (data collection session) during which this tilt series was acquired"
@@ -3184,6 +3187,9 @@ classes:
       - "Corresponds to a Biohub CryoET Data Portal Alignment. Its per-section parameters are TiltSeriesAlignmentParameters rows that name this alignment in alignment_id."
       - "The portal's alignment sidecar also gives a format (e.g., IMOD): record the producing tool in software_name and the file conventions in the file_format of the files in file_ids."
       - "The CETS standard (TomoBabel) models an alignment as an ordered sequence of transforms between named coordinate systems, and its core Affine is 3x3, so the 4x4 matrix here does not map onto it directly. A CETS mapping is left until its converter profiles settle; see docs/background/tomobabel-cets.md."
+    slots:
+      - additional_metrics
+      - additional_properties
     attributes:
       tilt_series_id:
         description: "The tilt series this alignment registers"
@@ -3591,6 +3597,9 @@ classes:
     comments:
       - "Corresponds to a Biohub CryoET Data Portal Tomogram. Its size and voxel spacing are dimensions_x/y/z and voxel_size, inherited from Image and Image3D."
       - "In a Dataset, write `image_type: Tomogram` on the entry in images."
+    slots:
+      - additional_metrics
+      - additional_properties
     attributes:
       tilt_series_id:
         description: "The tilt series this tomogram was reconstructed from"
