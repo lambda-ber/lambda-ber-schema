@@ -60,9 +60,8 @@ The `assets/` directory contains auto-generated outputs from the LinkML schema:
 Generate all downstream artifacts from the LinkML schema:
 ```bash
 make gen-project
-# or directly:
-uv run gen-project src/lambda_ber_schema/schema/lambda_ber_schema.yaml -d assets
 ```
+Use the `make` (or `just`) target rather than calling `gen-project` directly: it also reads `config.yaml`, and runs `scripts/rename_duplicate_sql_columns.py`, which renames the parent-link columns LinkML adds where they clash with one of ours (`Protein_id` and `protein_id`, linkml/linkml#4389). Without that step the SQL does not load into SQLite.
 
 ### Testing
 Run all tests including schema validation and example validation:
