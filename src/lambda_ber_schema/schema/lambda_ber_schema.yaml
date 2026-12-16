@@ -3086,6 +3086,8 @@ classes:
       One tilt series: the stack of images of one specimen area recorded over a range of stage tilts,
       from which a tomogram is reconstructed. An experiment run (a session) can hold several. The
       images in it point back with Image2D.tilt_series_id.
+    exact_mappings:
+      - cdp:Tiltseries
     comments:
       - "Corresponds to a Biohub CryoET Data Portal Tiltseries; the portal Run it belongs to (one imaging location) is recorded in run_name."
     slots:
@@ -3099,6 +3101,8 @@ classes:
       run_name:
         description: "Name the source gives the imaging location or run this tilt series belongs to, such as a portal run name (e.g., TS_026)"
         range: string
+        exact_mappings:
+          - cdp:Run.name
       acquisition:
         description: "How the tilt series was collected: tilt range, increment, scheme, axis and dose"
         range: TiltSeriesAcquisition
@@ -3114,45 +3118,65 @@ classes:
         inlined: true
         comments:
           - "Corresponds to pixel_spacing on a portal Tiltseries."
+        exact_mappings:
+          - cdp:Tiltseries.pixel_spacing
       dimensions_x:
         description: "Width of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Tiltseries.size_x
       dimensions_y:
         description: "Height of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Tiltseries.size_y
       dimensions_z:
         description: "Number of images in the stack file, typically specified in images. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         comments:
           - "Counts what the file holds, which can be fewer than acquisition.number_of_tilt_images when tilts were discarded before deposition."
+        exact_mappings:
+          - cdp:Tiltseries.size_z
       binning_from_frames:
         description: "Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)"
         range: float
         minimum_value: 1
         comments:
           - "A float because the portal's is, but a factor below 1 would mean the stack was upsampled from the frames."
+        exact_mappings:
+          - cdp:Tiltseries.binning_from_frames
       aligned_tilt_series_binning:
         description: "Binning factor of the aligned tilt series derived from this one, where the source reports it"
         range: integer
         minimum_value: 1
+        exact_mappings:
+          - cdp:Tiltseries.aligned_tiltseries_binning
       is_aligned:
         description: "Whether the images in this stack have already been aligned to one another"
         range: boolean
+        exact_mappings:
+          - cdp:Tiltseries.is_aligned
       tilt_series_quality:
         description: "The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)"
         range: integer
         minimum_value: 1
         maximum_value: 5
+        exact_mappings:
+          - cdp:Tiltseries.tilt_series_quality
       microscope_image_corrector:
         description: "Image corrector setup used for this tilt series, where there was one"
         range: string
+        exact_mappings:
+          - cdp:Tiltseries.microscope_image_corrector
       related_empiar_entry:
         description: "EMPIAR entry the raw data for this tilt series was deposited in (e.g., EMPIAR-10988)"
         range: string
         pattern: "^EMPIAR-\\d+$"
+        exact_mappings:
+          - cdp:Tiltseries.related_empiar_entry
 
   TiltSeriesAcquisition:
     is_a: AttributeGroup
@@ -3166,6 +3190,8 @@ classes:
       tilting_scheme:
         description: "Stage tilting scheme used to collect the tilt series"
         range: TiltingSchemeEnum
+        close_mappings:
+          - cdp:Tiltseries.tilting_scheme
       tilt_angle_min:
         description: "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -3173,6 +3199,7 @@ classes:
         exact_mappings:
           - mmCIF:_em_imaging.tilt_angle_min
           - mmCIF:_em_tomography.axis1_min_angle
+          - cdp:Tiltseries.tilt_min
       tilt_angle_max:
         description: "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -3180,16 +3207,20 @@ classes:
         exact_mappings:
           - mmCIF:_em_imaging.tilt_angle_max
           - mmCIF:_em_tomography.axis1_max_angle
+          - cdp:Tiltseries.tilt_max
       tilt_angle_increment:
         description: "Tilt angle increment between successive tilt steps, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         exact_mappings:
           - mmCIF:_em_tomography.axis1_angle_increment
+          - cdp:Tiltseries.tilt_step
       tilt_axis_angle:
         description: "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Tiltseries.tilt_axis
       number_of_tilt_images:
         description: "Number of images collected in the tilt series"
         range: QuantityValue
@@ -3211,6 +3242,8 @@ classes:
         inlined: true
         comments:
           - "Corresponds to total_flux on a portal Tiltseries."
+        exact_mappings:
+          - cdp:Tiltseries.total_flux
       dual_tilt_axis_rotation:
         description: "Rotation between the two tilt axes in a dual-axis acquisition, typically specified in degrees. Omit for the far more common single-axis case."
         range: QuantityValue
@@ -3224,6 +3257,8 @@ classes:
       One alignment of a tilt series: the transforms that register its images to a common frame so
       a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the
       one it was reconstructed from in Tomogram.alignment_id.
+    exact_mappings:
+      - cdp:Alignment
     comments:
       - "Corresponds to a Biohub CryoET Data Portal Alignment. Its per-section parameters are TiltSeriesAlignmentParameters rows that name this alignment in alignment_id."
       - "The portal's alignment sidecar also gives a format (e.g., IMOD): record the producing tool in software_name and the file conventions in the file_format of the files in file_ids."
@@ -3239,9 +3274,13 @@ classes:
       alignment_type:
         description: "Whether only a rigid alignment of each image is available (global_alignment) or a non-rigid one too (local_alignment)"
         range: AlignmentTypeEnum
+        exact_mappings:
+          - cdp:Alignment.alignment_type
       alignment_method:
         description: "What the alignment was computed from"
         range: AlignmentMethodEnum
+        exact_mappings:
+          - cdp:Alignment.alignment_method
       software_name:
         description: "Software that produced the alignment (e.g., IMOD, AreTomo)"
         range: string
@@ -3258,48 +3297,68 @@ classes:
         inlined: true
         comments:
           - "Corresponds to volume_x_dimension (and _y, _z) on a portal Alignment. The portal's class text says voxels, but its fields and data are in Angstroms: TS_026's 12940.8 is its tomogram's 960 voxels times 13.48 Angstroms."
+        exact_mappings:
+          - cdp:Alignment.volume_x_dimension
       volume_dimension_y:
         description: "Size along y of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Alignment.volume_y_dimension
       volume_dimension_z:
         description: "Size along z of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Alignment.volume_z_dimension
       volume_offset_x:
         description: "Shift along x of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         comments:
           - "Corresponds to volume_x_offset (and _y, _z) on a portal Alignment, which describes it as relative to the canonical tomogram."
+        exact_mappings:
+          - cdp:Alignment.volume_x_offset
       volume_offset_y:
         description: "Shift along y of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Alignment.volume_y_offset
       volume_offset_z:
         description: "Shift along z of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Alignment.volume_z_offset
       x_rotation_offset:
         description: "Additional rotation of the reconstruction volume about its x-axis, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Alignment.x_rotation_offset
       tilt_offset:
         description: "Additional tilt offset, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Alignment.tilt_offset
       affine_transformation_matrix:
         description: "A 4x4 homogeneous affine transformation of the volume, such as the flip or rotation the portal records for an author-submitted tomogram. Omitted means none was recorded; the portal's default is the identity."
         range: Matrix4x4
         inlined: true
         comments:
           - "Copied as the source gives it. Neither the portal nor this schema fixes the direction of the mapping, the axis order, the origin or the handedness, so two matrices from different sources are not comparable on their values alone."
+        close_mappings:
+          - cdp:Alignment.affine_transformation_matrix
 
   TiltSeriesAlignmentParameters:
     description: >-
       The alignment parameters for one image of an aligned tilt series: its in-plane shift and
       rotation, and the tilt angle the alignment used. One row per image, keyed by the alignment and
       the image's tilt_index.
+    exact_mappings:
+      - cdp:PerSectionAlignmentParameters
     comments:
       - "Corresponds to a Biohub CryoET Data Portal PerSectionAlignmentParameters, whose z_index is tilt_index here."
       - "The portal's core schema also lists a per-section beam_tilt; its API and the TS_026 data do not carry one, so neither does this class."
@@ -3315,30 +3374,42 @@ classes:
         range: integer
         required: true
         minimum_value: 0
+        exact_mappings:
+          - cdp:PerSectionAlignmentParameters.z_index
       x_offset:
         description: "In-plane shift along x of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:PerSectionAlignmentParameters.x_offset
       y_offset:
         description: "In-plane shift along y of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:PerSectionAlignmentParameters.y_offset
       in_plane_rotation:
         description: "In-plane rotation of this image, as a 2x2 rotation matrix"
         range: Matrix2x2
         inlined: true
         comments:
           - "A matrix, as in the portal's core schema and its data; the portal's API slot text calls it an angle in degrees. In TS_026 it encodes a rotation of about 85 degrees, close to the tilt-axis angle, so it is not a small correction."
+        close_mappings:
+          - cdp:PerSectionAlignmentParameters.in_plane_rotation
       volume_x_rotation:
         description: "Rotation about the x-axis for this image, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:PerSectionAlignmentParameters.volume_x_rotation
       alignment_tilt_angle:
         description: "Tilt angle of this image as the alignment used it, refined or as given to the alignment, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         comments:
           - "Corresponds to tilt_angle on a portal PerSectionAlignmentParameters. Image2D.tilt_angle is the nominal angle the microscope reported; this one belongs to the alignment, and tomograms reconstructed from different alignments may use different values."
+        exact_mappings:
+          - cdp:PerSectionAlignmentParameters.tilt_angle
 
   Matrix4x4:
     description: >-
@@ -3495,16 +3566,22 @@ classes:
         comments:
           - "This is the raw angle the microscope reported. The refined angle from tilt-series alignment belongs with the alignment, not here."
           - "For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt instead."
+        exact_mappings:
+          - cdp:PerSectionParameters.raw_angle
       tilt_index:
         description: "Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time)."
         range: integer
         minimum_value: 0
         comments:
           - "Use acquisition_order for the order in which the tilts were collected; in a dose-symmetric scheme the two differ."
+        exact_mappings:
+          - cdp:PerSectionParameters.z_index
       acquisition_order:
         description: "Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected."
         range: integer
         minimum_value: 0
+        exact_mappings:
+          - cdp:Frame.acquisition_order
       accumulated_dose:
         description: "Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -3512,6 +3589,8 @@ classes:
         comments:
           - "Prior dose only, excluding this image's own exposure (recorded in dose), as in the SerialEM mdoc PriorRecordDose field. It is the input to dose weighting of the tilt series."
           - "Some sources report a cumulative dose that includes the current exposure; subtract the image's own dose when converting from them."
+        exact_mappings:
+          - cdp:Frame.accumulated_dose
 
   Image3D:
     is_a: Image
@@ -3528,6 +3607,8 @@ classes:
         description: "Voxel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        close_mappings:
+          - cdp:Tomogram.voxel_spacing
       reconstruction_method:
         description: "Method used for 3D reconstruction"
 
@@ -3599,6 +3680,8 @@ classes:
         description: "Total electron dose in e-/Angstrom^2"
         range: QuantityValue
         inlined: true
+        close_mappings:
+          - cdp:Frame.exposure_dose
       origin_movie_id:
         description: "Reference to original movie file"
         range: string
@@ -3607,18 +3690,26 @@ classes:
         description: "Defocus U, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        close_mappings:
+          - cdp:PerSectionParameters.major_defocus
       defocus_v:
         description: "Defocus V, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        close_mappings:
+          - cdp:PerSectionParameters.minor_defocus
       astigmatism_angle:
         description: "Astigmatism angle, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:PerSectionParameters.astigmatic_angle
       resolution_fit_limit:
         description: "Resolution fit limit, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:PerSectionParameters.max_resolution
       ctf_quality_score:
         description: "CTF estimation quality score"
         range: QuantityValue
@@ -3629,12 +3720,16 @@ classes:
         inlined: true
         comments:
           - "Omit when no phase plate was used and the fit did not estimate a phase shift."
+        exact_mappings:
+          - cdp:PerSectionParameters.phase_shift
 
   Tomogram:
     is_a: Image3D
     description: >-
       A 3D volume reconstructed from an aligned tilt series. One tilt series can yield several, such
       as a raw and a denoised tomogram, or tomograms from its even and odd frames.
+    exact_mappings:
+      - cdp:Tomogram
     comments:
       - "Corresponds to a Biohub CryoET Data Portal Tomogram. Its size and voxel spacing are dimensions_x/y/z and voxel_size, inherited from Image and Image3D."
       - "In a Dataset, write `image_type: Tomogram` on the entry in images."
@@ -3653,38 +3748,58 @@ classes:
         range: TomogramReconstructionMethodEnum
         comments:
           - "Image3D.reconstruction_method is free text; a Tomogram takes a value from the enum."
+        exact_mappings:
+          - cdp:Tomogram.reconstruction_method
       reconstruction_software:
         description: "Software used for reconstruction (e.g., IMOD, AreTomo)"
         range: string
+        exact_mappings:
+          - cdp:Tomogram.reconstruction_software
       fiducial_alignment_status:
         description: "Whether the alignment the tomogram was reconstructed from used fiducial markers"
         range: FiducialAlignmentStatusEnum
+        exact_mappings:
+          - cdp:Tomogram.fiducial_alignment_status
       processing:
         description: "Processing applied after reconstruction"
         range: TomogramProcessingEnum
+        exact_mappings:
+          - cdp:Tomogram.processing
       processing_software:
         description: "Software used for that processing, where there was any"
         range: string
+        exact_mappings:
+          - cdp:Tomogram.processing_software
       ctf_corrected:
         description: "Whether the tomogram was corrected for the contrast transfer function"
         range: boolean
+        exact_mappings:
+          - cdp:Tomogram.ctf_corrected
       offset_x:
         description: "Offset along x of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         comments:
           - "The portal reports offsets as whole pixels; record them with unit voxels."
+        exact_mappings:
+          - cdp:Tomogram.offset_x
       offset_y:
         description: "Offset along y of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Tomogram.offset_y
       offset_z:
         description: "Offset along z of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Tomogram.offset_z
       is_author_submitted:
         description: "Whether the dataset's authors deposited this tomogram, as opposed to an archive or portal reconstructing it from the deposited tilt series"
         range: boolean
+        exact_mappings:
+          - cdp:Tomogram.is_author_submitted
 
   FTIRImage:
     is_a: Image
