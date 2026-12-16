@@ -19,7 +19,7 @@ from pathlib import Path
 
 TABLE = re.compile(r'^CREATE TABLE "?(?P<name>\w+)"? \(\n(?P<body>.*?)^\)', re.M | re.S)
 COLUMN = re.compile(r'^\t"?(\w+)"? (?!KEY\b)[A-Z]', re.M)
-FOREIGN_KEY = re.compile(r'FOREIGN KEY\("?(\w+)"?\) REFERENCES "?(\w+)"?')
+FOREIGN_KEY = re.compile(r'FOREIGN KEY\("?(\w+)"?\) REFERENCES "?(\w+)"? \("?(\w+)"?\)')
 
 
 def clashing_columns(body: str) -> list[str]:
@@ -28,7 +28,9 @@ def clashing_columns(body: str) -> list[str]:
     lowered = [column.lower() for column in columns]
     if len(set(lowered)) == len(lowered):
         return []
-    added = {column for column, parent in FOREIGN_KEY.findall(body) if column.startswith(f"{parent}_")}
+    # LinkML's name is exactly the parent class and its key: Protein_id, for Protein (id).
+    added = {column for column, parent, key in FOREIGN_KEY.findall(body)
+             if column == f"{parent}_{key}"}
     clashing = [c for c in columns if lowered.count(c.lower()) > 1 and c in added]
     remaining = [c.lower() for c in columns if c not in clashing]
     if len(set(remaining)) != len(remaining):

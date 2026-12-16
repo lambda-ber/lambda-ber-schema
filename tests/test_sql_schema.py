@@ -82,6 +82,14 @@ def test_a_table_with_no_clash_is_left_alone():
     assert script.rename_duplicate_columns(ddl) == ddl
 
 
+def test_our_own_reference_to_the_parent_is_not_taken_for_linkmls():
+    """A Protein_ref slot of ours also points at Protein, but LinkML's column would be Protein_id."""
+    ddl = CLASH.replace('"Protein_id" TEXT', '"Protein_ref" TEXT').replace(
+        'KEY("Protein_id")', 'KEY("Protein_ref")').replace("\tprotein_id TEXT", "\tprotein_ref TEXT")
+    with pytest.raises(ValueError, match="duplicate column"):
+        script.rename_duplicate_columns(ddl)
+
+
 def test_an_unrecognized_clash_stops_the_build():
     """Two of our own columns differing only in case are a schema mistake, not LinkML's doing."""
     ddl = CLASH.replace('\tFOREIGN KEY("Protein_id") REFERENCES "Protein" (id)\n', "").replace(
