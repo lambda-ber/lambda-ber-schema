@@ -533,6 +533,8 @@ class RunBuilder:
         frames = {frame["id"]: frame for frame in self.rows("Frame")}
         used: set[int] = set()
         stack = PurePosixPath(row["s3MrcFile"] or row["s3OmezarrDir"] or self.run["name"]).name
+        if not (mrc or zarr):
+            self.warnings.append(f"Tilt series {row['id']} has no file; its images give the run's name as file_name.")
         for section in sorted(self.rows("PerSectionParameters", tiltseriesId=row["id"]),
                               key=lambda s: s["zIndex"]):
             frame = frames.get(section["frameId"])

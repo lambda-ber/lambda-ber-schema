@@ -234,6 +234,14 @@ def test_dose_is_what_the_specimen_had_received_before_each_image(loaded):
                     before["accumulated_dose"]["numeric_value"] + before["dose"]["numeric_value"], abs=0.01)
 
 
+def test_tilt_series_with_no_file_is_reported():
+    raw = saved(241)
+    raw["Tiltseries"][0].update(s3MrcFile=None, s3OmezarrDir=None)
+    result = CryoETPortalLoader().convert(raw)
+    assert {i.file_name for i in result.dataset.images if i.image_type == "Micrograph"} == {"TS_026"}
+    assert any("has no file; its images give the run's name" in w for w in result.warnings)
+
+
 def test_movies_left_out_of_the_stack_are_kept(loaded):
     images = loaded[241]["images"]
     micrographs = [i for i in images if i["image_type"] == "Micrograph"]
