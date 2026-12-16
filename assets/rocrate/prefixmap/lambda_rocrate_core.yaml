@@ -35,6 +35,12 @@
    "AggregatedProteinView": {
       "@id": "http://w3id.org/lambda/functional_annotation/AggregatedProteinView"
    },
+   "AnnotationMethodLink": {
+      "@id": "lambda:AnnotationMethodLink"
+   },
+   "AnnotationShape": {
+      "@id": "lambda:AnnotationShape"
+   },
    "Any": {
       "@id": "linkml:Any"
    },
@@ -331,6 +337,9 @@
    },
    "SoftwareApplicationEntity": {
       "@id": "sdo:SoftwareApplication"
+   },
+   "SpatialAnnotation": {
+      "@id": "lambda:SpatialAnnotation"
    },
    "StorageConditions": {
       "@id": "lambda:StorageConditions"

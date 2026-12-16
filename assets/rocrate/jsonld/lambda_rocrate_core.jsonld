@@ -5063,6 +5063,10 @@
           "description": "Processing log files"
         },
         {
+          "text": "particle_coordinates",
+          "description": "Positions of particles or other objects picked in a micrograph or tomogram"
+        },
+        {
           "text": "particle_assignments",
           "description": "Per-particle poses, state or class assignments, and confidence scores"
         },
@@ -5271,6 +5275,111 @@
         {
           "text": "unknown",
           "description": "The source states that the method is not known; leave the field unset when the source says nothing"
+        }
+      ]
+    },
+    {
+      "name": "AnnotationMethodTypeEnum",
+      "definition_uri": "http://w3id.org/lambda/AnnotationMethodTypeEnum",
+      "description": "How far a spatial annotation was made by hand or by software",
+      "comments": [
+        "Values are the Biohub CryoET Data Portal's, with its definitions paraphrased."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "permissible_values": [
+        {
+          "text": "manual",
+          "description": "Made by hand"
+        },
+        {
+          "text": "automated",
+          "description": "Made by software, with no manual step"
+        },
+        {
+          "text": "hybrid",
+          "description": "Made by software and by hand together, such as a network's prediction that a person corrected"
+        },
+        {
+          "text": "simulated",
+          "description": "Known from a simulation rather than found in an image"
+        }
+      ]
+    },
+    {
+      "name": "AnnotationMethodLinkTypeEnum",
+      "definition_uri": "http://w3id.org/lambda/AnnotationMethodLinkTypeEnum",
+      "description": "What a link to an annotation method points at",
+      "comments": [
+        "Values are the Biohub CryoET Data Portal's."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "permissible_values": [
+        {
+          "text": "source_code",
+          "description": "Source code of the method"
+        },
+        {
+          "text": "models_weights",
+          "description": "Weights of the trained model used"
+        },
+        {
+          "text": "documentation",
+          "description": "Documentation of the method"
+        },
+        {
+          "text": "website",
+          "description": "Website of the method or tool"
+        },
+        {
+          "text": "other",
+          "description": "Any other resource"
+        }
+      ]
+    },
+    {
+      "name": "AnnotationShapeTypeEnum",
+      "definition_uri": "http://w3id.org/lambda/AnnotationShapeTypeEnum",
+      "description": "Kind of geometry that represents a spatial annotation",
+      "comments": [
+        "Values are the Biohub CryoET Data Portal's (SegmentationMask, OrientedPoint, Point, InstanceSegmentation, InstanceSegmentationMask, Mesh, GlobalCaption, AnnotationCaption), lower-cased with underscores.",
+        "The portal defines the two caption shapes but had published none by 2026-12-16, so how a caption's text is stored is not settled here."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "permissible_values": [
+        {
+          "text": "point",
+          "description": "A list of positions"
+        },
+        {
+          "text": "oriented_point",
+          "description": "A list of positions, each with an orientation"
+        },
+        {
+          "text": "segmentation_mask",
+          "description": "A volume marking which voxels belong to the object"
+        },
+        {
+          "text": "instance_segmentation_mask",
+          "description": "A volume in which each instance of the object has its own label"
+        },
+        {
+          "text": "instance_segmentation",
+          "description": "A list of points, each labelled with the instance it belongs to",
+          "comments": [
+            "The portal's description says a volume, but every file it has published for this shape is NDJSON; its volumes are instance_segmentation_mask."
+          ]
+        },
+        {
+          "text": "mesh",
+          "description": "A surface mesh"
+        },
+        {
+          "text": "global_caption",
+          "description": "A text caption for the whole tomogram"
+        },
+        {
+          "text": "annotation_caption",
+          "description": "A text caption for each instance of another shape"
         }
       ]
     },
@@ -10568,6 +10677,7 @@
         "Instrument",
         "ExperimentRun",
         "WorkflowRun",
+        "SpatialAnnotation",
         "ResolutionShell"
       ],
       "range": "QuantityValue",
@@ -10582,7 +10692,7 @@
       "description": "Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.",
       "from_schema": "http://w3id.org/lambda/",
       "slot_uri": "http://w3id.org/lambda/additional_properties",
-      "owner": "WorkflowRun",
+      "owner": "SpatialAnnotation",
       "domain_of": [
         "Sample",
         "Protein",
@@ -10593,7 +10703,8 @@
         "SamplePreparation",
         "Instrument",
         "ExperimentRun",
-        "WorkflowRun"
+        "WorkflowRun",
+        "SpatialAnnotation"
       ],
       "range": "TextValue",
       "multivalued": true,
@@ -11172,6 +11283,38 @@
         "Dataset"
       ],
       "range": "Image",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__spatial_annotations",
+      "description": "All spatial annotations: what was located in a tomogram, how, and by whom",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/spatial_annotations",
+      "alias": "spatial_annotations",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "SpatialAnnotation",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__annotation_shapes",
+      "description": "The geometric representations of the spatial annotations (points, masks, meshes)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/annotation_shapes",
+      "alias": "annotation_shapes",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "AnnotationShape",
       "multivalued": true,
       "inlined": true,
       "inlined_as_list": true,
@@ -20639,6 +20782,306 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "spatialAnnotation__annotated_object",
+      "description": "Ontology or database term for the kind of object located, as a CURIE: GO for a complex or organelle (GO:0022626, cytosolic ribosome), uniprot for a protein, CHEBI, CL, UBERON, pdb for a solved structure of the object, or CDPO for the specimen itself, support film, contamination and image artifacts.",
+      "comments": [
+        "Only the CURIE is stored; write the term's name in object_name.",
+        "Portal identifiers are normalized to this schema's prefixes: UniProtKB:P03630 becomes uniprot:P03630, and PDB-7BLG becomes pdb:7BLG. Where the source's own spelling has to be kept, put it in additional_properties."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/annotated_object",
+      "alias": "annotated_object",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "OntologyTerm",
+      "recommended": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__object_name",
+      "description": "Name of the kind of object located, as the annotator gave it (e.g., cytosolic ribosome, membrane, microtubule)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/object_name",
+      "alias": "object_name",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "string",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__object_description",
+      "description": "Anything about the located objects that the name and state do not say",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/object_description",
+      "alias": "object_description",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__object_state",
+      "description": "State of the located objects, where the annotation distinguishes one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/object_state",
+      "alias": "object_state",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__object_count",
+      "description": "Number of objects located. Omit it when they were not counted, as for a mask of all membrane.",
+      "comments": [
+        "The portal gives 0 for many masks, such as TS_026's membrane. That is read here as not counted rather than none found, so leave the field out instead of copying a 0 that comes with a mask."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/object_count",
+      "alias": "object_count",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "integer",
+      "minimum_value": 0,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__sample_component_id",
+      "description": "The constituent of the sample that the located objects are, where the sample's inventory lists it. This joins where an object is to what it is made of and what it binds.",
+      "comments": [
+        "The component has to belong to the sample that was imaged. Nothing in the schema checks this, or that the component's kind agrees with annotated_object."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/sample_component_id",
+      "alias": "sample_component_id",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "SampleComponent",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__method_type",
+      "description": "How far the annotation was made by hand or by software",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/method_type",
+      "alias": "method_type",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "AnnotationMethodTypeEnum",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__method_description",
+      "description": "How the annotation was made, in words (e.g., template matching followed by visual filtering)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/method_description",
+      "alias": "method_description",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__software_name",
+      "description": "Software used to make the annotation",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/software_name",
+      "alias": "software_name",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__workflow_id",
+      "description": "The workflow run that produced this annotation, such as a segmentation, template_matching or particle_picking run",
+      "comments": [
+        "Preferred over software_name alone, since the run can carry parameters, inputs and outputs. Where both are given they must agree."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/workflow_id",
+      "alias": "workflow_id",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "WorkflowRun",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__method_links",
+      "description": "Links to the method's source code, model weights, documentation or website",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/method_links",
+      "alias": "method_links",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "AnnotationMethodLink",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__ground_truth_status",
+      "description": "Whether the annotator considers this annotation ground truth",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/ground_truth_status",
+      "alias": "ground_truth_status",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "boolean",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__confidence_precision",
+      "description": "Share of the located objects that are truly the object, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/confidence_precision",
+      "alias": "confidence_precision",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__confidence_recall",
+      "description": "Share of the true objects that were located, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/confidence_recall",
+      "alias": "confidence_recall",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__ground_truth_used",
+      "description": "What the precision and recall were measured against: another annotation, a file, or the authors' own estimate",
+      "comments": [
+        "The portal defines this as a filename, but its published values are text such as \"author estimation\"."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/ground_truth_used",
+      "alias": "ground_truth_used",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotation__annotation_version",
+      "description": "Version of the annotation, as its source gives it (e.g., 1.0)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/annotation_version",
+      "alias": "annotation_version",
+      "owner": "SpatialAnnotation",
+      "domain_of": [
+        "SpatialAnnotation"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "annotationMethodLink__link_url",
+      "description": "Address of the resource",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/link_url",
+      "alias": "link_url",
+      "owner": "AnnotationMethodLink",
+      "domain_of": [
+        "AnnotationMethodLink"
+      ],
+      "range": "uri",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "annotationMethodLink__link_type",
+      "description": "What the link points at",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/link_type",
+      "alias": "link_type",
+      "owner": "AnnotationMethodLink",
+      "domain_of": [
+        "AnnotationMethodLink"
+      ],
+      "range": "AnnotationMethodLinkTypeEnum",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "annotationMethodLink__link_name",
+      "description": "Readable name for the link (e.g., DeePiCt on GitHub)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/link_name",
+      "alias": "link_name",
+      "owner": "AnnotationMethodLink",
+      "domain_of": [
+        "AnnotationMethodLink"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "annotationShape__annotation_id",
+      "description": "The spatial annotation this shape represents",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/annotation_id",
+      "alias": "annotation_id",
+      "owner": "AnnotationShape",
+      "domain_of": [
+        "AnnotationShape"
+      ],
+      "range": "SpatialAnnotation",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "annotationShape__shape_type",
+      "description": "Kind of geometry",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/shape_type",
+      "alias": "shape_type",
+      "owner": "AnnotationShape",
+      "domain_of": [
+        "AnnotationShape"
+      ],
+      "range": "AnnotationShapeTypeEnum",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "ontologyTerm__terms",
       "description": "Collection of ontology terms",
       "from_schema": "http://w3id.org/lambda/",
@@ -29313,6 +29756,8 @@
         "dataset__workflow_runs",
         "dataset__data_files",
         "dataset__images",
+        "dataset__spatial_annotations",
+        "dataset__annotation_shapes",
         "dataset__study_sample_associations",
         "dataset__study_experiment_associations",
         "dataset__study_workflow_associations",
@@ -29515,6 +29960,22 @@
           "name": "images",
           "description": "All images",
           "range": "Image",
+          "multivalued": true,
+          "inlined_as_list": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "spatial_annotations",
+          "description": "All spatial annotations: what was located in a tomogram, how, and by whom",
+          "range": "SpatialAnnotation",
+          "multivalued": true,
+          "inlined_as_list": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "annotation_shapes",
+          "description": "The geometric representations of the spatial annotations (points, masks, meshes)",
+          "range": "AnnotationShape",
           "multivalued": true,
           "inlined_as_list": true,
           "@type": "SlotDefinition"
@@ -36191,6 +36652,241 @@
       "@type": "ClassDefinition"
     },
     {
+      "name": "SpatialAnnotation",
+      "definition_uri": "http://w3id.org/lambda/SpatialAnnotation",
+      "description": "A statement that objects of one kind were located in a tomogram: what they are, how they were found, how far to trust it, and who did it. The geometry is elsewhere. Each AnnotationShape gives one representation (points, a mask, a mesh), and the shape's files hold the coordinates or voxels.",
+      "comments": [
+        "Corresponds to a Biohub CryoET Data Portal Annotation. The portal's published shapes and files are AnnotationShape rows, AnnotationShapeFileAssociation rows and DataFile records here.",
+        "Which tomograms an annotation applies to is recorded per file, in AnnotationFileReconstructionAssociation, so one annotation can apply to several reconstructions.",
+        "It says where things of a kind are, not what any protein does. A GO term in annotated_object classifies the located objects; it does not assert that a Protein has that location or function, and must not be copied into ProteinAnnotation. Assertions about a protein are made there, on their own evidence."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "is_a": "NamedThing",
+      "slots": [
+        "namedThing__id",
+        "namedThing__title",
+        "namedThing__description",
+        "additional_metrics",
+        "additional_properties",
+        "spatialAnnotation__annotated_object",
+        "spatialAnnotation__object_name",
+        "spatialAnnotation__object_description",
+        "spatialAnnotation__object_state",
+        "spatialAnnotation__object_count",
+        "spatialAnnotation__sample_component_id",
+        "spatialAnnotation__method_type",
+        "spatialAnnotation__method_description",
+        "spatialAnnotation__software_name",
+        "spatialAnnotation__workflow_id",
+        "spatialAnnotation__method_links",
+        "spatialAnnotation__ground_truth_status",
+        "spatialAnnotation__confidence_precision",
+        "spatialAnnotation__confidence_recall",
+        "spatialAnnotation__ground_truth_used",
+        "spatialAnnotation__annotation_version"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "annotated_object",
+          "description": "Ontology or database term for the kind of object located, as a CURIE: GO for a complex or organelle (GO:0022626, cytosolic ribosome), uniprot for a protein, CHEBI, CL, UBERON, pdb for a solved structure of the object, or CDPO for the specimen itself, support film, contamination and image artifacts.",
+          "comments": [
+            "Only the CURIE is stored; write the term's name in object_name.",
+            "Portal identifiers are normalized to this schema's prefixes: UniProtKB:P03630 becomes uniprot:P03630, and PDB-7BLG becomes pdb:7BLG. Where the source's own spelling has to be kept, put it in additional_properties."
+          ],
+          "range": "OntologyTerm",
+          "recommended": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "object_name",
+          "description": "Name of the kind of object located, as the annotator gave it (e.g., cytosolic ribosome, membrane, microtubule)",
+          "range": "string",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "object_description",
+          "description": "Anything about the located objects that the name and state do not say",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "object_state",
+          "description": "State of the located objects, where the annotation distinguishes one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "object_count",
+          "description": "Number of objects located. Omit it when they were not counted, as for a mask of all membrane.",
+          "comments": [
+            "The portal gives 0 for many masks, such as TS_026's membrane. That is read here as not counted rather than none found, so leave the field out instead of copying a 0 that comes with a mask."
+          ],
+          "range": "integer",
+          "minimum_value": 0,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "sample_component_id",
+          "description": "The constituent of the sample that the located objects are, where the sample's inventory lists it. This joins where an object is to what it is made of and what it binds.",
+          "comments": [
+            "The component has to belong to the sample that was imaged. Nothing in the schema checks this, or that the component's kind agrees with annotated_object."
+          ],
+          "range": "SampleComponent",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "method_type",
+          "description": "How far the annotation was made by hand or by software",
+          "range": "AnnotationMethodTypeEnum",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "method_description",
+          "description": "How the annotation was made, in words (e.g., template matching followed by visual filtering)",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "software_name",
+          "description": "Software used to make the annotation",
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "workflow_id",
+          "description": "The workflow run that produced this annotation, such as a segmentation, template_matching or particle_picking run",
+          "comments": [
+            "Preferred over software_name alone, since the run can carry parameters, inputs and outputs. Where both are given they must agree."
+          ],
+          "range": "WorkflowRun",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "method_links",
+          "description": "Links to the method's source code, model weights, documentation or website",
+          "range": "AnnotationMethodLink",
+          "multivalued": true,
+          "inlined_as_list": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "ground_truth_status",
+          "description": "Whether the annotator considers this annotation ground truth",
+          "range": "boolean",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "confidence_precision",
+          "description": "Share of the located objects that are truly the object, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "confidence_recall",
+          "description": "Share of the true objects that were located, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "ground_truth_used",
+          "description": "What the precision and recall were measured against: another annotation, a file, or the authors' own estimate",
+          "comments": [
+            "The portal defines this as a filename, but its published values are text such as \"author estimation\"."
+          ],
+          "range": "string",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "annotation_version",
+          "description": "Version of the annotation, as its source gives it (e.g., 1.0)",
+          "range": "string",
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/SpatialAnnotation",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "AnnotationMethodLink",
+      "definition_uri": "http://w3id.org/lambda/AnnotationMethodLink",
+      "description": "A link to a resource for an annotation method: its code, trained model, documentation or website",
+      "comments": [
+        "Corresponds to a Biohub CryoET Data Portal AnnotationMethodLink."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "is_a": "AttributeGroup",
+      "slots": [
+        "attributeGroup__description",
+        "annotationMethodLink__link_url",
+        "annotationMethodLink__link_type",
+        "annotationMethodLink__link_name"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "link_url",
+          "description": "Address of the resource",
+          "range": "uri",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "link_type",
+          "description": "What the link points at",
+          "range": "AnnotationMethodLinkTypeEnum",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "link_name",
+          "description": "Readable name for the link (e.g., DeePiCt on GitHub)",
+          "range": "string",
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/AnnotationMethodLink",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "AnnotationShape",
+      "definition_uri": "http://w3id.org/lambda/AnnotationShape",
+      "description": "One geometric representation of a spatial annotation. An annotation can have several, such as the same ribosomes as oriented points and as an instance mask. The coordinates or voxels are in the files linked by AnnotationShapeFileAssociation.",
+      "comments": [
+        "Corresponds to a Biohub CryoET Data Portal AnnotationShape."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "is_a": "NamedThing",
+      "slots": [
+        "namedThing__id",
+        "namedThing__title",
+        "namedThing__description",
+        "annotationShape__annotation_id",
+        "annotationShape__shape_type"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "annotation_id",
+          "description": "The spatial annotation this shape represents",
+          "range": "SpatialAnnotation",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "shape_type",
+          "description": "Kind of geometry",
+          "range": "AnnotationShapeTypeEnum",
+          "required": true,
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/AnnotationShape",
+      "@type": "ClassDefinition"
+    },
+    {
       "name": "OntologyTerm",
       "definition_uri": "http://w3id.org/lambda/OntologyTerm",
       "description": "A term from a controlled vocabulary or ontology",
@@ -40818,7 +41514,7 @@
   "source_file": "lambda_rocrate_core.yaml",
   "source_file_date": "2026-12-14T17:52:59",
   "source_file_size": 94945,
-  "generation_date": "2026-12-14T20:35:15",
+  "generation_date": "2026-12-16T13:12:14",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/rocrate/jsonld/lambda_rocrate_core.context.jsonld",

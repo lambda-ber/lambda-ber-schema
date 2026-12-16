@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-16T11:35:31
+# Generation date: 2026-12-16T13:10:35
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -73,6 +73,10 @@
 #     - [FluorescenceImage](FluorescenceImage.md): Fluorophore-labeled cellular components
 #     - [OpticalImage](OpticalImage.md): Brightfield/phase contrast microscopy
 #     - [XRFImage](XRFImage.md): Elemental distribution maps
+#
+#   - [Spatial Annotations](SpatialAnnotation.md): What was located in a tomogram and how: the kind of
+#     object, the method, its confidence and its authors. The geometry stays in the annotation's files,
+#     reached through [AnnotationShape](AnnotationShape.md).
 #
 #   **Logical Groupings**
 #   - [Studies](Study.md): Lightweight groupings representing focused investigations of specific
@@ -202,9 +206,10 @@ from linkml_runtime.linkml_model.types import Boolean, Curie, Date, Float, Integ
 from linkml_runtime.utils.metamodelcore import Bool, Curie, URI, URIorCURIE, XSDDate
 
 metamodel_version = "1.7.0"
-version = "0.1.2.post439.dev0+5f9bd3a8"
+version = "0.1.2.post450.dev0+4d15a93b"
 
 # Namespaces
+CDPO = CurieNamespace('CDPO', 'http://purl.obolibrary.org/obo/CDPO_')
 CHEBI = CurieNamespace('CHEBI', 'http://purl.obolibrary.org/obo/CHEBI_')
 CHMO = CurieNamespace('CHMO', 'http://purl.obolibrary.org/obo/CHMO_')
 CL = CurieNamespace('CL', 'http://purl.obolibrary.org/obo/CL_')
@@ -417,6 +422,14 @@ class XRFImageId(Image2DId):
     pass
 
 
+class SpatialAnnotationId(NamedThingId):
+    pass
+
+
+class AnnotationShapeId(NamedThingId):
+    pass
+
+
 class OntologyTermId(NamedThingId):
     pass
 
@@ -551,6 +564,8 @@ class Dataset(NamedThing):
     workflow_runs: Optional[Union[dict[Union[str, WorkflowRunId], Union[dict, "WorkflowRun"]], list[Union[dict, "WorkflowRun"]]]] = empty_dict()
     data_files: Optional[Union[dict[Union[str, DataFileId], Union[dict, "DataFile"]], list[Union[dict, "DataFile"]]]] = empty_dict()
     images: Optional[Union[dict[Union[str, ImageId], Union[dict, "Image"]], list[Union[dict, "Image"]]]] = empty_dict()
+    spatial_annotations: Optional[Union[dict[Union[str, SpatialAnnotationId], Union[dict, "SpatialAnnotation"]], list[Union[dict, "SpatialAnnotation"]]]] = empty_dict()
+    annotation_shapes: Optional[Union[dict[Union[str, AnnotationShapeId], Union[dict, "AnnotationShape"]], list[Union[dict, "AnnotationShape"]]]] = empty_dict()
     study_sample_associations: Optional[Union[Union[dict, "StudySampleAssociation"], list[Union[dict, "StudySampleAssociation"]]]] = empty_list()
     study_experiment_associations: Optional[Union[Union[dict, "StudyExperimentAssociation"], list[Union[dict, "StudyExperimentAssociation"]]]] = empty_list()
     study_workflow_associations: Optional[Union[Union[dict, "StudyWorkflowAssociation"], list[Union[dict, "StudyWorkflowAssociation"]]]] = empty_list()
@@ -630,6 +645,10 @@ class Dataset(NamedThing):
         self._normalize_inlined_as_list(slot_name="data_files", slot_type=DataFile, key_name="id", keyed=True)
 
         self._normalize_inlined_as_list(slot_name="images", slot_type=Image, key_name="id", keyed=True)
+
+        self._normalize_inlined_as_list(slot_name="spatial_annotations", slot_type=SpatialAnnotation, key_name="id", keyed=True)
+
+        self._normalize_inlined_as_list(slot_name="annotation_shapes", slot_type=AnnotationShape, key_name="id", keyed=True)
 
         if not isinstance(self.study_sample_associations, list):
             self.study_sample_associations = [self.study_sample_associations] if self.study_sample_associations is not None else []
@@ -4410,6 +4429,176 @@ class ImageFeature(AttributeGroup):
 
     def __post_init__(self, *_: str, **kwargs: Any):
         self._normalize_inlined_as_list(slot_name="terms", slot_type=OntologyTerm, key_name="id", keyed=True)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class SpatialAnnotation(NamedThing):
+    """
+    A statement that objects of one kind were located in a tomogram: what they are, how they were found, how far to
+    trust it, and who did it. The geometry is elsewhere. Each AnnotationShape gives one representation (points, a
+    mask, a mesh), and the shape's files hold the coordinates or voxels.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["SpatialAnnotation"]
+    class_class_curie: ClassVar[str] = "lambda:SpatialAnnotation"
+    class_name: ClassVar[str] = "SpatialAnnotation"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.SpatialAnnotation
+
+    id: Union[str, SpatialAnnotationId] = None
+    object_name: str = None
+    additional_metrics: Optional[Union[Union[dict, "QuantityValue"], list[Union[dict, "QuantityValue"]]]] = empty_list()
+    additional_properties: Optional[Union[Union[dict, "TextValue"], list[Union[dict, "TextValue"]]]] = empty_list()
+    annotated_object: Optional[Union[str, OntologyTermId]] = None
+    object_description: Optional[str] = None
+    object_state: Optional[str] = None
+    object_count: Optional[int] = None
+    sample_component_id: Optional[Union[str, SampleComponentId]] = None
+    method_type: Optional[Union[str, "AnnotationMethodTypeEnum"]] = None
+    method_description: Optional[str] = None
+    software_name: Optional[str] = None
+    workflow_id: Optional[Union[str, WorkflowRunId]] = None
+    method_links: Optional[Union[Union[dict, "AnnotationMethodLink"], list[Union[dict, "AnnotationMethodLink"]]]] = empty_list()
+    ground_truth_status: Optional[Union[bool, Bool]] = None
+    confidence_precision: Optional[Union[dict, "QuantityValue"]] = None
+    confidence_recall: Optional[Union[dict, "QuantityValue"]] = None
+    ground_truth_used: Optional[str] = None
+    annotation_version: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, SpatialAnnotationId):
+            self.id = SpatialAnnotationId(self.id)
+
+        if self._is_empty(self.object_name):
+            self.MissingRequiredField("object_name")
+        if not isinstance(self.object_name, str):
+            self.object_name = str(self.object_name)
+
+        if not isinstance(self.additional_metrics, list):
+            self.additional_metrics = [self.additional_metrics] if self.additional_metrics is not None else []
+        self.additional_metrics = [v if isinstance(v, QuantityValue) else QuantityValue(**as_dict(v)) for v in self.additional_metrics]
+
+        if not isinstance(self.additional_properties, list):
+            self.additional_properties = [self.additional_properties] if self.additional_properties is not None else []
+        self.additional_properties = [v if isinstance(v, TextValue) else TextValue(**as_dict(v)) for v in self.additional_properties]
+
+        if self.annotated_object is not None and not isinstance(self.annotated_object, OntologyTermId):
+            self.annotated_object = OntologyTermId(self.annotated_object)
+
+        if self.object_description is not None and not isinstance(self.object_description, str):
+            self.object_description = str(self.object_description)
+
+        if self.object_state is not None and not isinstance(self.object_state, str):
+            self.object_state = str(self.object_state)
+
+        if self.object_count is not None and not isinstance(self.object_count, int):
+            self.object_count = int(self.object_count)
+
+        if self.sample_component_id is not None and not isinstance(self.sample_component_id, SampleComponentId):
+            self.sample_component_id = SampleComponentId(self.sample_component_id)
+
+        if self.method_type is not None and not isinstance(self.method_type, AnnotationMethodTypeEnum):
+            self.method_type = AnnotationMethodTypeEnum(self.method_type)
+
+        if self.method_description is not None and not isinstance(self.method_description, str):
+            self.method_description = str(self.method_description)
+
+        if self.software_name is not None and not isinstance(self.software_name, str):
+            self.software_name = str(self.software_name)
+
+        if self.workflow_id is not None and not isinstance(self.workflow_id, WorkflowRunId):
+            self.workflow_id = WorkflowRunId(self.workflow_id)
+
+        if not isinstance(self.method_links, list):
+            self.method_links = [self.method_links] if self.method_links is not None else []
+        self.method_links = [v if isinstance(v, AnnotationMethodLink) else AnnotationMethodLink(**as_dict(v)) for v in self.method_links]
+
+        if self.ground_truth_status is not None and not isinstance(self.ground_truth_status, Bool):
+            self.ground_truth_status = Bool(self.ground_truth_status)
+
+        if self.confidence_precision is not None and not isinstance(self.confidence_precision, QuantityValue):
+            self.confidence_precision = QuantityValue(**as_dict(self.confidence_precision))
+
+        if self.confidence_recall is not None and not isinstance(self.confidence_recall, QuantityValue):
+            self.confidence_recall = QuantityValue(**as_dict(self.confidence_recall))
+
+        if self.ground_truth_used is not None and not isinstance(self.ground_truth_used, str):
+            self.ground_truth_used = str(self.ground_truth_used)
+
+        if self.annotation_version is not None and not isinstance(self.annotation_version, str):
+            self.annotation_version = str(self.annotation_version)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class AnnotationMethodLink(AttributeGroup):
+    """
+    A link to a resource for an annotation method: its code, trained model, documentation or website
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["AnnotationMethodLink"]
+    class_class_curie: ClassVar[str] = "lambda:AnnotationMethodLink"
+    class_name: ClassVar[str] = "AnnotationMethodLink"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.AnnotationMethodLink
+
+    link_url: Union[str, URI] = None
+    link_type: Optional[Union[str, "AnnotationMethodLinkTypeEnum"]] = None
+    link_name: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.link_url):
+            self.MissingRequiredField("link_url")
+        if not isinstance(self.link_url, URI):
+            self.link_url = URI(self.link_url)
+
+        if self.link_type is not None and not isinstance(self.link_type, AnnotationMethodLinkTypeEnum):
+            self.link_type = AnnotationMethodLinkTypeEnum(self.link_type)
+
+        if self.link_name is not None and not isinstance(self.link_name, str):
+            self.link_name = str(self.link_name)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class AnnotationShape(NamedThing):
+    """
+    One geometric representation of a spatial annotation. An annotation can have several, such as the same ribosomes
+    as oriented points and as an instance mask. The coordinates or voxels are in the files linked by
+    AnnotationShapeFileAssociation.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["AnnotationShape"]
+    class_class_curie: ClassVar[str] = "lambda:AnnotationShape"
+    class_name: ClassVar[str] = "AnnotationShape"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.AnnotationShape
+
+    id: Union[str, AnnotationShapeId] = None
+    annotation_id: Union[str, SpatialAnnotationId] = None
+    shape_type: Union[str, "AnnotationShapeTypeEnum"] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, AnnotationShapeId):
+            self.id = AnnotationShapeId(self.id)
+
+        if self._is_empty(self.annotation_id):
+            self.MissingRequiredField("annotation_id")
+        if not isinstance(self.annotation_id, SpatialAnnotationId):
+            self.annotation_id = SpatialAnnotationId(self.annotation_id)
+
+        if self._is_empty(self.shape_type):
+            self.MissingRequiredField("shape_type")
+        if not isinstance(self.shape_type, AnnotationShapeTypeEnum):
+            self.shape_type = AnnotationShapeTypeEnum(self.shape_type)
 
         super().__post_init__(**kwargs)
 
@@ -9667,6 +9856,9 @@ class OutputTypeEnum(EnumDefinitionImpl):
     log = PermissibleValue(
         text="log",
         description="Processing log files")
+    particle_coordinates = PermissibleValue(
+        text="particle_coordinates",
+        description="Positions of particles or other objects picked in a micrograph or tomogram")
     particle_assignments = PermissibleValue(
         text="particle_assignments",
         description="Per-particle poses, state or class assignments, and confidence scores")
@@ -9847,6 +10039,87 @@ class TomogramReconstructionMethodEnum(EnumDefinitionImpl):
     _defn = EnumDefinition(
         name="TomogramReconstructionMethodEnum",
         description="Algorithm used to reconstruct a tomogram",
+    )
+
+class AnnotationMethodTypeEnum(EnumDefinitionImpl):
+    """
+    How far a spatial annotation was made by hand or by software
+    """
+    manual = PermissibleValue(
+        text="manual",
+        description="Made by hand")
+    automated = PermissibleValue(
+        text="automated",
+        description="Made by software, with no manual step")
+    hybrid = PermissibleValue(
+        text="hybrid",
+        description="Made by software and by hand together, such as a network's prediction that a person corrected")
+    simulated = PermissibleValue(
+        text="simulated",
+        description="Known from a simulation rather than found in an image")
+
+    _defn = EnumDefinition(
+        name="AnnotationMethodTypeEnum",
+        description="How far a spatial annotation was made by hand or by software",
+    )
+
+class AnnotationMethodLinkTypeEnum(EnumDefinitionImpl):
+    """
+    What a link to an annotation method points at
+    """
+    source_code = PermissibleValue(
+        text="source_code",
+        description="Source code of the method")
+    models_weights = PermissibleValue(
+        text="models_weights",
+        description="Weights of the trained model used")
+    documentation = PermissibleValue(
+        text="documentation",
+        description="Documentation of the method")
+    website = PermissibleValue(
+        text="website",
+        description="Website of the method or tool")
+    other = PermissibleValue(
+        text="other",
+        description="Any other resource")
+
+    _defn = EnumDefinition(
+        name="AnnotationMethodLinkTypeEnum",
+        description="What a link to an annotation method points at",
+    )
+
+class AnnotationShapeTypeEnum(EnumDefinitionImpl):
+    """
+    Kind of geometry that represents a spatial annotation
+    """
+    point = PermissibleValue(
+        text="point",
+        description="A list of positions")
+    oriented_point = PermissibleValue(
+        text="oriented_point",
+        description="A list of positions, each with an orientation")
+    segmentation_mask = PermissibleValue(
+        text="segmentation_mask",
+        description="A volume marking which voxels belong to the object")
+    instance_segmentation_mask = PermissibleValue(
+        text="instance_segmentation_mask",
+        description="A volume in which each instance of the object has its own label")
+    instance_segmentation = PermissibleValue(
+        text="instance_segmentation",
+        description="A list of points, each labelled with the instance it belongs to")
+    mesh = PermissibleValue(
+        text="mesh",
+        description="A surface mesh")
+    global_caption = PermissibleValue(
+        text="global_caption",
+        description="A text caption for the whole tomogram")
+    annotation_caption = PermissibleValue(
+        text="annotation_caption",
+        description="A text caption for each instance of another shape")
+
+    _defn = EnumDefinition(
+        name="AnnotationShapeTypeEnum",
+        description="Kind of geometry that represents a spatial annotation",
     )
 
 class TiltingSchemeEnum(EnumDefinitionImpl):
@@ -11036,6 +11309,12 @@ slots.dataset__data_files = Slot(uri=LAMBDA.data_files, name="dataset__data_file
 
 slots.dataset__images = Slot(uri=LAMBDA.images, name="dataset__images", curie=LAMBDA.curie('images'),
                    model_uri=LAMBDA.dataset__images, domain=None, range=Optional[Union[dict[Union[str, ImageId], Union[dict, Image]], list[Union[dict, Image]]]])
+
+slots.dataset__spatial_annotations = Slot(uri=LAMBDA.spatial_annotations, name="dataset__spatial_annotations", curie=LAMBDA.curie('spatial_annotations'),
+                   model_uri=LAMBDA.dataset__spatial_annotations, domain=None, range=Optional[Union[dict[Union[str, SpatialAnnotationId], Union[dict, SpatialAnnotation]], list[Union[dict, SpatialAnnotation]]]])
+
+slots.dataset__annotation_shapes = Slot(uri=LAMBDA.annotation_shapes, name="dataset__annotation_shapes", curie=LAMBDA.curie('annotation_shapes'),
+                   model_uri=LAMBDA.dataset__annotation_shapes, domain=None, range=Optional[Union[dict[Union[str, AnnotationShapeId], Union[dict, AnnotationShape]], list[Union[dict, AnnotationShape]]]])
 
 slots.dataset__study_sample_associations = Slot(uri=LAMBDA.study_sample_associations, name="dataset__study_sample_associations", curie=LAMBDA.curie('study_sample_associations'),
                    model_uri=LAMBDA.dataset__study_sample_associations, domain=None, range=Optional[Union[Union[dict, StudySampleAssociation], list[Union[dict, StudySampleAssociation]]]])
@@ -12964,6 +13243,69 @@ slots.xRFImage__calibration_standard = Slot(uri=LAMBDA.calibration_standard, nam
 
 slots.imageFeature__terms = Slot(uri=LAMBDA.terms, name="imageFeature__terms", curie=LAMBDA.curie('terms'),
                    model_uri=LAMBDA.imageFeature__terms, domain=None, range=Optional[Union[dict[Union[str, OntologyTermId], Union[dict, OntologyTerm]], list[Union[dict, OntologyTerm]]]])
+
+slots.spatialAnnotation__annotated_object = Slot(uri=LAMBDA.annotated_object, name="spatialAnnotation__annotated_object", curie=LAMBDA.curie('annotated_object'),
+                   model_uri=LAMBDA.spatialAnnotation__annotated_object, domain=None, range=Optional[Union[str, OntologyTermId]])
+
+slots.spatialAnnotation__object_name = Slot(uri=LAMBDA.object_name, name="spatialAnnotation__object_name", curie=LAMBDA.curie('object_name'),
+                   model_uri=LAMBDA.spatialAnnotation__object_name, domain=None, range=str)
+
+slots.spatialAnnotation__object_description = Slot(uri=LAMBDA.object_description, name="spatialAnnotation__object_description", curie=LAMBDA.curie('object_description'),
+                   model_uri=LAMBDA.spatialAnnotation__object_description, domain=None, range=Optional[str])
+
+slots.spatialAnnotation__object_state = Slot(uri=LAMBDA.object_state, name="spatialAnnotation__object_state", curie=LAMBDA.curie('object_state'),
+                   model_uri=LAMBDA.spatialAnnotation__object_state, domain=None, range=Optional[str])
+
+slots.spatialAnnotation__object_count = Slot(uri=LAMBDA.object_count, name="spatialAnnotation__object_count", curie=LAMBDA.curie('object_count'),
+                   model_uri=LAMBDA.spatialAnnotation__object_count, domain=None, range=Optional[int])
+
+slots.spatialAnnotation__sample_component_id = Slot(uri=LAMBDA.sample_component_id, name="spatialAnnotation__sample_component_id", curie=LAMBDA.curie('sample_component_id'),
+                   model_uri=LAMBDA.spatialAnnotation__sample_component_id, domain=None, range=Optional[Union[str, SampleComponentId]])
+
+slots.spatialAnnotation__method_type = Slot(uri=LAMBDA.method_type, name="spatialAnnotation__method_type", curie=LAMBDA.curie('method_type'),
+                   model_uri=LAMBDA.spatialAnnotation__method_type, domain=None, range=Optional[Union[str, "AnnotationMethodTypeEnum"]])
+
+slots.spatialAnnotation__method_description = Slot(uri=LAMBDA.method_description, name="spatialAnnotation__method_description", curie=LAMBDA.curie('method_description'),
+                   model_uri=LAMBDA.spatialAnnotation__method_description, domain=None, range=Optional[str])
+
+slots.spatialAnnotation__software_name = Slot(uri=LAMBDA.software_name, name="spatialAnnotation__software_name", curie=LAMBDA.curie('software_name'),
+                   model_uri=LAMBDA.spatialAnnotation__software_name, domain=None, range=Optional[str])
+
+slots.spatialAnnotation__workflow_id = Slot(uri=LAMBDA.workflow_id, name="spatialAnnotation__workflow_id", curie=LAMBDA.curie('workflow_id'),
+                   model_uri=LAMBDA.spatialAnnotation__workflow_id, domain=None, range=Optional[Union[str, WorkflowRunId]])
+
+slots.spatialAnnotation__method_links = Slot(uri=LAMBDA.method_links, name="spatialAnnotation__method_links", curie=LAMBDA.curie('method_links'),
+                   model_uri=LAMBDA.spatialAnnotation__method_links, domain=None, range=Optional[Union[Union[dict, AnnotationMethodLink], list[Union[dict, AnnotationMethodLink]]]])
+
+slots.spatialAnnotation__ground_truth_status = Slot(uri=LAMBDA.ground_truth_status, name="spatialAnnotation__ground_truth_status", curie=LAMBDA.curie('ground_truth_status'),
+                   model_uri=LAMBDA.spatialAnnotation__ground_truth_status, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.spatialAnnotation__confidence_precision = Slot(uri=LAMBDA.confidence_precision, name="spatialAnnotation__confidence_precision", curie=LAMBDA.curie('confidence_precision'),
+                   model_uri=LAMBDA.spatialAnnotation__confidence_precision, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.spatialAnnotation__confidence_recall = Slot(uri=LAMBDA.confidence_recall, name="spatialAnnotation__confidence_recall", curie=LAMBDA.curie('confidence_recall'),
+                   model_uri=LAMBDA.spatialAnnotation__confidence_recall, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.spatialAnnotation__ground_truth_used = Slot(uri=LAMBDA.ground_truth_used, name="spatialAnnotation__ground_truth_used", curie=LAMBDA.curie('ground_truth_used'),
+                   model_uri=LAMBDA.spatialAnnotation__ground_truth_used, domain=None, range=Optional[str])
+
+slots.spatialAnnotation__annotation_version = Slot(uri=LAMBDA.annotation_version, name="spatialAnnotation__annotation_version", curie=LAMBDA.curie('annotation_version'),
+                   model_uri=LAMBDA.spatialAnnotation__annotation_version, domain=None, range=Optional[str])
+
+slots.annotationMethodLink__link_url = Slot(uri=LAMBDA.link_url, name="annotationMethodLink__link_url", curie=LAMBDA.curie('link_url'),
+                   model_uri=LAMBDA.annotationMethodLink__link_url, domain=None, range=Union[str, URI])
+
+slots.annotationMethodLink__link_type = Slot(uri=LAMBDA.link_type, name="annotationMethodLink__link_type", curie=LAMBDA.curie('link_type'),
+                   model_uri=LAMBDA.annotationMethodLink__link_type, domain=None, range=Optional[Union[str, "AnnotationMethodLinkTypeEnum"]])
+
+slots.annotationMethodLink__link_name = Slot(uri=LAMBDA.link_name, name="annotationMethodLink__link_name", curie=LAMBDA.curie('link_name'),
+                   model_uri=LAMBDA.annotationMethodLink__link_name, domain=None, range=Optional[str])
+
+slots.annotationShape__annotation_id = Slot(uri=LAMBDA.annotation_id, name="annotationShape__annotation_id", curie=LAMBDA.curie('annotation_id'),
+                   model_uri=LAMBDA.annotationShape__annotation_id, domain=None, range=Union[str, SpatialAnnotationId])
+
+slots.annotationShape__shape_type = Slot(uri=LAMBDA.shape_type, name="annotationShape__shape_type", curie=LAMBDA.curie('shape_type'),
+                   model_uri=LAMBDA.annotationShape__shape_type, domain=None, range=Union[str, "AnnotationShapeTypeEnum"])
 
 slots.ontologyTerm__terms = Slot(uri=LAMBDA.terms, name="ontologyTerm__terms", curie=LAMBDA.curie('terms'),
                    model_uri=LAMBDA.ontologyTerm__terms, domain=None, range=Optional[Union[dict[Union[str, OntologyTermId], Union[dict, OntologyTerm]], list[Union[dict, OntologyTerm]]]])

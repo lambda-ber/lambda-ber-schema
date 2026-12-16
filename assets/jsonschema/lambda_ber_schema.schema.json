@@ -197,6 +197,115 @@
             "title": "AlignmentTypeEnum",
             "type": "string"
         },
+        "AnnotationMethodLink": {
+            "additionalProperties": false,
+            "description": "A link to a resource for an annotation method: its code, trained model, documentation or website",
+            "properties": {
+                "description": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "link_name": {
+                    "description": "Readable name for the link (e.g., DeePiCt on GitHub)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "link_type": {
+                    "$ref": "#/$defs/AnnotationMethodLinkTypeEnum",
+                    "description": "What the link points at"
+                },
+                "link_url": {
+                    "description": "Address of the resource",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "link_url"
+            ],
+            "title": "AnnotationMethodLink",
+            "type": "object"
+        },
+        "AnnotationMethodLinkTypeEnum": {
+            "description": "What a link to an annotation method points at",
+            "enum": [
+                "source_code",
+                "models_weights",
+                "documentation",
+                "website",
+                "other"
+            ],
+            "title": "AnnotationMethodLinkTypeEnum",
+            "type": "string"
+        },
+        "AnnotationMethodTypeEnum": {
+            "description": "How far a spatial annotation was made by hand or by software",
+            "enum": [
+                "manual",
+                "automated",
+                "hybrid",
+                "simulated"
+            ],
+            "title": "AnnotationMethodTypeEnum",
+            "type": "string"
+        },
+        "AnnotationShape": {
+            "additionalProperties": false,
+            "description": "One geometric representation of a spatial annotation. An annotation can have several, such as the same ribosomes as oriented points and as an instance mask. The coordinates or voxels are in the files linked by AnnotationShapeFileAssociation.",
+            "properties": {
+                "annotation_id": {
+                    "description": "The spatial annotation this shape represents",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "A detailed textual description of this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
+                    "type": "string"
+                },
+                "shape_type": {
+                    "$ref": "#/$defs/AnnotationShapeTypeEnum",
+                    "description": "Kind of geometry"
+                },
+                "title": {
+                    "description": "A human-readable name or title for this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "annotation_id",
+                "shape_type",
+                "id"
+            ],
+            "title": "AnnotationShape",
+            "type": "object"
+        },
+        "AnnotationShapeTypeEnum": {
+            "description": "Kind of geometry that represents a spatial annotation",
+            "enum": [
+                "point",
+                "oriented_point",
+                "segmentation_mask",
+                "instance_segmentation_mask",
+                "instance_segmentation",
+                "mesh",
+                "global_caption",
+                "annotation_caption"
+            ],
+            "title": "AnnotationShapeTypeEnum",
+            "type": "string"
+        },
         "AnnotationSourceEnum": {
             "description": "Sources of functional annotations",
             "enum": [
@@ -2416,6 +2525,16 @@
             "additionalProperties": false,
             "description": "Root container holding flat entity collections and association tables. Follows relational database design patterns for structural biology data.",
             "properties": {
+                "annotation_shapes": {
+                    "description": "The geometric representations of the spatial annotations (points, masks, meshes)",
+                    "items": {
+                        "$ref": "#/$defs/AnnotationShape"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "data_files": {
                     "description": "All data files",
                     "items": {
@@ -2722,6 +2841,16 @@
                     "description": "All small molecules referenced by samples in this dataset, one record per compound",
                     "items": {
                         "$ref": "#/$defs/SmallMolecule"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "spatial_annotations": {
+                    "description": "All spatial annotations: what was located in a tomogram, how, and by whom",
+                    "items": {
+                        "$ref": "#/$defs/SpatialAnnotation"
                     },
                     "type": [
                         "array",
@@ -8018,6 +8147,7 @@
                 "statistics",
                 "processed_data",
                 "log",
+                "particle_coordinates",
                 "particle_assignments",
                 "tilt_series_alignment",
                 "tomogram",
@@ -12372,6 +12502,174 @@
             "title": "SmallMolecule",
             "type": "object"
         },
+        "SpatialAnnotation": {
+            "additionalProperties": false,
+            "description": "A statement that objects of one kind were located in a tomogram: what they are, how they were found, how far to trust it, and who did it. The geometry is elsewhere. Each AnnotationShape gives one representation (points, a mask, a mesh), and the shape's files hold the coordinates or voxels.",
+            "properties": {
+                "additional_metrics": {
+                    "description": "Numeric values the source reports that have no named slot on this class, each a QuantityValue whose attribute names the source item it came from (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts a value here only after checking that no named slot fits; a value that recurs across sources should get a named slot instead.",
+                    "items": {
+                        "$ref": "#/$defs/QuantityValue"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "additional_properties": {
+                    "description": "Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.",
+                    "items": {
+                        "$ref": "#/$defs/TextValue"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "annotated_object": {
+                    "description": "Ontology or database term for the kind of object located, as a CURIE: GO for a complex or organelle (GO:0022626, cytosolic ribosome), uniprot for a protein, CHEBI, CL, UBERON, pdb for a solved structure of the object, or CDPO for the specimen itself, support film, contamination and image artifacts.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "annotation_version": {
+                    "description": "Version of the annotation, as its source gives it (e.g., 1.0)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "confidence_precision": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Share of the located objects that are truly the object, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue."
+                },
+                "confidence_recall": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Share of the true objects that were located, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue."
+                },
+                "description": {
+                    "description": "A detailed textual description of this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ground_truth_status": {
+                    "description": "Whether the annotator considers this annotation ground truth",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "ground_truth_used": {
+                    "description": "What the precision and recall were measured against: another annotation, a file, or the authors' own estimate",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.",
+                    "type": "string"
+                },
+                "method_description": {
+                    "description": "How the annotation was made, in words (e.g., template matching followed by visual filtering)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "method_links": {
+                    "description": "Links to the method's source code, model weights, documentation or website",
+                    "items": {
+                        "$ref": "#/$defs/AnnotationMethodLink"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "method_type": {
+                    "$ref": "#/$defs/AnnotationMethodTypeEnum",
+                    "description": "How far the annotation was made by hand or by software"
+                },
+                "object_count": {
+                    "description": "Number of objects located. Omit it when they were not counted, as for a mask of all membrane.",
+                    "minimum": 0,
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "object_description": {
+                    "description": "Anything about the located objects that the name and state do not say",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "object_name": {
+                    "description": "Name of the kind of object located, as the annotator gave it (e.g., cytosolic ribosome, membrane, microtubule)",
+                    "type": "string"
+                },
+                "object_state": {
+                    "description": "State of the located objects, where the annotation distinguishes one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "sample_component_id": {
+                    "description": "The constituent of the sample that the located objects are, where the sample's inventory lists it. This joins where an object is to what it is made of and what it binds.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "software_name": {
+                    "description": "Software used to make the annotation",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "description": "A human-readable name or title for this entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "workflow_id": {
+                    "description": "The workflow run that produced this annotation, such as a segmentation, template_matching or particle_picking run",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "object_name",
+                "id"
+            ],
+            "title": "SpatialAnnotation",
+            "type": "object"
+        },
         "StabilityEffectEnum": {
             "description": "Effect on protein stability",
             "enum": [
@@ -15267,6 +15565,16 @@
     "description": "Root container holding flat entity collections and association tables. Follows relational database design patterns for structural biology data.",
     "metamodel_version": "1.7.0",
     "properties": {
+        "annotation_shapes": {
+            "description": "The geometric representations of the spatial annotations (points, masks, meshes)",
+            "items": {
+                "$ref": "#/$defs/AnnotationShape"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
         "data_files": {
             "description": "All data files",
             "items": {
@@ -15579,6 +15887,16 @@
                 "null"
             ]
         },
+        "spatial_annotations": {
+            "description": "All spatial annotations: what was located in a tomogram, how, and by whom",
+            "items": {
+                "$ref": "#/$defs/SpatialAnnotation"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
         "studies": {
             "description": "All studies in this dataset",
             "items": {
@@ -15742,5 +16060,5 @@
     ],
     "title": "lambda-ber-schema",
     "type": "object",
-    "version": "0.1.2.post439.dev0+5f9bd3a8"
+    "version": "0.1.2.post450.dev0+4d15a93b"
 }

@@ -2,7 +2,7 @@
 #mapping_set_id: http://w3id.org/lambda/
 #mapping_tool: https://w3id.org/linkml/
 #creator_id: linkml_user
-#mapping_date: 2026-12-14
+#mapping_date: 2026-12-16
 #curie_map: 
 # lambda: http://w3id.org/lambda/
 # lambdaber: http://w3id.org/lambda/
@@ -27,6 +27,7 @@
 # UBERON: http://purl.obolibrary.org/obo/UBERON_
 # CL: http://purl.obolibrary.org/obo/CL_
 # GO: http://purl.obolibrary.org/obo/GO_
+# CDPO: http://purl.obolibrary.org/obo/CDPO_
 # MONDO: http://purl.obolibrary.org/obo/MONDO_
 # HsapDv: http://purl.obolibrary.org/obo/HsapDv_
 # CVCL: https://www.cellosaurus.org/CVCL_

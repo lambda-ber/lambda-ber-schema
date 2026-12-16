@@ -1,7 +1,7 @@
  syntax="proto3";
  package
 // metamodel_version: 1.7.0
-// version: 0.1.2.post439.dev0+5f9bd3a8
+// version: 0.1.2.post450.dev0+4d15a93b
 // Aggregated view of all structural and functional data for a protein
 message AggregatedProteinView
  {
@@ -23,6 +23,23 @@ message AggregatedProteinView
   conformationalEnsemble conformationalEnsemble = 0
   evolutionaryConservation evolutionaryConservation = 0
  repeated  databaseCrossReference crossReferences = 0
+ }
+// A link to a resource for an annotation method: its code, trained model, documentation or website
+message AnnotationMethodLink
+ {
+  string description = 0
+  uri linkUrl = 0
+  annotationMethodLinkTypeEnum linkType = 0
+  string linkName = 0
+ }
+// One geometric representation of a spatial annotation. An annotation can have several, such as the same ribosomes as oriented points and as an instance mask. The coordinates or voxels are in the files linked by AnnotationShapeFileAssociation.
+message AnnotationShape
+ {
+  uriorcurie id = 0
+  string title = 0
+  string description = 0
+  spatialAnnotation annotationId = 0
+  annotationShapeTypeEnum shapeType = 0
  }
 // A domain, measurement, attribute, property, or any descriptor for additional properties to be added to an entity. Where available, please use OBO Foundry ontologies or other controlled vocabularies for attributes; the label should be the term name from the ontology and the id should be the fully-qualified CURIE.
 message Attribute
@@ -327,6 +344,8 @@ message Dataset
  repeated  workflowRun workflowRuns = 0
  repeated  dataFile dataFiles = 0
  repeated  image images = 0
+ repeated  spatialAnnotation spatialAnnotations = 0
+ repeated  annotationShape annotationShapes = 0
  repeated  studySampleAssociation studySampleAssociations = 0
  repeated  studyExperimentAssociation studyExperimentAssociations = 0
  repeated  studyWorkflowAssociation studyWorkflowAssociations = 0
@@ -1551,6 +1570,31 @@ message SmallMolecule
   string inchikey = 0
   quantityValue molecularWeightTheoretical = 0
  repeated  databaseCrossReference crossReferences = 0
+ }
+// A statement that objects of one kind were located in a tomogram: what they are, how they were found, how far to trust it, and who did it. The geometry is elsewhere. Each AnnotationShape gives one representation (points, a mask, a mesh), and the shape's files hold the coordinates or voxels.
+message SpatialAnnotation
+ {
+  uriorcurie id = 0
+  string title = 0
+  string description = 0
+ repeated  quantityValue additionalMetrics = 0
+ repeated  textValue additionalProperties = 0
+  ontologyTerm annotatedObject = 0
+  string objectName = 0
+  string objectDescription = 0
+  string objectState = 0
+  integer objectCount = 0
+  sampleComponent sampleComponentId = 0
+  annotationMethodTypeEnum methodType = 0
+  string methodDescription = 0
+  string softwareName = 0
+  workflowRun workflowId = 0
+ repeated  annotationMethodLink methodLinks = 0
+  boolean groundTruthStatus = 0
+  quantityValue confidencePrecision = 0
+  quantityValue confidenceRecall = 0
+  string groundTruthUsed = 0
+  string annotationVersion = 0
  }
 // Storage conditions for samples
 message StorageConditions
