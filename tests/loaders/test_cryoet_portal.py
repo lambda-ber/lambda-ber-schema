@@ -20,6 +20,7 @@ from linkml.validator.plugins import JsonschemaValidationPlugin
 from lambda_ber_schema.loaders import CryoETPortalLoader
 from lambda_ber_schema.loaders.base import dataset_to_dict
 from lambda_ber_schema.loaders.cryoet_portal import API_URL, FETCH_PLAN
+from lambda_ber_schema.loaders.cryoet_portal_convert import object_curie
 from lambda_ber_schema.loaders.cryoet_portal_fields import field_map
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -118,6 +119,38 @@ def test_movies_left_out_of_the_stack_are_kept(loaded):
     assert sorted(i["acquisition_order"] for i in micrographs + movies) == list(range(51))
 
 
+def test_annotation_files_fit_tomograms_by_alignment_and_spacing(loaded):
+    dataset = loaded[36766]
+    tomograms = {t["id"]: t for t in dataset["images"] if t["image_type"] == "Tomogram"}
+    assert len(tomograms) == 8
+    links = dataset["annotation_file_reconstruction_associations"]
+    per_file: dict[str, set] = {}
+    for link in links:
+        tomogram = tomograms[link["tomogram_id"]]
+        assert link["alignment_id"] == tomogram["alignment_id"]
+        assert link["voxel_spacing"] == tomogram["voxel_size"]
+        per_file.setdefault(link["file_id"], set()).add(link["tomogram_id"])
+    # Two tomograms have the mask's voxel spacing but another alignment, so the mask misses them.
+    mask = per_file[f"{BASE}/annotation_shape/300469/file/373840"]
+    assert mask == {f"{BASE}/tomogram/{n}" for n in range(64654, 64659)}
+    same_spacing = {i for i, t in tomograms.items() if t["voxel_size"]["numeric_value"] == 10.403}
+    assert {f"{BASE}/tomogram/64652", f"{BASE}/tomogram/64653"} == same_spacing - mask
+
+
+def test_annotation_file_with_no_matching_tomogram_names_the_alignment_and_spacing(validator):
+    raw = saved(36766)
+    raw["Tomogram"] = [t for t in raw["Tomogram"] if t["alignmentId"] != 38140]
+    dataset = convert(raw)
+    link = next(l for l in dataset["annotation_file_reconstruction_associations"]
+                if l["file_id"].endswith("/373840"))
+    assert link == {
+        "file_id": f"{BASE}/annotation_shape/300469/file/373840",
+        "alignment_id": f"{BASE}/alignment/38140",
+        "voxel_spacing": {"numeric_value": 10.403, "unit": "Angstroms"},
+    }
+    assert not validator.validate(dataset, target_class="Dataset").results
+
+
 def test_phase_shift_is_kept_only_where_there_was_a_phase_plate(loaded):
     def shifts(run):
         return [i["phase_shift"]["numeric_value"] for i in loaded[run]["images"] if "phase_shift" in i]
@@ -170,6 +203,34 @@ def test_every_portal_sample_type_has_a_place(portal_fields, theirs, ours):
     [sample] = convert(raw)["samples"]
     assert sample["sample_type"] == ours
     assert properties(sample).get("Dataset.sample_type") == (None if theirs == ours else [theirs])
+
+
+def test_portal_enum_values_all_load(portal_fields):
+    """Each value the portal's schema allows converts to one of ours."""
+    enums = portal_fields["schema_enums"]
+    for record, field, enum in (
+        ("Alignment", "alignmentType", "alignment_type_enum"),
+        ("Alignment", "alignmentMethod", "alignment_method_type_enum"),
+        ("Tomogram", "reconstructionMethod", "tomogram_reconstruction_method_enum"),
+        ("Tomogram", "processing", "tomogram_processing_enum"),
+        ("Tomogram", "fiducialAlignmentStatus", "fiducial_alignment_status_enum"),
+        ("Annotation", "methodType", "annotation_method_type_enum"),
+        ("AnnotationMethodLink", "linkType", "annotation_method_link_type_enum"),
+        ("AnnotationShape", "shapeType", "annotation_file_shape_type_enum"),
+    ):
+        for value in enums[enum]:
+            raw = saved(36766)
+            raw[record][0][field] = value.replace(" ", "_")  # GraphQL spells Fourier Space with one
+            convert(raw)
+
+
+def test_object_identifiers_keep_the_portals_spelling_when_changed():
+    raw = saved(36766)
+    raw["Annotation"][0]["objectId"] = "UniProtKB:P10537"
+    annotation = convert(raw)["spatial_annotations"][0]
+    assert annotation["annotated_object"] == "uniprot:P10537"
+    assert properties(annotation)["Annotation.object_id"] == ["UniProtKB:P10537"]
+    assert object_curie("CC-3994") is None
 
 
 def test_two_runs_of_a_dataset_share_their_study_level_rows(loaded):

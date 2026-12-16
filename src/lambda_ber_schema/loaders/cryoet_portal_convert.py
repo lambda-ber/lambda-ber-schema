@@ -16,6 +16,7 @@ from collections import Counter, defaultdict
 from pathlib import PurePosixPath
 from typing import Any, Iterable
 
+from lambda_ber_schema.loaders.base import uniprot_curie
 from lambda_ber_schema.loaders.cryoet_portal_fields import field_map, schema_name
 from lambda_ber_schema.pydantic import FileFormatEnum
 
@@ -36,6 +37,7 @@ _SAMPLE_TERMS = (
     ("developmentStageOntologyId", "development_stage", {"HsapDv", "MmusDv", "WBls", "UBERON"}),
     ("diseaseOntologyId", "condition", {"MONDO", "PATO"}),
 )
+_OBJECT_PREFIXES = {"GO", "CL", "UBERON", "CHEBI", "CDPO", "uniprot", "pdb"}
 
 _EXTENSIONS = {"zarr": "ome_zarr", "tif": "tiff", "rawtlt": "tlt"}
 _FILE_FORMATS = {value.value for value in FileFormatEnum}
@@ -107,6 +109,27 @@ def tilting_scheme(text: str | None) -> str | None:
     if words in ("mintomaxtilt", "maxtomintilt", "unidirectional"):
         return "linear"
     return None
+
+
+def object_curie(identifier: str | None) -> str | None:
+    """
+    An annotated object's identifier with this schema's prefixes, or None if it is not a known kind.
+
+    Example:
+        >>> object_curie("UniProtKB:P10537"), object_curie("PDB-7BLG"), object_curie("GO:0016020")
+        ('uniprot:P10537', 'pdb:7BLG', 'GO:0016020')
+        >>> object_curie("not_reported") is None
+        True
+    """
+    identifier = _text(identifier)
+    if not identifier:
+        return None
+    if match := re.fullmatch(r"PDB[-:]([0-9A-Za-z]{4})", identifier, re.IGNORECASE):
+        return f"pdb:{match[1].upper()}"
+    prefix, _, local = identifier.partition(":")
+    if prefix.lower() in ("uniprot", "uniprotkb"):
+        return uniprot_curie(local)
+    return identifier if prefix in _OBJECT_PREFIXES and local else None
 
 
 def _file_format(path: str) -> str:
@@ -220,6 +243,7 @@ class RunBuilder:
         self.tilt_series()
         self.alignments()
         self.tomograms()
+        self.annotations()
         self.warnings.extend(f"{what}: {count}" for what, count in self.left_out.items())
         organism = _text(self.source["organismName"])
         return {
@@ -592,3 +616,92 @@ class RunBuilder:
                              key=lambda a: (a["authorListOrder"] is None, a["authorListOrder"]))
             self.property(tomogram, "TomogramAuthor", "name", "; ".join(a["name"].strip() for a in authors))
             self.tables["images"].append(tomogram)
+
+    # ---- annotations -------------------------------------------------------------------------
+
+    def annotations(self) -> None:
+        for row in self.rows("Annotation"):
+            annotation_id = f"{self.base}/annotation/{row['id']}"
+            shapes = self.rows("AnnotationShape", annotationId=row["id"])
+            has_points = any("Point" in shape["shapeType"] for shape in shapes)
+            count = row["objectCount"]
+            if count == 0 and not has_points:
+                count = None
+                self.left_out["Object counts of 0 left out, on annotations with no points"] += 1
+            annotation: dict[str, Any] = {
+                "id": annotation_id,
+                "title": f"{self.run['name']} {row['objectName']}",
+                "annotated_object": object_curie(row["objectId"]),
+                "object_name": row["objectName"],
+                "object_description": _text(row["objectDescription"]),
+                "object_state": _text(row["objectState"]),
+                "object_count": count,
+                "method_type": row["methodType"],
+                "method_description": _text(row["annotationMethod"]),
+                "software_name": _text(row["annotationSoftware"]),
+                "ground_truth_status": row["groundTruthStatus"],
+                "confidence_precision": _quantity(row["confidencePrecision"], "percent"),
+                "confidence_recall": _quantity(row["confidenceRecall"], "percent"),
+                "ground_truth_used": _text(row["groundTruthUsed"]),
+            }
+            links = [link for link in self.rows("AnnotationMethodLink", annotationId=row["id"]) if _text(link["link"])]
+            if links:
+                annotation["method_links"] = [
+                    {"link_url": link["link"], "link_type": link["linkType"], "link_name": _text(link["name"])}
+                    for link in links
+                ]
+            if annotation["annotated_object"] != row["objectId"]:
+                self.property(annotation, "Annotation", "objectId", row["objectId"])
+            self.properties(annotation, "Annotation", row)
+            self.tables["spatial_annotations"].append(annotation)
+            self.file(annotation_id, "metadata", row["s3MetadataPath"], "metadata")
+            self.authors("spatial_annotation_person_associations", "annotation_id", annotation_id,
+                         self.rows("AnnotationAuthor", annotationId=row["id"]))
+            sources: list[str] = []
+            for shape in shapes:
+                sources.extend(self.shape(annotation_id, shape))
+            for source in dict.fromkeys(sources):
+                self.property(annotation, "AnnotationFile", "source", source)
+
+    def shape(self, annotation_id: str, shape: dict) -> list[str]:
+        """Add one shape and its files; returns who the portal says each file came from."""
+        shape_id = f"{self.base}/annotation_shape/{shape['id']}"
+        kind = re.sub(r"(?<!^)([A-Z])", r"_\1", shape["shapeType"]).lower()
+        self.tables["annotation_shapes"].append(
+            {"id": shape_id, "annotation_id": annotation_id, "shape_type": kind})
+        data_type = ("particle_coordinates" if kind in ("point", "oriented_point", "instance_segmentation")
+                     else "mesh" if kind == "mesh" else "segmentation" if "mask" in kind else "metadata")
+        sources = []
+        for row in self.rows("AnnotationFile", annotationShapeId=shape["id"]):
+            file_format = _EXTENSIONS.get(row["format"], row["format"])
+            file_id = self.file(shape_id, str(row["id"]), row["s3Path"], data_type, row["fileSize"],
+                                file_format=file_format if file_format in _FILE_FORMATS else None)
+            if file_id is None:
+                continue
+            if row["source"]:
+                sources.append(row["source"])
+            self.tables["annotation_shape_file_associations"].append({"shape_id": shape_id, "file_id": file_id})
+            self.place(file_id, row)
+        return sources
+
+    def place(self, file_id: str, row: dict) -> None:
+        """
+        Say whose coordinates an annotation file uses.
+
+        The portal names an alignment and a voxel spacing record, not a tomogram. A tomogram fits
+        when it has both; comparing the spacing alone would also match tomograms from another
+        alignment, whose voxels are somewhere else.
+        """
+        alignment, spacing_id = row["alignmentId"], row["tomogramVoxelSpacingId"]
+        spacing = next((s["voxelSpacing"] for s in self.rows("TomogramVoxelSpacing", id=spacing_id)), None)
+        if alignment not in self.series_of or spacing is None:
+            self.left_out["Annotation files that do not say which alignment and voxel spacing they use"] += 1
+            return
+        link = {
+            "file_id": file_id,
+            "alignment_id": f"{self.base}/alignment/{alignment}",
+            "voxel_spacing": _quantity(spacing, "Angstroms"),
+        }
+        fitting = self.rows("Tomogram", alignmentId=alignment, tomogramVoxelSpacingId=spacing_id)
+        self.tables["annotation_file_reconstruction_associations"].extend(
+            [{**link, "tomogram_id": f"{self.base}/tomogram/{t['id']}"} for t in fitting] or [link])
