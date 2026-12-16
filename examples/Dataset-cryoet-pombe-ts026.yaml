@@ -1,7 +1,7 @@
 id: lambdaber:dataset_cryoet_pombe_ts026
 title: S. pombe cells with defocus, run TS_026
-description: Defocus cryo-ET of S. pombe cryo-FIB lamellae, one run with its alignment
-  and tomogram
+description: Defocus cryo-ET of S. pombe cryo-FIB lamellae, one run with its alignment,
+  tomogram and two annotations
 keywords:
 - cryo-electron tomography
 - Schizosaccharomyces pombe
@@ -10,6 +10,47 @@ studies:
   title: S. pombe cells with defocus
   description: Defocus cryo-electron tomography of S. pombe cryo-FIB lamellae with
     comprehensive annotations of structures and macromolecules
+persons:
+- id: lambdaber:person_sara_goetz
+  title: Sara Goetz
+  orcid: https://orcid.org/0000-0002-9903-3667
+- id: lambdaber:person_irene_de_teresa_trueba
+  title: Irene de Teresa Trueba
+  orcid: https://orcid.org/0000-0002-4691-9501
+- id: lambdaber:person_alexander_mattausch
+  title: Alexander Mattausch
+  orcid: https://orcid.org/0000-0003-0901-8701
+- id: lambdaber:person_frosina_stojanovska
+  title: Frosina Stojanovska
+  orcid: https://orcid.org/0000-0002-4327-1068
+- id: lambdaber:person_christian_eugen_zimmerli
+  title: Christian Eugen Zimmerli
+  orcid: https://orcid.org/0000-0003-4388-1349
+- id: lambdaber:person_mauricio_toro_nahuelpan
+  title: Mauricio Toro-Nahuelpan
+  orcid: https://orcid.org/0000-0001-5333-3640
+- id: lambdaber:person_dorothy_w_c_cheng
+  title: Dorothy W. C. Cheng
+- id: lambdaber:person_fergus_tollervey
+  title: Fergus Tollervey
+- id: lambdaber:person_constantin_pape
+  title: Constantin Pape
+  orcid: https://orcid.org/0000-0001-6562-7187
+- id: lambdaber:person_martin_beck
+  title: Martin Beck
+  orcid: https://orcid.org/0000-0002-7397-1321
+- id: lambdaber:person_alba_diz_munoz
+  title: Alba Diz-Munoz
+  orcid: https://orcid.org/0000-0001-6864-8901
+- id: lambdaber:person_anna_kreshuk
+  title: Anna Kreshuk
+  orcid: https://orcid.org/0000-0003-1334-6388
+- id: lambdaber:person_julia_mahamid
+  title: Julia Mahamid
+  orcid: https://orcid.org/0000-0001-6968-041X
+- id: lambdaber:person_judith_b_zaugg
+  title: Judith B. Zaugg
+  orcid: https://orcid.org/0000-0001-8324-4040
 instruments:
 - id: lambdaber:instrument_cdp_ds10000_krios
   title: Krios with K2 Summit and GIF Quantum LS
@@ -36,6 +77,12 @@ samples:
   sample_type: cell
   organism: NCBITaxon:4896
   strain_or_cell_line: NCBITaxon:284812
+sample_components:
+- id: lambdaber:component_pombe_cytosolic_ribosome
+  title: Cytosolic ribosome
+  sample_id: lambdaber:sample_pombe_972h_lamella
+  component_type: organelle
+  ontology_term: GO:0022626
 experiment_runs:
 - id: lambdaber:exp_cdp_ts026
   title: DS-10000 acquisition session for run TS_026
@@ -993,6 +1040,16 @@ workflow_runs:
   software_name: IMOD
   processing_parameters: weighted back-projection at 13.48 Angstrom voxel spacing;
     not CTF corrected
+- id: lambdaber:workflow_ts026_ribosome_annotation
+  title: TS_026 cytosolic ribosome picking
+  workflow_code: WF-TS026-ANN-101
+  workflow_type: particle_picking
+  software_name: pyTOM + Keras
+- id: lambdaber:workflow_ts026_membrane_annotation
+  title: TS_026 membrane segmentation
+  workflow_code: WF-TS026-ANN-114
+  workflow_type: segmentation
+  software_name: Keras + AMIRA
 data_files:
 - id: lambdaber:file_ts026_tiltseries
   file_name: TS_026.mrc
@@ -1024,6 +1081,21 @@ data_files:
   file_format: mrc
   data_type: tomogram
   storage_uri: s3://cryoet-data-portal-public/10000/TS_026/Reconstructions/VoxelSpacing13.480/Tomograms/100/TS_026.mrc
+- id: lambdaber:file_ts026_ribosome_points
+  file_name: cytosolic_ribosome-1.0_point.ndjson
+  file_format: ndjson
+  data_type: particle_coordinates
+  storage_uri: s3://cryoet-data-portal-public/10000/TS_026/Reconstructions/VoxelSpacing13.480/Annotations/101/cytosolic_ribosome-1.0_point.ndjson
+- id: lambdaber:file_ts026_membrane_mask_zarr
+  file_name: membrane-1.0_segmentationmask.zarr
+  file_format: ome_zarr
+  data_type: segmentation
+  storage_uri: s3://cryoet-data-portal-public/10000/TS_026/Reconstructions/VoxelSpacing13.480/Annotations/114/membrane-1.0_segmentationmask.zarr
+- id: lambdaber:file_ts026_membrane_mask_mrc
+  file_name: membrane-1.0_segmentationmask.mrc
+  file_format: mrc
+  data_type: segmentation
+  storage_uri: s3://cryoet-data-portal-public/10000/TS_026/Reconstructions/VoxelSpacing13.480/Annotations/114/membrane-1.0_segmentationmask.mrc
 images:
 - id: lambdaber:tomogram_ts026_raw
   title: TS_026 tomogram, raw, 13.48 Angstrom voxels
@@ -1073,6 +1145,43 @@ images:
   accumulated_dose:
     unit: electrons per Angstrom squared
     numeric_value: 0.0
+spatial_annotations:
+- id: lambdaber:annotation_ts026_ribosome
+  title: TS_026 cytosolic ribosomes
+  object_name: cytosolic ribosome
+  annotated_object: GO:0022626
+  object_count: 838
+  sample_component_id: lambdaber:component_pombe_cytosolic_ribosome
+  method_type: hybrid
+  method_description: Cumulative template-matching trained 2D CNN predictions + visual
+    filtering + distance constraints + manual addition
+  workflow_id: lambdaber:workflow_ts026_ribosome_annotation
+  method_links:
+  - link_url: https://github.com/ZauggGroup/DeePiCt
+    link_type: source_code
+    link_name: DeePiCt on GitHub
+  ground_truth_status: true
+  annotation_version: '1.0'
+- id: lambdaber:annotation_ts026_membrane
+  title: TS_026 membrane
+  object_name: membrane
+  annotated_object: GO:0016020
+  method_type: hybrid
+  method_description: 3D CNN prediction + manual correction
+  workflow_id: lambdaber:workflow_ts026_membrane_annotation
+  method_links:
+  - link_url: https://github.com/ZauggGroup/DeePiCt
+    link_type: source_code
+    link_name: DeePiCt on GitHub
+  ground_truth_status: true
+  annotation_version: '1.0'
+annotation_shapes:
+- id: lambdaber:shape_ts026_ribosome_points
+  annotation_id: lambdaber:annotation_ts026_ribosome
+  shape_type: point
+- id: lambdaber:shape_ts026_membrane_mask
+  annotation_id: lambdaber:annotation_ts026_membrane
+  shape_type: segmentation_mask
 study_sample_associations:
 - study_id: lambdaber:study_cdp_ds10000
   sample_id: lambdaber:sample_pombe_972h_lamella
@@ -1089,6 +1198,10 @@ workflow_experiment_associations:
 - workflow_id: lambdaber:workflow_ts026_alignment
   experiment_id: lambdaber:exp_cdp_ts026
 - workflow_id: lambdaber:workflow_ts026_reconstruction
+  experiment_id: lambdaber:exp_cdp_ts026
+- workflow_id: lambdaber:workflow_ts026_ribosome_annotation
+  experiment_id: lambdaber:exp_cdp_ts026
+- workflow_id: lambdaber:workflow_ts026_membrane_annotation
   experiment_id: lambdaber:exp_cdp_ts026
 workflow_input_associations:
 - workflow_id: lambdaber:workflow_ts026_alignment
@@ -1119,3 +1232,157 @@ workflow_output_associations:
 - workflow_id: lambdaber:workflow_ts026_reconstruction
   file_id: lambdaber:file_ts026_tomogram_mrc
   output_type: tomogram
+- workflow_id: lambdaber:workflow_ts026_ribosome_annotation
+  file_id: lambdaber:file_ts026_ribosome_points
+  output_type: particle_coordinates
+- workflow_id: lambdaber:workflow_ts026_membrane_annotation
+  file_id: lambdaber:file_ts026_membrane_mask_zarr
+  output_type: segmentation
+- workflow_id: lambdaber:workflow_ts026_membrane_annotation
+  file_id: lambdaber:file_ts026_membrane_mask_mrc
+  output_type: segmentation
+spatial_annotation_person_associations:
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_sara_goetz
+  role: author
+  author_position: 1
+  primary_author: true
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_irene_de_teresa_trueba
+  role: author
+  author_position: 2
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_alexander_mattausch
+  role: author
+  author_position: 3
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_frosina_stojanovska
+  role: author
+  author_position: 4
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_christian_eugen_zimmerli
+  role: author
+  author_position: 5
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_mauricio_toro_nahuelpan
+  role: author
+  author_position: 6
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_dorothy_w_c_cheng
+  role: author
+  author_position: 7
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_fergus_tollervey
+  role: author
+  author_position: 8
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_constantin_pape
+  role: author
+  author_position: 9
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_martin_beck
+  role: author
+  author_position: 10
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_alba_diz_munoz
+  role: author
+  author_position: 11
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_anna_kreshuk
+  role: author
+  author_position: 12
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_julia_mahamid
+  role: author
+  author_position: 13
+  corresponding: true
+- annotation_id: lambdaber:annotation_ts026_ribosome
+  person_id: lambdaber:person_judith_b_zaugg
+  role: author
+  author_position: 14
+  corresponding: true
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_sara_goetz
+  role: author
+  author_position: 1
+  primary_author: true
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_irene_de_teresa_trueba
+  role: author
+  author_position: 2
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_alexander_mattausch
+  role: author
+  author_position: 3
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_frosina_stojanovska
+  role: author
+  author_position: 4
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_christian_eugen_zimmerli
+  role: author
+  author_position: 5
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_mauricio_toro_nahuelpan
+  role: author
+  author_position: 6
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_dorothy_w_c_cheng
+  role: author
+  author_position: 7
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_fergus_tollervey
+  role: author
+  author_position: 8
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_constantin_pape
+  role: author
+  author_position: 9
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_martin_beck
+  role: author
+  author_position: 10
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_alba_diz_munoz
+  role: author
+  author_position: 11
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_anna_kreshuk
+  role: author
+  author_position: 12
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_julia_mahamid
+  role: author
+  author_position: 13
+  corresponding: true
+- annotation_id: lambdaber:annotation_ts026_membrane
+  person_id: lambdaber:person_judith_b_zaugg
+  role: author
+  author_position: 14
+  corresponding: true
+annotation_shape_file_associations:
+- shape_id: lambdaber:shape_ts026_ribosome_points
+  file_id: lambdaber:file_ts026_ribosome_points
+- shape_id: lambdaber:shape_ts026_membrane_mask
+  file_id: lambdaber:file_ts026_membrane_mask_zarr
+- shape_id: lambdaber:shape_ts026_membrane_mask
+  file_id: lambdaber:file_ts026_membrane_mask_mrc
+annotation_file_reconstruction_associations:
+- file_id: lambdaber:file_ts026_ribosome_points
+  tomogram_id: lambdaber:tomogram_ts026_raw
+  alignment_id: lambdaber:alignment_ts026
+  voxel_spacing:
+    unit: Angstroms
+    numeric_value: 13.48
+- file_id: lambdaber:file_ts026_membrane_mask_zarr
+  tomogram_id: lambdaber:tomogram_ts026_raw
+  alignment_id: lambdaber:alignment_ts026
+  voxel_spacing:
+    unit: Angstroms
+    numeric_value: 13.48
+- file_id: lambdaber:file_ts026_membrane_mask_mrc
+  tomogram_id: lambdaber:tomogram_ts026_raw
+  alignment_id: lambdaber:alignment_ts026
+  voxel_spacing:
+    unit: Angstroms
+    numeric_value: 13.48
