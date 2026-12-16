@@ -5900,6 +5900,16 @@ enums:
         description: "Whole cell, as for cryo-electron tomography of a lamella"
       tissue:
         description: "Tissue or tissue section"
+      organism:
+        description: "Whole small multicellular organism, or sections through one"
+      organoid:
+        description: "Organoid, or sections through one"
+      in_vitro:
+        description: "Reconstituted system or mixture made outside a cell, such as purified proteins added to a lysate"
+      in_silico:
+        description: "Simulated specimen that never existed physically"
+      other:
+        description: "Any other kind of sample; say what it is in the description"
 
   PreparationTypeEnum:
     description: "Types of sample preparation"
