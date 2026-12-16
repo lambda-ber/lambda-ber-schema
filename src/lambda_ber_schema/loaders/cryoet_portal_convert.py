@@ -156,6 +156,7 @@ class RunBuilder:
         self.experiment_id = f"{self.run_id}/experiment"
         self.code = f"DS-{self.source['id']}"
         self.tables: dict[str, list[dict]] = defaultdict(list)
+        self.added: set[str] = set()
         self.warnings: list[str] = []
         self.left_out: Counter[str] = Counter()
 
@@ -163,6 +164,14 @@ class RunBuilder:
 
     def rows(self, record: str, **match: Any) -> list[dict]:
         return [r for r in self.raw.get(record) or [] if all(r.get(k) == v for k, v in match.items())]
+
+    def add_once(self, table: str, row: dict) -> bool:
+        """Add a row that several records can lead to; False if its id is already there."""
+        if row["id"] in self.added:
+            return False
+        self.added.add(row["id"])
+        self.tables[table].append(row)
+        return True
 
     @staticmethod
     def property(target: dict, record: str, name: str, value: Any) -> None:
@@ -206,16 +215,15 @@ class RunBuilder:
         match = _ORCID.search(row.get("orcid") or "")
         orcid = match[0] if match else self.orcids.get(name)
         person_id = f"{self.base}/person/{orcid}" if orcid else f"{self.study_id}/person/{_slug(name)}"
-        if not any(p["id"] == person_id for p in self.tables["persons"]):
-            ror = _ROR.match(_text(row.get("affiliationIdentifier")) or "")
-            self.tables["persons"].append({
-                "id": person_id,
-                "title": name,
-                "full_name": name,
-                "orcid": f"https://orcid.org/{orcid}" if orcid else None,
-                "affiliation": _text(row.get("affiliationName")),
-                "affiliation_ror": f"https://ror.org/{ror[1]}" if ror else None,
-            })
+        ror = _ROR.match(_text(row.get("affiliationIdentifier")) or "")
+        self.add_once("persons", {
+            "id": person_id,
+            "title": name,
+            "full_name": name,
+            "orcid": f"https://orcid.org/{orcid}" if orcid else None,
+            "affiliation": _text(row.get("affiliationName")),
+            "affiliation_ror": f"https://ror.org/{ror[1]}" if ror else None,
+        })
         return person_id
 
     def authors(self, table: str, key: str, owner: str, rows: Iterable[dict]) -> None:
@@ -277,8 +285,7 @@ class RunBuilder:
                 entries.append(item)
                 continue
             doi = f"doi:{match[1]}"
-            if not any(p["id"] == doi for p in self.tables["publications"]):
-                self.tables["publications"].append({"id": doi, "doi": doi})
+            if self.add_once("publications", {"id": doi, "doi": doi}):
                 self.tables["study_publication_associations"].append(
                     {"study_id": self.study_id, "publication_id": doi})
         for entry in dict.fromkeys(entries):
@@ -296,9 +303,7 @@ class RunBuilder:
             if not (name := _text(row["fundingAgencyName"])):
                 continue
             organization = f"{self.base}/organization/{_slug(name)}"
-            if not any(o["id"] == organization for o in self.tables["organizations"]):
-                self.tables["organizations"].append(
-                    {"id": organization, "title": name, "organization_type": "funding_agency"})
+            self.add_once("organizations", {"id": organization, "title": name, "organization_type": "funding_agency"})
             self.tables["study_organization_associations"].append({
                 "study_id": self.study_id, "organization_id": organization,
                 "role": "funder", "award_number": _text(row["grantId"]),
@@ -403,8 +408,7 @@ class RunBuilder:
         digest = hashlib.sha256(json.dumps(instrument, sort_keys=True).encode()).hexdigest()[:8]
         instrument["id"] = f"{self.study_id}/instrument/{digest}"
         instrument["instrument_code"] = f"{self.code}-{digest}"
-        if not any(i["id"] == instrument["id"] for i in self.tables["instruments"]):
-            self.tables["instruments"].append(instrument)
+        if self.add_once("instruments", instrument):
             self.tables["experiment_instrument_associations"].append(
                 {"experiment_id": self.experiment_id, "instrument_id": instrument["id"]})
 
