@@ -167,7 +167,7 @@ The following is a proposed crosswalk, not an implemented adapter:
 | Region and TiltSeries | TiltSeries (under a session ExperimentRun), Sample, experiment/sample associations | Series identity exists since [#151](https://github.com/lambda-ber/lambda-ber-schema/issues/151); a CETS Region (imaging location) has no record of its own beyond `TiltSeries.run_name` |
 | Tomogram and movie products | Tomogram (with `tilt_series_id` and `alignment_id`), Movie, DataFile | Connect image identity and file provenance to CETS geometry |
 | Coordinate systems and alignments | TiltSeriesAlignment records which alignment a tomogram used, with the portal's volume, 4 × 4 matrix and per-tilt parameters (#152), but no general transform graph | Strong candidate for selective model reuse; specify frame conventions and reconstruction/alignment links |
-| Spatial annotation | ImageFeature, OntologyTerm | Link semantic assertions to identified geometries, source images, methods, and evidence |
+| Spatial annotation | SpatialAnnotation, AnnotationShape, OntologyTerm | Link semantic assertions to identified geometries, source images, methods, and evidence |
 | ParticleMap references | Workflow and file provenance | Retain source annotation and coordinate index, and validate index stability |
 | Nested Dataset | Flat Dataset collections and association tables | Build an explicit crosswalk instead of equating identically named classes |
 
