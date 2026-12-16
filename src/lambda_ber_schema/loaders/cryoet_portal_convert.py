@@ -229,10 +229,14 @@ class RunBuilder:
         if not (path := _text(path)):
             return None
         file_id = f"{owner}/file/{kind}"
+        file_format = file_format or _file_format(path)
+        if file_format == "other":
+            extension = PurePosixPath(path).suffix or "no extension"
+            self.left_out[f"Files of a type the schema has no format for ({extension}), kept as other"] += 1
         self.tables["data_files"].append({
             "id": file_id,
             "file_name": PurePosixPath(path).name,
-            "file_format": file_format or _file_format(path),
+            "file_format": file_format,
             "file_size_bytes": _quantity(size, "bytes") if size else None,
             "data_type": data_type,
             "storage_uri": path,

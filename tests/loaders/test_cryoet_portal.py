@@ -243,6 +243,15 @@ def test_movies_left_out_of_the_stack_are_kept(loaded):
     assert sorted(i["acquisition_order"] for i in micrographs + movies) == list(range(51))
 
 
+def test_files_of_an_unknown_type_are_kept_and_counted():
+    raw = saved(241)
+    for frame in raw["Frame"][:2]:
+        frame["s3FramePath"] += ".bz2"
+    result = CryoETPortalLoader().convert(raw)
+    assert sum(f.file_format == "other" for f in result.dataset.data_files) == 2
+    assert "Files of a type the schema has no format for (.bz2), kept as other: 2" in result.warnings
+
+
 def test_annotation_files_fit_tomograms_by_alignment_and_spacing(loaded):
     dataset = loaded[36766]
     tomograms = {t["id"]: t for t in dataset["images"] if t["image_type"] == "Tomogram"}
