@@ -8,6 +8,6 @@
   "cell_type": "CL:0000057",
   "cellular_component": "GO:0005739",
   "development_stage": "HsapDv:0000087",
-  "disease": "MONDO:0044970",
+  "condition": "MONDO:0044970",
   "@type": "Sample"
 }
