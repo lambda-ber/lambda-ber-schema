@@ -189,6 +189,10 @@ prefixes:
   PATO: http://purl.obolibrary.org/obo/PATO_
   CVCL: https://www.cellosaurus.org/CVCL_
   nsls2: https://github.com/NSLS2/BER-LAMBDA/
+  # Schema behind the Biohub CryoET Data Portal's API. The portal gives its classes no web addresses, so
+  # this points at the schema file; the part after # is Class.attribute or enum.value as written there.
+  # Names checked against commit 9168f0e (2026-12-07); see loaders/cryoet_portal_fields.json.
+  cdp: https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#
   imgCIF: https://github.com/dials/cbflib/blob/main/doc/cif_img_1.8.6.dic#
   mmCIF: http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/
   IHMCIF: https://mmcif.wwpdb.org/dictionaries/mmcif_ihm_ext.dic/Items/
@@ -310,12 +314,17 @@ classes:
         range: string
         exact_mappings:
           - mmCIF:_pdbx_database_status.recvd_initial_deposition_date
+          - cdp:Dataset.deposition_date
       release_date:
         description: "Date the archive first made the dataset public (YYYY-MM-DD)"
         range: string
+        exact_mappings:
+          - cdp:Dataset.release_date
       last_revision_date:
         description: "Date of the archive's most recent revision of the dataset (YYYY-MM-DD)"
         range: string
+        exact_mappings:
+          - cdp:Dataset.last_modified_date
       revision:
         description: >-
           The archive's version label for the dataset as loaded, so a reload can tell whether the
@@ -798,6 +807,8 @@ classes:
         description: "Coarse kind of sample, a one-word summary. The detail is in SampleComponent."
         range: SampleTypeEnum
         required: true
+        close_mappings:
+          - cdp:Dataset.sample_type
       molecular_composition:
         description: "Free-text description of molecular composition including sequences, modifications, ligands. The structured form is the SampleComponent rows for the sample."
         range: MolecularComposition
@@ -822,17 +833,25 @@ classes:
       organism:
         description: "Source organism for the sample (e.g., NCBITaxon:3702 for Arabidopsis thaliana)"
         range: OntologyTerm
+        close_mappings:
+          - cdp:Dataset.organism_taxid
       anatomy:
         description: "Anatomical part or tissue (e.g., UBERON:0008945 for leaf)"
         range: OntologyTerm
+        close_mappings:
+          - cdp:Dataset.tissue_id
       cell_type:
         description: "Cell type if applicable (e.g., CL:0000057 for fibroblast)"
         range: OntologyTerm
+        close_mappings:
+          - cdp:Dataset.cell_type_id
       strain_or_cell_line:
         description: "Strain or cell line the sample itself was taken from, for a cellular or tissue sample (e.g., CVCL:0030 for HeLa, or a strain-level NCBITaxon term). Use a Cellosaurus CURIE for a cell line where one exists."
         range: OntologyTerm
         comments:
           - "This is the imaged material. The host used to express a recombinant protein is SamplePreparation.host_strain_or_cell_line."
+        close_mappings:
+          - cdp:Dataset.cell_strain_id
       cellular_component:
         description: "The part of the cell this sample consists of or was prepared to target, as a GO cellular component term. Examples: GO:0005739 (mitochondrion) for a preparation of purified mitochondria, or GO:0005634 (nucleus) for cells milled so the lamellae pass through the nucleus."
         range: OntologyTerm
@@ -840,9 +859,13 @@ classes:
           - "A property of the whole sample, set when it is prepared. It does not identify anything picked, segmented or otherwise located in an image: a picked ribosome or a segmented membrane is a finding about one image, not a description of the sample, and belongs in a SpatialAnnotation."
           - "Leave it unset for a purified protein or complex, and for whole cells or tissue imaged without targeting a particular compartment; sample_type: cell or tissue already says what the sample is."
           - "Corresponds to cell_component on a Biohub CryoET Data Portal dataset."
+        exact_mappings:
+          - cdp:Dataset.cell_component_id
       development_stage:
         description: "Developmental stage of the organism the sample was taken from (e.g., an HsapDv or UBERON stage term)."
         range: OntologyTerm
+        exact_mappings:
+          - cdp:Dataset.development_stage_ontology_id
       condition:
         description: >-
           State of health of the organism or cells the sample was taken from: a disease, as a MONDO term
@@ -852,6 +875,8 @@ classes:
         comments:
           - "A value here does not by itself mean a disease. Leave it unset when the source says nothing: unset means not stated, and PATO:0000461 means stated to be normal."
           - "For a cell line taken from a tumour, this is the tumour's disease. Treatments, buffers and temperatures are not conditions in this sense: they belong in the sample preparation, buffer_composition and storage_conditions."
+        exact_mappings:
+          - cdp:Dataset.disease_ontology_id
       parent_sample_id:
         description: "Reference to parent sample for derivation tracking"
         range: Sample
@@ -1496,6 +1521,10 @@ classes:
         range: string
       protocol_description:
         description: "Detailed protocol description"
+        close_mappings:
+          - cdp:Dataset.sample_preparation
+          - cdp:Dataset.grid_preparation
+          - cdp:Dataset.other_setup
       protocol_references:
         description: >-
           Where the protocol this preparation followed is published or hosted, as a DOI CURIE
@@ -1708,6 +1737,8 @@ classes:
           - mmCIF:_em_imaging.accelerating_voltage
         comments:
           - "This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.accelerating_voltage."
+        close_mappings:
+          - cdp:Tiltseries.acceleration_voltage
       cs_corrector:
         description: "Spherical aberration corrector present"
         range: boolean
@@ -1731,11 +1762,14 @@ classes:
         range: string
         comments:
           - "Examples: Gatan, ThermoFisher Scientific, DirectElectron"
+        exact_mappings:
+          - cdp:Tiltseries.camera_manufacturer
       detector_model:
         description: "Detector model (e.g., K3, Falcon 4i, DE-64)"
         range: string
         exact_mappings:
           - mmCIF:_em_image_recording.film_or_detector_model
+          - cdp:Tiltseries.camera_model
         comments:
           - "Examples: K3 BioQuantum, Falcon 4i, DE-64"
       detector_mode:
@@ -1765,6 +1799,7 @@ classes:
         inlined: true
         exact_mappings:
           - mmCIF:_em_imaging.nominal_cs
+          - cdp:Tiltseries.spherical_aberration_constant
         comments:
           - "This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.cs."
       c2_aperture:
@@ -1782,6 +1817,8 @@ classes:
       phase_plate_type:
         description: "Type of phase plate if present"
         range: string
+        exact_mappings:
+          - cdp:Tiltseries.microscope_phase_plate
       energy_filter_present:
         description: "Whether energy filter is present"
         range: boolean
@@ -1791,6 +1828,8 @@ classes:
       energy_filter_model:
         description: "Energy filter model"
         range: string
+        close_mappings:
+          - cdp:Tiltseries.microscope_energy_filter
       energy_filter_slit_width:
         description: "Energy filter slit width in eV"
         range: QuantityValue
@@ -2432,6 +2471,8 @@ classes:
       acquisition_software:
         description: "Acquisition software used (e.g., SerialEM, EPU, Leginon)"
         range: string
+        exact_mappings:
+          - cdp:Tiltseries.data_acquisition_software
       acquisition_software_version:
         description: "Version of acquisition software"
         range: string
@@ -5466,14 +5507,20 @@ classes:
           Position in the author list, where authorship order is meaningful. 1 is first author.
           Absent when the source does not state an order; do not invent one.
         range: integer
+        exact_mappings:
+          - cdp:DatasetAuthor.author_list_order
       corresponding:
         description: "Whether this person is a corresponding author for the study"
         range: boolean
+        exact_mappings:
+          - cdp:DatasetAuthor.corresponding_author_status
       primary_author:
         description: "Whether the source names this person as one of the main contributors to the study"
         range: boolean
         comments:
           - "Corresponds to the portal's primary_author_status. Not the same as author_position 1: a portal dataset can name several primary authors."
+        exact_mappings:
+          - cdp:DatasetAuthor.primary_author_status
 
   ExperimentPersonAssociation:
     description: >-
@@ -5617,6 +5664,8 @@ classes:
           Study.proposal_id, which is the facility's beamtime allocation rather than the funding
           that paid for the science.
         range: string
+        exact_mappings:
+          - cdp:DatasetFunding.grant_id
 
   PersonOrganizationAssociation:
     description: >-
