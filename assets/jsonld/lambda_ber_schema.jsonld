@@ -30842,6 +30842,9 @@
       "name": "ImageFeature",
       "definition_uri": "http://w3id.org/lambda/ImageFeature",
       "description": "Semantic annotations describing features identified in images using controlled vocabulary terms",
+      "comments": [
+        "Only a list of terms, and no slot uses this class. For objects located in a tomogram, with their method, confidence, authors and files, use SpatialAnnotation."
+      ],
       "from_schema": "http://w3id.org/lambda/",
       "is_a": "AttributeGroup",
       "slots": [
@@ -35907,9 +35910,9 @@
   ],
   "metamodel_version": "1.7.0",
   "source_file": "lambda_ber_schema.yaml",
-  "source_file_date": "2026-12-16T13:45:42",
-  "source_file_size": 355759,
-  "generation_date": "2026-12-16T13:45:43",
+  "source_file_date": "2026-12-16T13:47:55",
+  "source_file_size": 355942,
+  "generation_date": "2026-12-16T13:47:57",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/jsonld/lambda_ber_schema.context.jsonld",

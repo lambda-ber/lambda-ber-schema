@@ -93,7 +93,7 @@ CETS defines annotation types for 2D/3D points, vectors and rotations, segmentat
 
 **Core CETS has no dedicated GO or UniProt classification fields**, nor a full annotation method, authorship, evidence, or confidence model. Its Python models reject unknown fields, so adding `ontology_id` directly to core JSON is not a compatible extension. The portal converter preserves biological metadata and provenance in companion files. [Annotations][annotations], [models][models], [portal converter][portal-converter]
 
-LAMBDA already has `ImageFeature.terms` containing `OntologyTerm` values, alongside protein-level GO and UniProt support. A useful extension would link these semantic assertions to explicitly identified CETS geometries and image frames. Keep three identities distinct:
+Since [#153](https://github.com/lambda-ber/lambda-ber-schema/issues/153), LAMBDA's `SpatialAnnotation` carries the object's ontology term, method, authorship and confidence, and links through `AnnotationShape` to the files and the tomogram or alignment whose coordinates they use. A useful extension would map the shapes to CETS geometry types and image frames. Keep three identities distinct:
 
 1. **Object class:** for example, GO's cytosolic ribosome or membrane.
 2. **Observed occurrence:** a particular picked point or segmented region in an image.

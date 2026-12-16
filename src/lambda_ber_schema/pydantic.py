@@ -9012,7 +9012,10 @@ class ImageFeature(AttributeGroup):
     """
     Semantic annotations describing features identified in images using controlled vocabulary terms
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://w3id.org/lambda/'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Only a list of terms, and no slot uses this class. For objects '
+                      'located in a tomogram, with their method, confidence, authors '
+                      'and files, use SpatialAnnotation.'],
+         'from_schema': 'http://w3id.org/lambda/'})
 
     terms: Optional[list[OntologyTerm]] = Field(default=None, description="""Ontology terms describing features identified in the image""", json_schema_extra = { "linkml_meta": {'alias': 'terms', 'domain_of': ['ImageFeature', 'OntologyTerm']} })
     description: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'alias': 'description',

@@ -3761,6 +3761,8 @@ classes:
   ImageFeature:
     is_a: AttributeGroup
     description: "Semantic annotations describing features identified in images using controlled vocabulary terms"
+    comments:
+      - "Only a list of terms, and no slot uses this class. For objects located in a tomogram, with their method, confidence, authors and files, use SpatialAnnotation."
     attributes:
       terms:
         description: "Ontology terms describing features identified in the image"
