@@ -13,9 +13,11 @@ import json
 import re
 import unicodedata
 from collections import defaultdict
+from pathlib import PurePosixPath
 from typing import Any, Iterable
 
 from lambda_ber_schema.loaders.cryoet_portal_fields import field_map, schema_name
+from lambda_ber_schema.pydantic import FileFormatEnum
 
 SITE_URL = "https://cryoetdataportal.czscience.com"
 
@@ -35,6 +37,8 @@ _SAMPLE_TERMS = (
     ("diseaseOntologyId", "condition", {"MONDO", "PATO"}),
 )
 
+_EXTENSIONS = {"zarr": "ome_zarr", "tif": "tiff", "rawtlt": "tlt"}
+_FILE_FORMATS = {value.value for value in FileFormatEnum}
 _ORCID = re.compile(r"\d{4}-\d{4}-\d{4}-\d{3}[0-9X]")
 _ROR = re.compile(r"^(?:https?://)?(?:ror\.org/)?(0[a-z0-9]{8})$")
 _DOI = re.compile(r"^(?:doi:|https?://(?:dx\.)?doi\.org/)?(10\.\d{4,9}/\S+)$", re.IGNORECASE)
@@ -68,6 +72,34 @@ def _slug(text: str) -> str:
 
 def _split(value: Any) -> list[str]:
     return [part for part in (_text(p) for p in str(value or "").split(",")) if part]
+
+
+def tilting_scheme(text: str | None) -> str | None:
+    """
+    The enum value for the portal's free-text tilt scheme, or None when the words do not say.
+
+    Example:
+        >>> tilting_scheme("Dose symmetric from lamella pre-tilt")
+        'dose_symmetric'
+        >>> tilting_scheme("starting tilt to max then min"), tilting_scheme("bi-directional")
+        ('bidirectional', 'bidirectional')
+        >>> tilting_scheme("min to max tilt"), tilting_scheme("simulated")
+        ('linear', None)
+    """
+    words = re.sub(r"[-_ ]+", "", (text or "").lower())
+    if "dosesymmetric" in words:
+        return "dose_symmetric"
+    if "bidirectional" in words or words == "startingtilttomaxthenmin":
+        return "bidirectional"
+    if words in ("mintomaxtilt", "maxtomintilt", "unidirectional"):
+        return "linear"
+    return None
+
+
+def _file_format(path: str) -> str:
+    extension = PurePosixPath(path).suffix.lower().lstrip(".")
+    extension = _EXTENSIONS.get(extension, extension)
+    return extension if extension in _FILE_FORMATS else "other"
 
 
 # ---- one run ---------------------------------------------------------------------------------
@@ -112,6 +144,25 @@ class RunBuilder:
             if rule.disposition == "property":
                 self.property(target, record, name, row.get(name))
 
+    def file(self, owner: str, kind: str, path: str | None, data_type: str,
+             size: float | None = None, file_format: str | None = None,
+             description: str | None = None) -> str | None:
+        """A DataFile row for a path, and its id; None when there is no path."""
+        if not (path := _text(path)):
+            return None
+        file_id = f"{owner}/file/{kind}"
+        self.tables["data_files"].append({
+            "id": file_id,
+            "file_name": PurePosixPath(path).name,
+            "file_format": file_format or _file_format(path),
+            "file_size_bytes": _quantity(size, "bytes") if size else None,
+            "data_type": data_type,
+            "storage_uri": path,
+            "related_entity": owner,
+            "description": description,
+        })
+        return file_id
+
     def person(self, row: dict) -> str:
         """The id of the Person for an author row, adding the person the first time they appear."""
         name = row["name"].strip()
@@ -152,6 +203,7 @@ class RunBuilder:
         self.study()
         self.sample()
         self.experiment()
+        self.tilt_series()
         organism = _text(self.source["organismName"])
         return {
             "id": self.run_id,
@@ -314,3 +366,55 @@ class RunBuilder:
             self.tables["instruments"].append(instrument)
             self.tables["experiment_instrument_associations"].append(
                 {"experiment_id": self.experiment_id, "instrument_id": instrument["id"]})
+
+    # ---- images ----------------------------------------------------------------------------
+
+    def series_id(self, number: int) -> str:
+        return f"{self.base}/tilt_series/{number}"
+
+    def tilt_series(self) -> None:
+        for row in self.rows("GainFile"):
+            self.file(self.run_id, f"gain-{row['id']}", row["s3FilePath"], "gain_reference")
+        for row in self.rows("FrameAcquisitionFile"):
+            self.file(self.run_id, f"mdoc-{row['id']}", row["s3MdocPath"], "metadata")
+        for row in self.rows("Tiltseries"):
+            self.one_tilt_series(row)
+
+    def one_tilt_series(self, row: dict) -> None:
+        """Add a tilt series and its files."""
+        series_id = self.series_id(row["id"])
+        mrc = self.file(series_id, "mrc", row["s3MrcFile"], "tilt_series", row["fileSizeMrc"])
+        zarr = self.file(series_id, "ome_zarr", row["s3OmezarrDir"], "tilt_series", row["fileSizeOmezarr"])
+        self.file(series_id, "angles", row["s3AngleList"], "metadata")
+        degrees = "degrees"
+        series: dict[str, Any] = {
+            "id": series_id,
+            "title": f"Tilt series {self.run['name']}",
+            "experiment_id": self.experiment_id,
+            "run_name": self.run["name"],
+            "acquisition": {
+                "tilting_scheme": tilting_scheme(row["tiltingScheme"]),
+                "tilt_angle_min": _quantity(row["tiltMin"], degrees),
+                "tilt_angle_max": _quantity(row["tiltMax"], degrees),
+                "tilt_angle_increment": _quantity(row["tiltStep"], degrees),
+                "tilt_axis_angle": _quantity(row["tiltAxis"], degrees),
+                "total_dose": _quantity(row["totalFlux"], "electrons per Angstrom squared"),
+            },
+            "file_id": mrc or zarr,
+            "pixel_size": _quantity(row["pixelSpacing"], "Angstroms"),
+            "dimensions_x": _quantity(row["sizeX"], "pixels"),
+            "dimensions_y": _quantity(row["sizeY"], "pixels"),
+            "dimensions_z": _quantity(row["sizeZ"], "images"),
+            "binning_from_frames": row["binningFromFrames"],
+            "aligned_tilt_series_binning": row["alignedTiltseriesBinning"],
+            "is_aligned": row["isAligned"],
+            "tilt_series_quality": row["tiltSeriesQuality"],
+            "microscope_image_corrector": _text(row["microscopeImageCorrector"]),
+            "related_empiar_entry": _text(row["relatedEmpiarEntry"]),
+        }
+        self.property(series, "Tiltseries", "tiltingScheme", row["tiltingScheme"])
+        if _text(row["tiltingScheme"]) and not series["acquisition"]["tilting_scheme"]:
+            self.warnings.append(
+                f"Tilt scheme {row['tiltingScheme']!r} has no enum value; kept in additional_properties.")
+        self.properties(series, "Tiltseries", {**row, "microscopeAdditionalInfo": None})
+        self.tables["tilt_series"].append(series)

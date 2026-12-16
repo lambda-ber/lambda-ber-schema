@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = Path(__file__).parent / "fixtures/cryoet_portal"
 SCHEMA = ROOT / "src/lambda_ber_schema/schema/lambda_ber_schema.yaml"
 RUNS = (241, 36766)
+BASE = "lambda:cryoet_portal"
 
 
 def saved(run: int) -> dict:
