@@ -219,6 +219,7 @@ class RunBuilder:
         self.experiment()
         self.tilt_series()
         self.alignments()
+        self.tomograms()
         self.warnings.extend(f"{what}: {count}" for what, count in self.left_out.items())
         organism = _text(self.source["organismName"])
         return {
@@ -559,3 +560,35 @@ class RunBuilder:
                     "volume_x_rotation": _quantity(section["volumeXRotation"], "degrees"),
                     "alignment_tilt_angle": _quantity(section["tiltAngle"], "degrees"),
                 })
+
+    def tomograms(self) -> None:
+        for row in self.rows("Tomogram"):
+            tomogram_id = f"{self.base}/tomogram/{row['id']}"
+            self.file(tomogram_id, "mrc", row["s3MrcFile"], "tomogram", row["fileSizeMrc"])
+            self.file(tomogram_id, "ome_zarr", row["s3OmezarrDir"], "tomogram", row["fileSizeOmezarr"])
+            aligned = row["alignmentId"] in self.series_of
+            tomogram: dict[str, Any] = {
+                "id": tomogram_id,
+                "image_type": "Tomogram",
+                "title": f"{row['name'] or self.run['name']} tomogram, "
+                         f"{row['processing'] or 'processing not stated'}, {row['voxelSpacing']} Angstrom voxels",
+                "file_name": PurePosixPath(row["s3MrcFile"] or row["s3OmezarrDir"] or f"tomogram-{row['id']}").name,
+                "tilt_series_id": self.series_of.get(row["alignmentId"]),
+                "alignment_id": f"{self.base}/alignment/{row['alignmentId']}" if aligned else None,
+                "voxel_size": _quantity(row["voxelSpacing"], "Angstroms"),
+                "fiducial_alignment_status": (row["fiducialAlignmentStatus"] or "").lower() or None,
+                "reconstruction_method": (row["reconstructionMethod"] or "").lower().replace(" ", "_") or None,
+                "reconstruction_software": _text(row["reconstructionSoftware"]),
+                "processing": row["processing"],
+                "processing_software": _text(row["processingSoftware"]),
+                "ctf_corrected": row["ctfCorrected"],
+                "is_author_submitted": row["isAuthorSubmitted"],
+            }
+            for axis in "xyz":
+                tomogram[f"dimensions_{axis}"] = _quantity(row[f"size{axis.upper()}"], "voxels")
+                tomogram[f"offset_{axis}"] = _quantity(row[f"offset{axis.upper()}"], "voxels")
+            self.properties(tomogram, "Tomogram", row)
+            authors = sorted(self.rows("TomogramAuthor", tomogramId=row["id"]),
+                             key=lambda a: (a["authorListOrder"] is None, a["authorListOrder"]))
+            self.property(tomogram, "TomogramAuthor", "name", "; ".join(a["name"].strip() for a in authors))
+            self.tables["images"].append(tomogram)
