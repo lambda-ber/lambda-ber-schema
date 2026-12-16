@@ -5789,7 +5789,7 @@ class Sample(NamedThing):
                       'does not identify anything picked, segmented or otherwise '
                       'located in an image: a picked ribosome or a segmented membrane '
                       'is a finding about one image, not a description of the sample, '
-                      'and this schema does not yet model those.',
+                      'and belongs in a SpatialAnnotation.',
                       'Leave it unset for a purified protein or complex, and for whole '
                       'cells or tissue imaged without targeting a particular '
                       'compartment; sample_type: cell or tissue already says what the '
