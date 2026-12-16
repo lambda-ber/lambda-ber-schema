@@ -27,7 +27,7 @@ from pydantic import (
 
 
 metamodel_version = "None"
-version = "0.1.2.post438.dev0+5f9cf2d1"
+version = "0.1.2.post439.dev0+5f9bd3a8"
 
 
 class ConfiguredBaseModel(BaseModel):

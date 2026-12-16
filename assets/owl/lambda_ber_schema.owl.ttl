@@ -20572,7 +20572,7 @@ lambdaber:QuantityValue a owl:Class ;
 
 lambdaber: a owl:Ontology ;
     rdfs:label "lambda-ber-schema" ;
-    pav:version "0.1.2.post438.dev0+5f9cf2d1" ;
+    pav:version "0.1.2.post439.dev0+5f9bd3a8" ;
     skos:definition """lambda-ber-schema is a comprehensive schema for representing multimodal structural biology imaging data, 
 from atomic-resolution structures to tissue-level organization. It supports diverse experimental 
 techniques including cryo-EM, X-ray crystallography, SAXS/SANS, fluorescence microscopy, and 
