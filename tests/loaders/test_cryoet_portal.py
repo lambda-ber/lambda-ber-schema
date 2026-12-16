@@ -14,13 +14,17 @@ from pathlib import Path
 
 import pytest
 import responses
+from linkml.validator import Validator
+from linkml.validator.plugins import JsonschemaValidationPlugin
 
 from lambda_ber_schema.loaders import CryoETPortalLoader
 from lambda_ber_schema.loaders.base import dataset_to_dict
 from lambda_ber_schema.loaders.cryoet_portal import API_URL, FETCH_PLAN
 from lambda_ber_schema.loaders.cryoet_portal_fields import field_map
 
+ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = Path(__file__).parent / "fixtures/cryoet_portal"
+SCHEMA = ROOT / "src/lambda_ber_schema/schema/lambda_ber_schema.yaml"
 RUNS = (241, 36766)
 
 
@@ -30,6 +34,44 @@ def saved(run: int) -> dict:
 
 def convert(raw: dict) -> dict:
     return dataset_to_dict(CryoETPortalLoader().convert(raw).dataset)
+
+
+@pytest.fixture(scope="module")
+def loaded() -> dict[int, dict]:
+    return {run: convert(saved(run)) for run in RUNS}
+
+
+@pytest.fixture(scope="module")
+def validator() -> Validator:
+    return Validator(str(SCHEMA), validation_plugins=[JsonschemaValidationPlugin(closed=True)])
+
+
+# ---- the saved runs ----------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("run", RUNS)
+def test_output_passes_the_schema_rules(validator, loaded, run):
+    """The Pydantic models do not check rules such as the voxel spacing one, so validate too."""
+    assert [r.message for r in validator.validate(loaded[run], target_class="Dataset").results] == []
+
+
+@pytest.mark.parametrize("run", RUNS)
+def test_every_reference_points_at_a_row_and_ids_are_unique(loaded, run):
+    rows = [row for table in loaded[run].values() if isinstance(table, list) for row in table if isinstance(row, dict)]
+    ids = [row["id"] for row in rows if "id" in row]
+    assert len(ids) == len(set(ids))
+    for row in rows:
+        for key, value in row.items():
+            if key.endswith("_id") and key not in ("database_id",):
+                assert value in ids, (key, value)
+            if key in ("file_ids",):
+                assert set(value) <= set(ids)
+
+
+@pytest.mark.parametrize("run", RUNS)
+def test_no_email_address_is_saved_or_written(loaded, run):
+    assert "@" not in (FIXTURES / f"RN-{run}.json").read_text()
+    assert not any("email" in person for person in loaded[run]["persons"])
 
 
 # ---- fetching ----------------------------------------------------------------------------------------

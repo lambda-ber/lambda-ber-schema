@@ -8,13 +8,21 @@ becomes is written in ``cryoet_portal_field_map.yaml``.
 
 from __future__ import annotations
 
+import hashlib
+import re
+import unicodedata
 from collections import defaultdict
-from typing import Any
+from typing import Any, Iterable
 
 SITE_URL = "https://cryoetdataportal.czscience.com"
 
 #: Text the portal's records use to say that nothing was recorded.
 _ABSENT = {"", "0", "none", "unknown", "not_reported", "not reported", "undefined", "required", "n/a"}
+
+
+_ORCID = re.compile(r"\d{4}-\d{4}-\d{4}-\d{3}[0-9X]")
+_ROR = re.compile(r"^(?:https?://)?(?:ror\.org/)?(0[a-z0-9]{8})$")
+_DOI = re.compile(r"^(?:doi:|https?://(?:dx\.)?doi\.org/)?(10\.\d{4,9}/\S+)$", re.IGNORECASE)
 
 
 # ---- small conversions -----------------------------------------------------------------------
@@ -30,6 +38,17 @@ def _text(value: Any) -> str | None:
 def _day(value: str | None) -> str | None:
     """The date of a timestamp; the portal records days, with the time always midnight."""
     return value[:10] if value else None
+
+
+def _slug(text: str) -> str:
+    """A name as part of an identifier; names with no Latin letters get a digest instead."""
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    slug = re.sub(r"[^A-Za-z0-9]+", "-", plain).strip("-").lower()
+    return slug or hashlib.sha256(text.encode()).hexdigest()[:8]
+
+
+def _split(value: Any) -> list[str]:
+    return [part for part in (_text(p) for p in str(value or "").split(",")) if part]
 
 
 # ---- one run ---------------------------------------------------------------------------------
@@ -55,9 +74,44 @@ class RunBuilder:
     def rows(self, record: str, **match: Any) -> list[dict]:
         return [r for r in self.raw.get(record) or [] if all(r.get(k) == v for k, v in match.items())]
 
+    def person(self, row: dict) -> str:
+        """The id of the Person for an author row, adding the person the first time they appear."""
+        name = row["name"].strip()
+        match = _ORCID.search(row.get("orcid") or "")
+        orcid = match[0] if match else self.orcids.get(name)
+        person_id = f"{self.base}/person/{orcid}" if orcid else f"{self.study_id}/person/{_slug(name)}"
+        if not any(p["id"] == person_id for p in self.tables["persons"]):
+            ror = _ROR.match(_text(row.get("affiliationIdentifier")) or "")
+            self.tables["persons"].append({
+                "id": person_id,
+                "title": name,
+                "full_name": name,
+                "orcid": f"https://orcid.org/{orcid}" if orcid else None,
+                "affiliation": _text(row.get("affiliationName")),
+                "affiliation_ror": f"https://ror.org/{ror[1]}" if ror else None,
+            })
+        return person_id
+
+    def authors(self, table: str, key: str, owner: str, rows: Iterable[dict]) -> None:
+        for row in sorted(rows, key=lambda r: (r["authorListOrder"] is None, r["authorListOrder"])):
+            self.tables[table].append({
+                key: owner,
+                "person_id": self.person(row),
+                "role": "author",
+                "author_position": row["authorListOrder"],
+                "corresponding": row["correspondingAuthorStatus"],
+                "primary_author": row["primaryAuthorStatus"],
+            })
+
     # ---- the whole dataset -----------------------------------------------------------------
 
     def build(self) -> dict:
+        self.orcids = {
+            row["name"].strip(): match[0]
+            for row in self.rows("DatasetAuthor")
+            if (match := _ORCID.search(row.get("orcid") or ""))
+        }
+        self.study()
         organism = _text(self.source["organismName"])
         return {
             "id": self.run_id,
@@ -69,3 +123,50 @@ class RunBuilder:
             "last_revision_date": _day(self.source["lastModifiedDate"]),
             **self.tables,
         }
+
+    def study(self) -> None:
+        references = [{
+            "database_name": "cryoet_portal",
+            "database_id": self.code,
+            "database_url": f"{SITE_URL}/datasets/{self.source['id']}",
+            "description": "Portal dataset",
+        }]
+        if deposition := self.source["depositionId"]:
+            references.append({
+                "database_name": "cryoet_portal",
+                "database_id": f"CZCDP-{deposition}",
+                "database_url": f"{SITE_URL}/depositions/{deposition}",
+                "description": "Portal deposition that added the dataset",
+            })
+        entries = _split(self.source["relatedDatabaseEntries"])
+        for item in _split(self.source["datasetPublications"]):
+            if not (match := _DOI.match(item)):
+                entries.append(item)
+                continue
+            doi = f"doi:{match[1]}"
+            if not any(p["id"] == doi for p in self.tables["publications"]):
+                self.tables["publications"].append({"id": doi, "doi": doi})
+                self.tables["study_publication_associations"].append(
+                    {"study_id": self.study_id, "publication_id": doi})
+        for entry in dict.fromkeys(entries):
+            prefix, _, local = entry.partition("-")
+            name = {"EMPIAR": "empiar", "EMD": "emdb", "PDB": "pdb"}.get(prefix.upper(), "other")
+            references.append({"database_name": name, "database_id": local if name == "pdb" else entry})
+        self.tables["studies"].append({
+            "id": self.study_id,
+            "title": self.source["title"],
+            "description": _text(self.source["description"]),
+            "database_cross_references": references,
+        })
+        self.authors("study_person_associations", "study_id", self.study_id, self.rows("DatasetAuthor"))
+        for row in self.rows("DatasetFunding"):
+            if not (name := _text(row["fundingAgencyName"])):
+                continue
+            organization = f"{self.base}/organization/{_slug(name)}"
+            if not any(o["id"] == organization for o in self.tables["organizations"]):
+                self.tables["organizations"].append(
+                    {"id": organization, "title": name, "organization_type": "funding_agency"})
+            self.tables["study_organization_associations"].append({
+                "study_id": self.study_id, "organization_id": organization,
+                "role": "funder", "award_number": _text(row["grantId"]),
+            })
