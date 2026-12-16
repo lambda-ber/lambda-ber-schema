@@ -14,11 +14,24 @@ import unicodedata
 from collections import defaultdict
 from typing import Any, Iterable
 
+from lambda_ber_schema.loaders.cryoet_portal_fields import field_map, schema_name
+
 SITE_URL = "https://cryoetdataportal.czscience.com"
 
 #: Text the portal's records use to say that nothing was recorded.
 _ABSENT = {"", "0", "none", "unknown", "not_reported", "not reported", "undefined", "required", "n/a"}
 
+_SAMPLE_TYPES = {"primary_cell_culture": "cell", "cell_line": "cell"}
+
+#: Which ontologies fit each Sample slot. Anything else stays in additional_properties.
+_SAMPLE_TERMS = (
+    ("tissueId", "anatomy", {"UBERON", "BTO", "WBbt"}),
+    ("cellTypeId", "cell_type", {"CL"}),
+    ("cellStrainId", "strain_or_cell_line", {"NCBITaxon", "CVCL"}),
+    ("cellComponentId", "cellular_component", {"GO"}),
+    ("developmentStageOntologyId", "development_stage", {"HsapDv", "MmusDv", "WBls", "UBERON"}),
+    ("diseaseOntologyId", "condition", {"MONDO", "PATO"}),
+)
 
 _ORCID = re.compile(r"\d{4}-\d{4}-\d{4}-\d{3}[0-9X]")
 _ROR = re.compile(r"^(?:https?://)?(?:ror\.org/)?(0[a-z0-9]{8})$")
@@ -65,6 +78,7 @@ class RunBuilder:
         self.source = raw["Dataset"][0]
         self.run_id = f"{self.base}/run/{self.run['id']}"
         self.study_id = f"{self.base}/dataset/{self.source['id']}"
+        self.sample_id = f"{self.study_id}/sample"
         self.code = f"DS-{self.source['id']}"
         self.tables: dict[str, list[dict]] = defaultdict(list)
         self.warnings: list[str] = []
@@ -73,6 +87,23 @@ class RunBuilder:
 
     def rows(self, record: str, **match: Any) -> list[dict]:
         return [r for r in self.raw.get(record) or [] if all(r.get(k) == v for k, v in match.items())]
+
+    @staticmethod
+    def property(target: dict, record: str, name: str, value: Any) -> None:
+        """Keep a value with no named slot, keyed by the portal's name for it."""
+        text = str(value).lower() if isinstance(value, bool) else _day(value) if name.endswith("Date") else _text(value)
+        if text is None:
+            return
+        label = f"{record}.{schema_name(name)}"
+        target.setdefault("additional_properties", []).append(
+            {"attribute": {"id": f"cdp:{label}", "label": label}, "value": text}
+        )
+
+    def properties(self, target: dict, record: str, row: dict) -> None:
+        """Keep every field the map sends to additional_properties."""
+        for name, rule in field_map()[record].items():
+            if rule.disposition == "property":
+                self.property(target, record, name, row.get(name))
 
     def person(self, row: dict) -> str:
         """The id of the Person for an author row, adding the person the first time they appear."""
@@ -112,6 +143,7 @@ class RunBuilder:
             if (match := _ORCID.search(row.get("orcid") or ""))
         }
         self.study()
+        self.sample()
         organism = _text(self.source["organismName"])
         return {
             "id": self.run_id,
@@ -169,4 +201,42 @@ class RunBuilder:
             self.tables["study_organization_associations"].append({
                 "study_id": self.study_id, "organization_id": organization,
                 "role": "funder", "award_number": _text(row["grantId"]),
+            })
+
+    def sample(self) -> None:
+        source = self.source
+        kind = source["sampleType"] or "other"
+        sample: dict[str, Any] = {
+            "id": self.sample_id,
+            "title": f"Sample of portal dataset {self.code}",
+            "sample_code": self.code,
+            "sample_type": _SAMPLE_TYPES.get(kind, kind),
+            "organism": f"NCBITaxon:{source['organismTaxid']}" if source["organismTaxid"] else None,
+        }
+        if sample["sample_type"] != source["sampleType"]:
+            self.property(sample, "Dataset", "sampleType", source["sampleType"])
+        self.properties(sample, "Dataset", source)
+        for name, slot, prefixes in _SAMPLE_TERMS:
+            term = _text(source[name])
+            if term and term.startswith("CVCL_"):
+                term = term.replace("_", ":", 1)
+            if term and term.partition(":")[0] in prefixes:
+                sample[slot] = term
+            else:
+                self.property(sample, "Dataset", name, source[name])
+        self.tables["samples"].append(sample)
+        self.tables["study_sample_associations"].append(
+            {"study_id": self.study_id, "sample_id": self.sample_id})
+        protocol = [
+            f"{heading}: {source[name].strip()}"
+            for name, heading in (("samplePreparation", "Sample preparation"),
+                                  ("gridPreparation", "Grid preparation"), ("otherSetup", "Other setup"))
+            if _text(source[name])
+        ]
+        if protocol:
+            self.tables["sample_preparations"].append({
+                "id": f"{self.sample_id}/preparation",
+                "preparation_type": "cryo_em",
+                "sample_id": self.sample_id,
+                "protocol_description": "\n\n".join(protocol),
             })

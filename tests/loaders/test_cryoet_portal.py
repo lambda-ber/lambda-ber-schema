@@ -46,6 +46,13 @@ def validator() -> Validator:
     return Validator(str(SCHEMA), validation_plugins=[JsonschemaValidationPlugin(closed=True)])
 
 
+def properties(row: dict) -> dict[str, list[str]]:
+    found: dict[str, list[str]] = {}
+    for item in row.get("additional_properties", []):
+        found.setdefault(item["attribute"]["label"], []).append(item["value"])
+    return found
+
+
 # ---- the saved runs ----------------------------------------------------------------------------
 
 
@@ -72,6 +79,64 @@ def test_every_reference_points_at_a_row_and_ids_are_unique(loaded, run):
 def test_no_email_address_is_saved_or_written(loaded, run):
     assert "@" not in (FIXTURES / f"RN-{run}.json").read_text()
     assert not any("email" in person for person in loaded[run]["persons"])
+
+
+def test_every_property_is_named_after_a_portal_field(loaded, portal_fields):
+    for dataset in loaded.values():
+        for table in dataset.values():
+            for row in table if isinstance(table, list) else []:
+                for label in properties(row) if isinstance(row, dict) else []:
+                    record, _, name = label.partition(".")
+                    assert name in portal_fields["schema_classes"][record], label
+
+
+# ---- conversion rules --------------------------------------------------------------------------------
+
+
+def test_tissue_that_repeats_the_cell_type_is_not_called_an_anatomical_part(loaded):
+    [sample] = loaded[36766]["samples"]
+    assert sample["cell_type"] == "CL:0000520"
+    assert "anatomy" not in sample
+    assert properties(sample)["Dataset.tissue_id"] == ["CL:0000520"]
+
+
+def test_a_normal_sample_has_a_condition_that_is_not_a_disease(loaded):
+    [sample] = loaded[36766]["samples"]
+    assert sample["condition"] == "PATO:0000461"
+    raw = saved(36766)
+    raw["Dataset"][0].update(diseaseName="HIV infectious disease", diseaseOntologyId="MONDO:0005109")
+    assert convert(raw)["samples"][0]["condition"] == "MONDO:0005109"
+    raw["Dataset"][0].update(diseaseName="not_reported", diseaseOntologyId="not_reported")
+    assert "condition" not in convert(raw)["samples"][0]
+
+
+@pytest.mark.parametrize("identifier,slot,expected", [
+    ("CVCL_0063", "strain_or_cell_line", "CVCL:0063"),
+    ("NCBITaxon:562", "strain_or_cell_line", "NCBITaxon:562"),
+    ("WBStrain00050783", "strain_or_cell_line", None),
+    ("not_reported", "strain_or_cell_line", None),
+])
+def test_strain_identifiers(identifier, slot, expected):
+    raw = saved(36766)
+    raw["Dataset"][0]["cellStrainId"] = identifier
+    [sample] = convert(raw)["samples"]
+    assert sample.get(slot) == expected
+    kept = properties(sample).get("Dataset.cell_strain_id")
+    assert kept == ([identifier] if identifier.startswith("WB") else None)
+
+
+@pytest.mark.parametrize("theirs,ours", [
+    ("primary_cell_culture", "cell"), ("cell_line", "cell"), ("in_vitro", "in_vitro"),
+    ("in_silico", "in_silico"), ("organism", "organism"), ("organoid", "organoid"),
+    ("other", "other"), ("tissue", "tissue"), ("virus", "virus"), ("organelle", "organelle"), ("cell", "cell"),
+])
+def test_every_portal_sample_type_has_a_place(portal_fields, theirs, ours):
+    assert theirs in portal_fields["schema_enums"]["sample_type_enum"]
+    raw = saved(36766)
+    raw["Dataset"][0]["sampleType"] = theirs
+    [sample] = convert(raw)["samples"]
+    assert sample["sample_type"] == ours
+    assert properties(sample).get("Dataset.sample_type") == (None if theirs == ours else [theirs])
 
 
 # ---- fetching ----------------------------------------------------------------------------------------
