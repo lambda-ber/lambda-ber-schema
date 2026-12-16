@@ -279,6 +279,25 @@ def test_slots_ts026_does_not_use(validate):
     assert any("91.5" in message for message in validate(record))
 
 
+def test_one_mask_file_can_serve_two_shapes(validate):
+    """Two kinds of object in one mask file, told apart by mask_label. The second shape is made up;
+    TS_026 has no such file."""
+    record = ts026()
+    shape = {"id": "lambdaber:shape_second", "shape_type": "segmentation_mask",
+             "annotation_id": "lambdaber:annotation_ts026_ribosome"}
+    record["annotation_shapes"].append(shape)
+    file_id = "lambdaber:file_ts026_membrane_mask_mrc"
+    rows = [{"shape_id": "lambdaber:shape_ts026_membrane_mask", "file_id": file_id, "mask_label": 1},
+            {"shape_id": shape["id"], "file_id": file_id, "mask_label": 2}]
+    record["annotation_shape_file_associations"] = rows
+    assert validate(record) == []
+    written = dataset_to_dict(model.Dataset(**record))["annotation_shape_file_associations"]
+    assert written == rows
+
+    rows[1]["mask_label"] = "mitochondrion"
+    assert any("mask_label" in message for message in validate(record))
+
+
 @pytest.mark.parametrize("count, accepted", [(0, True), (-1, False)])
 def test_object_count_may_be_zero(validate, count, accepted):
     """0 is a finding, that none were there, so it stays allowed. Not counted is no value at all."""
