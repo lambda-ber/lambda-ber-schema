@@ -303,7 +303,7 @@ def test_annotation_files_with_no_spacing_or_alignment_record_are_not_placed(val
     assert not dataset.get("annotation_file_reconstruction_associations")
     files = len(raw["AnnotationFile"])
     assert len(dataset["annotation_shape_file_associations"]) == files
-    assert f"Annotation files that do not say which alignment and voxel spacing they use: {files}" in result.warnings
+    assert f"Annotation files whose alignment or voxel spacing is not given or not in the run: {files}" in result.warnings
     assert not validator.validate(dataset, target_class="Dataset").results
 
 
