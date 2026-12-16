@@ -9,6 +9,8 @@ Two saved runs back these tests (scripts/import_cryoet_portal_examples.py refres
   some of its tomograms and not others.
 """
 
+import copy
+import hashlib
 import json
 from pathlib import Path
 
@@ -61,6 +63,17 @@ def properties(row: dict) -> dict[str, list[str]]:
 
 
 # ---- the saved runs ----------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("run", RUNS)
+def test_saved_records_match_the_manifest_and_are_not_changed_by_converting(run):
+    raw = saved(run)
+    before = copy.deepcopy(raw)
+    result = CryoETPortalLoader().convert(raw)
+    assert raw == before
+    entry = json.loads((FIXTURES / "manifest.json").read_text())["runs"][str(run)]
+    assert hashlib.sha256((FIXTURES / f"RN-{run}.json").read_bytes()).hexdigest() == entry["sha256"]
+    assert (result.warnings, result.source_url) == (entry["warnings"], entry["url"])
 
 
 @pytest.mark.parametrize("run", RUNS)
