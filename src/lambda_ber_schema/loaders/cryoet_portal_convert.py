@@ -248,7 +248,7 @@ class RunBuilder:
         orcid = match[0] if match else self.orcids.get(name)
         person_id = f"{self.base}/person/{orcid}" if orcid else f"{self.study_id}/person/{_slug(name)}"
         ror = _ROR.match(_text(row.get("affiliationIdentifier")) or "")
-        self.add_once("persons", {
+        added = self.add_once("persons", {
             "id": person_id,
             "title": name,
             "full_name": name,
@@ -256,6 +256,8 @@ class RunBuilder:
             "affiliation": _text(row.get("affiliationName")),
             "affiliation_ror": f"https://ror.org/{ror[1]}" if ror else None,
         })
+        if added and not orcid:
+            self.left_out["People with no ORCID, told apart by the spelling of their names"] += 1
         return person_id
 
     def authors(self, table: str, key: str, owner: str, rows: Iterable[dict]) -> None:

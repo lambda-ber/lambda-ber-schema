@@ -369,6 +369,14 @@ def test_object_identifiers_keep_the_portals_spelling_when_changed():
     assert object_curie("CC-3994") is None
 
 
+def test_people_without_an_orcid_are_counted():
+    raw = saved(36766)
+    raw["DatasetAuthor"][0].update(name="Somebody New", orcid=None)
+    before = CryoETPortalLoader().convert(saved(36766)).warnings
+    [warning] = set(CryoETPortalLoader().convert(raw).warnings) - set(before)
+    assert warning.startswith("People with no ORCID")
+
+
 def test_two_runs_of_a_dataset_share_their_study_level_rows(loaded):
     raw = saved(36766)
     raw["Run"][0].update(id=99, name="another")
