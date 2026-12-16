@@ -3948,6 +3948,8 @@ classes:
 
   SpatialAnnotation:
     is_a: NamedThing
+    exact_mappings:
+      - cdp:Annotation
     slots:
       - additional_metrics
       - additional_properties
@@ -3972,22 +3974,32 @@ classes:
         comments:
           - "Only the CURIE is stored; write the term's name in object_name."
           - "Portal identifiers are normalized to this schema's prefixes: UniProtKB:P03630 becomes uniprot:P03630, and PDB-7BLG becomes pdb:7BLG. Where the source's own spelling has to be kept, put it in additional_properties."
+        close_mappings:
+          - cdp:Annotation.object_id
       object_name:
         description: "Name of the kind of object located, as the annotator gave it (e.g., cytosolic ribosome, membrane, microtubule)"
         range: string
         required: true
+        exact_mappings:
+          - cdp:Annotation.object_name
       object_description:
         description: "Anything about the located objects that the name and state do not say"
         range: string
+        exact_mappings:
+          - cdp:Annotation.object_description
       object_state:
         description: "State of the located objects, where the annotation distinguishes one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)"
         range: string
+        exact_mappings:
+          - cdp:Annotation.object_state
       object_count:
         description: "Number of objects located. 0 means they were looked for and none were found. Omit it when they were not counted, as for a mask of all membrane."
         range: integer
         minimum_value: 0
         comments:
           - "The portal gives 0 for many masks, such as TS_026's membrane. That is read here as not counted rather than none found, so leave the field out instead of copying a 0 that comes with a mask."
+        exact_mappings:
+          - cdp:Annotation.object_count
       sample_component_id:
         description: >-
           The constituent of the sample that the located objects are, where the sample's inventory
@@ -3998,12 +4010,18 @@ classes:
       method_type:
         description: "How far the annotation was made by hand or by software"
         range: AnnotationMethodTypeEnum
+        exact_mappings:
+          - cdp:Annotation.method_type
       method_description:
         description: "How the annotation was made, in words (e.g., template matching followed by visual filtering)"
         range: string
+        exact_mappings:
+          - cdp:Annotation.annotation_method
       software_name:
         description: "Software used to make the annotation"
         range: string
+        exact_mappings:
+          - cdp:Annotation.annotation_software
       workflow_id:
         description: "The workflow run that produced this annotation, such as a segmentation, template_matching or particle_picking run"
         range: WorkflowRun
@@ -4017,19 +4035,27 @@ classes:
       ground_truth_status:
         description: "Whether the annotator considers this annotation ground truth"
         range: boolean
+        exact_mappings:
+          - cdp:Annotation.ground_truth_status
       confidence_precision:
         description: "Share of the located objects that are truly the object, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Annotation.confidence_precision
       confidence_recall:
         description: "Share of the true objects that were located, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Annotation.confidence_recall
       ground_truth_used:
         description: "What the precision and recall were measured against: another annotation, a file, or the authors' own estimate"
         range: string
         comments:
           - "The portal defines this as a filename, but its published values are text such as \"author estimation\"."
+        exact_mappings:
+          - cdp:Annotation.ground_truth_used
       annotation_version:
         description: "Version of the annotation, as its source gives it (e.g., 1.0)"
         range: string
@@ -4037,6 +4063,8 @@ classes:
   AnnotationMethodLink:
     is_a: AttributeGroup
     description: "A link to a resource for an annotation method: its code, trained model, documentation or website"
+    exact_mappings:
+      - cdp:AnnotationMethodLink
     comments:
       - "Corresponds to a Biohub CryoET Data Portal AnnotationMethodLink."
     attributes:
@@ -4044,14 +4072,20 @@ classes:
         description: "Address of the resource"
         range: uri
         required: true
+        exact_mappings:
+          - cdp:AnnotationMethodLink.link
       link_type:
         description: "What the link points at"
         range: AnnotationMethodLinkTypeEnum
+        exact_mappings:
+          - cdp:AnnotationMethodLink.link_type
       link_name:
         description: "Readable name for the link (e.g., DeePiCt on GitHub)"
         range: string
         comments:
           - "Corresponds to custom_name in the portal's annotation metadata files."
+        exact_mappings:
+          - cdp:AnnotationMethodLink.name
 
   AnnotationShape:
     is_a: NamedThing
@@ -4059,6 +4093,8 @@ classes:
       One geometric representation of a spatial annotation. An annotation can have several, such as
       the same ribosomes as oriented points and as an instance mask. The coordinates or voxels are in
       the files linked by AnnotationShapeFileAssociation.
+    exact_mappings:
+      - cdp:AnnotationShape
     comments:
       - "Corresponds to a Biohub CryoET Data Portal AnnotationShape."
     attributes:
@@ -4070,6 +4106,8 @@ classes:
         description: "Kind of geometry"
         range: AnnotationShapeTypeEnum
         required: true
+        exact_mappings:
+          - cdp:AnnotationShape.shape_type
 
   OntologyTerm:
     is_a: NamedThing
@@ -5694,14 +5732,20 @@ classes:
           Position in the annotation's author list. 1 is first author. Absent when the source does
           not state an order; do not invent one.
         range: integer
+        exact_mappings:
+          - cdp:AnnotationAuthor.author_list_order
       corresponding:
         description: "Whether this person is a corresponding author for the annotation"
         range: boolean
+        exact_mappings:
+          - cdp:AnnotationAuthor.corresponding_author_status
       primary_author:
         description: "Whether this person is one of the main people who made the annotation"
         range: boolean
         comments:
           - "Corresponds to the portal's primary_author_status. Not the same as author_position 1: some portal annotations name eight primary authors."
+        exact_mappings:
+          - cdp:AnnotationAuthor.primary_author_status
 
   AnnotationShapeFileAssociation:
     description: >-
