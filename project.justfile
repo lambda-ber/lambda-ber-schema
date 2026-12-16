@@ -17,6 +17,8 @@ test-schema: gen-project test-examples
 [group('schema development')]
 gen-project:
   {{RUN}} gen-project --config-file config.yaml {{SCHEMA}} -d assets
+  # Works around linkml/linkml#4389: without it the SQL does not load into SQLite.
+  {{RUN}} python scripts/rename_duplicate_sql_columns.py assets/sqlschema/lambda_ber_schema.sql
 
 # Run and validate all example files
 [group('schema development')]

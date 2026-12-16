@@ -12,8 +12,10 @@ all: gen-project gendoc test-examples gen-pydantic gen-sssom gen-rocrate
 # absent, so without this a tree without generated output would report a pass it did not earn.
 test: gen-project gen-rocrate test-examples test-rocrate
 
+# The second step works around linkml/linkml#4389: without it the SQL does not load into SQLite.
 gen-project:
 	$(RUN) gen-project --config-file config.yaml $(SCHEMA) -d assets
+	$(RUN) python scripts/rename_duplicate_sql_columns.py assets/sqlschema/lambda_ber_schema.sql
 
 gen-pydantic: $(PYDANTIC)
 

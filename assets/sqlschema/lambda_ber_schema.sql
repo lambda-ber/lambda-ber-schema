@@ -1470,7 +1470,7 @@
 --     * Slot: title Description: A human-readable name or title for this entity
 --     * Slot: description Description: A detailed textual description of this entity
 --     * Slot: Sample_id Description: Autocreated FK slot
---     * Slot: Protein_id Description: Autocreated FK slot
+--     * Slot: parent_protein_id Description: Autocreated FK slot
 --     * Slot: AggregatedProteinView_id Description: Autocreated FK slot
 -- # Class: StructuralFeature Description: Structural features and properties of protein regions
 --     * Slot: feature_type Description: Type of structural feature
@@ -1495,7 +1495,7 @@
 --     * Slot: title Description: A human-readable name or title for this entity
 --     * Slot: description Description: A detailed textual description of this entity
 --     * Slot: Sample_id Description: Autocreated FK slot
---     * Slot: Protein_id Description: Autocreated FK slot
+--     * Slot: parent_protein_id Description: Autocreated FK slot
 --     * Slot: AggregatedProteinView_id Description: Autocreated FK slot
 -- # Class: LigandInteraction Description: Small molecule/ligand interactions with proteins
 --     * Slot: id
@@ -1536,7 +1536,7 @@
 --     * Slot: title Description: A human-readable name or title for this entity
 --     * Slot: description Description: A detailed textual description of this entity
 --     * Slot: Sample_id Description: Autocreated FK slot
---     * Slot: Protein_id Description: Autocreated FK slot
+--     * Slot: parent_protein_id Description: Autocreated FK slot
 --     * Slot: AggregatedProteinView_id Description: Autocreated FK slot
 -- # Class: MutationEffect Description: Effects of mutations and variants on protein structure and function
 --     * Slot: mutation Description: Mutation in standard notation (e.g., 'A123V')
@@ -1562,7 +1562,7 @@
 --     * Slot: title Description: A human-readable name or title for this entity
 --     * Slot: description Description: A detailed textual description of this entity
 --     * Slot: Sample_id Description: Autocreated FK slot
---     * Slot: Protein_id Description: Autocreated FK slot
+--     * Slot: parent_protein_id Description: Autocreated FK slot
 --     * Slot: AggregatedProteinView_id Description: Autocreated FK slot
 -- # Class: BiophysicalProperty Description: Measured or calculated biophysical properties
 --     * Slot: id
@@ -1615,7 +1615,7 @@
 --     * Slot: title Description: A human-readable name or title for this entity
 --     * Slot: description Description: A detailed textual description of this entity
 --     * Slot: Sample_id Description: Autocreated FK slot
---     * Slot: Protein_id Description: Autocreated FK slot
+--     * Slot: parent_protein_id Description: Autocreated FK slot
 --     * Slot: AggregatedProteinView_id Description: Autocreated FK slot
 -- # Class: DatabaseCrossReference Description: Cross-references to external databases
 --     * Slot: id
@@ -3874,11 +3874,11 @@ CREATE TABLE "FunctionalSite" (
 	title TEXT,
 	description TEXT,
 	"Sample_id" TEXT,
-	"Protein_id" TEXT,
+	parent_protein_id TEXT,
 	"AggregatedProteinView_id" TEXT,
 	PRIMARY KEY (id),
 	FOREIGN KEY("Sample_id") REFERENCES "Sample" (id),
-	FOREIGN KEY("Protein_id") REFERENCES "Protein" (id),
+	FOREIGN KEY(parent_protein_id) REFERENCES "Protein" (id),
 	FOREIGN KEY("AggregatedProteinView_id") REFERENCES "AggregatedProteinView" (id)
 );CREATE INDEX "ix_FunctionalSite_id" ON "FunctionalSite" (id);
 CREATE TABLE "StructuralFeature" (
@@ -3904,11 +3904,11 @@ CREATE TABLE "StructuralFeature" (
 	title TEXT,
 	description TEXT,
 	"Sample_id" TEXT,
-	"Protein_id" TEXT,
+	parent_protein_id TEXT,
 	"AggregatedProteinView_id" TEXT,
 	PRIMARY KEY (id),
 	FOREIGN KEY("Sample_id") REFERENCES "Sample" (id),
-	FOREIGN KEY("Protein_id") REFERENCES "Protein" (id),
+	FOREIGN KEY(parent_protein_id) REFERENCES "Protein" (id),
 	FOREIGN KEY("AggregatedProteinView_id") REFERENCES "AggregatedProteinView" (id)
 );CREATE INDEX "ix_StructuralFeature_id" ON "StructuralFeature" (id);
 CREATE TABLE "ProteinProteinInteraction" (
@@ -3932,11 +3932,11 @@ CREATE TABLE "ProteinProteinInteraction" (
 	title TEXT,
 	description TEXT,
 	"Sample_id" TEXT,
-	"Protein_id" TEXT,
+	parent_protein_id TEXT,
 	"AggregatedProteinView_id" TEXT,
 	PRIMARY KEY (id),
 	FOREIGN KEY("Sample_id") REFERENCES "Sample" (id),
-	FOREIGN KEY("Protein_id") REFERENCES "Protein" (id),
+	FOREIGN KEY(parent_protein_id) REFERENCES "Protein" (id),
 	FOREIGN KEY("AggregatedProteinView_id") REFERENCES "AggregatedProteinView" (id)
 );CREATE INDEX "ix_ProteinProteinInteraction_id" ON "ProteinProteinInteraction" (id);
 CREATE TABLE "MutationEffect" (
@@ -3963,11 +3963,11 @@ CREATE TABLE "MutationEffect" (
 	title TEXT,
 	description TEXT,
 	"Sample_id" TEXT,
-	"Protein_id" TEXT,
+	parent_protein_id TEXT,
 	"AggregatedProteinView_id" TEXT,
 	PRIMARY KEY (id),
 	FOREIGN KEY("Sample_id") REFERENCES "Sample" (id),
-	FOREIGN KEY("Protein_id") REFERENCES "Protein" (id),
+	FOREIGN KEY(parent_protein_id) REFERENCES "Protein" (id),
 	FOREIGN KEY("AggregatedProteinView_id") REFERENCES "AggregatedProteinView" (id)
 );CREATE INDEX "ix_MutationEffect_id" ON "MutationEffect" (id);
 CREATE TABLE "BiophysicalProperty" (
@@ -4008,11 +4008,11 @@ CREATE TABLE "PostTranslationalModification" (
 	title TEXT,
 	description TEXT,
 	"Sample_id" TEXT,
-	"Protein_id" TEXT,
+	parent_protein_id TEXT,
 	"AggregatedProteinView_id" TEXT,
 	PRIMARY KEY (id),
 	FOREIGN KEY("Sample_id") REFERENCES "Sample" (id),
-	FOREIGN KEY("Protein_id") REFERENCES "Protein" (id),
+	FOREIGN KEY(parent_protein_id) REFERENCES "Protein" (id),
 	FOREIGN KEY("AggregatedProteinView_id") REFERENCES "AggregatedProteinView" (id)
 );CREATE INDEX "ix_PostTranslationalModification_id" ON "PostTranslationalModification" (id);
 CREATE TABLE "DatabaseCrossReference" (
