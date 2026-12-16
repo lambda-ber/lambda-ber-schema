@@ -388,6 +388,17 @@ def test_run_with_no_tilt_series_record(validator):
     assert not validator.validate(dataset, target_class="Dataset").results
 
 
+def test_alignment_that_names_a_tilt_series_the_run_lacks(validator):
+    raw = saved(36766)
+    one(raw["Alignment"], id=38140)["tiltseriesId"] = 99
+    result = CryoETPortalLoader().convert(raw)
+    dataset = dataset_to_dict(result.dataset)
+    assert [s["id"] for s in dataset["tilt_series"]] == [f"{BASE}/tilt_series/36352", f"{BASE}/tilt_series/99"]
+    assert one(dataset["tilt_series_alignments"], id=f"{BASE}/alignment/38140")["tilt_series_id"] == f"{BASE}/tilt_series/99"
+    assert any("no tilt series 99 record, which alignment 38140 names" in w for w in result.warnings)
+    assert not validator.validate(dataset, target_class="Dataset").results
+
+
 # ---- fetching ----------------------------------------------------------------------------------------
 
 

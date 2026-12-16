@@ -530,17 +530,9 @@ class RunBuilder:
     def alignments(self) -> None:
         rows = self.rows("Alignment")
         series = self.rows("Tiltseries")
-        fallback = self.series_id(series[0]["id"]) if len(series) == 1 else None
-        if rows and not series:
-            fallback = f"{self.run_id}/tilt_series"
-            self.tables["tilt_series"].append({
-                "id": fallback,
-                "title": f"Tilt series {self.run['name']}",
-                "description": "The portal has alignments or tomograms for this run but no tilt series record",
-                "experiment_id": self.experiment_id,
-                "run_name": self.run["name"],
-            })
-            self.warnings.append("The run has no tilt series record; an otherwise empty one stands in for it.")
+        known = {self.series_id(row["id"]) for row in series}
+        fallback = (f"{self.run_id}/tilt_series" if not series
+                    else self.series_id(series[0]["id"]) if len(series) == 1 else None)
         self.series_of: dict[int, str] = {}
         for row in rows:
             number = row["tiltseriesId"]
@@ -551,6 +543,17 @@ class RunBuilder:
             if series and not number:
                 self.warnings.append(
                     f"Alignment {row['id']} names no tilt series; the run's only one is used.")
+            if series_id not in known:
+                known.add(series_id)
+                self.tables["tilt_series"].append({
+                    "id": series_id,
+                    "title": f"Tilt series {self.run['name']}",
+                    "description": "The portal has an alignment of this tilt series but no record of it in this run",
+                    "experiment_id": self.experiment_id,
+                    "run_name": self.run["name"],
+                })
+                missing = f"tilt series {number} record, which alignment {row['id']} names" if number else "tilt series record"
+                self.warnings.append(f"The run has no {missing}; an otherwise empty one stands in for it.")
             alignment_id = f"{self.base}/alignment/{row['id']}"
             self.series_of[row["id"]] = series_id
             sidecar = self.file(alignment_id, "metadata", row["s3AlignmentMetadata"], "tilt_series_alignment")
