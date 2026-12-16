@@ -299,6 +299,8 @@ def test_one_mask_file_can_serve_two_shapes(validate):
 
     rows[1]["mask_label"] = "mitochondrion"
     assert any("mask_label" in message for message in validate(record))
+    with pytest.raises(ValidationError, match="mask_label"):
+        model.Dataset(**record)
 
 
 @pytest.mark.parametrize("count, accepted", [(0, True), (-1, False)])
