@@ -113,6 +113,9 @@ description: |
   - **StudyPersonAssociation**: Links people to studies (with role, author position, corresponding flag)
   - **ExperimentPersonAssociation**: Links people to experiment runs (with role: operator, local contact)
   - **WorkflowPersonAssociation**: Links people to workflow runs (with role: analyst, reviewer)
+  - **SpatialAnnotationPersonAssociation**: Links people to spatial annotations (with role, author position)
+  - **AnnotationShapeFileAssociation**: Links annotation shapes to the files that hold their geometry
+  - **AnnotationFileReconstructionAssociation**: Links annotation files to the tomograms, or the alignment, whose coordinates they use
   - **StudyOrganizationAssociation**: Links organizations to studies (with role and award number)
   - **PersonOrganizationAssociation**: Links people to organizations (with role and affiliation dates)
 
@@ -490,6 +493,21 @@ classes:
       workflow_person_associations:
         description: "Links between workflow runs and people (M:N with role)"
         range: WorkflowPersonAssociation
+        multivalued: true
+        inlined_as_list: true
+      spatial_annotation_person_associations:
+        description: "Links between spatial annotations and people (M:N with role)"
+        range: SpatialAnnotationPersonAssociation
+        multivalued: true
+        inlined_as_list: true
+      annotation_shape_file_associations:
+        description: "Links between annotation shapes and the files that hold their geometry (M:N)"
+        range: AnnotationShapeFileAssociation
+        multivalued: true
+        inlined_as_list: true
+      annotation_file_reconstruction_associations:
+        description: "Links between annotation files and the tomograms or alignments whose coordinates they use (M:N)"
+        range: AnnotationFileReconstructionAssociation
         multivalued: true
         inlined_as_list: true
       study_organization_associations:
@@ -5464,6 +5482,88 @@ classes:
         description: "Capacity in which the person is attached to the workflow run"
         range: PersonRoleEnum
 
+  SpatialAnnotationPersonAssociation:
+    description: >-
+      M:N link between SpatialAnnotation and Person with role metadata - who made the annotation.
+      Annotations are often made by different people from those who collected the data.
+    attributes:
+      annotation_id:
+        description: "Reference to the spatial annotation"
+        range: SpatialAnnotation
+        required: true
+      person_id:
+        description: "Reference to the person"
+        range: Person
+        required: true
+      role:
+        description: "Capacity in which the person is attached to the annotation"
+        range: PersonRoleEnum
+      author_position:
+        description: >-
+          Position in the annotation's author list. 1 is first author. Absent when the source does
+          not state an order; do not invent one.
+        range: integer
+      corresponding:
+        description: "Whether this person is a corresponding author for the annotation"
+        range: boolean
+      primary_author:
+        description: "Whether this person is one of the main people who made the annotation"
+        range: boolean
+        comments:
+          - "Corresponds to the portal's primary_author_status. Not the same as author_position 1: some portal annotations name eight primary authors."
+
+  AnnotationShapeFileAssociation:
+    description: >-
+      M:N link between AnnotationShape and the DataFile that holds its geometry. A shape can have
+      several files with the same content, such as a mask as both MRC and OME-Zarr, and one mask file
+      can serve several shapes under different labels.
+    attributes:
+      shape_id:
+        description: "Reference to the annotation shape"
+        range: AnnotationShape
+        required: true
+      file_id:
+        description: "Reference to the data file"
+        range: DataFile
+        required: true
+      mask_label:
+        description: "Voxel value that marks the annotated object, for a mask file that labels several kinds of object. Omit it for a mask of one kind."
+        range: integer
+
+  AnnotationFileReconstructionAssociation:
+    description: >-
+      M:N link between an annotation's DataFile and the reconstruction whose coordinates it uses:
+      a tomogram, or an alignment and voxel spacing that every tomogram made from them shares.
+    comments:
+      - "At least one of tomogram_id and alignment_id is needed. linkml-validate and make test enforce that; the Pydantic models do not."
+      - "Voxel coordinates need both a frame and a spacing. Tomograms from one alignment share a frame, but a file of voxel positions fits only those with its voxel spacing. A tomogram_id gives both (Tomogram.alignment_id and voxel_size). With alignment_id alone, set voxel_spacing too."
+      - "The portal links an annotation file to an alignment and a voxel spacing. Add a row per tomogram where the tomograms are in the dataset."
+    rules:
+      - description: "A file with no tomogram names the alignment its coordinates use"
+        preconditions:
+          slot_conditions:
+            tomogram_id:
+              value_presence: ABSENT
+        postconditions:
+          slot_conditions:
+            alignment_id:
+              required: true
+    attributes:
+      file_id:
+        description: "Reference to the annotation's data file"
+        range: DataFile
+        required: true
+      tomogram_id:
+        description: "A tomogram the file's coordinates or voxels can be read against directly"
+        range: Tomogram
+      alignment_id:
+        description: "The alignment that sets the file's coordinate frame. Where tomogram_id is also given, it must be that tomogram's alignment."
+        range: TiltSeriesAlignment
+      voxel_spacing:
+        description: "Voxel spacing of the grid the file's coordinates or voxels are on, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+        range: QuantityValue
+        inlined: true
+
   StudyOrganizationAssociation:
     description: >-
       M:N link between Study and Organization with role metadata - the host institution, the
@@ -7281,9 +7381,9 @@ enums:
 
   PersonRoleEnum:
     description: >-
-      Capacity in which a person is attached to a study, experiment run or workflow run.
-      One vocabulary rather than one per association, because these roles belong to the person's
-      relationship to the work and travel across all three - a principal investigator who also
+      Capacity in which a person is attached to a study, experiment run, workflow run or spatial
+      annotation. One vocabulary rather than one per association, because these roles belong to the
+      person's relationship to the work and travel across all of them - a principal investigator who also
       collects the data holds two roles, not two differently-named ones.
     permissible_values:
       principal_investigator:

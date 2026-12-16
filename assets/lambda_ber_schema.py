@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-16T13:10:35
+# Generation date: 2026-12-16T11:52:55
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -114,6 +114,9 @@
 #   - **StudyPersonAssociation**: Links people to studies (with role, author position, corresponding flag)
 #   - **ExperimentPersonAssociation**: Links people to experiment runs (with role: operator, local contact)
 #   - **WorkflowPersonAssociation**: Links people to workflow runs (with role: analyst, reviewer)
+#   - **SpatialAnnotationPersonAssociation**: Links people to spatial annotations (with role, author position)
+#   - **AnnotationShapeFileAssociation**: Links annotation shapes to the files that hold their geometry
+#   - **AnnotationFileReconstructionAssociation**: Links annotation files to the tomograms, or the alignment, whose coordinates they use
 #   - **StudyOrganizationAssociation**: Links organizations to studies (with role and award number)
 #   - **PersonOrganizationAssociation**: Links people to organizations (with role and affiliation dates)
 #
@@ -580,6 +583,9 @@ class Dataset(NamedThing):
     study_person_associations: Optional[Union[Union[dict, "StudyPersonAssociation"], list[Union[dict, "StudyPersonAssociation"]]]] = empty_list()
     experiment_person_associations: Optional[Union[Union[dict, "ExperimentPersonAssociation"], list[Union[dict, "ExperimentPersonAssociation"]]]] = empty_list()
     workflow_person_associations: Optional[Union[Union[dict, "WorkflowPersonAssociation"], list[Union[dict, "WorkflowPersonAssociation"]]]] = empty_list()
+    spatial_annotation_person_associations: Optional[Union[Union[dict, "SpatialAnnotationPersonAssociation"], list[Union[dict, "SpatialAnnotationPersonAssociation"]]]] = empty_list()
+    annotation_shape_file_associations: Optional[Union[Union[dict, "AnnotationShapeFileAssociation"], list[Union[dict, "AnnotationShapeFileAssociation"]]]] = empty_list()
+    annotation_file_reconstruction_associations: Optional[Union[Union[dict, "AnnotationFileReconstructionAssociation"], list[Union[dict, "AnnotationFileReconstructionAssociation"]]]] = empty_list()
     study_organization_associations: Optional[Union[Union[dict, "StudyOrganizationAssociation"], list[Union[dict, "StudyOrganizationAssociation"]]]] = empty_list()
     study_publication_associations: Optional[Union[Union[dict, "StudyPublicationAssociation"], list[Union[dict, "StudyPublicationAssociation"]]]] = empty_list()
     person_organization_associations: Optional[Union[Union[dict, "PersonOrganizationAssociation"], list[Union[dict, "PersonOrganizationAssociation"]]]] = empty_list()
@@ -705,6 +711,18 @@ class Dataset(NamedThing):
         if not isinstance(self.workflow_person_associations, list):
             self.workflow_person_associations = [self.workflow_person_associations] if self.workflow_person_associations is not None else []
         self.workflow_person_associations = [v if isinstance(v, WorkflowPersonAssociation) else WorkflowPersonAssociation(**as_dict(v)) for v in self.workflow_person_associations]
+
+        if not isinstance(self.spatial_annotation_person_associations, list):
+            self.spatial_annotation_person_associations = [self.spatial_annotation_person_associations] if self.spatial_annotation_person_associations is not None else []
+        self.spatial_annotation_person_associations = [v if isinstance(v, SpatialAnnotationPersonAssociation) else SpatialAnnotationPersonAssociation(**as_dict(v)) for v in self.spatial_annotation_person_associations]
+
+        if not isinstance(self.annotation_shape_file_associations, list):
+            self.annotation_shape_file_associations = [self.annotation_shape_file_associations] if self.annotation_shape_file_associations is not None else []
+        self.annotation_shape_file_associations = [v if isinstance(v, AnnotationShapeFileAssociation) else AnnotationShapeFileAssociation(**as_dict(v)) for v in self.annotation_shape_file_associations]
+
+        if not isinstance(self.annotation_file_reconstruction_associations, list):
+            self.annotation_file_reconstruction_associations = [self.annotation_file_reconstruction_associations] if self.annotation_file_reconstruction_associations is not None else []
+        self.annotation_file_reconstruction_associations = [v if isinstance(v, AnnotationFileReconstructionAssociation) else AnnotationFileReconstructionAssociation(**as_dict(v)) for v in self.annotation_file_reconstruction_associations]
 
         if not isinstance(self.study_organization_associations, list):
             self.study_organization_associations = [self.study_organization_associations] if self.study_organization_associations is not None else []
@@ -6539,6 +6557,123 @@ class WorkflowPersonAssociation(YAMLRoot):
 
 
 @dataclass(repr=False)
+class SpatialAnnotationPersonAssociation(YAMLRoot):
+    """
+    M:N link between SpatialAnnotation and Person with role metadata - who made the annotation. Annotations are often
+    made by different people from those who collected the data.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["SpatialAnnotationPersonAssociation"]
+    class_class_curie: ClassVar[str] = "lambda:SpatialAnnotationPersonAssociation"
+    class_name: ClassVar[str] = "SpatialAnnotationPersonAssociation"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.SpatialAnnotationPersonAssociation
+
+    annotation_id: Union[str, SpatialAnnotationId] = None
+    person_id: Union[str, PersonId] = None
+    role: Optional[Union[str, "PersonRoleEnum"]] = None
+    author_position: Optional[int] = None
+    corresponding: Optional[Union[bool, Bool]] = None
+    primary_author: Optional[Union[bool, Bool]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.annotation_id):
+            self.MissingRequiredField("annotation_id")
+        if not isinstance(self.annotation_id, SpatialAnnotationId):
+            self.annotation_id = SpatialAnnotationId(self.annotation_id)
+
+        if self._is_empty(self.person_id):
+            self.MissingRequiredField("person_id")
+        if not isinstance(self.person_id, PersonId):
+            self.person_id = PersonId(self.person_id)
+
+        if self.role is not None and not isinstance(self.role, PersonRoleEnum):
+            self.role = PersonRoleEnum(self.role)
+
+        if self.author_position is not None and not isinstance(self.author_position, int):
+            self.author_position = int(self.author_position)
+
+        if self.corresponding is not None and not isinstance(self.corresponding, Bool):
+            self.corresponding = Bool(self.corresponding)
+
+        if self.primary_author is not None and not isinstance(self.primary_author, Bool):
+            self.primary_author = Bool(self.primary_author)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class AnnotationShapeFileAssociation(YAMLRoot):
+    """
+    M:N link between AnnotationShape and the DataFile that holds its geometry. A shape can have several files with the
+    same content, such as a mask as both MRC and OME-Zarr, and one mask file can serve several shapes under different
+    labels.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["AnnotationShapeFileAssociation"]
+    class_class_curie: ClassVar[str] = "lambda:AnnotationShapeFileAssociation"
+    class_name: ClassVar[str] = "AnnotationShapeFileAssociation"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.AnnotationShapeFileAssociation
+
+    shape_id: Union[str, AnnotationShapeId] = None
+    file_id: Union[str, DataFileId] = None
+    mask_label: Optional[int] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.shape_id):
+            self.MissingRequiredField("shape_id")
+        if not isinstance(self.shape_id, AnnotationShapeId):
+            self.shape_id = AnnotationShapeId(self.shape_id)
+
+        if self._is_empty(self.file_id):
+            self.MissingRequiredField("file_id")
+        if not isinstance(self.file_id, DataFileId):
+            self.file_id = DataFileId(self.file_id)
+
+        if self.mask_label is not None and not isinstance(self.mask_label, int):
+            self.mask_label = int(self.mask_label)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class AnnotationFileReconstructionAssociation(YAMLRoot):
+    """
+    M:N link between an annotation's DataFile and the reconstruction whose coordinates it uses: a tomogram, or an
+    alignment and voxel spacing that every tomogram made from them shares.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["AnnotationFileReconstructionAssociation"]
+    class_class_curie: ClassVar[str] = "lambda:AnnotationFileReconstructionAssociation"
+    class_name: ClassVar[str] = "AnnotationFileReconstructionAssociation"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.AnnotationFileReconstructionAssociation
+
+    file_id: Union[str, DataFileId] = None
+    tomogram_id: Optional[Union[str, TomogramId]] = None
+    alignment_id: Optional[Union[str, TiltSeriesAlignmentId]] = None
+    voxel_spacing: Optional[Union[dict, "QuantityValue"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.file_id):
+            self.MissingRequiredField("file_id")
+        if not isinstance(self.file_id, DataFileId):
+            self.file_id = DataFileId(self.file_id)
+
+        if self.tomogram_id is not None and not isinstance(self.tomogram_id, TomogramId):
+            self.tomogram_id = TomogramId(self.tomogram_id)
+
+        if self.alignment_id is not None and not isinstance(self.alignment_id, TiltSeriesAlignmentId):
+            self.alignment_id = TiltSeriesAlignmentId(self.alignment_id)
+
+        if self.voxel_spacing is not None and not isinstance(self.voxel_spacing, QuantityValue):
+            self.voxel_spacing = QuantityValue(**as_dict(self.voxel_spacing))
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class StudyOrganizationAssociation(YAMLRoot):
     """
     M:N link between Study and Organization with role metadata - the host institution, the collaborating institutions,
@@ -9214,9 +9349,10 @@ class ControlSystemEnum(EnumDefinitionImpl):
 
 class PersonRoleEnum(EnumDefinitionImpl):
     """
-    Capacity in which a person is attached to a study, experiment run or workflow run. One vocabulary rather than one
-    per association, because these roles belong to the person's relationship to the work and travel across all three -
-    a principal investigator who also collects the data holds two roles, not two differently-named ones.
+    Capacity in which a person is attached to a study, experiment run, workflow run or spatial annotation. One
+    vocabulary rather than one per association, because these roles belong to the person's relationship to the work
+    and travel across all of them - a principal investigator who also collects the data holds two roles, not two
+    differently-named ones.
     """
     principal_investigator = PermissibleValue(
         text="principal_investigator",
@@ -9251,7 +9387,7 @@ class PersonRoleEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="PersonRoleEnum",
-        description="""Capacity in which a person is attached to a study, experiment run or workflow run. One vocabulary rather than one per association, because these roles belong to the person's relationship to the work and travel across all three - a principal investigator who also collects the data holds two roles, not two differently-named ones.""",
+        description="""Capacity in which a person is attached to a study, experiment run, workflow run or spatial annotation. One vocabulary rather than one per association, because these roles belong to the person's relationship to the work and travel across all of them - a principal investigator who also collects the data holds two roles, not two differently-named ones.""",
     )
 
 class OrganizationTypeEnum(EnumDefinitionImpl):
@@ -11357,6 +11493,15 @@ slots.dataset__experiment_person_associations = Slot(uri=LAMBDA.experiment_perso
 
 slots.dataset__workflow_person_associations = Slot(uri=LAMBDA.workflow_person_associations, name="dataset__workflow_person_associations", curie=LAMBDA.curie('workflow_person_associations'),
                    model_uri=LAMBDA.dataset__workflow_person_associations, domain=None, range=Optional[Union[Union[dict, WorkflowPersonAssociation], list[Union[dict, WorkflowPersonAssociation]]]])
+
+slots.dataset__spatial_annotation_person_associations = Slot(uri=LAMBDA.spatial_annotation_person_associations, name="dataset__spatial_annotation_person_associations", curie=LAMBDA.curie('spatial_annotation_person_associations'),
+                   model_uri=LAMBDA.dataset__spatial_annotation_person_associations, domain=None, range=Optional[Union[Union[dict, SpatialAnnotationPersonAssociation], list[Union[dict, SpatialAnnotationPersonAssociation]]]])
+
+slots.dataset__annotation_shape_file_associations = Slot(uri=LAMBDA.annotation_shape_file_associations, name="dataset__annotation_shape_file_associations", curie=LAMBDA.curie('annotation_shape_file_associations'),
+                   model_uri=LAMBDA.dataset__annotation_shape_file_associations, domain=None, range=Optional[Union[Union[dict, AnnotationShapeFileAssociation], list[Union[dict, AnnotationShapeFileAssociation]]]])
+
+slots.dataset__annotation_file_reconstruction_associations = Slot(uri=LAMBDA.annotation_file_reconstruction_associations, name="dataset__annotation_file_reconstruction_associations", curie=LAMBDA.curie('annotation_file_reconstruction_associations'),
+                   model_uri=LAMBDA.dataset__annotation_file_reconstruction_associations, domain=None, range=Optional[Union[Union[dict, AnnotationFileReconstructionAssociation], list[Union[dict, AnnotationFileReconstructionAssociation]]]])
 
 slots.dataset__study_organization_associations = Slot(uri=LAMBDA.study_organization_associations, name="dataset__study_organization_associations", curie=LAMBDA.curie('study_organization_associations'),
                    model_uri=LAMBDA.dataset__study_organization_associations, domain=None, range=Optional[Union[Union[dict, StudyOrganizationAssociation], list[Union[dict, StudyOrganizationAssociation]]]])
@@ -14230,6 +14375,45 @@ slots.workflowPersonAssociation__person_id = Slot(uri=LAMBDA.person_id, name="wo
 
 slots.workflowPersonAssociation__role = Slot(uri=LAMBDA.role, name="workflowPersonAssociation__role", curie=LAMBDA.curie('role'),
                    model_uri=LAMBDA.workflowPersonAssociation__role, domain=None, range=Optional[Union[str, "PersonRoleEnum"]])
+
+slots.spatialAnnotationPersonAssociation__annotation_id = Slot(uri=LAMBDA.annotation_id, name="spatialAnnotationPersonAssociation__annotation_id", curie=LAMBDA.curie('annotation_id'),
+                   model_uri=LAMBDA.spatialAnnotationPersonAssociation__annotation_id, domain=None, range=Union[str, SpatialAnnotationId])
+
+slots.spatialAnnotationPersonAssociation__person_id = Slot(uri=LAMBDA.person_id, name="spatialAnnotationPersonAssociation__person_id", curie=LAMBDA.curie('person_id'),
+                   model_uri=LAMBDA.spatialAnnotationPersonAssociation__person_id, domain=None, range=Union[str, PersonId])
+
+slots.spatialAnnotationPersonAssociation__role = Slot(uri=LAMBDA.role, name="spatialAnnotationPersonAssociation__role", curie=LAMBDA.curie('role'),
+                   model_uri=LAMBDA.spatialAnnotationPersonAssociation__role, domain=None, range=Optional[Union[str, "PersonRoleEnum"]])
+
+slots.spatialAnnotationPersonAssociation__author_position = Slot(uri=LAMBDA.author_position, name="spatialAnnotationPersonAssociation__author_position", curie=LAMBDA.curie('author_position'),
+                   model_uri=LAMBDA.spatialAnnotationPersonAssociation__author_position, domain=None, range=Optional[int])
+
+slots.spatialAnnotationPersonAssociation__corresponding = Slot(uri=LAMBDA.corresponding, name="spatialAnnotationPersonAssociation__corresponding", curie=LAMBDA.curie('corresponding'),
+                   model_uri=LAMBDA.spatialAnnotationPersonAssociation__corresponding, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.spatialAnnotationPersonAssociation__primary_author = Slot(uri=LAMBDA.primary_author, name="spatialAnnotationPersonAssociation__primary_author", curie=LAMBDA.curie('primary_author'),
+                   model_uri=LAMBDA.spatialAnnotationPersonAssociation__primary_author, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.annotationShapeFileAssociation__shape_id = Slot(uri=LAMBDA.shape_id, name="annotationShapeFileAssociation__shape_id", curie=LAMBDA.curie('shape_id'),
+                   model_uri=LAMBDA.annotationShapeFileAssociation__shape_id, domain=None, range=Union[str, AnnotationShapeId])
+
+slots.annotationShapeFileAssociation__file_id = Slot(uri=LAMBDA.file_id, name="annotationShapeFileAssociation__file_id", curie=LAMBDA.curie('file_id'),
+                   model_uri=LAMBDA.annotationShapeFileAssociation__file_id, domain=None, range=Union[str, DataFileId])
+
+slots.annotationShapeFileAssociation__mask_label = Slot(uri=LAMBDA.mask_label, name="annotationShapeFileAssociation__mask_label", curie=LAMBDA.curie('mask_label'),
+                   model_uri=LAMBDA.annotationShapeFileAssociation__mask_label, domain=None, range=Optional[int])
+
+slots.annotationFileReconstructionAssociation__file_id = Slot(uri=LAMBDA.file_id, name="annotationFileReconstructionAssociation__file_id", curie=LAMBDA.curie('file_id'),
+                   model_uri=LAMBDA.annotationFileReconstructionAssociation__file_id, domain=None, range=Union[str, DataFileId])
+
+slots.annotationFileReconstructionAssociation__tomogram_id = Slot(uri=LAMBDA.tomogram_id, name="annotationFileReconstructionAssociation__tomogram_id", curie=LAMBDA.curie('tomogram_id'),
+                   model_uri=LAMBDA.annotationFileReconstructionAssociation__tomogram_id, domain=None, range=Optional[Union[str, TomogramId]])
+
+slots.annotationFileReconstructionAssociation__alignment_id = Slot(uri=LAMBDA.alignment_id, name="annotationFileReconstructionAssociation__alignment_id", curie=LAMBDA.curie('alignment_id'),
+                   model_uri=LAMBDA.annotationFileReconstructionAssociation__alignment_id, domain=None, range=Optional[Union[str, TiltSeriesAlignmentId]])
+
+slots.annotationFileReconstructionAssociation__voxel_spacing = Slot(uri=LAMBDA.voxel_spacing, name="annotationFileReconstructionAssociation__voxel_spacing", curie=LAMBDA.curie('voxel_spacing'),
+                   model_uri=LAMBDA.annotationFileReconstructionAssociation__voxel_spacing, domain=None, range=Optional[Union[dict, QuantityValue]])
 
 slots.studyOrganizationAssociation__study_id = Slot(uri=LAMBDA.study_id, name="studyOrganizationAssociation__study_id", curie=LAMBDA.curie('study_id'),
                    model_uri=LAMBDA.studyOrganizationAssociation__study_id, domain=None, range=Union[str, StudyId])

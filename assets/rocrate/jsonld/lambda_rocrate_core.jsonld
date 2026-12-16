@@ -4311,7 +4311,7 @@
     {
       "name": "PersonRoleEnum",
       "definition_uri": "http://w3id.org/lambda/PersonRoleEnum",
-      "description": "Capacity in which a person is attached to a study, experiment run or workflow run. One vocabulary rather than one per association, because these roles belong to the person's relationship to the work and travel across all three - a principal investigator who also collects the data holds two roles, not two differently-named ones.",
+      "description": "Capacity in which a person is attached to a study, experiment run, workflow run or spatial annotation. One vocabulary rather than one per association, because these roles belong to the person's relationship to the work and travel across all of them - a principal investigator who also collects the data holds two roles, not two differently-named ones.",
       "from_schema": "http://w3id.org/lambda/",
       "permissible_values": [
         {
@@ -11539,6 +11539,54 @@
         "Dataset"
       ],
       "range": "WorkflowPersonAssociation",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__spatial_annotation_person_associations",
+      "description": "Links between spatial annotations and people (M:N with role)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/spatial_annotation_person_associations",
+      "alias": "spatial_annotation_person_associations",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "SpatialAnnotationPersonAssociation",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__annotation_shape_file_associations",
+      "description": "Links between annotation shapes and the files that hold their geometry (M:N)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/annotation_shape_file_associations",
+      "alias": "annotation_shape_file_associations",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "AnnotationShapeFileAssociation",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "dataset__annotation_file_reconstruction_associations",
+      "description": "Links between annotation files and the tomograms or alignments whose coordinates they use (M:N)",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/annotation_file_reconstruction_associations",
+      "alias": "annotation_file_reconstruction_associations",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "AnnotationFileReconstructionAssociation",
       "multivalued": true,
       "inlined": true,
       "inlined_as_list": true,
@@ -25584,6 +25632,184 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "spatialAnnotationPersonAssociation__annotation_id",
+      "description": "Reference to the spatial annotation",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/annotation_id",
+      "alias": "annotation_id",
+      "owner": "SpatialAnnotationPersonAssociation",
+      "domain_of": [
+        "SpatialAnnotationPersonAssociation"
+      ],
+      "range": "SpatialAnnotation",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotationPersonAssociation__person_id",
+      "description": "Reference to the person",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/person_id",
+      "alias": "person_id",
+      "owner": "SpatialAnnotationPersonAssociation",
+      "domain_of": [
+        "SpatialAnnotationPersonAssociation"
+      ],
+      "range": "Person",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotationPersonAssociation__role",
+      "description": "Capacity in which the person is attached to the annotation",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/role",
+      "alias": "role",
+      "owner": "SpatialAnnotationPersonAssociation",
+      "domain_of": [
+        "SpatialAnnotationPersonAssociation"
+      ],
+      "range": "PersonRoleEnum",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotationPersonAssociation__author_position",
+      "description": "Position in the annotation's author list. 1 is first author. Absent when the source does not state an order; do not invent one.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/author_position",
+      "alias": "author_position",
+      "owner": "SpatialAnnotationPersonAssociation",
+      "domain_of": [
+        "SpatialAnnotationPersonAssociation"
+      ],
+      "range": "integer",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotationPersonAssociation__corresponding",
+      "description": "Whether this person is a corresponding author for the annotation",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/corresponding",
+      "alias": "corresponding",
+      "owner": "SpatialAnnotationPersonAssociation",
+      "domain_of": [
+        "SpatialAnnotationPersonAssociation"
+      ],
+      "range": "boolean",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "spatialAnnotationPersonAssociation__primary_author",
+      "description": "Whether this person is one of the main people who made the annotation",
+      "comments": [
+        "Corresponds to the portal's primary_author_status. Not the same as author_position 1: some portal annotations name eight primary authors."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/primary_author",
+      "alias": "primary_author",
+      "owner": "SpatialAnnotationPersonAssociation",
+      "domain_of": [
+        "SpatialAnnotationPersonAssociation"
+      ],
+      "range": "boolean",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "annotationShapeFileAssociation__shape_id",
+      "description": "Reference to the annotation shape",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/shape_id",
+      "alias": "shape_id",
+      "owner": "AnnotationShapeFileAssociation",
+      "domain_of": [
+        "AnnotationShapeFileAssociation"
+      ],
+      "range": "AnnotationShape",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "annotationShapeFileAssociation__file_id",
+      "description": "Reference to the data file",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/file_id",
+      "alias": "file_id",
+      "owner": "AnnotationShapeFileAssociation",
+      "domain_of": [
+        "AnnotationShapeFileAssociation"
+      ],
+      "range": "DataFile",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "annotationShapeFileAssociation__mask_label",
+      "description": "Voxel value that marks the annotated object, for a mask file that labels several kinds of object. Omit it for a mask of one kind.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/mask_label",
+      "alias": "mask_label",
+      "owner": "AnnotationShapeFileAssociation",
+      "domain_of": [
+        "AnnotationShapeFileAssociation"
+      ],
+      "range": "integer",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "annotationFileReconstructionAssociation__file_id",
+      "description": "Reference to the annotation's data file",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/file_id",
+      "alias": "file_id",
+      "owner": "AnnotationFileReconstructionAssociation",
+      "domain_of": [
+        "AnnotationFileReconstructionAssociation"
+      ],
+      "range": "DataFile",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "annotationFileReconstructionAssociation__tomogram_id",
+      "description": "A tomogram the file's coordinates or voxels can be read against directly",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/tomogram_id",
+      "alias": "tomogram_id",
+      "owner": "AnnotationFileReconstructionAssociation",
+      "domain_of": [
+        "AnnotationFileReconstructionAssociation"
+      ],
+      "range": "Tomogram",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "annotationFileReconstructionAssociation__alignment_id",
+      "description": "The alignment that sets the file's coordinate frame. Where tomogram_id is also given, it must be that tomogram's alignment.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/alignment_id",
+      "alias": "alignment_id",
+      "owner": "AnnotationFileReconstructionAssociation",
+      "domain_of": [
+        "AnnotationFileReconstructionAssociation"
+      ],
+      "range": "TiltSeriesAlignment",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "annotationFileReconstructionAssociation__voxel_spacing",
+      "description": "Voxel spacing of the grid the file's coordinates or voxels are on, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/voxel_spacing",
+      "alias": "voxel_spacing",
+      "owner": "AnnotationFileReconstructionAssociation",
+      "domain_of": [
+        "AnnotationFileReconstructionAssociation"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "studyOrganizationAssociation__study_id",
       "description": "Reference to the study",
       "from_schema": "http://w3id.org/lambda/",
@@ -29772,6 +29998,9 @@
         "dataset__study_person_associations",
         "dataset__experiment_person_associations",
         "dataset__workflow_person_associations",
+        "dataset__spatial_annotation_person_associations",
+        "dataset__annotation_shape_file_associations",
+        "dataset__annotation_file_reconstruction_associations",
         "dataset__study_organization_associations",
         "dataset__study_publication_associations",
         "dataset__person_organization_associations"
@@ -30088,6 +30317,30 @@
           "name": "workflow_person_associations",
           "description": "Links between workflow runs and people (M:N with role)",
           "range": "WorkflowPersonAssociation",
+          "multivalued": true,
+          "inlined_as_list": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "spatial_annotation_person_associations",
+          "description": "Links between spatial annotations and people (M:N with role)",
+          "range": "SpatialAnnotationPersonAssociation",
+          "multivalued": true,
+          "inlined_as_list": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "annotation_shape_file_associations",
+          "description": "Links between annotation shapes and the files that hold their geometry (M:N)",
+          "range": "AnnotationShapeFileAssociation",
+          "multivalued": true,
+          "inlined_as_list": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "annotation_file_reconstruction_associations",
+          "description": "Links between annotation files and the tomograms or alignments whose coordinates they use (M:N)",
+          "range": "AnnotationFileReconstructionAssociation",
           "multivalued": true,
           "inlined_as_list": true,
           "@type": "SlotDefinition"
@@ -40073,6 +40326,179 @@
       "@type": "ClassDefinition"
     },
     {
+      "name": "SpatialAnnotationPersonAssociation",
+      "definition_uri": "http://w3id.org/lambda/SpatialAnnotationPersonAssociation",
+      "description": "M:N link between SpatialAnnotation and Person with role metadata - who made the annotation. Annotations are often made by different people from those who collected the data.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slots": [
+        "spatialAnnotationPersonAssociation__annotation_id",
+        "spatialAnnotationPersonAssociation__person_id",
+        "spatialAnnotationPersonAssociation__role",
+        "spatialAnnotationPersonAssociation__author_position",
+        "spatialAnnotationPersonAssociation__corresponding",
+        "spatialAnnotationPersonAssociation__primary_author"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "annotation_id",
+          "description": "Reference to the spatial annotation",
+          "range": "SpatialAnnotation",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "person_id",
+          "description": "Reference to the person",
+          "range": "Person",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "role",
+          "description": "Capacity in which the person is attached to the annotation",
+          "range": "PersonRoleEnum",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "author_position",
+          "description": "Position in the annotation's author list. 1 is first author. Absent when the source does not state an order; do not invent one.",
+          "range": "integer",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "corresponding",
+          "description": "Whether this person is a corresponding author for the annotation",
+          "range": "boolean",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "primary_author",
+          "description": "Whether this person is one of the main people who made the annotation",
+          "comments": [
+            "Corresponds to the portal's primary_author_status. Not the same as author_position 1: some portal annotations name eight primary authors."
+          ],
+          "range": "boolean",
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/SpatialAnnotationPersonAssociation",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "AnnotationShapeFileAssociation",
+      "definition_uri": "http://w3id.org/lambda/AnnotationShapeFileAssociation",
+      "description": "M:N link between AnnotationShape and the DataFile that holds its geometry. A shape can have several files with the same content, such as a mask as both MRC and OME-Zarr, and one mask file can serve several shapes under different labels.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slots": [
+        "annotationShapeFileAssociation__shape_id",
+        "annotationShapeFileAssociation__file_id",
+        "annotationShapeFileAssociation__mask_label"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "shape_id",
+          "description": "Reference to the annotation shape",
+          "range": "AnnotationShape",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "file_id",
+          "description": "Reference to the data file",
+          "range": "DataFile",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "mask_label",
+          "description": "Voxel value that marks the annotated object, for a mask file that labels several kinds of object. Omit it for a mask of one kind.",
+          "range": "integer",
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/AnnotationShapeFileAssociation",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "AnnotationFileReconstructionAssociation",
+      "definition_uri": "http://w3id.org/lambda/AnnotationFileReconstructionAssociation",
+      "description": "M:N link between an annotation's DataFile and the reconstruction whose coordinates it uses: a tomogram, or an alignment and voxel spacing that every tomogram made from them shares.",
+      "comments": [
+        "At least one of tomogram_id and alignment_id is needed. linkml-validate and make test enforce that; the Pydantic models do not.",
+        "Voxel coordinates need both a frame and a spacing. Tomograms from one alignment share a frame, but a file of voxel positions fits only those with its voxel spacing. A tomogram_id gives both (Tomogram.alignment_id and voxel_size). With alignment_id alone, set voxel_spacing too.",
+        "The portal links an annotation file to an alignment and a voxel spacing. Add a row per tomogram where the tomograms are in the dataset."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slots": [
+        "annotationFileReconstructionAssociation__file_id",
+        "annotationFileReconstructionAssociation__tomogram_id",
+        "annotationFileReconstructionAssociation__alignment_id",
+        "annotationFileReconstructionAssociation__voxel_spacing"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "file_id",
+          "description": "Reference to the annotation's data file",
+          "range": "DataFile",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "tomogram_id",
+          "description": "A tomogram the file's coordinates or voxels can be read against directly",
+          "range": "Tomogram",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "alignment_id",
+          "description": "The alignment that sets the file's coordinate frame. Where tomogram_id is also given, it must be that tomogram's alignment.",
+          "range": "TiltSeriesAlignment",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "voxel_spacing",
+          "description": "Voxel spacing of the grid the file's coordinates or voxels are on, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/AnnotationFileReconstructionAssociation",
+      "rules": [
+        {
+          "preconditions": {
+            "slot_conditions": [
+              {
+                "name": "tomogram_id",
+                "value_presence": {
+                  "text": "ABSENT",
+                  "@type": "PermissibleValue"
+                },
+                "@type": "SlotDefinition"
+              }
+            ],
+            "@type": "AnonymousClassExpression"
+          },
+          "postconditions": {
+            "slot_conditions": [
+              {
+                "name": "alignment_id",
+                "required": true,
+                "@type": "SlotDefinition"
+              }
+            ],
+            "@type": "AnonymousClassExpression"
+          },
+          "description": "A file with no tomogram names the alignment its coordinates use",
+          "@type": "ClassRule"
+        }
+      ],
+      "@type": "ClassDefinition"
+    },
+    {
       "name": "StudyOrganizationAssociation",
       "definition_uri": "http://w3id.org/lambda/StudyOrganizationAssociation",
       "description": "M:N link between Study and Organization with role metadata - the host institution, the collaborating institutions, and who funded the work.",
@@ -41514,7 +41940,7 @@
   "source_file": "lambda_rocrate_core.yaml",
   "source_file_date": "2026-12-14T17:52:59",
   "source_file_size": 94945,
-  "generation_date": "2026-12-16T13:12:14",
+  "generation_date": "2026-12-16T11:54:28",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/rocrate/jsonld/lambda_rocrate_core.context.jsonld",

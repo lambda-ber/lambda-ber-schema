@@ -242,6 +242,13 @@ linkml_meta = LinkMLMeta({'default_prefix': 'lambda',
                     'runs (with role: operator, local contact)\n'
                     '- **WorkflowPersonAssociation**: Links people to workflow '
                     'runs (with role: analyst, reviewer)\n'
+                    '- **SpatialAnnotationPersonAssociation**: Links people to '
+                    'spatial annotations (with role, author position)\n'
+                    '- **AnnotationShapeFileAssociation**: Links annotation shapes '
+                    'to the files that hold their geometry\n'
+                    '- **AnnotationFileReconstructionAssociation**: Links '
+                    'annotation files to the tomograms, or the alignment, whose '
+                    'coordinates they use\n'
                     '- **StudyOrganizationAssociation**: Links organizations to '
                     'studies (with role and award number)\n'
                     '- **PersonOrganizationAssociation**: Links people to '
@@ -3377,7 +3384,7 @@ class ControlSystemEnum(str, Enum):
 
 class PersonRoleEnum(str, Enum):
     """
-    Capacity in which a person is attached to a study, experiment run or workflow run. One vocabulary rather than one per association, because these roles belong to the person's relationship to the work and travel across all three - a principal investigator who also collects the data holds two roles, not two differently-named ones.
+    Capacity in which a person is attached to a study, experiment run, workflow run or spatial annotation. One vocabulary rather than one per association, because these roles belong to the person's relationship to the work and travel across all of them - a principal investigator who also collects the data holds two roles, not two differently-named ones.
     """
     principal_investigator = "principal_investigator"
     """
@@ -5505,6 +5512,10 @@ class Dataset(NamedThing):
     study_person_associations: Optional[list[StudyPersonAssociation]] = Field(default=None, description="""Links between studies and people (M:N with role) - where authorship lives""", json_schema_extra = { "linkml_meta": {'alias': 'study_person_associations', 'domain_of': ['Dataset']} })
     experiment_person_associations: Optional[list[ExperimentPersonAssociation]] = Field(default=None, description="""Links between experiment runs and people (M:N with role)""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_person_associations', 'domain_of': ['Dataset']} })
     workflow_person_associations: Optional[list[WorkflowPersonAssociation]] = Field(default=None, description="""Links between workflow runs and people (M:N with role)""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_person_associations', 'domain_of': ['Dataset']} })
+    spatial_annotation_person_associations: Optional[list[SpatialAnnotationPersonAssociation]] = Field(default=None, description="""Links between spatial annotations and people (M:N with role)""", json_schema_extra = { "linkml_meta": {'alias': 'spatial_annotation_person_associations', 'domain_of': ['Dataset']} })
+    annotation_shape_file_associations: Optional[list[AnnotationShapeFileAssociation]] = Field(default=None, description="""Links between annotation shapes and the files that hold their geometry (M:N)""", json_schema_extra = { "linkml_meta": {'alias': 'annotation_shape_file_associations', 'domain_of': ['Dataset']} })
+    annotation_file_reconstruction_associations: Optional[list[AnnotationFileReconstructionAssociation]] = Field(default=None, description="""Links between annotation files and the tomograms or alignments whose coordinates they use (M:N)""", json_schema_extra = { "linkml_meta": {'alias': 'annotation_file_reconstruction_associations',
+         'domain_of': ['Dataset']} })
     study_organization_associations: Optional[list[StudyOrganizationAssociation]] = Field(default=None, description="""Links between studies and organizations (M:N with role, award number)""", json_schema_extra = { "linkml_meta": {'alias': 'study_organization_associations', 'domain_of': ['Dataset']} })
     study_publication_associations: Optional[list[StudyPublicationAssociation]] = Field(default=None, description="""Links between studies and the publications that describe them (M:N, marking the primary citation)""", json_schema_extra = { "linkml_meta": {'alias': 'study_publication_associations', 'domain_of': ['Dataset']} })
     person_organization_associations: Optional[list[PersonOrganizationAssociation]] = Field(default=None, description="""Links between people and organizations (M:N with role and dates)""", json_schema_extra = { "linkml_meta": {'alias': 'person_organization_associations', 'domain_of': ['Dataset']} })
@@ -6444,6 +6455,7 @@ class SampleComponent(NamedThing):
                        'StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
     copy_number: Optional[int] = Field(default=None, description="""Copies of this component per assembly in the sample (4 for the subunits of a homotetramer, 2 for two zinc ions per monomer). Omit when unknown rather than assuming 1.""", json_schema_extra = { "linkml_meta": {'alias': 'copy_number',
@@ -8137,7 +8149,9 @@ class TiltSeries(NamedThing):
     file_id: Optional[str] = Field(default=None, description="""The file holding the image stack of this tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'file_id',
          'domain_of': ['TiltSeries',
                        'WorkflowInputAssociation',
-                       'WorkflowOutputAssociation']} })
+                       'WorkflowOutputAssociation',
+                       'AnnotationShapeFileAssociation',
+                       'AnnotationFileReconstructionAssociation']} })
     pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size of the tilt series stack, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
          'comments': ['Corresponds to pixel_spacing on a portal Tiltseries.'],
          'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
@@ -8305,7 +8319,9 @@ class TiltSeriesAlignmentParameters(ConfiguredBaseModel):
          'from_schema': 'http://w3id.org/lambda/'})
 
     alignment_id: str = Field(default=..., description="""The alignment these parameters belong to""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_id',
-         'domain_of': ['TiltSeriesAlignmentParameters', 'Tomogram']} })
+         'domain_of': ['TiltSeriesAlignmentParameters',
+                       'Tomogram',
+                       'AnnotationFileReconstructionAssociation']} })
     tilt_index: int = Field(default=..., description="""Zero-based position of the image in the tilt-series stack, as ordered in the stack file; the same numbering as Image2D.tilt_index""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
     x_offset: Optional[QuantityValue] = Field(default=None, description="""In-plane shift along x of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'x_offset', 'domain_of': ['TiltSeriesAlignmentParameters']} })
@@ -8675,7 +8691,9 @@ class Tomogram(Image3D):
     tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this tomogram was reconstructed from""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id',
          'domain_of': ['TiltSeriesAlignment', 'Image2D', 'Tomogram']} })
     alignment_id: Optional[str] = Field(default=None, description="""The alignment of the tilt series this tomogram was reconstructed from. Tomograms that share an alignment share a coordinate frame.""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_id',
-         'domain_of': ['TiltSeriesAlignmentParameters', 'Tomogram']} })
+         'domain_of': ['TiltSeriesAlignmentParameters',
+                       'Tomogram',
+                       'AnnotationFileReconstructionAssociation']} })
     reconstruction_method: Optional[TomogramReconstructionMethodEnum] = Field(default=None, description="""Algorithm used to reconstruct the tomogram from the aligned tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'reconstruction_method',
          'comments': ['Image3D.reconstruction_method is free text; a Tomogram takes a '
                       'value from the enum.'],
@@ -9118,7 +9136,8 @@ class AnnotationShape(NamedThing):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Corresponds to a Biohub CryoET Data Portal AnnotationShape.'],
          'from_schema': 'http://w3id.org/lambda/'})
 
-    annotation_id: str = Field(default=..., description="""The spatial annotation this shape represents""", json_schema_extra = { "linkml_meta": {'alias': 'annotation_id', 'domain_of': ['AnnotationShape']} })
+    annotation_id: str = Field(default=..., description="""The spatial annotation this shape represents""", json_schema_extra = { "linkml_meta": {'alias': 'annotation_id',
+         'domain_of': ['AnnotationShape', 'SpatialAnnotationPersonAssociation']} })
     shape_type: AnnotationShapeTypeEnum = Field(default=..., description="""Kind of geometry""", json_schema_extra = { "linkml_meta": {'alias': 'shape_type', 'domain_of': ['AnnotationShape']} })
     id: str = Field(default=..., description="""Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.""", json_schema_extra = { "linkml_meta": {'alias': 'id', 'domain_of': ['Attribute', 'NamedThing']} })
     title: Optional[str] = Field(default=None, description="""A human-readable name or title for this entity""", json_schema_extra = { "linkml_meta": {'alias': 'title', 'domain_of': ['NamedThing'], 'slot_uri': 'dcterms:title'} })
@@ -9884,6 +9903,7 @@ class StudySampleAssociation(ConfiguredBaseModel):
                        'StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
     date_added: Optional[date] = Field(default=None, description="""Date when sample was added to study""", json_schema_extra = { "linkml_meta": {'alias': 'date_added', 'domain_of': ['StudySampleAssociation']} })
@@ -9965,6 +9985,7 @@ class ExperimentSampleAssociation(ConfiguredBaseModel):
                        'StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
     preparation_id: Optional[str] = Field(default=None, description="""Specific preparation used for this sample in this experiment""", json_schema_extra = { "linkml_meta": {'alias': 'preparation_id', 'domain_of': ['ExperimentSampleAssociation']} })
@@ -10008,6 +10029,7 @@ class SampleProteinAssociation(ConfiguredBaseModel):
                        'StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
     construct_id: Optional[str] = Field(default=None, description="""The construct that produced this protein in this sample, where cloning detail is recorded""", json_schema_extra = { "linkml_meta": {'alias': 'construct_id',
@@ -10082,6 +10104,7 @@ class SampleNucleicAcidAssociation(ConfiguredBaseModel):
                        'StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
     copy_number: Optional[int] = Field(default=None, description="""Copies of this strand per assembly in the sample: 2 for a self-complementary duplex, 1 for each strand of a duplex made of two different strands. Omit when unknown rather than assuming 1.""", json_schema_extra = { "linkml_meta": {'alias': 'copy_number',
@@ -10198,6 +10221,7 @@ class ExperimentInstrumentAssociation(ConfiguredBaseModel):
                        'StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
 
@@ -10245,7 +10269,9 @@ class WorkflowInputAssociation(ConfiguredBaseModel):
     file_id: str = Field(default=..., description="""Reference to the input data file""", json_schema_extra = { "linkml_meta": {'alias': 'file_id',
          'domain_of': ['TiltSeries',
                        'WorkflowInputAssociation',
-                       'WorkflowOutputAssociation']} })
+                       'WorkflowOutputAssociation',
+                       'AnnotationShapeFileAssociation',
+                       'AnnotationFileReconstructionAssociation']} })
     input_type: Optional[InputTypeEnum] = Field(default=None, description="""Type of input for the workflow""", json_schema_extra = { "linkml_meta": {'alias': 'input_type', 'domain_of': ['WorkflowInputAssociation']} })
 
 
@@ -10269,7 +10295,9 @@ class WorkflowOutputAssociation(ConfiguredBaseModel):
     file_id: str = Field(default=..., description="""Reference to the output data file""", json_schema_extra = { "linkml_meta": {'alias': 'file_id',
          'domain_of': ['TiltSeries',
                        'WorkflowInputAssociation',
-                       'WorkflowOutputAssociation']} })
+                       'WorkflowOutputAssociation',
+                       'AnnotationShapeFileAssociation',
+                       'AnnotationFileReconstructionAssociation']} })
     output_type: Optional[OutputTypeEnum] = Field(default=None, description="""Type of output from the workflow""", json_schema_extra = { "linkml_meta": {'alias': 'output_type', 'domain_of': ['WorkflowOutputAssociation']} })
     conformational_state: Optional[str] = Field(default=None, description="""Label of the conformational state or class this output describes, for a workflow that resolves more than one (e.g., 'state A', 'activated E2P', 'class 3'). Outputs of one run that share a label describe the same state, so a state's map, model and particle subset can be read together.""", json_schema_extra = { "linkml_meta": {'alias': 'conformational_state',
          'comments': ['Free text, because state labels are specific to each study. Not '
@@ -10302,6 +10330,7 @@ class StudyPersonAssociation(ConfiguredBaseModel):
          'domain_of': ['StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'PersonOrganizationAssociation']} })
     role: Optional[PersonRoleEnum] = Field(default=None, description="""Capacity in which the person is attached to the study""", json_schema_extra = { "linkml_meta": {'alias': 'role',
          'domain_of': ['SampleComponent',
@@ -10313,10 +10342,13 @@ class StudyPersonAssociation(ConfiguredBaseModel):
                        'StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
-    author_position: Optional[int] = Field(default=None, description="""Position in the author list, where authorship order is meaningful. 1 is first author. Absent when the source does not state an order; do not invent one.""", json_schema_extra = { "linkml_meta": {'alias': 'author_position', 'domain_of': ['StudyPersonAssociation']} })
-    corresponding: Optional[bool] = Field(default=None, description="""Whether this person is a corresponding author for the study""", json_schema_extra = { "linkml_meta": {'alias': 'corresponding', 'domain_of': ['StudyPersonAssociation']} })
+    author_position: Optional[int] = Field(default=None, description="""Position in the author list, where authorship order is meaningful. 1 is first author. Absent when the source does not state an order; do not invent one.""", json_schema_extra = { "linkml_meta": {'alias': 'author_position',
+         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation']} })
+    corresponding: Optional[bool] = Field(default=None, description="""Whether this person is a corresponding author for the study""", json_schema_extra = { "linkml_meta": {'alias': 'corresponding',
+         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation']} })
 
 
 class ExperimentPersonAssociation(ConfiguredBaseModel):
@@ -10338,6 +10370,7 @@ class ExperimentPersonAssociation(ConfiguredBaseModel):
          'domain_of': ['StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'PersonOrganizationAssociation']} })
     role: Optional[PersonRoleEnum] = Field(default=None, description="""Capacity in which the person is attached to the experiment run""", json_schema_extra = { "linkml_meta": {'alias': 'role',
          'domain_of': ['SampleComponent',
@@ -10349,6 +10382,7 @@ class ExperimentPersonAssociation(ConfiguredBaseModel):
                        'StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
 
@@ -10371,6 +10405,7 @@ class WorkflowPersonAssociation(ConfiguredBaseModel):
          'domain_of': ['StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'PersonOrganizationAssociation']} })
     role: Optional[PersonRoleEnum] = Field(default=None, description="""Capacity in which the person is attached to the workflow run""", json_schema_extra = { "linkml_meta": {'alias': 'role',
          'domain_of': ['SampleComponent',
@@ -10382,8 +10417,102 @@ class WorkflowPersonAssociation(ConfiguredBaseModel):
                        'StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
+
+
+class SpatialAnnotationPersonAssociation(ConfiguredBaseModel):
+    """
+    M:N link between SpatialAnnotation and Person with role metadata - who made the annotation. Annotations are often made by different people from those who collected the data.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://w3id.org/lambda/'})
+
+    annotation_id: str = Field(default=..., description="""Reference to the spatial annotation""", json_schema_extra = { "linkml_meta": {'alias': 'annotation_id',
+         'domain_of': ['AnnotationShape', 'SpatialAnnotationPersonAssociation']} })
+    person_id: str = Field(default=..., description="""Reference to the person""", json_schema_extra = { "linkml_meta": {'alias': 'person_id',
+         'domain_of': ['StudyPersonAssociation',
+                       'ExperimentPersonAssociation',
+                       'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
+                       'PersonOrganizationAssociation']} })
+    role: Optional[PersonRoleEnum] = Field(default=None, description="""Capacity in which the person is attached to the annotation""", json_schema_extra = { "linkml_meta": {'alias': 'role',
+         'domain_of': ['SampleComponent',
+                       'StudySampleAssociation',
+                       'ExperimentSampleAssociation',
+                       'SampleProteinAssociation',
+                       'SampleNucleicAcidAssociation',
+                       'ExperimentInstrumentAssociation',
+                       'StudyPersonAssociation',
+                       'ExperimentPersonAssociation',
+                       'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
+                       'StudyOrganizationAssociation',
+                       'PersonOrganizationAssociation']} })
+    author_position: Optional[int] = Field(default=None, description="""Position in the annotation's author list. 1 is first author. Absent when the source does not state an order; do not invent one.""", json_schema_extra = { "linkml_meta": {'alias': 'author_position',
+         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation']} })
+    corresponding: Optional[bool] = Field(default=None, description="""Whether this person is a corresponding author for the annotation""", json_schema_extra = { "linkml_meta": {'alias': 'corresponding',
+         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation']} })
+    primary_author: Optional[bool] = Field(default=None, description="""Whether this person is one of the main people who made the annotation""", json_schema_extra = { "linkml_meta": {'alias': 'primary_author',
+         'comments': ["Corresponds to the portal's primary_author_status. Not the same "
+                      'as author_position 1: some portal annotations name eight '
+                      'primary authors.'],
+         'domain_of': ['SpatialAnnotationPersonAssociation']} })
+
+
+class AnnotationShapeFileAssociation(ConfiguredBaseModel):
+    """
+    M:N link between AnnotationShape and the DataFile that holds its geometry. A shape can have several files with the same content, such as a mask as both MRC and OME-Zarr, and one mask file can serve several shapes under different labels.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://w3id.org/lambda/'})
+
+    shape_id: str = Field(default=..., description="""Reference to the annotation shape""", json_schema_extra = { "linkml_meta": {'alias': 'shape_id', 'domain_of': ['AnnotationShapeFileAssociation']} })
+    file_id: str = Field(default=..., description="""Reference to the data file""", json_schema_extra = { "linkml_meta": {'alias': 'file_id',
+         'domain_of': ['TiltSeries',
+                       'WorkflowInputAssociation',
+                       'WorkflowOutputAssociation',
+                       'AnnotationShapeFileAssociation',
+                       'AnnotationFileReconstructionAssociation']} })
+    mask_label: Optional[int] = Field(default=None, description="""Voxel value that marks the annotated object, for a mask file that labels several kinds of object. Omit it for a mask of one kind.""", json_schema_extra = { "linkml_meta": {'alias': 'mask_label', 'domain_of': ['AnnotationShapeFileAssociation']} })
+
+
+class AnnotationFileReconstructionAssociation(ConfiguredBaseModel):
+    """
+    M:N link between an annotation's DataFile and the reconstruction whose coordinates it uses: a tomogram, or an alignment and voxel spacing that every tomogram made from them shares.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['At least one of tomogram_id and alignment_id is needed. '
+                      'linkml-validate and make test enforce that; the Pydantic models '
+                      'do not.',
+                      'Voxel coordinates need both a frame and a spacing. Tomograms '
+                      'from one alignment share a frame, but a file of voxel positions '
+                      'fits only those with its voxel spacing. A tomogram_id gives '
+                      'both (Tomogram.alignment_id and voxel_size). With alignment_id '
+                      'alone, set voxel_spacing too.',
+                      'The portal links an annotation file to an alignment and a voxel '
+                      'spacing. Add a row per tomogram where the tomograms are in the '
+                      'dataset.'],
+         'from_schema': 'http://w3id.org/lambda/',
+         'rules': [{'description': 'A file with no tomogram names the alignment its '
+                                   'coordinates use',
+                    'postconditions': {'slot_conditions': {'alignment_id': {'name': 'alignment_id',
+                                                                            'required': True}}},
+                    'preconditions': {'slot_conditions': {'tomogram_id': {'name': 'tomogram_id',
+                                                                          'value_presence': 'ABSENT'}}}}]})
+
+    file_id: str = Field(default=..., description="""Reference to the annotation's data file""", json_schema_extra = { "linkml_meta": {'alias': 'file_id',
+         'domain_of': ['TiltSeries',
+                       'WorkflowInputAssociation',
+                       'WorkflowOutputAssociation',
+                       'AnnotationShapeFileAssociation',
+                       'AnnotationFileReconstructionAssociation']} })
+    tomogram_id: Optional[str] = Field(default=None, description="""A tomogram the file's coordinates or voxels can be read against directly""", json_schema_extra = { "linkml_meta": {'alias': 'tomogram_id',
+         'domain_of': ['AnnotationFileReconstructionAssociation']} })
+    alignment_id: Optional[str] = Field(default=None, description="""The alignment that sets the file's coordinate frame. Where tomogram_id is also given, it must be that tomogram's alignment.""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_id',
+         'domain_of': ['TiltSeriesAlignmentParameters',
+                       'Tomogram',
+                       'AnnotationFileReconstructionAssociation']} })
+    voxel_spacing: Optional[QuantityValue] = Field(default=None, description="""Voxel spacing of the grid the file's coordinates or voxels are on, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'voxel_spacing',
+         'domain_of': ['AnnotationFileReconstructionAssociation']} })
 
 
 class StudyOrganizationAssociation(ConfiguredBaseModel):
@@ -10411,6 +10540,7 @@ class StudyOrganizationAssociation(ConfiguredBaseModel):
                        'StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
     award_number: Optional[str] = Field(default=None, description="""Grant or award number, where the organization is a funder. Distinct from Study.proposal_id, which is the facility's beamtime allocation rather than the funding that paid for the science.""", json_schema_extra = { "linkml_meta": {'alias': 'award_number', 'domain_of': ['StudyOrganizationAssociation']} })
@@ -10426,6 +10556,7 @@ class PersonOrganizationAssociation(ConfiguredBaseModel):
          'domain_of': ['StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'PersonOrganizationAssociation']} })
     organization_id: str = Field(default=..., description="""Reference to the organization""", json_schema_extra = { "linkml_meta": {'alias': 'organization_id',
          'domain_of': ['StudyOrganizationAssociation', 'PersonOrganizationAssociation']} })
@@ -10439,6 +10570,7 @@ class PersonOrganizationAssociation(ConfiguredBaseModel):
                        'StudyPersonAssociation',
                        'ExperimentPersonAssociation',
                        'WorkflowPersonAssociation',
+                       'SpatialAnnotationPersonAssociation',
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
     start_date: Optional[str] = Field(default=None, description="""Date the affiliation began, where known""", json_schema_extra = { "linkml_meta": {'alias': 'start_date', 'domain_of': ['PersonOrganizationAssociation']} })
@@ -10550,6 +10682,9 @@ WorkflowOutputAssociation.model_rebuild()
 StudyPersonAssociation.model_rebuild()
 ExperimentPersonAssociation.model_rebuild()
 WorkflowPersonAssociation.model_rebuild()
+SpatialAnnotationPersonAssociation.model_rebuild()
+AnnotationShapeFileAssociation.model_rebuild()
+AnnotationFileReconstructionAssociation.model_rebuild()
 StudyOrganizationAssociation.model_rebuild()
 PersonOrganizationAssociation.model_rebuild()
 

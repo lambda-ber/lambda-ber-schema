@@ -269,6 +269,64 @@
             "title": "AlignmentTypeEnum",
             "type": "string"
         },
+        "AnnotationFileReconstructionAssociation": {
+            "additionalProperties": false,
+            "description": "M:N link between an annotation's DataFile and the reconstruction whose coordinates it uses: a tomogram, or an alignment and voxel spacing that every tomogram made from them shares.",
+            "if": {
+                "not": {
+                    "required": [
+                        "tomogram_id"
+                    ]
+                },
+                "properties": {
+                    "tomogram_id": {}
+                }
+            },
+            "properties": {
+                "alignment_id": {
+                    "description": "The alignment that sets the file's coordinate frame. Where tomogram_id is also given, it must be that tomogram's alignment.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "file_id": {
+                    "description": "Reference to the annotation's data file",
+                    "type": "string"
+                },
+                "tomogram_id": {
+                    "description": "A tomogram the file's coordinates or voxels can be read against directly",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "voxel_spacing": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/QuantityValue"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Voxel spacing of the grid the file's coordinates or voxels are on, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
+                }
+            },
+            "required": [
+                "file_id"
+            ],
+            "then": {
+                "properties": {
+                    "alignment_id": {}
+                },
+                "required": [
+                    "alignment_id"
+                ]
+            },
+            "title": "AnnotationFileReconstructionAssociation",
+            "type": "object"
+        },
         "AnnotationMethodLink": {
             "additionalProperties": false,
             "description": "A link to a resource for an annotation method: its code, trained model, documentation or website",
@@ -361,6 +419,33 @@
                 "id"
             ],
             "title": "AnnotationShape",
+            "type": "object"
+        },
+        "AnnotationShapeFileAssociation": {
+            "additionalProperties": false,
+            "description": "M:N link between AnnotationShape and the DataFile that holds its geometry. A shape can have several files with the same content, such as a mask as both MRC and OME-Zarr, and one mask file can serve several shapes under different labels.",
+            "properties": {
+                "file_id": {
+                    "description": "Reference to the data file",
+                    "type": "string"
+                },
+                "mask_label": {
+                    "description": "Voxel value that marks the annotated object, for a mask file that labels several kinds of object. Omit it for a mask of one kind.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "shape_id": {
+                    "description": "Reference to the annotation shape",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "shape_id",
+                "file_id"
+            ],
+            "title": "AnnotationShapeFileAssociation",
             "type": "object"
         },
         "AnnotationShapeTypeEnum": {
@@ -3424,6 +3509,26 @@
             "additionalProperties": false,
             "description": "Root container holding flat entity collections and association tables. Follows relational database design patterns for structural biology data.",
             "properties": {
+                "annotation_file_reconstruction_associations": {
+                    "description": "Links between annotation files and the tomograms or alignments whose coordinates they use (M:N)",
+                    "items": {
+                        "$ref": "#/$defs/AnnotationFileReconstructionAssociation"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "annotation_shape_file_associations": {
+                    "description": "Links between annotation shapes and the files that hold their geometry (M:N)",
+                    "items": {
+                        "$ref": "#/$defs/AnnotationShapeFileAssociation"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "annotation_shapes": {
                     "description": "The geometric representations of the spatial annotations (points, masks, meshes)",
                     "items": {
@@ -3740,6 +3845,16 @@
                     "description": "All small molecules referenced by samples in this dataset, one record per compound",
                     "items": {
                         "$ref": "#/$defs/SmallMolecule"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "spatial_annotation_person_associations": {
+                    "description": "Links between spatial annotations and people (M:N with role)",
+                    "items": {
+                        "$ref": "#/$defs/SpatialAnnotationPersonAssociation"
                     },
                     "type": [
                         "array",
@@ -10571,7 +10686,7 @@
             "type": "object"
         },
         "PersonRoleEnum": {
-            "description": "Capacity in which a person is attached to a study, experiment run or workflow run. One vocabulary rather than one per association, because these roles belong to the person's relationship to the work and travel across all three - a principal investigator who also collects the data holds two roles, not two differently-named ones.",
+            "description": "Capacity in which a person is attached to a study, experiment run, workflow run or spatial annotation. One vocabulary rather than one per association, because these roles belong to the person's relationship to the work and travel across all of them - a principal investigator who also collects the data holds two roles, not two differently-named ones.",
             "enum": [
                 "principal_investigator",
                 "co_investigator",
@@ -15436,6 +15551,51 @@
                 "id"
             ],
             "title": "SpatialAnnotation",
+            "type": "object"
+        },
+        "SpatialAnnotationPersonAssociation": {
+            "additionalProperties": false,
+            "description": "M:N link between SpatialAnnotation and Person with role metadata - who made the annotation. Annotations are often made by different people from those who collected the data.",
+            "properties": {
+                "annotation_id": {
+                    "description": "Reference to the spatial annotation",
+                    "type": "string"
+                },
+                "author_position": {
+                    "description": "Position in the annotation's author list. 1 is first author. Absent when the source does not state an order; do not invent one.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "corresponding": {
+                    "description": "Whether this person is a corresponding author for the annotation",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "person_id": {
+                    "description": "Reference to the person",
+                    "type": "string"
+                },
+                "primary_author": {
+                    "description": "Whether this person is one of the main people who made the annotation",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "role": {
+                    "$ref": "#/$defs/PersonRoleEnum",
+                    "description": "Capacity in which the person is attached to the annotation"
+                }
+            },
+            "required": [
+                "annotation_id",
+                "person_id"
+            ],
+            "title": "SpatialAnnotationPersonAssociation",
             "type": "object"
         },
         "StabilityEffectEnum": {

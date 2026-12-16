@@ -1394,6 +1394,28 @@
 --     * Slot: person_id Description: Reference to the person
 --     * Slot: role Description: Capacity in which the person is attached to the workflow run
 --     * Slot: Dataset_id Description: Autocreated FK slot
+-- # Class: SpatialAnnotationPersonAssociation Description: M:N link between SpatialAnnotation and Person with role metadata - who made the annotation. Annotations are often made by different people from those who collected the data.
+--     * Slot: id
+--     * Slot: annotation_id Description: Reference to the spatial annotation
+--     * Slot: person_id Description: Reference to the person
+--     * Slot: role Description: Capacity in which the person is attached to the annotation
+--     * Slot: author_position Description: Position in the annotation's author list. 1 is first author. Absent when the source does not state an order; do not invent one.
+--     * Slot: corresponding Description: Whether this person is a corresponding author for the annotation
+--     * Slot: primary_author Description: Whether this person is one of the main people who made the annotation
+--     * Slot: Dataset_id Description: Autocreated FK slot
+-- # Class: AnnotationShapeFileAssociation Description: M:N link between AnnotationShape and the DataFile that holds its geometry. A shape can have several files with the same content, such as a mask as both MRC and OME-Zarr, and one mask file can serve several shapes under different labels.
+--     * Slot: id
+--     * Slot: shape_id Description: Reference to the annotation shape
+--     * Slot: file_id Description: Reference to the data file
+--     * Slot: mask_label Description: Voxel value that marks the annotated object, for a mask file that labels several kinds of object. Omit it for a mask of one kind.
+--     * Slot: Dataset_id Description: Autocreated FK slot
+-- # Class: AnnotationFileReconstructionAssociation Description: M:N link between an annotation's DataFile and the reconstruction whose coordinates it uses: a tomogram, or an alignment and voxel spacing that every tomogram made from them shares.
+--     * Slot: id
+--     * Slot: file_id Description: Reference to the annotation's data file
+--     * Slot: tomogram_id Description: A tomogram the file's coordinates or voxels can be read against directly
+--     * Slot: alignment_id Description: The alignment that sets the file's coordinate frame. Where tomogram_id is also given, it must be that tomogram's alignment.
+--     * Slot: Dataset_id Description: Autocreated FK slot
+--     * Slot: voxel_spacing_id Description: Voxel spacing of the grid the file's coordinates or voxels are on, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.
 -- # Class: StudyOrganizationAssociation Description: M:N link between Study and Organization with role metadata - the host institution, the collaborating institutions, and who funded the work.
 --     * Slot: id
 --     * Slot: study_id Description: Reference to the study
@@ -3917,6 +3939,31 @@ CREATE TABLE "WorkflowPersonAssociation" (
 	FOREIGN KEY(person_id) REFERENCES "Person" (id),
 	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id)
 );CREATE INDEX "ix_WorkflowPersonAssociation_id" ON "WorkflowPersonAssociation" (id);
+CREATE TABLE "SpatialAnnotationPersonAssociation" (
+	id INTEGER NOT NULL,
+	annotation_id TEXT NOT NULL,
+	person_id TEXT NOT NULL,
+	role VARCHAR(22),
+	author_position INTEGER,
+	corresponding BOOLEAN,
+	primary_author BOOLEAN,
+	"Dataset_id" TEXT,
+	PRIMARY KEY (id),
+	FOREIGN KEY(annotation_id) REFERENCES "SpatialAnnotation" (id),
+	FOREIGN KEY(person_id) REFERENCES "Person" (id),
+	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id)
+);CREATE INDEX "ix_SpatialAnnotationPersonAssociation_id" ON "SpatialAnnotationPersonAssociation" (id);
+CREATE TABLE "AnnotationShapeFileAssociation" (
+	id INTEGER NOT NULL,
+	shape_id TEXT NOT NULL,
+	file_id TEXT NOT NULL,
+	mask_label INTEGER,
+	"Dataset_id" TEXT,
+	PRIMARY KEY (id),
+	FOREIGN KEY(shape_id) REFERENCES "AnnotationShape" (id),
+	FOREIGN KEY(file_id) REFERENCES "DataFile" (id),
+	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id)
+);CREATE INDEX "ix_AnnotationShapeFileAssociation_id" ON "AnnotationShapeFileAssociation" (id);
 CREATE TABLE "StudyOrganizationAssociation" (
 	id INTEGER NOT NULL,
 	study_id TEXT NOT NULL,
@@ -4153,13 +4200,13 @@ CREATE TABLE "SampleProteinAssociation_chain_ids" (
 	chain_ids TEXT,
 	PRIMARY KEY ("SampleProteinAssociation_id", chain_ids),
 	FOREIGN KEY("SampleProteinAssociation_id") REFERENCES "SampleProteinAssociation" (id)
-);CREATE INDEX "ix_SampleProteinAssociation_chain_ids_chain_ids" ON "SampleProteinAssociation_chain_ids" (chain_ids);CREATE INDEX "ix_SampleProteinAssociation_chain_ids_SampleProteinAssociation_id" ON "SampleProteinAssociation_chain_ids" ("SampleProteinAssociation_id");
+);CREATE INDEX "ix_SampleProteinAssociation_chain_ids_SampleProteinAssociation_id" ON "SampleProteinAssociation_chain_ids" ("SampleProteinAssociation_id");CREATE INDEX "ix_SampleProteinAssociation_chain_ids_chain_ids" ON "SampleProteinAssociation_chain_ids" (chain_ids);
 CREATE TABLE "SampleProteinAssociation_modifications" (
 	"SampleProteinAssociation_id" INTEGER,
 	modifications TEXT,
 	PRIMARY KEY ("SampleProteinAssociation_id", modifications),
 	FOREIGN KEY("SampleProteinAssociation_id") REFERENCES "SampleProteinAssociation" (id)
-);CREATE INDEX "ix_SampleProteinAssociation_modifications_SampleProteinAssociation_id" ON "SampleProteinAssociation_modifications" ("SampleProteinAssociation_id");CREATE INDEX "ix_SampleProteinAssociation_modifications_modifications" ON "SampleProteinAssociation_modifications" (modifications);
+);CREATE INDEX "ix_SampleProteinAssociation_modifications_modifications" ON "SampleProteinAssociation_modifications" (modifications);CREATE INDEX "ix_SampleProteinAssociation_modifications_SampleProteinAssociation_id" ON "SampleProteinAssociation_modifications" ("SampleProteinAssociation_id");
 CREATE TABLE "SampleNucleicAcidAssociation_chain_ids" (
 	"SampleNucleicAcidAssociation_id" INTEGER,
 	chain_ids TEXT,
@@ -4171,13 +4218,13 @@ CREATE TABLE "SampleNucleicAcidAssociation_modifications" (
 	modifications TEXT,
 	PRIMARY KEY ("SampleNucleicAcidAssociation_id", modifications),
 	FOREIGN KEY("SampleNucleicAcidAssociation_id") REFERENCES "SampleNucleicAcidAssociation" (id)
-);CREATE INDEX "ix_SampleNucleicAcidAssociation_modifications_modifications" ON "SampleNucleicAcidAssociation_modifications" (modifications);CREATE INDEX "ix_SampleNucleicAcidAssociation_modifications_SampleNucleicAcidAssociation_id" ON "SampleNucleicAcidAssociation_modifications" ("SampleNucleicAcidAssociation_id");
+);CREATE INDEX "ix_SampleNucleicAcidAssociation_modifications_SampleNucleicAcidAssociation_id" ON "SampleNucleicAcidAssociation_modifications" ("SampleNucleicAcidAssociation_id");CREATE INDEX "ix_SampleNucleicAcidAssociation_modifications_modifications" ON "SampleNucleicAcidAssociation_modifications" (modifications);
 CREATE TABLE "SampleComponentInteraction_evidence" (
 	"SampleComponentInteraction_id" INTEGER,
 	evidence VARCHAR(14),
 	PRIMARY KEY ("SampleComponentInteraction_id", evidence),
 	FOREIGN KEY("SampleComponentInteraction_id") REFERENCES "SampleComponentInteraction" (id)
-);CREATE INDEX "ix_SampleComponentInteraction_evidence_SampleComponentInteraction_id" ON "SampleComponentInteraction_evidence" ("SampleComponentInteraction_id");CREATE INDEX "ix_SampleComponentInteraction_evidence_evidence" ON "SampleComponentInteraction_evidence" (evidence);
+);CREATE INDEX "ix_SampleComponentInteraction_evidence_evidence" ON "SampleComponentInteraction_evidence" (evidence);CREATE INDEX "ix_SampleComponentInteraction_evidence_SampleComponentInteraction_id" ON "SampleComponentInteraction_evidence" ("SampleComponentInteraction_id");
 CREATE TABLE "ConformationalState_pdb_entries" (
 	"ConformationalState_id" INTEGER,
 	pdb_entries TEXT,
@@ -4724,3 +4771,17 @@ CREATE TABLE "LigandInteraction_binding_site_residues" (
 	PRIMARY KEY ("LigandInteraction_id", binding_site_residues),
 	FOREIGN KEY("LigandInteraction_id") REFERENCES "LigandInteraction" (id)
 );CREATE INDEX "ix_LigandInteraction_binding_site_residues_binding_site_residues" ON "LigandInteraction_binding_site_residues" (binding_site_residues);CREATE INDEX "ix_LigandInteraction_binding_site_residues_LigandInteraction_id" ON "LigandInteraction_binding_site_residues" ("LigandInteraction_id");
+CREATE TABLE "AnnotationFileReconstructionAssociation" (
+	id INTEGER NOT NULL,
+	file_id TEXT NOT NULL,
+	tomogram_id TEXT,
+	alignment_id TEXT,
+	"Dataset_id" TEXT,
+	voxel_spacing_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(file_id) REFERENCES "DataFile" (id),
+	FOREIGN KEY(tomogram_id) REFERENCES "Tomogram" (id),
+	FOREIGN KEY(alignment_id) REFERENCES "TiltSeriesAlignment" (id),
+	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id),
+	FOREIGN KEY(voxel_spacing_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_AnnotationFileReconstructionAssociation_id" ON "AnnotationFileReconstructionAssociation" (id);

@@ -1223,6 +1223,14 @@ type AggregatedProteinView
     crossReferences: [DatabaseCrossReference]
   }
 
+type AnnotationFileReconstructionAssociation
+  {
+    fileId: DataFile!
+    tomogramId: Tomogram
+    alignmentId: TiltSeriesAlignment
+    voxelSpacing: QuantityValue
+  }
+
 type AnnotationMethodLink
   {
     description: String
@@ -1238,6 +1246,13 @@ type AnnotationShape
     description: String
     annotationId: SpatialAnnotation!
     shapeType: AnnotationShapeTypeEnum!
+  }
+
+type AnnotationShapeFileAssociation
+  {
+    shapeId: AnnotationShape!
+    fileId: DataFile!
+    maskLabel: Integer
   }
 
 type Any
@@ -1573,6 +1588,9 @@ type Dataset
     studyPersonAssociations: [StudyPersonAssociation]
     experimentPersonAssociations: [ExperimentPersonAssociation]
     workflowPersonAssociations: [WorkflowPersonAssociation]
+    spatialAnnotationPersonAssociations: [SpatialAnnotationPersonAssociation]
+    annotationShapeFileAssociations: [AnnotationShapeFileAssociation]
+    annotationFileReconstructionAssociations: [AnnotationFileReconstructionAssociation]
     studyOrganizationAssociations: [StudyOrganizationAssociation]
     studyPublicationAssociations: [StudyPublicationAssociation]
     personOrganizationAssociations: [PersonOrganizationAssociation]
@@ -2810,6 +2828,16 @@ type SpatialAnnotation
     confidenceRecall: QuantityValue
     groundTruthUsed: String
     annotationVersion: String
+  }
+
+type SpatialAnnotationPersonAssociation
+  {
+    annotationId: SpatialAnnotation!
+    personId: Person!
+    role: PersonRoleEnum
+    authorPosition: Integer
+    corresponding: Boolean
+    primaryAuthor: Boolean
   }
 
 type StorageConditions

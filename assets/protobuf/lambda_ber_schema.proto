@@ -24,6 +24,14 @@ message AggregatedProteinView
   evolutionaryConservation evolutionaryConservation = 0
  repeated  databaseCrossReference crossReferences = 0
  }
+// M:N link between an annotation's DataFile and the reconstruction whose coordinates it uses: a tomogram, or an alignment and voxel spacing that every tomogram made from them shares.
+message AnnotationFileReconstructionAssociation
+ {
+  dataFile fileId = 0
+  tomogram tomogramId = 0
+  tiltSeriesAlignment alignmentId = 0
+  quantityValue voxelSpacing = 0
+ }
 // A link to a resource for an annotation method: its code, trained model, documentation or website
 message AnnotationMethodLink
  {
@@ -40,6 +48,13 @@ message AnnotationShape
   string description = 0
   spatialAnnotation annotationId = 0
   annotationShapeTypeEnum shapeType = 0
+ }
+// M:N link between AnnotationShape and the DataFile that holds its geometry. A shape can have several files with the same content, such as a mask as both MRC and OME-Zarr, and one mask file can serve several shapes under different labels.
+message AnnotationShapeFileAssociation
+ {
+  annotationShape shapeId = 0
+  dataFile fileId = 0
+  integer maskLabel = 0
  }
 // A domain, measurement, attribute, property, or any descriptor for additional properties to be added to an entity. Where available, please use OBO Foundry ontologies or other controlled vocabularies for attributes; the label should be the term name from the ontology and the id should be the fully-qualified CURIE.
 message Attribute
@@ -360,6 +375,9 @@ message Dataset
  repeated  studyPersonAssociation studyPersonAssociations = 0
  repeated  experimentPersonAssociation experimentPersonAssociations = 0
  repeated  workflowPersonAssociation workflowPersonAssociations = 0
+ repeated  spatialAnnotationPersonAssociation spatialAnnotationPersonAssociations = 0
+ repeated  annotationShapeFileAssociation annotationShapeFileAssociations = 0
+ repeated  annotationFileReconstructionAssociation annotationFileReconstructionAssociations = 0
  repeated  studyOrganizationAssociation studyOrganizationAssociations = 0
  repeated  studyPublicationAssociation studyPublicationAssociations = 0
  repeated  personOrganizationAssociation personOrganizationAssociations = 0
@@ -1595,6 +1613,16 @@ message SpatialAnnotation
   quantityValue confidenceRecall = 0
   string groundTruthUsed = 0
   string annotationVersion = 0
+ }
+// M:N link between SpatialAnnotation and Person with role metadata - who made the annotation. Annotations are often made by different people from those who collected the data.
+message SpatialAnnotationPersonAssociation
+ {
+  spatialAnnotation annotationId = 0
+  person personId = 0
+  personRoleEnum role = 0
+  integer authorPosition = 0
+  boolean corresponding = 0
+  boolean primaryAuthor = 0
  }
 // Storage conditions for samples
 message StorageConditions
