@@ -423,3 +423,17 @@ anllambda-realclean:
     @echo ""
     @echo "To confirm, manually run:"
     @echo "  rm -rf {{anllambda_dump_dir}} && mkdir -p {{anllambda_dump_dir}}"
+
+# ============================================================================
+# CryoET Data Portal (Biohub)
+# ============================================================================
+
+# Load one portal run (e.g., just cryoetportal-load 10000/TS_026)
+[group('etl')]
+cryoetportal-load run:
+    uv run lambda-ber-schema etl cryoet-portal --run "{{run}}"
+
+# List the runs of a portal dataset (e.g., just cryoetportal-list 10000)
+[group('etl')]
+cryoetportal-list dataset limit="20":
+    uv run lambda-ber-schema etl list cryoet-portal --dataset {{dataset}} --limit {{limit}}

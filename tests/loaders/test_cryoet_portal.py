@@ -19,7 +19,9 @@ import responses
 import yaml
 from linkml.validator import Validator
 from linkml.validator.plugins import JsonschemaValidationPlugin
+from typer.testing import CliRunner
 
+from lambda_ber_schema.cli import app
 from lambda_ber_schema.loaders import CryoETPortalLoader
 from lambda_ber_schema.loaders.base import dataset_to_dict
 from lambda_ber_schema.loaders.cryoet_portal import API_URL, FETCH_PLAN
@@ -459,6 +461,15 @@ def test_list_entries_pages_and_stops():
     assert CryoETPortalLoader().list_entries(limit=5, dataset_id=10000) == ["RN-1", "RN-2"]
     sent = json.loads(responses.calls[0].request.body)["variables"]
     assert sent == {"limit": 5, "offset": 0, "dataset": 10000}
+
+
+def test_command_converts_a_saved_run_offline(tmp_path):
+    output = tmp_path / "out.yaml"
+    result = CliRunner().invoke(app, [
+        "etl", "cryoet-portal", "--metadata", str(FIXTURES / "RN-36766.json"), "--output", str(output)])
+    assert result.exit_code == 0, result.output
+    assert yaml.safe_load(output.read_text()) == yaml.safe_load(EXAMPLE.read_text())
+    assert CliRunner().invoke(app, ["etl", "cryoet-portal"]).exit_code == 2
 
 
 @pytest.mark.integration

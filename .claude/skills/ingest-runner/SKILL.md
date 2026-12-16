@@ -1,6 +1,6 @@
 ---
 name: ingest-runner
-description: Run ETL data ingestion pipelines for structural biology sources (PDB, SASBDB, SimpleScattering, EMSL, SSRL MX snapshots, ANL LAMBDA). Use when asked to load, dump, or ingest data from an external source such as the Protein Data Bank or the Argonne LIMS. Handles batch operations, progress monitoring, cache management, API keys, and safe cleanup.
+description: Run ETL data ingestion pipelines for structural biology sources (PDB, SASBDB, SimpleScattering, EMSL, SSRL MX snapshots, ANL LAMBDA, the Biohub CryoET Data Portal). Use when asked to load, dump, or ingest data from an external source such as the Protein Data Bank or the Argonne LIMS. Handles batch operations, progress monitoring, cache management, API keys, and safe cleanup.
 ---
 
 # Ingest Runner
@@ -17,10 +17,11 @@ Run ETL pipelines to load structural biology data from external databases into l
 | EMSL | `just emsl-load`, `just emsl-list` | EMSL datasets by sample query | JWT token (`--token`) |
 | SSRL MX | `just ssrlmx-*` | Beamline snapshot directories on disk | snapshot files, no API |
 | ANL LAMBDA | `just anllambda-*` | Argonne SBC MX experiments and the LIMS export | API key (see below) |
+| CryoET Data Portal | `just cryoetportal-load`, `just cryoetportal-list` | One cryo-ET run: tilt series, tomograms, annotations | nothing |
 
 PDB, SASBDB, SimpleScattering and ANL LAMBDA share the batch dump machinery
-described here (`*-dump-start`, `*-dump-status`, `*-clean*`). EMSL and SSRL MX
-have single-shot recipes only.
+described here (`*-dump-start`, `*-dump-status`, `*-clean*`). EMSL, SSRL MX and
+the CryoET Data Portal have single-shot recipes only.
 
 ## Quick Reference
 
