@@ -111,6 +111,49 @@ tilt_series_alignments:
   file_ids:
   - lambdaber:file_ts026_xf
   - lambdaber:file_ts026_tlt
+  # 12940.800000000001 is the portal's own value, copied as given: the floating-point
+  # product of the tomogram's 960 voxels and its 13.48 Angstrom spacing.
+  volume_dimension_x:
+    numeric_value: 12940.800000000001
+    unit: Angstroms
+  volume_dimension_y:
+    numeric_value: 12509.44
+    unit: Angstroms
+  volume_dimension_z:
+    numeric_value: 13480.0
+    unit: Angstroms
+  volume_offset_x:
+    numeric_value: 0
+    unit: Angstroms
+  volume_offset_y:
+    numeric_value: 0
+    unit: Angstroms
+  volume_offset_z:
+    numeric_value: 0
+    unit: Angstroms
+  x_rotation_offset:
+    numeric_value: 0
+    unit: degrees
+  tilt_offset:
+    numeric_value: 0
+    unit: degrees
+  affine_transformation_matrix:
+    m11: 1.0
+    m12: 0.0
+    m13: 0.0
+    m14: 0.0
+    m21: 0.0
+    m22: 1.0
+    m23: 0.0
+    m24: 0.0
+    m31: 0.0
+    m32: 0.0
+    m33: 1.0
+    m34: 0.0
+    m41: 0.0
+    m42: 0.0
+    m43: 0.0
+    m44: 1.0
 workflow_runs:
 - id: lambdaber:workflow_ts026_alignment
   title: TS_026 tilt-series alignment
@@ -255,3 +298,844 @@ workflow_output_associations:
 - workflow_id: lambdaber:workflow_ts026_reconstruction
   file_id: lambdaber:file_ts026_tomogram_mrc
   output_type: tomogram
+# One row per image of the 44-image stack, copied from the portal's per-section
+# alignment parameters; its z_index is tilt_index. The angles are those the
+# alignment used: the 0-degree row (22) has 0.0 where the microscope reported
+# -0.00499939 for that image (tilt_ts026_z22 above).
+tilt_series_alignment_parameters:
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 0
+  x_offset:
+    numeric_value: 7.8234459018999996
+    unit: Angstroms
+  y_offset:
+    numeric_value: 107.28682649129999
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0897489
+    m12: -0.9959645
+    m21: 0.9959645
+    m22: 0.0897489
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -44.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 1
+  x_offset:
+    numeric_value: 11.8599087162
+    unit: Angstroms
+  y_offset:
+    numeric_value: 81.76976241640001
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0898088
+    m12: -0.9961826
+    m21: 0.9961826
+    m22: 0.0898088
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -42.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 2
+  x_offset:
+    numeric_value: 4.8658678995
+    unit: Angstroms
+  y_offset:
+    numeric_value: 73.0679554914
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0897746
+    m12: -0.9960137
+    m21: 0.9960136
+    m22: 0.0897746
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -40.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 3
+  x_offset:
+    numeric_value: 8.6095887637
+    unit: Angstroms
+  y_offset:
+    numeric_value: 49.214899477
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.089766
+    m12: -0.9959441
+    m21: 0.9959441
+    m22: 0.089766
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -38.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 4
+  x_offset:
+    numeric_value: 4.145540090000001
+    unit: Angstroms
+  y_offset:
+    numeric_value: 39.8086584312
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0897497
+    m12: -0.995966
+    m21: 0.995966
+    m22: 0.0897498
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -36.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 5
+  x_offset:
+    numeric_value: 5.0034060335
+    unit: Angstroms
+  y_offset:
+    numeric_value: 20.4199717045
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0897701
+    m12: -0.9960427
+    m21: 0.9960427
+    m22: 0.0897701
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -34.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 6
+  x_offset:
+    numeric_value: 0.031022848199999984
+    unit: Angstroms
+  y_offset:
+    numeric_value: 12.3098056326
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0897048
+    m12: -0.9961302
+    m21: 0.9961302
+    m22: 0.0897048
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -32.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 7
+  x_offset:
+    numeric_value: 1.8362409677
+    unit: Angstroms
+  y_offset:
+    numeric_value: -7.3009144557
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0897089
+    m12: -0.9962234
+    m21: 0.9962234
+    m22: 0.0897089
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -30.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 8
+  x_offset:
+    numeric_value: -2.5921818201
+    unit: Angstroms
+  y_offset:
+    numeric_value: -14.5686233543
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0895613
+    m12: -0.9964029
+    m21: 0.9964029
+    m22: 0.0895613
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -28.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 9
+  x_offset:
+    numeric_value: 0.07034891379999957
+    unit: Angstroms
+  y_offset:
+    numeric_value: -32.7779757618
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0895049
+    m12: -0.9963004
+    m21: 0.9963004
+    m22: 0.0895049
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -26.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 10
+  x_offset:
+    numeric_value: -3.7262276475
+    unit: Angstroms
+  y_offset:
+    numeric_value: -37.532272880499995
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0893665
+    m12: -0.9962675
+    m21: 0.9962675
+    m22: 0.0893665
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -24.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 11
+  x_offset:
+    numeric_value: -2.1944844829000005
+    unit: Angstroms
+  y_offset:
+    numeric_value: -53.883436403199994
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0894052
+    m12: -0.9963671
+    m21: 0.9963671
+    m22: 0.0894052
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -22.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 12
+  x_offset:
+    numeric_value: -7.1010145894
+    unit: Angstroms
+  y_offset:
+    numeric_value: -57.830765553000006
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0892882
+    m12: -0.996295
+    m21: 0.996295
+    m22: 0.0892882
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -20.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 13
+  x_offset:
+    numeric_value: 0.11724459599999972
+    unit: Angstroms
+  y_offset:
+    numeric_value: -74.63899879979999
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0892788
+    m12: -0.9961902
+    m21: 0.9961902
+    m22: 0.0892788
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -18.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 14
+  x_offset:
+    numeric_value: -6.0965710174000005
+    unit: Angstroms
+  y_offset:
+    numeric_value: -78.4759342918
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0891841
+    m12: -0.9963337
+    m21: 0.9963337
+    m22: 0.0891841
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -16.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 15
+  x_offset:
+    numeric_value: -3.0984169870000007
+    unit: Angstroms
+  y_offset:
+    numeric_value: -92.34843583760001
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0889708
+    m12: -0.9962734
+    m21: 0.9962735
+    m22: 0.0889708
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -14.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 16
+  x_offset:
+    numeric_value: -8.284836716700001
+    unit: Angstroms
+  y_offset:
+    numeric_value: -98.4326879703
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0888157
+    m12: -0.9961855
+    m21: 0.9961855
+    m22: 0.0888157
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -12.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 17
+  x_offset:
+    numeric_value: -4.42103902
+    unit: Angstroms
+  y_offset:
+    numeric_value: -110.49303903199998
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0886868
+    m12: -0.9961028
+    m21: 0.9961028
+    m22: 0.0886868
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -10.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 18
+  x_offset:
+    numeric_value: -10.0399262185
+    unit: Angstroms
+  y_offset:
+    numeric_value: -115.3627715334
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0885765
+    m12: -0.9958754
+    m21: 0.9958754
+    m22: 0.0885765
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -8.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 19
+  x_offset:
+    numeric_value: -8.128638397799998
+    unit: Angstroms
+  y_offset:
+    numeric_value: -128.42004911669997
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0883143
+    m12: -0.995781
+    m21: 0.995781
+    m22: 0.0883143
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -6.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 20
+  x_offset:
+    numeric_value: -12.079859897099999
+    unit: Angstroms
+  y_offset:
+    numeric_value: -133.9470414903
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0882093
+    m12: -0.995382
+    m21: 0.995382
+    m22: 0.0882093
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -4.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 21
+  x_offset:
+    numeric_value: -9.669283941599998
+    unit: Angstroms
+  y_offset:
+    numeric_value: -145.49280487439998
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0882145
+    m12: -0.9952919
+    m21: 0.9952919
+    m22: 0.0882145
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -2.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 22
+  x_offset:
+    numeric_value: -12.414348599199998
+    unit: Angstroms
+  y_offset:
+    numeric_value: -147.7307055465
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0881409
+    m12: -0.9949507
+    m21: 0.9949506
+    m22: 0.0881409
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 0.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 23
+  x_offset:
+    numeric_value: -10.3834324302
+    unit: Angstroms
+  y_offset:
+    numeric_value: -139.5614961926
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0880789
+    m12: -0.9949487
+    m21: 0.9949487
+    m22: 0.0880789
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 2.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 24
+  x_offset:
+    numeric_value: -10.755277446900001
+    unit: Angstroms
+  y_offset:
+    numeric_value: -124.9804618934
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0881234
+    m12: -0.9951661
+    m21: 0.9951661
+    m22: 0.0881234
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 4.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 25
+  x_offset:
+    numeric_value: -8.5432390791
+    unit: Angstroms
+  y_offset:
+    numeric_value: -119.919469977
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0881516
+    m12: -0.9951689
+    m21: 0.9951689
+    m22: 0.0881516
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 6.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 26
+  x_offset:
+    numeric_value: -11.5781247057
+    unit: Angstroms
+  y_offset:
+    numeric_value: -104.4484243287
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0881745
+    m12: -0.9953379
+    m21: 0.9953379
+    m22: 0.0881745
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 8.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 27
+  x_offset:
+    numeric_value: -9.398938047600002
+    unit: Angstroms
+  y_offset:
+    numeric_value: -96.2492127136
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0882055
+    m12: -0.9952431
+    m21: 0.9952431
+    m22: 0.0882055
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 10.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 28
+  x_offset:
+    numeric_value: -9.0162146237
+    unit: Angstroms
+  y_offset:
+    numeric_value: -84.09614944270001
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0881569
+    m12: -0.995521
+    m21: 0.9955211
+    m22: 0.0881569
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 12.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 29
+  x_offset:
+    numeric_value: -7.7338776642
+    unit: Angstroms
+  y_offset:
+    numeric_value: -73.27202523059998
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0882411
+    m12: -0.9956999
+    m21: 0.9956999
+    m22: 0.0882411
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 14.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 30
+  x_offset:
+    numeric_value: -9.5467511536
+    unit: Angstroms
+  y_offset:
+    numeric_value: -57.2920764352
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0882048
+    m12: -0.9959446
+    m21: 0.9959447
+    m22: 0.0882048
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 16.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 31
+  x_offset:
+    numeric_value: -8.5079305138
+    unit: Angstroms
+  y_offset:
+    numeric_value: -49.724042535
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0880816
+    m12: -0.995859
+    m21: 0.995859
+    m22: 0.0880816
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 18.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 32
+  x_offset:
+    numeric_value: -7.626221027
+    unit: Angstroms
+  y_offset:
+    numeric_value: -36.6589178438
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0881853
+    m12: -0.9958534
+    m21: 0.9958535
+    m22: 0.0881853
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 20.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 33
+  x_offset:
+    numeric_value: -4.4062834711
+    unit: Angstroms
+  y_offset:
+    numeric_value: -22.6162205643
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0879569
+    m12: -0.9959997
+    m21: 0.9959997
+    m22: 0.0879569
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 22.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 34
+  x_offset:
+    numeric_value: -3.6038409688999997
+    unit: Angstroms
+  y_offset:
+    numeric_value: -7.9441755003
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0877953
+    m12: -0.9958901
+    m21: 0.9958901
+    m22: 0.0877953
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 24.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 35
+  x_offset:
+    numeric_value: -0.6372259907999999
+    unit: Angstroms
+  y_offset:
+    numeric_value: 4.912974415700001
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0879112
+    m12: -0.9959028
+    m21: 0.9959027
+    m22: 0.0879112
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 26.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 36
+  x_offset:
+    numeric_value: -2.9867538833
+    unit: Angstroms
+  y_offset:
+    numeric_value: 20.342239186900002
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0877637
+    m12: -0.9960704
+    m21: 0.9960704
+    m22: 0.0877637
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 28.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 37
+  x_offset:
+    numeric_value: 0.021395559700000056
+    unit: Angstroms
+  y_offset:
+    numeric_value: 34.825604668900006
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0876014
+    m12: -0.9962313
+    m21: 0.9962313
+    m22: 0.0876014
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 30.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 38
+  x_offset:
+    numeric_value: -0.8915549196000007
+    unit: Angstroms
+  y_offset:
+    numeric_value: 49.594203954
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0876174
+    m12: -0.9963054
+    m21: 0.9963054
+    m22: 0.0876174
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 32.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 39
+  x_offset:
+    numeric_value: 5.4802388763000005
+    unit: Angstroms
+  y_offset:
+    numeric_value: 64.81940853370001
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0875057
+    m12: -0.9964777
+    m21: 0.9964777
+    m22: 0.0875057
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 34.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 40
+  x_offset:
+    numeric_value: 1.9023400062999996
+    unit: Angstroms
+  y_offset:
+    numeric_value: 81.8946697635
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0873485
+    m12: -0.9967687
+    m21: 0.9967687
+    m22: 0.0873485
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 36.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 41
+  x_offset:
+    numeric_value: 8.730949822000001
+    unit: Angstroms
+  y_offset:
+    numeric_value: 101.681399156
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0871715
+    m12: -0.996857
+    m21: 0.996857
+    m22: 0.0871715
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 38.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 42
+  x_offset:
+    numeric_value: 4.972330752200001
+    unit: Angstroms
+  y_offset:
+    numeric_value: 118.5897112817
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0872618
+    m12: -0.9971403
+    m21: 0.9971403
+    m22: 0.0872618
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 40.0
+    unit: degrees
+- alignment_id: lambdaber:alignment_ts026
+  tilt_index: 43
+  x_offset:
+    numeric_value: 12.655676616
+    unit: Angstroms
+  y_offset:
+    numeric_value: 139.2099476338
+    unit: Angstroms
+  in_plane_rotation:
+    m11: 0.0871868
+    m12: -0.9971998
+    m21: 0.9971998
+    m22: 0.0871868
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 42.0
+    unit: degrees

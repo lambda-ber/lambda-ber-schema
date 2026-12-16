@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-14T17:53:51
+# Generation date: 2026-12-16T11:35:31
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -202,7 +202,7 @@ from linkml_runtime.linkml_model.types import Boolean, Curie, Date, Float, Integ
 from linkml_runtime.utils.metamodelcore import Bool, Curie, URI, URIorCURIE, XSDDate
 
 metamodel_version = "1.7.0"
-version = "0.1.2.post420.dev0+9aa11884"
+version = "0.1.2.post439.dev0+5f9bd3a8"
 
 # Namespaces
 CHEBI = CurieNamespace('CHEBI', 'http://purl.obolibrary.org/obo/CHEBI_')
@@ -547,6 +547,7 @@ class Dataset(NamedThing):
     experiment_runs: Optional[Union[dict[Union[str, ExperimentRunId], Union[dict, "ExperimentRun"]], list[Union[dict, "ExperimentRun"]]]] = empty_dict()
     tilt_series: Optional[Union[dict[Union[str, TiltSeriesId], Union[dict, "TiltSeries"]], list[Union[dict, "TiltSeries"]]]] = empty_dict()
     tilt_series_alignments: Optional[Union[dict[Union[str, TiltSeriesAlignmentId], Union[dict, "TiltSeriesAlignment"]], list[Union[dict, "TiltSeriesAlignment"]]]] = empty_dict()
+    tilt_series_alignment_parameters: Optional[Union[Union[dict, "TiltSeriesAlignmentParameters"], list[Union[dict, "TiltSeriesAlignmentParameters"]]]] = empty_list()
     workflow_runs: Optional[Union[dict[Union[str, WorkflowRunId], Union[dict, "WorkflowRun"]], list[Union[dict, "WorkflowRun"]]]] = empty_dict()
     data_files: Optional[Union[dict[Union[str, DataFileId], Union[dict, "DataFile"]], list[Union[dict, "DataFile"]]]] = empty_dict()
     images: Optional[Union[dict[Union[str, ImageId], Union[dict, "Image"]], list[Union[dict, "Image"]]]] = empty_dict()
@@ -619,6 +620,10 @@ class Dataset(NamedThing):
         self._normalize_inlined_as_list(slot_name="tilt_series", slot_type=TiltSeries, key_name="id", keyed=True)
 
         self._normalize_inlined_as_list(slot_name="tilt_series_alignments", slot_type=TiltSeriesAlignment, key_name="id", keyed=True)
+
+        if not isinstance(self.tilt_series_alignment_parameters, list):
+            self.tilt_series_alignment_parameters = [self.tilt_series_alignment_parameters] if self.tilt_series_alignment_parameters is not None else []
+        self.tilt_series_alignment_parameters = [v if isinstance(v, TiltSeriesAlignmentParameters) else TiltSeriesAlignmentParameters(**as_dict(v)) for v in self.tilt_series_alignment_parameters]
 
         self._normalize_inlined_as_list(slot_name="workflow_runs", slot_type=WorkflowRun, key_name="id", keyed=True)
 
@@ -3509,6 +3514,15 @@ class TiltSeriesAlignment(NamedThing):
     software_name: Optional[str] = None
     workflow_id: Optional[Union[str, WorkflowRunId]] = None
     file_ids: Optional[Union[Union[str, DataFileId], list[Union[str, DataFileId]]]] = empty_list()
+    volume_dimension_x: Optional[Union[dict, "QuantityValue"]] = None
+    volume_dimension_y: Optional[Union[dict, "QuantityValue"]] = None
+    volume_dimension_z: Optional[Union[dict, "QuantityValue"]] = None
+    volume_offset_x: Optional[Union[dict, "QuantityValue"]] = None
+    volume_offset_y: Optional[Union[dict, "QuantityValue"]] = None
+    volume_offset_z: Optional[Union[dict, "QuantityValue"]] = None
+    x_rotation_offset: Optional[Union[dict, "QuantityValue"]] = None
+    tilt_offset: Optional[Union[dict, "QuantityValue"]] = None
+    affine_transformation_matrix: Optional[Union[dict, "Matrix4x4"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -3536,6 +3550,239 @@ class TiltSeriesAlignment(NamedThing):
         if not isinstance(self.file_ids, list):
             self.file_ids = [self.file_ids] if self.file_ids is not None else []
         self.file_ids = [v if isinstance(v, DataFileId) else DataFileId(v) for v in self.file_ids]
+
+        if self.volume_dimension_x is not None and not isinstance(self.volume_dimension_x, QuantityValue):
+            self.volume_dimension_x = QuantityValue(**as_dict(self.volume_dimension_x))
+
+        if self.volume_dimension_y is not None and not isinstance(self.volume_dimension_y, QuantityValue):
+            self.volume_dimension_y = QuantityValue(**as_dict(self.volume_dimension_y))
+
+        if self.volume_dimension_z is not None and not isinstance(self.volume_dimension_z, QuantityValue):
+            self.volume_dimension_z = QuantityValue(**as_dict(self.volume_dimension_z))
+
+        if self.volume_offset_x is not None and not isinstance(self.volume_offset_x, QuantityValue):
+            self.volume_offset_x = QuantityValue(**as_dict(self.volume_offset_x))
+
+        if self.volume_offset_y is not None and not isinstance(self.volume_offset_y, QuantityValue):
+            self.volume_offset_y = QuantityValue(**as_dict(self.volume_offset_y))
+
+        if self.volume_offset_z is not None and not isinstance(self.volume_offset_z, QuantityValue):
+            self.volume_offset_z = QuantityValue(**as_dict(self.volume_offset_z))
+
+        if self.x_rotation_offset is not None and not isinstance(self.x_rotation_offset, QuantityValue):
+            self.x_rotation_offset = QuantityValue(**as_dict(self.x_rotation_offset))
+
+        if self.tilt_offset is not None and not isinstance(self.tilt_offset, QuantityValue):
+            self.tilt_offset = QuantityValue(**as_dict(self.tilt_offset))
+
+        if self.affine_transformation_matrix is not None and not isinstance(self.affine_transformation_matrix, Matrix4x4):
+            self.affine_transformation_matrix = Matrix4x4(**as_dict(self.affine_transformation_matrix))
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class TiltSeriesAlignmentParameters(YAMLRoot):
+    """
+    The alignment parameters for one image of an aligned tilt series: its in-plane shift and rotation, and the tilt
+    angle the alignment used. One row per image, keyed by the alignment and the image's tilt_index.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["TiltSeriesAlignmentParameters"]
+    class_class_curie: ClassVar[str] = "lambda:TiltSeriesAlignmentParameters"
+    class_name: ClassVar[str] = "TiltSeriesAlignmentParameters"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.TiltSeriesAlignmentParameters
+
+    alignment_id: Union[str, TiltSeriesAlignmentId] = None
+    tilt_index: int = None
+    x_offset: Optional[Union[dict, "QuantityValue"]] = None
+    y_offset: Optional[Union[dict, "QuantityValue"]] = None
+    in_plane_rotation: Optional[Union[dict, "Matrix2x2"]] = None
+    volume_x_rotation: Optional[Union[dict, "QuantityValue"]] = None
+    alignment_tilt_angle: Optional[Union[dict, "QuantityValue"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.alignment_id):
+            self.MissingRequiredField("alignment_id")
+        if not isinstance(self.alignment_id, TiltSeriesAlignmentId):
+            self.alignment_id = TiltSeriesAlignmentId(self.alignment_id)
+
+        if self._is_empty(self.tilt_index):
+            self.MissingRequiredField("tilt_index")
+        if not isinstance(self.tilt_index, int):
+            self.tilt_index = int(self.tilt_index)
+
+        if self.x_offset is not None and not isinstance(self.x_offset, QuantityValue):
+            self.x_offset = QuantityValue(**as_dict(self.x_offset))
+
+        if self.y_offset is not None and not isinstance(self.y_offset, QuantityValue):
+            self.y_offset = QuantityValue(**as_dict(self.y_offset))
+
+        if self.in_plane_rotation is not None and not isinstance(self.in_plane_rotation, Matrix2x2):
+            self.in_plane_rotation = Matrix2x2(**as_dict(self.in_plane_rotation))
+
+        if self.volume_x_rotation is not None and not isinstance(self.volume_x_rotation, QuantityValue):
+            self.volume_x_rotation = QuantityValue(**as_dict(self.volume_x_rotation))
+
+        if self.alignment_tilt_angle is not None and not isinstance(self.alignment_tilt_angle, QuantityValue):
+            self.alignment_tilt_angle = QuantityValue(**as_dict(self.alignment_tilt_angle))
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class Matrix4x4(YAMLRoot):
+    """
+    A 4x4 matrix of floats, one slot per cell: m11 is row 1, column 1, m12 is row 1, column 2, and so on to m44. A
+    source's nested list [[a, b, c, d], ...] fills m11, m12, m13, m14 from its first row.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["Matrix4x4"]
+    class_class_curie: ClassVar[str] = "lambda:Matrix4x4"
+    class_name: ClassVar[str] = "Matrix4x4"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.Matrix4x4
+
+    m11: float = None
+    m12: float = None
+    m13: float = None
+    m14: float = None
+    m21: float = None
+    m22: float = None
+    m23: float = None
+    m24: float = None
+    m31: float = None
+    m32: float = None
+    m33: float = None
+    m34: float = None
+    m41: float = None
+    m42: float = None
+    m43: float = None
+    m44: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.m11):
+            self.MissingRequiredField("m11")
+        if not isinstance(self.m11, float):
+            self.m11 = float(self.m11)
+
+        if self._is_empty(self.m12):
+            self.MissingRequiredField("m12")
+        if not isinstance(self.m12, float):
+            self.m12 = float(self.m12)
+
+        if self._is_empty(self.m13):
+            self.MissingRequiredField("m13")
+        if not isinstance(self.m13, float):
+            self.m13 = float(self.m13)
+
+        if self._is_empty(self.m14):
+            self.MissingRequiredField("m14")
+        if not isinstance(self.m14, float):
+            self.m14 = float(self.m14)
+
+        if self._is_empty(self.m21):
+            self.MissingRequiredField("m21")
+        if not isinstance(self.m21, float):
+            self.m21 = float(self.m21)
+
+        if self._is_empty(self.m22):
+            self.MissingRequiredField("m22")
+        if not isinstance(self.m22, float):
+            self.m22 = float(self.m22)
+
+        if self._is_empty(self.m23):
+            self.MissingRequiredField("m23")
+        if not isinstance(self.m23, float):
+            self.m23 = float(self.m23)
+
+        if self._is_empty(self.m24):
+            self.MissingRequiredField("m24")
+        if not isinstance(self.m24, float):
+            self.m24 = float(self.m24)
+
+        if self._is_empty(self.m31):
+            self.MissingRequiredField("m31")
+        if not isinstance(self.m31, float):
+            self.m31 = float(self.m31)
+
+        if self._is_empty(self.m32):
+            self.MissingRequiredField("m32")
+        if not isinstance(self.m32, float):
+            self.m32 = float(self.m32)
+
+        if self._is_empty(self.m33):
+            self.MissingRequiredField("m33")
+        if not isinstance(self.m33, float):
+            self.m33 = float(self.m33)
+
+        if self._is_empty(self.m34):
+            self.MissingRequiredField("m34")
+        if not isinstance(self.m34, float):
+            self.m34 = float(self.m34)
+
+        if self._is_empty(self.m41):
+            self.MissingRequiredField("m41")
+        if not isinstance(self.m41, float):
+            self.m41 = float(self.m41)
+
+        if self._is_empty(self.m42):
+            self.MissingRequiredField("m42")
+        if not isinstance(self.m42, float):
+            self.m42 = float(self.m42)
+
+        if self._is_empty(self.m43):
+            self.MissingRequiredField("m43")
+        if not isinstance(self.m43, float):
+            self.m43 = float(self.m43)
+
+        if self._is_empty(self.m44):
+            self.MissingRequiredField("m44")
+        if not isinstance(self.m44, float):
+            self.m44 = float(self.m44)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class Matrix2x2(YAMLRoot):
+    """
+    A 2x2 matrix of floats, one slot per cell: m11 and m12 are the first row, m21 and m22 the second. A source's
+    nested list [[a, b], [c, d]] is m11: a, m12: b, m21: c, m22: d.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = LAMBDA["Matrix2x2"]
+    class_class_curie: ClassVar[str] = "lambda:Matrix2x2"
+    class_name: ClassVar[str] = "Matrix2x2"
+    class_model_uri: ClassVar[URIRef] = LAMBDA.Matrix2x2
+
+    m11: float = None
+    m12: float = None
+    m21: float = None
+    m22: float = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.m11):
+            self.MissingRequiredField("m11")
+        if not isinstance(self.m11, float):
+            self.m11 = float(self.m11)
+
+        if self._is_empty(self.m12):
+            self.MissingRequiredField("m12")
+        if not isinstance(self.m12, float):
+            self.m12 = float(self.m12)
+
+        if self._is_empty(self.m21):
+            self.MissingRequiredField("m21")
+        if not isinstance(self.m21, float):
+            self.m21 = float(self.m21)
+
+        if self._is_empty(self.m22):
+            self.MissingRequiredField("m22")
+        if not isinstance(self.m22, float):
+            self.m22 = float(self.m22)
 
         super().__post_init__(**kwargs)
 
@@ -10778,6 +11025,9 @@ slots.dataset__tilt_series = Slot(uri=LAMBDA.tilt_series, name="dataset__tilt_se
 slots.dataset__tilt_series_alignments = Slot(uri=LAMBDA.tilt_series_alignments, name="dataset__tilt_series_alignments", curie=LAMBDA.curie('tilt_series_alignments'),
                    model_uri=LAMBDA.dataset__tilt_series_alignments, domain=None, range=Optional[Union[dict[Union[str, TiltSeriesAlignmentId], Union[dict, TiltSeriesAlignment]], list[Union[dict, TiltSeriesAlignment]]]])
 
+slots.dataset__tilt_series_alignment_parameters = Slot(uri=LAMBDA.tilt_series_alignment_parameters, name="dataset__tilt_series_alignment_parameters", curie=LAMBDA.curie('tilt_series_alignment_parameters'),
+                   model_uri=LAMBDA.dataset__tilt_series_alignment_parameters, domain=None, range=Optional[Union[Union[dict, TiltSeriesAlignmentParameters], list[Union[dict, TiltSeriesAlignmentParameters]]]])
+
 slots.dataset__workflow_runs = Slot(uri=LAMBDA.workflow_runs, name="dataset__workflow_runs", curie=LAMBDA.curie('workflow_runs'),
                    model_uri=LAMBDA.dataset__workflow_runs, domain=None, range=Optional[Union[dict[Union[str, WorkflowRunId], Union[dict, WorkflowRun]], list[Union[dict, WorkflowRun]]]])
 
@@ -12354,6 +12604,114 @@ slots.tiltSeriesAlignment__workflow_id = Slot(uri=LAMBDA.workflow_id, name="tilt
 
 slots.tiltSeriesAlignment__file_ids = Slot(uri=LAMBDA.file_ids, name="tiltSeriesAlignment__file_ids", curie=LAMBDA.curie('file_ids'),
                    model_uri=LAMBDA.tiltSeriesAlignment__file_ids, domain=None, range=Optional[Union[Union[str, DataFileId], list[Union[str, DataFileId]]]])
+
+slots.tiltSeriesAlignment__volume_dimension_x = Slot(uri=LAMBDA.volume_dimension_x, name="tiltSeriesAlignment__volume_dimension_x", curie=LAMBDA.curie('volume_dimension_x'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__volume_dimension_x, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignment__volume_dimension_y = Slot(uri=LAMBDA.volume_dimension_y, name="tiltSeriesAlignment__volume_dimension_y", curie=LAMBDA.curie('volume_dimension_y'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__volume_dimension_y, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignment__volume_dimension_z = Slot(uri=LAMBDA.volume_dimension_z, name="tiltSeriesAlignment__volume_dimension_z", curie=LAMBDA.curie('volume_dimension_z'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__volume_dimension_z, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignment__volume_offset_x = Slot(uri=LAMBDA.volume_offset_x, name="tiltSeriesAlignment__volume_offset_x", curie=LAMBDA.curie('volume_offset_x'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__volume_offset_x, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignment__volume_offset_y = Slot(uri=LAMBDA.volume_offset_y, name="tiltSeriesAlignment__volume_offset_y", curie=LAMBDA.curie('volume_offset_y'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__volume_offset_y, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignment__volume_offset_z = Slot(uri=LAMBDA.volume_offset_z, name="tiltSeriesAlignment__volume_offset_z", curie=LAMBDA.curie('volume_offset_z'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__volume_offset_z, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignment__x_rotation_offset = Slot(uri=LAMBDA.x_rotation_offset, name="tiltSeriesAlignment__x_rotation_offset", curie=LAMBDA.curie('x_rotation_offset'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__x_rotation_offset, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignment__tilt_offset = Slot(uri=LAMBDA.tilt_offset, name="tiltSeriesAlignment__tilt_offset", curie=LAMBDA.curie('tilt_offset'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__tilt_offset, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignment__affine_transformation_matrix = Slot(uri=LAMBDA.affine_transformation_matrix, name="tiltSeriesAlignment__affine_transformation_matrix", curie=LAMBDA.curie('affine_transformation_matrix'),
+                   model_uri=LAMBDA.tiltSeriesAlignment__affine_transformation_matrix, domain=None, range=Optional[Union[dict, Matrix4x4]])
+
+slots.tiltSeriesAlignmentParameters__alignment_id = Slot(uri=LAMBDA.alignment_id, name="tiltSeriesAlignmentParameters__alignment_id", curie=LAMBDA.curie('alignment_id'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__alignment_id, domain=None, range=Union[str, TiltSeriesAlignmentId])
+
+slots.tiltSeriesAlignmentParameters__tilt_index = Slot(uri=LAMBDA.tilt_index, name="tiltSeriesAlignmentParameters__tilt_index", curie=LAMBDA.curie('tilt_index'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__tilt_index, domain=None, range=int)
+
+slots.tiltSeriesAlignmentParameters__x_offset = Slot(uri=LAMBDA.x_offset, name="tiltSeriesAlignmentParameters__x_offset", curie=LAMBDA.curie('x_offset'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__x_offset, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignmentParameters__y_offset = Slot(uri=LAMBDA.y_offset, name="tiltSeriesAlignmentParameters__y_offset", curie=LAMBDA.curie('y_offset'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__y_offset, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignmentParameters__in_plane_rotation = Slot(uri=LAMBDA.in_plane_rotation, name="tiltSeriesAlignmentParameters__in_plane_rotation", curie=LAMBDA.curie('in_plane_rotation'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__in_plane_rotation, domain=None, range=Optional[Union[dict, Matrix2x2]])
+
+slots.tiltSeriesAlignmentParameters__volume_x_rotation = Slot(uri=LAMBDA.volume_x_rotation, name="tiltSeriesAlignmentParameters__volume_x_rotation", curie=LAMBDA.curie('volume_x_rotation'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__volume_x_rotation, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.tiltSeriesAlignmentParameters__alignment_tilt_angle = Slot(uri=LAMBDA.alignment_tilt_angle, name="tiltSeriesAlignmentParameters__alignment_tilt_angle", curie=LAMBDA.curie('alignment_tilt_angle'),
+                   model_uri=LAMBDA.tiltSeriesAlignmentParameters__alignment_tilt_angle, domain=None, range=Optional[Union[dict, QuantityValue]])
+
+slots.matrix4x4__m11 = Slot(uri=LAMBDA.m11, name="matrix4x4__m11", curie=LAMBDA.curie('m11'),
+                   model_uri=LAMBDA.matrix4x4__m11, domain=None, range=float)
+
+slots.matrix4x4__m12 = Slot(uri=LAMBDA.m12, name="matrix4x4__m12", curie=LAMBDA.curie('m12'),
+                   model_uri=LAMBDA.matrix4x4__m12, domain=None, range=float)
+
+slots.matrix4x4__m13 = Slot(uri=LAMBDA.m13, name="matrix4x4__m13", curie=LAMBDA.curie('m13'),
+                   model_uri=LAMBDA.matrix4x4__m13, domain=None, range=float)
+
+slots.matrix4x4__m14 = Slot(uri=LAMBDA.m14, name="matrix4x4__m14", curie=LAMBDA.curie('m14'),
+                   model_uri=LAMBDA.matrix4x4__m14, domain=None, range=float)
+
+slots.matrix4x4__m21 = Slot(uri=LAMBDA.m21, name="matrix4x4__m21", curie=LAMBDA.curie('m21'),
+                   model_uri=LAMBDA.matrix4x4__m21, domain=None, range=float)
+
+slots.matrix4x4__m22 = Slot(uri=LAMBDA.m22, name="matrix4x4__m22", curie=LAMBDA.curie('m22'),
+                   model_uri=LAMBDA.matrix4x4__m22, domain=None, range=float)
+
+slots.matrix4x4__m23 = Slot(uri=LAMBDA.m23, name="matrix4x4__m23", curie=LAMBDA.curie('m23'),
+                   model_uri=LAMBDA.matrix4x4__m23, domain=None, range=float)
+
+slots.matrix4x4__m24 = Slot(uri=LAMBDA.m24, name="matrix4x4__m24", curie=LAMBDA.curie('m24'),
+                   model_uri=LAMBDA.matrix4x4__m24, domain=None, range=float)
+
+slots.matrix4x4__m31 = Slot(uri=LAMBDA.m31, name="matrix4x4__m31", curie=LAMBDA.curie('m31'),
+                   model_uri=LAMBDA.matrix4x4__m31, domain=None, range=float)
+
+slots.matrix4x4__m32 = Slot(uri=LAMBDA.m32, name="matrix4x4__m32", curie=LAMBDA.curie('m32'),
+                   model_uri=LAMBDA.matrix4x4__m32, domain=None, range=float)
+
+slots.matrix4x4__m33 = Slot(uri=LAMBDA.m33, name="matrix4x4__m33", curie=LAMBDA.curie('m33'),
+                   model_uri=LAMBDA.matrix4x4__m33, domain=None, range=float)
+
+slots.matrix4x4__m34 = Slot(uri=LAMBDA.m34, name="matrix4x4__m34", curie=LAMBDA.curie('m34'),
+                   model_uri=LAMBDA.matrix4x4__m34, domain=None, range=float)
+
+slots.matrix4x4__m41 = Slot(uri=LAMBDA.m41, name="matrix4x4__m41", curie=LAMBDA.curie('m41'),
+                   model_uri=LAMBDA.matrix4x4__m41, domain=None, range=float)
+
+slots.matrix4x4__m42 = Slot(uri=LAMBDA.m42, name="matrix4x4__m42", curie=LAMBDA.curie('m42'),
+                   model_uri=LAMBDA.matrix4x4__m42, domain=None, range=float)
+
+slots.matrix4x4__m43 = Slot(uri=LAMBDA.m43, name="matrix4x4__m43", curie=LAMBDA.curie('m43'),
+                   model_uri=LAMBDA.matrix4x4__m43, domain=None, range=float)
+
+slots.matrix4x4__m44 = Slot(uri=LAMBDA.m44, name="matrix4x4__m44", curie=LAMBDA.curie('m44'),
+                   model_uri=LAMBDA.matrix4x4__m44, domain=None, range=float)
+
+slots.matrix2x2__m11 = Slot(uri=LAMBDA.m11, name="matrix2x2__m11", curie=LAMBDA.curie('m11'),
+                   model_uri=LAMBDA.matrix2x2__m11, domain=None, range=float)
+
+slots.matrix2x2__m12 = Slot(uri=LAMBDA.m12, name="matrix2x2__m12", curie=LAMBDA.curie('m12'),
+                   model_uri=LAMBDA.matrix2x2__m12, domain=None, range=float)
+
+slots.matrix2x2__m21 = Slot(uri=LAMBDA.m21, name="matrix2x2__m21", curie=LAMBDA.curie('m21'),
+                   model_uri=LAMBDA.matrix2x2__m21, domain=None, range=float)
+
+slots.matrix2x2__m22 = Slot(uri=LAMBDA.m22, name="matrix2x2__m22", curie=LAMBDA.curie('m22'),
+                   model_uri=LAMBDA.matrix2x2__m22, domain=None, range=float)
 
 slots.image__file_name = Slot(uri=LAMBDA.file_name, name="image__file_name", curie=LAMBDA.curie('file_name'),
                    model_uri=LAMBDA.image__file_name, domain=None, range=str)

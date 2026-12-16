@@ -1,7 +1,7 @@
  syntax="proto3";
  package
 // metamodel_version: 1.7.0
-// version: 0.1.2.post390.dev0+f48381e065
+// version: 0.1.2.post439.dev0+5f9bd3a8
 // Aggregated view of all structural and functional data for a protein
 message AggregatedProteinView
  {
@@ -323,6 +323,7 @@ message Dataset
  repeated  experimentRun experimentRuns = 0
  repeated  tiltSeries tiltSeries = 0
  repeated  tiltSeriesAlignment tiltSeriesAlignments = 0
+ repeated  tiltSeriesAlignmentParameters tiltSeriesAlignmentParameters = 0
  repeated  workflowRun workflowRuns = 0
  repeated  dataFile dataFiles = 0
  repeated  image images = 0
@@ -684,6 +685,34 @@ message LigandInteraction
   boolean isDrugLike = 0
   float druggabilityScore = 0
   float interactionDistance = 0
+ }
+// A 2x2 matrix of floats, one slot per cell: m11 and m12 are the first row, m21 and m22 the second. A source's nested list [[a, b], [c, d]] is m11: a, m12: b, m21: c, m22: d.
+message Matrix2x2
+ {
+  float m11 = 0
+  float m12 = 0
+  float m21 = 0
+  float m22 = 0
+ }
+// A 4x4 matrix of floats, one slot per cell: m11 is row 1, column 1, m12 is row 1, column 2, and so on to m44. A source's nested list [[a, b, c, d], ...] fills m11, m12, m13, m14 from its first row.
+message Matrix4x4
+ {
+  float m11 = 0
+  float m12 = 0
+  float m13 = 0
+  float m14 = 0
+  float m21 = 0
+  float m22 = 0
+  float m23 = 0
+  float m24 = 0
+  float m31 = 0
+  float m32 = 0
+  float m33 = 0
+  float m34 = 0
+  float m41 = 0
+  float m42 = 0
+  float m43 = 0
+  float m44 = 0
  }
 // Parameters for a molecular dynamics simulation workflow. Captures force field selection, simulation conditions, integration settings, solvation setup, and the multi-stage pipeline (minimization, heating, equilibration, production).
 message MDSimulationParameters
@@ -1666,6 +1695,26 @@ message TiltSeriesAlignment
   string softwareName = 0
   workflowRun workflowId = 0
  repeated  dataFile fileIds = 0
+  quantityValue volumeDimensionX = 0
+  quantityValue volumeDimensionY = 0
+  quantityValue volumeDimensionZ = 0
+  quantityValue volumeOffsetX = 0
+  quantityValue volumeOffsetY = 0
+  quantityValue volumeOffsetZ = 0
+  quantityValue xRotationOffset = 0
+  quantityValue tiltOffset = 0
+  matrix4x4 affineTransformationMatrix = 0
+ }
+// The alignment parameters for one image of an aligned tilt series: its in-plane shift and rotation, and the tilt angle the alignment used. One row per image, keyed by the alignment and the image's tilt_index.
+message TiltSeriesAlignmentParameters
+ {
+  tiltSeriesAlignment alignmentId = 0
+  integer tiltIndex = 0
+  quantityValue xOffset = 0
+  quantityValue yOffset = 0
+  matrix2x2 inPlaneRotation = 0
+  quantityValue volumeXRotation = 0
+  quantityValue alignmentTiltAngle = 0
  }
 // A 3D volume reconstructed from an aligned tilt series. One tilt series can yield several, such as a raw and a denoised tomogram, or tomograms from its even and odd frames.
 message Tomogram

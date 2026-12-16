@@ -1,5 +1,5 @@
 # metamodel_version: 1.7.0
-# version: 0.1.2.post390.dev0+f48381e065
+# version: 0.1.2.post439.dev0+5f9bd3a8
 enum AffinityUnitEnum
   {
     molar
@@ -1506,6 +1506,7 @@ type Dataset
     experimentRuns: [ExperimentRun]
     tiltSeries: [TiltSeries]
     tiltSeriesAlignments: [TiltSeriesAlignment]
+    tiltSeriesAlignmentParameters: [TiltSeriesAlignmentParameters]
     workflowRuns: [WorkflowRun]
     dataFiles: [DataFile]
     images: [Image]
@@ -1863,6 +1864,34 @@ type LigandInteraction
     isDrugLike: Boolean
     druggabilityScore: Float
     interactionDistance: Float
+  }
+
+type Matrix2x2
+  {
+    m11: Float!
+    m12: Float!
+    m21: Float!
+    m22: Float!
+  }
+
+type Matrix4x4
+  {
+    m11: Float!
+    m12: Float!
+    m13: Float!
+    m14: Float!
+    m21: Float!
+    m22: Float!
+    m23: Float!
+    m24: Float!
+    m31: Float!
+    m32: Float!
+    m33: Float!
+    m34: Float!
+    m41: Float!
+    m42: Float!
+    m43: Float!
+    m44: Float!
   }
 
 type MDSimulationParameters
@@ -2856,6 +2885,26 @@ type TiltSeriesAlignment
     softwareName: String
     workflowId: WorkflowRun
     fileIds: [DataFile]
+    volumeDimensionX: QuantityValue
+    volumeDimensionY: QuantityValue
+    volumeDimensionZ: QuantityValue
+    volumeOffsetX: QuantityValue
+    volumeOffsetY: QuantityValue
+    volumeOffsetZ: QuantityValue
+    xRotationOffset: QuantityValue
+    tiltOffset: QuantityValue
+    affineTransformationMatrix: Matrix4x4
+  }
+
+type TiltSeriesAlignmentParameters
+  {
+    alignmentId: TiltSeriesAlignment!
+    tiltIndex: Integer!
+    xOffset: QuantityValue
+    yOffset: QuantityValue
+    inPlaneRotation: Matrix2x2
+    volumeXRotation: QuantityValue
+    alignmentTiltAngle: QuantityValue
   }
 
 type Tomogram

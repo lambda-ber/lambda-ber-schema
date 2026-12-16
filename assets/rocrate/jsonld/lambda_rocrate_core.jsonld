@@ -11114,6 +11114,22 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "dataset__tilt_series_alignment_parameters",
+      "description": "Per-tilt parameters of tilt-series alignments, one row per image of the aligned stack",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/tilt_series_alignment_parameters",
+      "alias": "tilt_series_alignment_parameters",
+      "owner": "Dataset",
+      "domain_of": [
+        "Dataset"
+      ],
+      "range": "TiltSeriesAlignmentParameters",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "dataset__workflow_runs",
       "description": "All workflow runs (computational processing)",
       "from_schema": "http://w3id.org/lambda/",
@@ -18927,6 +18943,526 @@
       ],
       "range": "DataFile",
       "multivalued": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__volume_dimension_x",
+      "description": "Size along x of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "comments": [
+        "Corresponds to volume_x_dimension (and _y, _z) on a portal Alignment. The portal's class text says voxels, but its fields and data are in Angstroms: TS_026's 12940.8 is its tomogram's 960 voxels times 13.48 Angstroms."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/volume_dimension_x",
+      "alias": "volume_dimension_x",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__volume_dimension_y",
+      "description": "Size along y of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/volume_dimension_y",
+      "alias": "volume_dimension_y",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__volume_dimension_z",
+      "description": "Size along z of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/volume_dimension_z",
+      "alias": "volume_dimension_z",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__volume_offset_x",
+      "description": "Shift along x of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "comments": [
+        "Corresponds to volume_x_offset (and _y, _z) on a portal Alignment, which describes it as relative to the canonical tomogram."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/volume_offset_x",
+      "alias": "volume_offset_x",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__volume_offset_y",
+      "description": "Shift along y of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/volume_offset_y",
+      "alias": "volume_offset_y",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__volume_offset_z",
+      "description": "Shift along z of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/volume_offset_z",
+      "alias": "volume_offset_z",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__x_rotation_offset",
+      "description": "Additional rotation of the reconstruction volume about its x-axis, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/x_rotation_offset",
+      "alias": "x_rotation_offset",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__tilt_offset",
+      "description": "Additional tilt offset, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/tilt_offset",
+      "alias": "tilt_offset",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignment__affine_transformation_matrix",
+      "description": "A 4x4 homogeneous affine transformation of the volume, such as the flip or rotation the portal records for an author-submitted tomogram. Omitted means none was recorded; the portal's default is the identity.",
+      "comments": [
+        "Copied as the source gives it. Neither the portal nor this schema fixes the direction of the mapping, the axis order, the origin or the handedness, so two matrices from different sources are not comparable on their values alone."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/affine_transformation_matrix",
+      "alias": "affine_transformation_matrix",
+      "owner": "TiltSeriesAlignment",
+      "domain_of": [
+        "TiltSeriesAlignment"
+      ],
+      "range": "Matrix4x4",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignmentParameters__alignment_id",
+      "description": "The alignment these parameters belong to",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/alignment_id",
+      "alias": "alignment_id",
+      "owner": "TiltSeriesAlignmentParameters",
+      "domain_of": [
+        "TiltSeriesAlignmentParameters"
+      ],
+      "range": "TiltSeriesAlignment",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignmentParameters__tilt_index",
+      "description": "Zero-based position of the image in the tilt-series stack, as ordered in the stack file; the same numbering as Image2D.tilt_index",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/tilt_index",
+      "alias": "tilt_index",
+      "owner": "TiltSeriesAlignmentParameters",
+      "domain_of": [
+        "TiltSeriesAlignmentParameters"
+      ],
+      "range": "integer",
+      "required": true,
+      "minimum_value": 0,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignmentParameters__x_offset",
+      "description": "In-plane shift along x of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/x_offset",
+      "alias": "x_offset",
+      "owner": "TiltSeriesAlignmentParameters",
+      "domain_of": [
+        "TiltSeriesAlignmentParameters"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignmentParameters__y_offset",
+      "description": "In-plane shift along y of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/y_offset",
+      "alias": "y_offset",
+      "owner": "TiltSeriesAlignmentParameters",
+      "domain_of": [
+        "TiltSeriesAlignmentParameters"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignmentParameters__in_plane_rotation",
+      "description": "In-plane rotation of this image, as a 2x2 rotation matrix",
+      "comments": [
+        "A matrix, as in the portal's core schema and its data; the portal's API slot text calls it an angle in degrees. In TS_026 it encodes a rotation of about 85 degrees, close to the tilt-axis angle, so it is not a small correction."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/in_plane_rotation",
+      "alias": "in_plane_rotation",
+      "owner": "TiltSeriesAlignmentParameters",
+      "domain_of": [
+        "TiltSeriesAlignmentParameters"
+      ],
+      "range": "Matrix2x2",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignmentParameters__volume_x_rotation",
+      "description": "Rotation about the x-axis for this image, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/volume_x_rotation",
+      "alias": "volume_x_rotation",
+      "owner": "TiltSeriesAlignmentParameters",
+      "domain_of": [
+        "TiltSeriesAlignmentParameters"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "tiltSeriesAlignmentParameters__alignment_tilt_angle",
+      "description": "Tilt angle of this image as the alignment used it, refined or as given to the alignment, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+      "comments": [
+        "Corresponds to tilt_angle on a portal PerSectionAlignmentParameters. Image2D.tilt_angle is the nominal angle the microscope reported; this one belongs to the alignment, and tomograms reconstructed from different alignments may use different values."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/alignment_tilt_angle",
+      "alias": "alignment_tilt_angle",
+      "owner": "TiltSeriesAlignmentParameters",
+      "domain_of": [
+        "TiltSeriesAlignmentParameters"
+      ],
+      "range": "QuantityValue",
+      "inlined": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m11",
+      "description": "Row 1, column 1",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m11",
+      "alias": "m11",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m12",
+      "description": "Row 1, column 2",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m12",
+      "alias": "m12",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m13",
+      "description": "Row 1, column 3",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m13",
+      "alias": "m13",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m14",
+      "description": "Row 1, column 4",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m14",
+      "alias": "m14",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m21",
+      "description": "Row 2, column 1",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m21",
+      "alias": "m21",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m22",
+      "description": "Row 2, column 2",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m22",
+      "alias": "m22",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m23",
+      "description": "Row 2, column 3",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m23",
+      "alias": "m23",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m24",
+      "description": "Row 2, column 4",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m24",
+      "alias": "m24",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m31",
+      "description": "Row 3, column 1",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m31",
+      "alias": "m31",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m32",
+      "description": "Row 3, column 2",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m32",
+      "alias": "m32",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m33",
+      "description": "Row 3, column 3",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m33",
+      "alias": "m33",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m34",
+      "description": "Row 3, column 4",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m34",
+      "alias": "m34",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m41",
+      "description": "Row 4, column 1",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m41",
+      "alias": "m41",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m42",
+      "description": "Row 4, column 2",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m42",
+      "alias": "m42",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m43",
+      "description": "Row 4, column 3",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m43",
+      "alias": "m43",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix4x4__m44",
+      "description": "Row 4, column 4",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m44",
+      "alias": "m44",
+      "owner": "Matrix4x4",
+      "domain_of": [
+        "Matrix4x4"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix2x2__m11",
+      "description": "Row 1, column 1",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m11",
+      "alias": "m11",
+      "owner": "Matrix2x2",
+      "domain_of": [
+        "Matrix2x2"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix2x2__m12",
+      "description": "Row 1, column 2",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m12",
+      "alias": "m12",
+      "owner": "Matrix2x2",
+      "domain_of": [
+        "Matrix2x2"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix2x2__m21",
+      "description": "Row 2, column 1",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m21",
+      "alias": "m21",
+      "owner": "Matrix2x2",
+      "domain_of": [
+        "Matrix2x2"
+      ],
+      "range": "float",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "matrix2x2__m22",
+      "description": "Row 2, column 2",
+      "from_schema": "http://w3id.org/lambda/",
+      "slot_uri": "http://w3id.org/lambda/m22",
+      "alias": "m22",
+      "owner": "Matrix2x2",
+      "domain_of": [
+        "Matrix2x2"
+      ],
+      "range": "float",
+      "required": true,
       "@type": "SlotDefinition"
     },
     {
@@ -28773,6 +29309,7 @@
         "dataset__experiment_runs",
         "dataset__tilt_series",
         "dataset__tilt_series_alignments",
+        "dataset__tilt_series_alignment_parameters",
         "dataset__workflow_runs",
         "dataset__data_files",
         "dataset__images",
@@ -28946,6 +29483,14 @@
           "name": "tilt_series_alignments",
           "description": "All tilt-series alignments",
           "range": "TiltSeriesAlignment",
+          "multivalued": true,
+          "inlined_as_list": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "tilt_series_alignment_parameters",
+          "description": "Per-tilt parameters of tilt-series alignments, one row per image of the aligned stack",
+          "range": "TiltSeriesAlignmentParameters",
           "multivalued": true,
           "inlined_as_list": true,
           "@type": "SlotDefinition"
@@ -34261,7 +34806,9 @@
       "definition_uri": "http://w3id.org/lambda/TiltSeriesAlignment",
       "description": "One alignment of a tilt series: the transforms that register its images to a common frame so a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.",
       "comments": [
-        "A minimal record for now: what was aligned, how, by which workflow and in which files. Volume offsets, the affine matrix and per-tilt parameters are to follow (#152)."
+        "Corresponds to a Biohub CryoET Data Portal Alignment. Its per-section parameters are TiltSeriesAlignmentParameters rows that name this alignment in alignment_id.",
+        "The portal's alignment sidecar also gives a format (e.g., IMOD): record the producing tool in software_name and the file conventions in the file_format of the files in file_ids.",
+        "The CETS standard (TomoBabel) models an alignment as an ordered sequence of transforms between named coordinate systems, and its core Affine is 3x3, so the 4x4 matrix here does not map onto it directly. A CETS mapping is left until its converter profiles settle; see docs/background/tomobabel-cets.md."
       ],
       "from_schema": "http://w3id.org/lambda/",
       "is_a": "NamedThing",
@@ -34274,7 +34821,16 @@
         "tiltSeriesAlignment__alignment_method",
         "tiltSeriesAlignment__software_name",
         "tiltSeriesAlignment__workflow_id",
-        "tiltSeriesAlignment__file_ids"
+        "tiltSeriesAlignment__file_ids",
+        "tiltSeriesAlignment__volume_dimension_x",
+        "tiltSeriesAlignment__volume_dimension_y",
+        "tiltSeriesAlignment__volume_dimension_z",
+        "tiltSeriesAlignment__volume_offset_x",
+        "tiltSeriesAlignment__volume_offset_y",
+        "tiltSeriesAlignment__volume_offset_z",
+        "tiltSeriesAlignment__x_rotation_offset",
+        "tiltSeriesAlignment__tilt_offset",
+        "tiltSeriesAlignment__affine_transformation_matrix"
       ],
       "slot_usage": {},
       "attributes": [
@@ -34315,9 +34871,355 @@
           "range": "DataFile",
           "multivalued": true,
           "@type": "SlotDefinition"
+        },
+        {
+          "name": "volume_dimension_x",
+          "description": "Size along x of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "comments": [
+            "Corresponds to volume_x_dimension (and _y, _z) on a portal Alignment. The portal's class text says voxels, but its fields and data are in Angstroms: TS_026's 12940.8 is its tomogram's 960 voxels times 13.48 Angstroms."
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "volume_dimension_y",
+          "description": "Size along y of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "volume_dimension_z",
+          "description": "Size along z of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "volume_offset_x",
+          "description": "Shift along x of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "comments": [
+            "Corresponds to volume_x_offset (and _y, _z) on a portal Alignment, which describes it as relative to the canonical tomogram."
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "volume_offset_y",
+          "description": "Shift along y of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "volume_offset_z",
+          "description": "Shift along z of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "x_rotation_offset",
+          "description": "Additional rotation of the reconstruction volume about its x-axis, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "tilt_offset",
+          "description": "Additional tilt offset, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "affine_transformation_matrix",
+          "description": "A 4x4 homogeneous affine transformation of the volume, such as the flip or rotation the portal records for an author-submitted tomogram. Omitted means none was recorded; the portal's default is the identity.",
+          "comments": [
+            "Copied as the source gives it. Neither the portal nor this schema fixes the direction of the mapping, the axis order, the origin or the handedness, so two matrices from different sources are not comparable on their values alone."
+          ],
+          "range": "Matrix4x4",
+          "inlined": true,
+          "@type": "SlotDefinition"
         }
       ],
       "class_uri": "http://w3id.org/lambda/TiltSeriesAlignment",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "TiltSeriesAlignmentParameters",
+      "definition_uri": "http://w3id.org/lambda/TiltSeriesAlignmentParameters",
+      "description": "The alignment parameters for one image of an aligned tilt series: its in-plane shift and rotation, and the tilt angle the alignment used. One row per image, keyed by the alignment and the image's tilt_index.",
+      "comments": [
+        "Corresponds to a Biohub CryoET Data Portal PerSectionAlignmentParameters, whose z_index is tilt_index here.",
+        "The portal's core schema also lists a per-section beam_tilt; its API and the TS_026 data do not carry one, so neither does this class.",
+        "No id: like the association tables, it is keyed by alignment_id and tilt_index together, and a dataset should not hold two rows with the same pair.",
+        "The image the row describes is the Image2D with the same tilt_index whose tilt_series_id is the alignment's tilt series."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slots": [
+        "tiltSeriesAlignmentParameters__alignment_id",
+        "tiltSeriesAlignmentParameters__tilt_index",
+        "tiltSeriesAlignmentParameters__x_offset",
+        "tiltSeriesAlignmentParameters__y_offset",
+        "tiltSeriesAlignmentParameters__in_plane_rotation",
+        "tiltSeriesAlignmentParameters__volume_x_rotation",
+        "tiltSeriesAlignmentParameters__alignment_tilt_angle"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "alignment_id",
+          "description": "The alignment these parameters belong to",
+          "range": "TiltSeriesAlignment",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "tilt_index",
+          "description": "Zero-based position of the image in the tilt-series stack, as ordered in the stack file; the same numbering as Image2D.tilt_index",
+          "range": "integer",
+          "required": true,
+          "minimum_value": 0,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "x_offset",
+          "description": "In-plane shift along x of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "y_offset",
+          "description": "In-plane shift along y of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "in_plane_rotation",
+          "description": "In-plane rotation of this image, as a 2x2 rotation matrix",
+          "comments": [
+            "A matrix, as in the portal's core schema and its data; the portal's API slot text calls it an angle in degrees. In TS_026 it encodes a rotation of about 85 degrees, close to the tilt-axis angle, so it is not a small correction."
+          ],
+          "range": "Matrix2x2",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "volume_x_rotation",
+          "description": "Rotation about the x-axis for this image, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "alignment_tilt_angle",
+          "description": "Tilt angle of this image as the alignment used it, refined or as given to the alignment, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "comments": [
+            "Corresponds to tilt_angle on a portal PerSectionAlignmentParameters. Image2D.tilt_angle is the nominal angle the microscope reported; this one belongs to the alignment, and tomograms reconstructed from different alignments may use different values."
+          ],
+          "range": "QuantityValue",
+          "inlined": true,
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/TiltSeriesAlignmentParameters",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "Matrix4x4",
+      "definition_uri": "http://w3id.org/lambda/Matrix4x4",
+      "description": "A 4x4 matrix of floats, one slot per cell: m11 is row 1, column 1, m12 is row 1, column 2, and so on to m44. A source's nested list [[a, b, c, d], ...] fills m11, m12, m13, m14 from its first row.",
+      "comments": [
+        "One named slot per cell rather than a list: in the Turtle and SQL outputs a list of floats loses its order and repeated values, and the LinkML array extension does not load in the Python dataclasses that make test uses (tried at LinkML 1.9.4 and 1.12.1; linkml/linkml#4375)."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slots": [
+        "matrix4x4__m11",
+        "matrix4x4__m12",
+        "matrix4x4__m13",
+        "matrix4x4__m14",
+        "matrix4x4__m21",
+        "matrix4x4__m22",
+        "matrix4x4__m23",
+        "matrix4x4__m24",
+        "matrix4x4__m31",
+        "matrix4x4__m32",
+        "matrix4x4__m33",
+        "matrix4x4__m34",
+        "matrix4x4__m41",
+        "matrix4x4__m42",
+        "matrix4x4__m43",
+        "matrix4x4__m44"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "m11",
+          "description": "Row 1, column 1",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m12",
+          "description": "Row 1, column 2",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m13",
+          "description": "Row 1, column 3",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m14",
+          "description": "Row 1, column 4",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m21",
+          "description": "Row 2, column 1",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m22",
+          "description": "Row 2, column 2",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m23",
+          "description": "Row 2, column 3",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m24",
+          "description": "Row 2, column 4",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m31",
+          "description": "Row 3, column 1",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m32",
+          "description": "Row 3, column 2",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m33",
+          "description": "Row 3, column 3",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m34",
+          "description": "Row 3, column 4",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m41",
+          "description": "Row 4, column 1",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m42",
+          "description": "Row 4, column 2",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m43",
+          "description": "Row 4, column 3",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m44",
+          "description": "Row 4, column 4",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/Matrix4x4",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "Matrix2x2",
+      "definition_uri": "http://w3id.org/lambda/Matrix2x2",
+      "description": "A 2x2 matrix of floats, one slot per cell: m11 and m12 are the first row, m21 and m22 the second. A source's nested list [[a, b], [c, d]] is m11: a, m12: b, m21: c, m22: d.",
+      "comments": [
+        "Named cells for the reason given on Matrix4x4."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "slots": [
+        "matrix2x2__m11",
+        "matrix2x2__m12",
+        "matrix2x2__m21",
+        "matrix2x2__m22"
+      ],
+      "slot_usage": {},
+      "attributes": [
+        {
+          "name": "m11",
+          "description": "Row 1, column 1",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m12",
+          "description": "Row 1, column 2",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m21",
+          "description": "Row 2, column 1",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "m22",
+          "description": "Row 2, column 2",
+          "range": "float",
+          "required": true,
+          "@type": "SlotDefinition"
+        }
+      ],
+      "class_uri": "http://w3id.org/lambda/Matrix2x2",
       "@type": "ClassDefinition"
     },
     {
@@ -39916,7 +40818,7 @@
   "source_file": "lambda_rocrate_core.yaml",
   "source_file_date": "2026-12-14T17:52:59",
   "source_file_size": 94945,
-  "generation_date": "2026-12-14T17:55:16",
+  "generation_date": "2026-12-14T20:35:15",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/rocrate/jsonld/lambda_rocrate_core.context.jsonld",
