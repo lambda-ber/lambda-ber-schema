@@ -3872,6 +3872,8 @@ classes:
       link_name:
         description: "Readable name for the link (e.g., DeePiCt on GitHub)"
         range: string
+        comments:
+          - "Corresponds to custom_name in the portal's annotation metadata files."
 
   AnnotationShape:
     is_a: NamedThing
@@ -5425,6 +5427,8 @@ classes:
     description: >-
       M:N link between Study and Person with role metadata. This is where authorship and
       responsibility for a body of work live - principal investigator, author, curator.
+    comments:
+      - "There is no primary_author slot here, unlike SpatialAnnotationPersonAssociation. The Biohub CryoET Data Portal marks primary authors of datasets too (DatasetAuthor.primary_author_status), and that flag is not carried yet. Do not stand in author_position 1 for it, since a dataset can have several primary authors."
     attributes:
       study_id:
         description: "Reference to the study"

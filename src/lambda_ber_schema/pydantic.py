@@ -9124,7 +9124,10 @@ class AnnotationMethodLink(AttributeGroup):
 
     link_url: str = Field(default=..., description="""Address of the resource""", json_schema_extra = { "linkml_meta": {'alias': 'link_url', 'domain_of': ['AnnotationMethodLink']} })
     link_type: Optional[AnnotationMethodLinkTypeEnum] = Field(default=None, description="""What the link points at""", json_schema_extra = { "linkml_meta": {'alias': 'link_type', 'domain_of': ['AnnotationMethodLink']} })
-    link_name: Optional[str] = Field(default=None, description="""Readable name for the link (e.g., DeePiCt on GitHub)""", json_schema_extra = { "linkml_meta": {'alias': 'link_name', 'domain_of': ['AnnotationMethodLink']} })
+    link_name: Optional[str] = Field(default=None, description="""Readable name for the link (e.g., DeePiCt on GitHub)""", json_schema_extra = { "linkml_meta": {'alias': 'link_name',
+         'comments': ["Corresponds to custom_name in the portal's annotation metadata "
+                      'files.'],
+         'domain_of': ['AnnotationMethodLink']} })
     description: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'alias': 'description',
          'domain_of': ['NamedThing', 'AttributeGroup', 'SampleComponentInteraction']} })
 
@@ -10317,7 +10320,13 @@ class StudyPersonAssociation(ConfiguredBaseModel):
     """
     M:N link between Study and Person with role metadata. This is where authorship and responsibility for a body of work live - principal investigator, author, curator.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://w3id.org/lambda/'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['There is no primary_author slot here, unlike '
+                      'SpatialAnnotationPersonAssociation. The Biohub CryoET Data '
+                      'Portal marks primary authors of datasets too '
+                      '(DatasetAuthor.primary_author_status), and that flag is not '
+                      'carried yet. Do not stand in author_position 1 for it, since a '
+                      'dataset can have several primary authors.'],
+         'from_schema': 'http://w3id.org/lambda/'})
 
     study_id: str = Field(default=..., description="""Reference to the study""", json_schema_extra = { "linkml_meta": {'alias': 'study_id',
          'domain_of': ['StudyPublicationAssociation',
