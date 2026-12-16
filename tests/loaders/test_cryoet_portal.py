@@ -139,6 +139,16 @@ def test_every_portal_sample_type_has_a_place(portal_fields, theirs, ours):
     assert properties(sample).get("Dataset.sample_type") == (None if theirs == ours else [theirs])
 
 
+def test_two_runs_of_a_dataset_share_their_study_level_rows(loaded):
+    raw = saved(36766)
+    raw["Run"][0].update(id=99, name="another")
+    other = convert(raw)
+    for table in ("studies", "samples", "sample_preparations", "instruments", "organizations",
+                  "study_person_associations", "study_organization_associations"):
+        assert other[table] == loaded[36766][table], table
+    assert other["experiment_runs"][0]["id"] != loaded[36766]["experiment_runs"][0]["id"]
+
+
 # ---- fetching ----------------------------------------------------------------------------------------
 
 

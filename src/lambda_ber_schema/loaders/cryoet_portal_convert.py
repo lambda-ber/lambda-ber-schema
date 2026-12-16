@@ -9,6 +9,7 @@ becomes is written in ``cryoet_portal_field_map.yaml``.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import unicodedata
 from collections import defaultdict
@@ -22,6 +23,7 @@ SITE_URL = "https://cryoetdataportal.czscience.com"
 _ABSENT = {"", "0", "none", "unknown", "not_reported", "not reported", "undefined", "required", "n/a"}
 
 _SAMPLE_TYPES = {"primary_cell_culture": "cell", "cell_line": "cell"}
+_MAKERS = {"TFS": "Thermo Fisher Scientific", "SIMULATED": "Simulated microscope"}
 
 #: Which ontologies fit each Sample slot. Anything else stays in additional_properties.
 _SAMPLE_TERMS = (
@@ -53,6 +55,10 @@ def _day(value: str | None) -> str | None:
     return value[:10] if value else None
 
 
+def _quantity(value: float | None, unit: str) -> dict | None:
+    return None if value is None else {"numeric_value": value, "unit": unit}
+
+
 def _slug(text: str) -> str:
     """A name as part of an identifier; names with no Latin letters get a digest instead."""
     plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
@@ -79,6 +85,7 @@ class RunBuilder:
         self.run_id = f"{self.base}/run/{self.run['id']}"
         self.study_id = f"{self.base}/dataset/{self.source['id']}"
         self.sample_id = f"{self.study_id}/sample"
+        self.experiment_id = f"{self.run_id}/experiment"
         self.code = f"DS-{self.source['id']}"
         self.tables: dict[str, list[dict]] = defaultdict(list)
         self.warnings: list[str] = []
@@ -144,6 +151,7 @@ class RunBuilder:
         }
         self.study()
         self.sample()
+        self.experiment()
         organism = _text(self.source["organismName"])
         return {
             "id": self.run_id,
@@ -240,3 +248,69 @@ class RunBuilder:
                 "sample_id": self.sample_id,
                 "protocol_description": "\n\n".join(protocol),
             })
+
+    def experiment(self) -> None:
+        series = self.rows("Tiltseries")
+
+        def shared(name: str) -> Any:
+            """A value for the whole run, only where its tilt series agree on it."""
+            values = {row[name] for row in series}
+            return values.pop() if len(values) == 1 else None
+
+        voltage = shared("accelerationVoltage")
+        experiment: dict[str, Any] = {
+            "id": self.experiment_id,
+            "title": f"{self.code} run {self.run['name']}",
+            "experiment_code": f"{self.code}-{self.run['name']}",
+            "technique": "cryo_et",
+            "raw_data_location": self.run["s3Prefix"],
+            "accelerating_voltage": _quantity(voltage / 1000, "kV") if voltage else None,
+            "cs": _quantity(shared("sphericalAberrationConstant"), "mm"),
+            "acquisition_software": _text(shared("dataAcquisitionSoftware")),
+        }
+        self.properties(experiment, "Run", self.run)
+        for row in self.rows("IdentifiedObject"):
+            identifier = f" ({row['objectId']})" if _text(row["objectId"]) else ""
+            details = [t for t in (_text(row["objectState"]), _text(row["objectDescription"])) if t]
+            self.property(experiment, "IdentifiedObject", "objectName",
+                          "; ".join([f"{row['objectName']}{identifier}", *details]))
+        self.tables["experiment_runs"].append(experiment)
+        self.tables["study_experiment_associations"].append(
+            {"study_id": self.study_id, "experiment_id": self.experiment_id})
+        self.tables["experiment_sample_associations"].append(
+            {"experiment_id": self.experiment_id, "sample_id": self.sample_id})
+        for row in series:
+            self.instrument(row)
+
+    def instrument(self, row: dict) -> None:
+        model, camera = _text(row["microscopeModel"]), _text(row["cameraModel"])
+        maker, camera_maker = _text(row["microscopeManufacturer"]), _text(row["cameraManufacturer"])
+        energy_filter, phase_plate = row["microscopeEnergyFilter"], row["microscopePhasePlate"]
+
+        def present(text: str | None) -> bool | None:
+            return True if _text(text) else False if (text or "").strip().lower() == "none" else None
+
+        voltage = row["accelerationVoltage"]
+        instrument: dict[str, Any] = {
+            "instrument_type": "CryoEMInstrument",
+            "title": " with ".join(t for t in (model, camera) if t) or None,
+            "manufacturer": _MAKERS.get(maker, maker),
+            "model": model,
+            "accelerating_voltage": _quantity(voltage / 1000, "kV") if voltage else None,
+            "cs": _quantity(row["sphericalAberrationConstant"], "mm"),
+            "detector_manufacturer": _MAKERS.get(camera_maker, camera_maker),
+            "detector_model": camera,
+            "energy_filter_present": present(energy_filter),
+            "energy_filter_model": _text(energy_filter),
+            "phase_plate": present(phase_plate),
+            "phase_plate_type": _text(phase_plate),
+        }
+        self.property(instrument, "Tiltseries", "microscopeAdditionalInfo", row["microscopeAdditionalInfo"])
+        # The portal has no microscope record, so one set of values within a portal dataset is one row.
+        digest = hashlib.sha256(json.dumps(instrument, sort_keys=True).encode()).hexdigest()[:8]
+        instrument["id"] = f"{self.study_id}/instrument/{digest}"
+        instrument["instrument_code"] = f"{self.code}-{digest}"
+        if not any(i["id"] == instrument["id"] for i in self.tables["instruments"]):
+            self.tables["instruments"].append(instrument)
+            self.tables["experiment_instrument_associations"].append(
+                {"experiment_id": self.experiment_id, "instrument_id": instrument["id"]})
