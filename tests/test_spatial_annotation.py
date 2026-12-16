@@ -63,6 +63,8 @@ def test_link_tables_have_no_id(class_name):
 def test_enums_carry_every_portal_value(enum_name, portal_values):
     """A loader turns CamelCase into snake_case and needs no other table."""
     ours = set(SchemaView(str(SCHEMA)).get_enum(enum_name).permissible_values)
+    # Put an underscore before each capital and lower-case it, then drop the leading one:
+    # OrientedPoint -> _oriented_point -> oriented_point. Values already in snake_case are unchanged.
     snake = {"".join(f"_{c.lower()}" if c.isupper() else c for c in v).strip("_")
              for v in portal_values}
     assert ours == snake
