@@ -306,7 +306,9 @@ linkml_meta = LinkMLMeta({'default_prefix': 'lambda',
      'id': 'http://w3id.org/lambda/',
      'imports': ['linkml:types', 'lambda_ber_types', 'functional_annotation'],
      'name': 'lambda-ber-schema',
-     'prefixes': {'CDPO': {'prefix_prefix': 'CDPO',
+     'prefixes': {'BTO': {'prefix_prefix': 'BTO',
+                          'prefix_reference': 'http://purl.obolibrary.org/obo/BTO_'},
+                  'CDPO': {'prefix_prefix': 'CDPO',
                            'prefix_reference': 'http://purl.obolibrary.org/obo/CDPO_'},
                   'CHEBI': {'prefix_prefix': 'CHEBI',
                             'prefix_reference': 'http://purl.obolibrary.org/obo/CHEBI_'},
@@ -324,8 +326,12 @@ linkml_meta = LinkMLMeta({'default_prefix': 'lambda',
                              'prefix_reference': 'https://mmcif.wwpdb.org/dictionaries/mmcif_ihm_ext.dic/Items/'},
                   'MONDO': {'prefix_prefix': 'MONDO',
                             'prefix_reference': 'http://purl.obolibrary.org/obo/MONDO_'},
+                  'MmusDv': {'prefix_prefix': 'MmusDv',
+                             'prefix_reference': 'http://purl.obolibrary.org/obo/MmusDv_'},
                   'NCBITaxon': {'prefix_prefix': 'NCBITaxon',
                                 'prefix_reference': 'http://purl.obolibrary.org/obo/NCBITaxon_'},
+                  'PATO': {'prefix_prefix': 'PATO',
+                           'prefix_reference': 'http://purl.obolibrary.org/obo/PATO_'},
                   'PaNET': {'prefix_prefix': 'PaNET',
                             'prefix_reference': 'http://purl.org/pan-science/PaNET/PaNET'},
                   'ROR': {'prefix_prefix': 'ROR',
@@ -334,10 +340,16 @@ linkml_meta = LinkMLMeta({'default_prefix': 'lambda',
                              'prefix_reference': 'http://purl.obolibrary.org/obo/UBERON_'},
                   'UO': {'prefix_prefix': 'UO',
                          'prefix_reference': 'http://purl.obolibrary.org/obo/UO_'},
+                  'WBbt': {'prefix_prefix': 'WBbt',
+                           'prefix_reference': 'http://purl.obolibrary.org/obo/WBbt_'},
+                  'WBls': {'prefix_prefix': 'WBls',
+                           'prefix_reference': 'http://purl.obolibrary.org/obo/WBls_'},
                   'anl-lambda': {'prefix_prefix': 'anl-lambda',
                                  'prefix_reference': 'https://sg.bio.anl.gov/lambda/'},
                   'bmrb': {'prefix_prefix': 'bmrb',
                            'prefix_reference': 'https://bmrb.io/data_library/summary/index.php?bmrbId='},
+                  'cdp': {'prefix_prefix': 'cdp',
+                          'prefix_reference': 'https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#'},
                   'chembl.compound': {'prefix_prefix': 'chembl.compound',
                                       'prefix_reference': 'https://www.ebi.ac.uk/chembl/compound_report_card/'},
                   'dcterms': {'prefix_prefix': 'dcterms',
@@ -1522,6 +1534,10 @@ class DatabaseNameEnum(str, Enum):
     """
     Electron Microscopy Public Image Archive
     """
+    cryoet_portal = "cryoet_portal"
+    """
+    Biohub CryoET Data Portal: datasets (DS-10000), depositions (CZCDP-10310) and runs (RN-241)
+    """
     bmrb = "bmrb"
     """
     Biological Magnetic Resonance Data Bank
@@ -1701,6 +1717,26 @@ class SampleTypeEnum(str, Enum):
     tissue = "tissue"
     """
     Tissue or tissue section
+    """
+    organism = "organism"
+    """
+    Whole small multicellular organism, or sections through one
+    """
+    organoid = "organoid"
+    """
+    Organoid, or sections through one
+    """
+    in_vitro = "in_vitro"
+    """
+    Reconstituted system or mixture made outside a cell, such as purified proteins added to a lysate
+    """
+    in_silico = "in_silico"
+    """
+    Simulated specimen that never existed physically
+    """
+    other = "other"
+    """
+    Any other kind of sample; say what it is in the description
     """
 
 
@@ -4388,6 +4424,10 @@ class TiltingSchemeEnum(str, Enum):
     """
     Continuous rotation data collection (e.g., used in MicroED/3DED)
     """
+    bidirectional = "bidirectional"
+    """
+    Two sweeps from a starting tilt: out to one end of the range, then back to the start and out to the other end
+    """
 
 
 
@@ -5473,9 +5513,14 @@ class Dataset(NamedThing):
     keywords: Optional[list[str]] = Field(default=None, description="""Keywords or tags describing the dataset for search and categorization""", json_schema_extra = { "linkml_meta": {'alias': 'keywords', 'domain_of': ['Dataset', 'Study']} })
     deposition_date: Optional[str] = Field(default=None, description="""Date the dataset was first deposited with the archive it was loaded from (YYYY-MM-DD)""", json_schema_extra = { "linkml_meta": {'alias': 'deposition_date',
          'domain_of': ['Dataset'],
-         'exact_mappings': ['mmCIF:_pdbx_database_status.recvd_initial_deposition_date']} })
-    release_date: Optional[str] = Field(default=None, description="""Date the archive first made the dataset public (YYYY-MM-DD)""", json_schema_extra = { "linkml_meta": {'alias': 'release_date', 'domain_of': ['Dataset']} })
-    last_revision_date: Optional[str] = Field(default=None, description="""Date of the archive's most recent revision of the dataset (YYYY-MM-DD)""", json_schema_extra = { "linkml_meta": {'alias': 'last_revision_date', 'domain_of': ['Dataset']} })
+         'exact_mappings': ['mmCIF:_pdbx_database_status.recvd_initial_deposition_date',
+                            'cdp:Dataset.deposition_date']} })
+    release_date: Optional[str] = Field(default=None, description="""Date the archive first made the dataset public (YYYY-MM-DD)""", json_schema_extra = { "linkml_meta": {'alias': 'release_date',
+         'domain_of': ['Dataset'],
+         'exact_mappings': ['cdp:Dataset.release_date']} })
+    last_revision_date: Optional[str] = Field(default=None, description="""Date of the archive's most recent revision of the dataset (YYYY-MM-DD)""", json_schema_extra = { "linkml_meta": {'alias': 'last_revision_date',
+         'domain_of': ['Dataset'],
+         'exact_mappings': ['cdp:Dataset.last_modified_date']} })
     revision: Optional[str] = Field(default=None, description="""The archive's version label for the dataset as loaded, so a reload can tell whether the source changed: '1.4' for a PDB entry at major revision 1, minor revision 4""", json_schema_extra = { "linkml_meta": {'alias': 'revision', 'domain_of': ['Dataset']} })
     studies: Optional[list[Study]] = Field(default=None, description="""All studies in this dataset""", json_schema_extra = { "linkml_meta": {'alias': 'studies', 'domain_of': ['Dataset']} })
     persons: Optional[list[Person]] = Field(default=None, description="""All people referenced anywhere in this dataset""", json_schema_extra = { "linkml_meta": {'alias': 'persons', 'domain_of': ['Dataset']} })
@@ -5750,6 +5795,9 @@ class Sample(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -5763,9 +5811,14 @@ class Sample(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     sample_code: str = Field(default=..., description="""Human-friendly laboratory identifier or facility code for the sample (e.g., 'ALS-12.3.1-SAMPLE-001', 'LAB-PROT-2024-01'). Used for local reference and tracking within laboratory workflows.""", json_schema_extra = { "linkml_meta": {'alias': 'sample_code', 'domain_of': ['Sample']} })
-    sample_type: SampleTypeEnum = Field(default=..., description="""Coarse kind of sample, a one-word summary. The detail is in SampleComponent.""", json_schema_extra = { "linkml_meta": {'alias': 'sample_type', 'domain_of': ['Sample']} })
+    sample_type: SampleTypeEnum = Field(default=..., description="""Coarse kind of sample, a one-word summary. The detail is in SampleComponent.""", json_schema_extra = { "linkml_meta": {'alias': 'sample_type',
+         'close_mappings': ['cdp:Dataset.sample_type'],
+         'domain_of': ['Sample']} })
     molecular_composition: Optional[MolecularComposition] = Field(default=None, description="""Free-text description of molecular composition including sequences, modifications, ligands. The structured form is the SampleComponent rows for the sample.""", json_schema_extra = { "linkml_meta": {'alias': 'molecular_composition', 'domain_of': ['Sample']} })
     molecular_weight: Optional[QuantityValue] = Field(default=None, description="""Molecular weight, typically specified in kilodaltons (kDa). Data providers may specify alternative units (e.g., Daltons, g/mol) by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'molecular_weight',
          'domain_of': ['Sample'],
@@ -5776,10 +5829,16 @@ class Sample(NamedThing):
     preparation_method: Optional[str] = Field(default=None, description="""Method used to prepare the sample""", json_schema_extra = { "linkml_meta": {'alias': 'preparation_method', 'domain_of': ['Sample']} })
     storage_conditions: Optional[StorageConditions] = Field(default=None, description="""Storage conditions for the sample""", json_schema_extra = { "linkml_meta": {'alias': 'storage_conditions', 'domain_of': ['Sample']} })
     organism: Optional[str] = Field(default=None, description="""Source organism for the sample (e.g., NCBITaxon:3702 for Arabidopsis thaliana)""", json_schema_extra = { "linkml_meta": {'alias': 'organism',
+         'close_mappings': ['cdp:Dataset.organism_taxid'],
          'domain_of': ['AggregatedProteinView', 'Sample', 'Protein', 'NucleicAcid']} })
-    anatomy: Optional[str] = Field(default=None, description="""Anatomical part or tissue (e.g., UBERON:0008945 for leaf)""", json_schema_extra = { "linkml_meta": {'alias': 'anatomy', 'domain_of': ['Sample']} })
-    cell_type: Optional[str] = Field(default=None, description="""Cell type if applicable (e.g., CL:0000057 for fibroblast)""", json_schema_extra = { "linkml_meta": {'alias': 'cell_type', 'domain_of': ['Sample']} })
+    anatomy: Optional[str] = Field(default=None, description="""Anatomical part or tissue (e.g., UBERON:0008945 for leaf)""", json_schema_extra = { "linkml_meta": {'alias': 'anatomy',
+         'close_mappings': ['cdp:Dataset.tissue_id'],
+         'domain_of': ['Sample']} })
+    cell_type: Optional[str] = Field(default=None, description="""Cell type if applicable (e.g., CL:0000057 for fibroblast)""", json_schema_extra = { "linkml_meta": {'alias': 'cell_type',
+         'close_mappings': ['cdp:Dataset.cell_type_id'],
+         'domain_of': ['Sample']} })
     strain_or_cell_line: Optional[str] = Field(default=None, description="""Strain or cell line the sample itself was taken from, for a cellular or tissue sample (e.g., CVCL:0030 for HeLa, or a strain-level NCBITaxon term). Use a Cellosaurus CURIE for a cell line where one exists.""", json_schema_extra = { "linkml_meta": {'alias': 'strain_or_cell_line',
+         'close_mappings': ['cdp:Dataset.cell_strain_id'],
          'comments': ['This is the imaged material. The host used to express a '
                       'recombinant protein is '
                       'SamplePreparation.host_strain_or_cell_line.'],
@@ -5796,9 +5855,21 @@ class Sample(NamedThing):
                       'sample is.',
                       'Corresponds to cell_component on a Biohub CryoET Data Portal '
                       'dataset.'],
-         'domain_of': ['Sample']} })
-    development_stage: Optional[str] = Field(default=None, description="""Developmental stage of the organism the sample was taken from (e.g., an HsapDv or UBERON stage term).""", json_schema_extra = { "linkml_meta": {'alias': 'development_stage', 'domain_of': ['Sample']} })
-    disease: Optional[str] = Field(default=None, description="""Disease or condition of the organism the sample was taken from, as a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).""", json_schema_extra = { "linkml_meta": {'alias': 'disease', 'domain_of': ['Sample']} })
+         'domain_of': ['Sample'],
+         'exact_mappings': ['cdp:Dataset.cell_component_id']} })
+    development_stage: Optional[str] = Field(default=None, description="""Developmental stage of the organism the sample was taken from (e.g., an HsapDv or UBERON stage term).""", json_schema_extra = { "linkml_meta": {'alias': 'development_stage',
+         'domain_of': ['Sample'],
+         'exact_mappings': ['cdp:Dataset.development_stage_ontology_id']} })
+    condition: Optional[str] = Field(default=None, description="""State of health of the organism or cells the sample was taken from: a disease, as a MONDO term where one exists (MONDO:0004975 for Alzheimer disease), or PATO:0000461 where the source says it was normal.""", json_schema_extra = { "linkml_meta": {'alias': 'condition',
+         'comments': ['A value here does not by itself mean a disease. Leave it unset '
+                      'when the source says nothing: unset means not stated, and '
+                      'PATO:0000461 means stated to be normal.',
+                      "For a cell line taken from a tumour, this is the tumour's "
+                      'disease. Treatments, buffers and temperatures are not '
+                      'conditions in this sense: they belong in the sample '
+                      'preparation, buffer_composition and storage_conditions.'],
+         'domain_of': ['Sample'],
+         'exact_mappings': ['cdp:Dataset.disease_ontology_id']} })
     parent_sample_id: Optional[str] = Field(default=None, description="""Reference to parent sample for derivation tracking""", json_schema_extra = { "linkml_meta": {'alias': 'parent_sample_id', 'domain_of': ['Sample']} })
     purity_percentage: Optional[QuantityValue] = Field(default=None, description="""Sample purity, typically specified as a percentage (range: 0-100). Data providers may specify as decimal fraction by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'purity_percentage', 'domain_of': ['Sample']} })
     quality_metrics: Optional[str] = Field(default=None, description="""Quality control metrics for the sample""", json_schema_extra = { "linkml_meta": {'alias': 'quality_metrics', 'domain_of': ['Sample', 'ExperimentRun']} })
@@ -5866,6 +5937,9 @@ class Protein(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -5879,6 +5953,9 @@ class Protein(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     uniprot_id: Optional[str] = Field(default=None, description="""UniProt accession as a Bioregistry CURIE (e.g., uniprot:P69905). An isoform suffix is allowed (uniprot:P69905-2). Normally identical to id.""", json_schema_extra = { "linkml_meta": {'alias': 'uniprot_id',
          'domain_of': ['AggregatedProteinView', 'Protein', 'ProteinConstruct'],
@@ -5997,6 +6074,9 @@ class ProteinConstruct(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -6010,6 +6090,9 @@ class ProteinConstruct(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     construct_id: str = Field(default=..., description="""Unique identifier for this construct""", json_schema_extra = { "linkml_meta": {'alias': 'construct_id',
          'domain_of': ['ProteinConstruct', 'SampleProteinAssociation']} })
@@ -6099,6 +6182,9 @@ class NucleicAcid(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -6112,6 +6198,9 @@ class NucleicAcid(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     nucleic_acid_type: NucleicAcidTypeEnum = Field(default=..., description="""Chemical type of the polymer: DNA, RNA, a DNA/RNA hybrid, or an analogue""", json_schema_extra = { "linkml_meta": {'alias': 'nucleic_acid_type',
          'domain_of': ['NucleicAcid'],
@@ -6246,6 +6335,9 @@ class SmallMolecule(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -6259,6 +6351,9 @@ class SmallMolecule(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     small_molecule_name: Optional[str] = Field(default=None, description="""Name as ChEBI, the depositor or the supplier gives it (e.g., 'ATP', 'heme b', 'n-dodecyl beta-D-maltoside'). Recommended, not required, so that a record seeded from an identifier alone can be enriched later.""", json_schema_extra = { "linkml_meta": {'alias': 'small_molecule_name',
          'domain_of': ['SmallMolecule'],
@@ -6412,6 +6507,9 @@ class SampleComponent(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -6425,6 +6523,9 @@ class SampleComponent(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     sample_id: str = Field(default=..., description="""The sample this component is part of""", json_schema_extra = { "linkml_meta": {'alias': 'sample_id',
          'domain_of': ['SampleComponent',
@@ -6487,6 +6588,9 @@ class SamplePreparation(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -6500,6 +6604,9 @@ class SamplePreparation(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     preparation_type: PreparationTypeEnum = Field(default=..., description="""Type of sample preparation""", json_schema_extra = { "linkml_meta": {'alias': 'preparation_type', 'domain_of': ['SamplePreparation']} })
     sample_id: str = Field(default=..., description="""Reference to the sample being prepared""", json_schema_extra = { "linkml_meta": {'alias': 'sample_id',
@@ -6512,7 +6619,11 @@ class SamplePreparation(NamedThing):
                        'SampleComponentInteraction']} })
     preparation_date: Optional[str] = Field(default=None, description="""Date of sample preparation""", json_schema_extra = { "linkml_meta": {'alias': 'preparation_date', 'domain_of': ['SamplePreparation']} })
     operator_id: Optional[str] = Field(default=None, description="""Identifier or name of the person who performed the sample preparation (e.g., 'jsmith', 'John Smith', or personnel ID)""", json_schema_extra = { "linkml_meta": {'alias': 'operator_id', 'domain_of': ['SamplePreparation', 'ExperimentRun']} })
-    protocol_description: Optional[str] = Field(default=None, description="""Detailed protocol description""", json_schema_extra = { "linkml_meta": {'alias': 'protocol_description', 'domain_of': ['SamplePreparation']} })
+    protocol_description: Optional[str] = Field(default=None, description="""Detailed protocol description""", json_schema_extra = { "linkml_meta": {'alias': 'protocol_description',
+         'close_mappings': ['cdp:Dataset.sample_preparation',
+                            'cdp:Dataset.grid_preparation',
+                            'cdp:Dataset.other_setup'],
+         'domain_of': ['SamplePreparation']} })
     protocol_references: Optional[list[str]] = Field(default=None, description="""Where the protocol this preparation followed is published or hosted, as a DOI CURIE (doi:10.17504/protocols.io.n2bvj3dexlk5/v1 for a protocols.io protocol, doi:10.1038/nprot.2007.452 for a methods paper) or a URL (a lab wiki page, a facility SOP). protocol_description says what was done; this says where the authoritative version lives.""", json_schema_extra = { "linkml_meta": {'alias': 'protocol_references',
          'comments': ['Prefer the DOI CURIE when one exists: protocols.io, Nature '
                       'Protocols, STAR Protocols, Bio-protocol and MethodsX all issue '
@@ -6605,6 +6716,9 @@ class Instrument(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -6618,6 +6732,9 @@ class Instrument(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     instrument_code: str = Field(default=..., description="""Human-friendly facility or laboratory identifier for the instrument (e.g., 'TITAN-KRIOS-1', 'ALS-12.3.1-SIBYLS', 'RIGAKU-FR-E'). Used for local reference and equipment tracking.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_code', 'domain_of': ['Instrument']} })
     instrument_registry_id: Optional[BeamlineEnum] = Field(default=None, description="""Controlled-vocabulary identifier linking this instrument to its canonical entry in a registry enum appropriate to the instrument type. For beamlines, use a value from BeamlineEnum; additional instrument-type registries may be referenced here as they are introduced.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_registry_id',
@@ -6690,6 +6807,7 @@ class CryoEMInstrument(Instrument):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://w3id.org/lambda/'})
 
     accelerating_voltage: Optional[QuantityValue] = Field(default=None, description="""Accelerating voltage in kV""", json_schema_extra = { "linkml_meta": {'alias': 'accelerating_voltage',
+         'close_mappings': ['cdp:Tiltseries.acceleration_voltage'],
          'comments': ["This is the instrument's capability or default. Record the "
                       'value actually used in a session on '
                       'ExperimentRun.accelerating_voltage.'],
@@ -6712,11 +6830,13 @@ class CryoEMInstrument(Instrument):
          'exact_mappings': ['mmCIF:_em_image_recording.film_or_detector_model']} })
     detector_manufacturer: Optional[str] = Field(default=None, description="""Detector manufacturer (e.g., Gatan, ThermoFisher, DirectElectron)""", json_schema_extra = { "linkml_meta": {'alias': 'detector_manufacturer',
          'comments': ['Examples: Gatan, ThermoFisher Scientific, DirectElectron'],
-         'domain_of': ['CryoEMInstrument', 'XRayInstrument']} })
+         'domain_of': ['CryoEMInstrument', 'XRayInstrument'],
+         'exact_mappings': ['cdp:Tiltseries.camera_manufacturer']} })
     detector_model: Optional[str] = Field(default=None, description="""Detector model (e.g., K3, Falcon 4i, DE-64)""", json_schema_extra = { "linkml_meta": {'alias': 'detector_model',
          'comments': ['Examples: K3 BioQuantum, Falcon 4i, DE-64'],
          'domain_of': ['CryoEMInstrument', 'XRayInstrument', 'XRFImage'],
-         'exact_mappings': ['mmCIF:_em_image_recording.film_or_detector_model']} })
+         'exact_mappings': ['mmCIF:_em_image_recording.film_or_detector_model',
+                            'cdp:Tiltseries.camera_model']} })
     detector_mode: Optional[DetectorModeEnum] = Field(default=None, description="""Supported or default detector operating mode""", json_schema_extra = { "linkml_meta": {'alias': 'detector_mode',
          'comments': ['Indicates operating mode capabilities (e.g., counting, '
                       'super_resolution)'],
@@ -6730,17 +6850,22 @@ class CryoEMInstrument(Instrument):
          'comments': ["This is the instrument's capability or default. Record the "
                       'value actually used in a session on ExperimentRun.cs.'],
          'domain_of': ['CryoEMInstrument', 'ExperimentRun'],
-         'exact_mappings': ['mmCIF:_em_imaging.nominal_cs']} })
+         'exact_mappings': ['mmCIF:_em_imaging.nominal_cs',
+                            'cdp:Tiltseries.spherical_aberration_constant']} })
     c2_aperture: Optional[QuantityValue] = Field(default=None, description="""C2 aperture size in micrometers""", json_schema_extra = { "linkml_meta": {'alias': 'c2_aperture',
          'comments': ["This is the instrument's capability or default. Record the "
                       'value actually used in a session on ExperimentRun.c2_aperture.'],
          'domain_of': ['CryoEMInstrument', 'ExperimentRun'],
          'exact_mappings': ['mmCIF:_em_imaging.c2_aperture_diameter']} })
     objective_aperture: Optional[QuantityValue] = Field(default=None, description="""Objective aperture size in micrometers""", json_schema_extra = { "linkml_meta": {'alias': 'objective_aperture', 'domain_of': ['CryoEMInstrument']} })
-    phase_plate_type: Optional[str] = Field(default=None, description="""Type of phase plate if present""", json_schema_extra = { "linkml_meta": {'alias': 'phase_plate_type', 'domain_of': ['CryoEMInstrument']} })
+    phase_plate_type: Optional[str] = Field(default=None, description="""Type of phase plate if present""", json_schema_extra = { "linkml_meta": {'alias': 'phase_plate_type',
+         'domain_of': ['CryoEMInstrument'],
+         'exact_mappings': ['cdp:Tiltseries.microscope_phase_plate']} })
     energy_filter_present: Optional[bool] = Field(default=None, description="""Whether energy filter is present""", json_schema_extra = { "linkml_meta": {'alias': 'energy_filter_present', 'domain_of': ['CryoEMInstrument']} })
     energy_filter_make: Optional[str] = Field(default=None, description="""Energy filter manufacturer""", json_schema_extra = { "linkml_meta": {'alias': 'energy_filter_make', 'domain_of': ['CryoEMInstrument']} })
-    energy_filter_model: Optional[str] = Field(default=None, description="""Energy filter model""", json_schema_extra = { "linkml_meta": {'alias': 'energy_filter_model', 'domain_of': ['CryoEMInstrument']} })
+    energy_filter_model: Optional[str] = Field(default=None, description="""Energy filter model""", json_schema_extra = { "linkml_meta": {'alias': 'energy_filter_model',
+         'close_mappings': ['cdp:Tiltseries.microscope_energy_filter'],
+         'domain_of': ['CryoEMInstrument']} })
     energy_filter_slit_width: Optional[QuantityValue] = Field(default=None, description="""Energy filter slit width in eV""", json_schema_extra = { "linkml_meta": {'alias': 'energy_filter_slit_width',
          'comments': ["This is the instrument's capability or default. Record the "
                       'value actually used in a session on '
@@ -6802,6 +6927,9 @@ class CryoEMInstrument(Instrument):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -6815,6 +6943,9 @@ class CryoEMInstrument(Instrument):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     instrument_code: str = Field(default=..., description="""Human-friendly facility or laboratory identifier for the instrument (e.g., 'TITAN-KRIOS-1', 'ALS-12.3.1-SIBYLS', 'RIGAKU-FR-E'). Used for local reference and equipment tracking.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_code', 'domain_of': ['Instrument']} })
     instrument_registry_id: Optional[BeamlineEnum] = Field(default=None, description="""Controlled-vocabulary identifier linking this instrument to its canonical entry in a registry enum appropriate to the instrument type. For beamlines, use a value from BeamlineEnum; additional instrument-type registries may be referenced here as they are introduced.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_registry_id',
@@ -6951,6 +7082,9 @@ class XRayInstrument(Instrument):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -6964,6 +7098,9 @@ class XRayInstrument(Instrument):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     instrument_code: str = Field(default=..., description="""Human-friendly facility or laboratory identifier for the instrument (e.g., 'TITAN-KRIOS-1', 'ALS-12.3.1-SIBYLS', 'RIGAKU-FR-E'). Used for local reference and equipment tracking.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_code', 'domain_of': ['Instrument']} })
     instrument_registry_id: Optional[BeamlineEnum] = Field(default=None, description="""Controlled-vocabulary identifier linking this instrument to its canonical entry in a registry enum appropriate to the instrument type. For beamlines, use a value from BeamlineEnum; additional instrument-type registries may be referenced here as they are introduced.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_registry_id',
@@ -7140,6 +7277,9 @@ class SANSInstrument(Instrument):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -7153,6 +7293,9 @@ class SANSInstrument(Instrument):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     instrument_code: str = Field(default=..., description="""Human-friendly facility or laboratory identifier for the instrument (e.g., 'TITAN-KRIOS-1', 'ALS-12.3.1-SIBYLS', 'RIGAKU-FR-E'). Used for local reference and equipment tracking.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_code', 'domain_of': ['Instrument']} })
     instrument_registry_id: Optional[BeamlineEnum] = Field(default=None, description="""Controlled-vocabulary identifier linking this instrument to its canonical entry in a registry enum appropriate to the instrument type. For beamlines, use a value from BeamlineEnum; additional instrument-type registries may be referenced here as they are introduced.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_registry_id',
@@ -7259,6 +7402,9 @@ class NMRInstrument(Instrument):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -7272,6 +7418,9 @@ class NMRInstrument(Instrument):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     instrument_code: str = Field(default=..., description="""Human-friendly facility or laboratory identifier for the instrument (e.g., 'TITAN-KRIOS-1', 'ALS-12.3.1-SIBYLS', 'RIGAKU-FR-E'). Used for local reference and equipment tracking.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_code', 'domain_of': ['Instrument']} })
     instrument_registry_id: Optional[BeamlineEnum] = Field(default=None, description="""Controlled-vocabulary identifier linking this instrument to its canonical entry in a registry enum appropriate to the instrument type. For beamlines, use a value from BeamlineEnum; additional instrument-type registries may be referenced here as they are introduced.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_registry_id',
@@ -7381,6 +7530,9 @@ class SAXSInstrument(Instrument):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -7394,6 +7546,9 @@ class SAXSInstrument(Instrument):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     instrument_code: str = Field(default=..., description="""Human-friendly facility or laboratory identifier for the instrument (e.g., 'TITAN-KRIOS-1', 'ALS-12.3.1-SIBYLS', 'RIGAKU-FR-E'). Used for local reference and equipment tracking.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_code', 'domain_of': ['Instrument']} })
     instrument_registry_id: Optional[BeamlineEnum] = Field(default=None, description="""Controlled-vocabulary identifier linking this instrument to its canonical entry in a registry enum appropriate to the instrument type. For beamlines, use a value from BeamlineEnum; additional instrument-type registries may be referenced here as they are introduced.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_registry_id',
@@ -7520,6 +7675,9 @@ class BeamlineInstrument(Instrument):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -7533,6 +7691,9 @@ class BeamlineInstrument(Instrument):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     instrument_code: str = Field(default=..., description="""Human-friendly facility or laboratory identifier for the instrument (e.g., 'TITAN-KRIOS-1', 'ALS-12.3.1-SIBYLS', 'RIGAKU-FR-E'). Used for local reference and equipment tracking.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_code', 'domain_of': ['Instrument']} })
     instrument_registry_id: Optional[BeamlineEnum] = Field(default=None, description="""Controlled-vocabulary identifier linking this instrument to its canonical entry in a registry enum appropriate to the instrument type. For beamlines, use a value from BeamlineEnum; additional instrument-type registries may be referenced here as they are introduced.""", json_schema_extra = { "linkml_meta": {'alias': 'instrument_registry_id',
@@ -7616,6 +7777,9 @@ class ExperimentRun(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -7629,6 +7793,9 @@ class ExperimentRun(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     experiment_code: str = Field(default=..., description="""Human-friendly laboratory or facility identifier for the experiment (e.g., 'SIBYLS-2024-02-01-hetBGL', 'CRYOEM-RUN-240815-001'). Used for local tracking and cross-referencing within laboratory systems.""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_code', 'domain_of': ['ExperimentRun']} })
     experiment_date: Optional[str] = Field(default=None, description="""Date of the experiment""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_date', 'domain_of': ['ExperimentRun']} })
@@ -7782,7 +7949,9 @@ class ExperimentRun(NamedThing):
     autoloader_slot: Optional[str] = Field(default=None, description="""Autoloader slot identifier""", json_schema_extra = { "linkml_meta": {'alias': 'autoloader_slot', 'domain_of': ['ExperimentRun']} })
     shots_per_hole: Optional[QuantityValue] = Field(default=None, description="""Number of shots taken per hole""", json_schema_extra = { "linkml_meta": {'alias': 'shots_per_hole', 'domain_of': ['ExperimentRun']} })
     holes_per_group: Optional[QuantityValue] = Field(default=None, description="""Number of holes per group. Data providers may include unit information in the QuantityValue if needed.""", json_schema_extra = { "linkml_meta": {'alias': 'holes_per_group', 'domain_of': ['ExperimentRun']} })
-    acquisition_software: Optional[str] = Field(default=None, description="""Acquisition software used (e.g., SerialEM, EPU, Leginon)""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_software', 'domain_of': ['ExperimentRun']} })
+    acquisition_software: Optional[str] = Field(default=None, description="""Acquisition software used (e.g., SerialEM, EPU, Leginon)""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_software',
+         'domain_of': ['ExperimentRun'],
+         'exact_mappings': ['cdp:Tiltseries.data_acquisition_software']} })
     acquisition_software_version: Optional[str] = Field(default=None, description="""Version of acquisition software""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition_software_version', 'domain_of': ['ExperimentRun']} })
     detector: Optional[str] = Field(default=None, description="""Run-specific detector identifier or detector component used for data collection. Use this when a beamline/instrument can operate with multiple or swappable detectors and the detector identity is specific to this ExperimentRun.""", json_schema_extra = { "linkml_meta": {'alias': 'detector',
          'aliases': ['detector_id', 'detector_name'],
@@ -7926,6 +8095,9 @@ class WorkflowRun(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -7939,6 +8111,9 @@ class WorkflowRun(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     workflow_code: str = Field(default=..., description="""Human-friendly identifier for the computational workflow run (e.g., 'MOTION-CORR-RUN-001', 'RELION-REFINE-240815'). Used for tracking processing pipelines and computational provenance.""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_code', 'domain_of': ['WorkflowRun']} })
     workflow_type: WorkflowTypeEnum = Field(default=..., description="""Type of processing workflow""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_type',
@@ -8129,8 +8304,40 @@ class TiltSeries(NamedThing):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Corresponds to a Biohub CryoET Data Portal Tiltseries; the '
                       'portal Run it belongs to (one imaging location) is recorded in '
                       'run_name.'],
+         'exact_mappings': ['cdp:Tiltseries'],
          'from_schema': 'http://w3id.org/lambda/'})
 
+    additional_metrics: Optional[list[QuantityValue]] = Field(default=None, description="""Numeric values the source reports that have no named slot on this class, each a QuantityValue whose attribute names the source item it came from (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts a value here only after checking that no named slot fits; a value that recurs across sources should get a named slot instead.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_metrics',
+         'domain_of': ['Sample',
+                       'Protein',
+                       'ProteinConstruct',
+                       'NucleicAcid',
+                       'SmallMolecule',
+                       'SampleComponent',
+                       'SamplePreparation',
+                       'Instrument',
+                       'ExperimentRun',
+                       'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
+                       'SpatialAnnotation',
+                       'ResolutionShell']} })
+    additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
+         'domain_of': ['Sample',
+                       'Protein',
+                       'ProteinConstruct',
+                       'NucleicAcid',
+                       'SmallMolecule',
+                       'SampleComponent',
+                       'SamplePreparation',
+                       'Instrument',
+                       'ExperimentRun',
+                       'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
+                       'SpatialAnnotation']} })
     experiment_id: str = Field(default=..., description="""The experiment run (data collection session) during which this tilt series was acquired""", json_schema_extra = { "linkml_meta": {'alias': 'experiment_id',
          'domain_of': ['TiltSeries',
                        'StudyExperimentAssociation',
@@ -8138,7 +8345,9 @@ class TiltSeries(NamedThing):
                        'ExperimentInstrumentAssociation',
                        'WorkflowExperimentAssociation',
                        'ExperimentPersonAssociation']} })
-    run_name: Optional[str] = Field(default=None, description="""Name the source gives the imaging location or run this tilt series belongs to, such as a portal run name (e.g., TS_026)""", json_schema_extra = { "linkml_meta": {'alias': 'run_name', 'domain_of': ['TiltSeries']} })
+    run_name: Optional[str] = Field(default=None, description="""Name the source gives the imaging location or run this tilt series belongs to, such as a portal run name (e.g., TS_026)""", json_schema_extra = { "linkml_meta": {'alias': 'run_name',
+         'domain_of': ['TiltSeries'],
+         'exact_mappings': ['cdp:Run.name']} })
     acquisition: Optional[TiltSeriesAcquisition] = Field(default=None, description="""How the tilt series was collected: tilt range, increment, scheme, axis and dose""", json_schema_extra = { "linkml_meta": {'alias': 'acquisition',
          'comments': ['ExperimentRun carries the same fields for a run described '
                       'without TiltSeries rows. Where a run has TiltSeries rows, '
@@ -8154,23 +8363,40 @@ class TiltSeries(NamedThing):
                        'AnnotationFileReconstructionAssociation']} })
     pixel_size: Optional[QuantityValue] = Field(default=None, description="""Pixel size of the tilt series stack, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'pixel_size',
          'comments': ['Corresponds to pixel_spacing on a portal Tiltseries.'],
-         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters']} })
-    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Width of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x', 'domain_of': ['TiltSeries', 'Image']} })
-    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Height of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y', 'domain_of': ['TiltSeries', 'Image']} })
+         'domain_of': ['TiltSeries', 'Image', 'RefinementParameters'],
+         'exact_mappings': ['cdp:Tiltseries.pixel_spacing']} })
+    dimensions_x: Optional[QuantityValue] = Field(default=None, description="""Width of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_x',
+         'domain_of': ['TiltSeries', 'Image'],
+         'exact_mappings': ['cdp:Tiltseries.size_x']} })
+    dimensions_y: Optional[QuantityValue] = Field(default=None, description="""Height of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_y',
+         'domain_of': ['TiltSeries', 'Image'],
+         'exact_mappings': ['cdp:Tiltseries.size_y']} })
     dimensions_z: Optional[QuantityValue] = Field(default=None, description="""Number of images in the stack file, typically specified in images. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_z',
          'comments': ['Counts what the file holds, which can be fewer than '
                       'acquisition.number_of_tilt_images when tilts were discarded '
                       'before deposition.'],
-         'domain_of': ['TiltSeries', 'Image3D']} })
+         'domain_of': ['TiltSeries', 'Image3D'],
+         'exact_mappings': ['cdp:Tiltseries.size_z']} })
     binning_from_frames: Optional[float] = Field(default=None, description="""Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)""", ge=1, json_schema_extra = { "linkml_meta": {'alias': 'binning_from_frames',
          'comments': ["A float because the portal's is, but a factor below 1 would "
                       'mean the stack was upsampled from the frames.'],
-         'domain_of': ['TiltSeries']} })
-    aligned_tilt_series_binning: Optional[int] = Field(default=None, description="""Binning factor of the aligned tilt series derived from this one, where the source reports it""", ge=1, json_schema_extra = { "linkml_meta": {'alias': 'aligned_tilt_series_binning', 'domain_of': ['TiltSeries']} })
-    is_aligned: Optional[bool] = Field(default=None, description="""Whether the images in this stack have already been aligned to one another""", json_schema_extra = { "linkml_meta": {'alias': 'is_aligned', 'domain_of': ['TiltSeries']} })
-    tilt_series_quality: Optional[int] = Field(default=None, description="""The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)""", ge=1, le=5, json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_quality', 'domain_of': ['TiltSeries']} })
-    microscope_image_corrector: Optional[str] = Field(default=None, description="""Image corrector setup used for this tilt series, where there was one""", json_schema_extra = { "linkml_meta": {'alias': 'microscope_image_corrector', 'domain_of': ['TiltSeries']} })
-    related_empiar_entry: Optional[str] = Field(default=None, description="""EMPIAR entry the raw data for this tilt series was deposited in (e.g., EMPIAR-10988)""", json_schema_extra = { "linkml_meta": {'alias': 'related_empiar_entry', 'domain_of': ['TiltSeries']} })
+         'domain_of': ['TiltSeries'],
+         'exact_mappings': ['cdp:Tiltseries.binning_from_frames']} })
+    aligned_tilt_series_binning: Optional[int] = Field(default=None, description="""Binning factor of the aligned tilt series derived from this one, where the source reports it""", ge=1, json_schema_extra = { "linkml_meta": {'alias': 'aligned_tilt_series_binning',
+         'domain_of': ['TiltSeries'],
+         'exact_mappings': ['cdp:Tiltseries.aligned_tiltseries_binning']} })
+    is_aligned: Optional[bool] = Field(default=None, description="""Whether the images in this stack have already been aligned to one another""", json_schema_extra = { "linkml_meta": {'alias': 'is_aligned',
+         'domain_of': ['TiltSeries'],
+         'exact_mappings': ['cdp:Tiltseries.is_aligned']} })
+    tilt_series_quality: Optional[int] = Field(default=None, description="""The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)""", ge=1, le=5, json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_quality',
+         'domain_of': ['TiltSeries'],
+         'exact_mappings': ['cdp:Tiltseries.tilt_series_quality']} })
+    microscope_image_corrector: Optional[str] = Field(default=None, description="""Image corrector setup used for this tilt series, where there was one""", json_schema_extra = { "linkml_meta": {'alias': 'microscope_image_corrector',
+         'domain_of': ['TiltSeries'],
+         'exact_mappings': ['cdp:Tiltseries.microscope_image_corrector']} })
+    related_empiar_entry: Optional[str] = Field(default=None, description="""EMPIAR entry the raw data for this tilt series was deposited in (e.g., EMPIAR-10988)""", json_schema_extra = { "linkml_meta": {'alias': 'related_empiar_entry',
+         'domain_of': ['TiltSeries'],
+         'exact_mappings': ['cdp:Tiltseries.related_empiar_entry']} })
     id: str = Field(default=..., description="""Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.""", json_schema_extra = { "linkml_meta": {'alias': 'id', 'domain_of': ['Attribute', 'NamedThing']} })
     title: Optional[str] = Field(default=None, description="""A human-readable name or title for this entity""", json_schema_extra = { "linkml_meta": {'alias': 'title', 'domain_of': ['NamedThing'], 'slot_uri': 'dcterms:title'} })
     description: Optional[str] = Field(default=None, description="""A detailed textual description of this entity""", json_schema_extra = { "linkml_meta": {'alias': 'description',
@@ -8203,20 +8429,25 @@ class TiltSeriesAcquisition(AttributeGroup):
          'from_schema': 'http://w3id.org/lambda/'})
 
     tilting_scheme: Optional[TiltingSchemeEnum] = Field(default=None, description="""Stage tilting scheme used to collect the tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'tilting_scheme',
+         'close_mappings': ['cdp:Tiltseries.tilting_scheme'],
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
     tilt_angle_min: Optional[QuantityValue] = Field(default=None, description="""Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle_min',
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
          'exact_mappings': ['mmCIF:_em_imaging.tilt_angle_min',
-                            'mmCIF:_em_tomography.axis1_min_angle']} })
+                            'mmCIF:_em_tomography.axis1_min_angle',
+                            'cdp:Tiltseries.tilt_min']} })
     tilt_angle_max: Optional[QuantityValue] = Field(default=None, description="""Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle_max',
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
          'exact_mappings': ['mmCIF:_em_imaging.tilt_angle_max',
-                            'mmCIF:_em_tomography.axis1_max_angle']} })
+                            'mmCIF:_em_tomography.axis1_max_angle',
+                            'cdp:Tiltseries.tilt_max']} })
     tilt_angle_increment: Optional[QuantityValue] = Field(default=None, description="""Tilt angle increment between successive tilt steps, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_angle_increment',
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
-         'exact_mappings': ['mmCIF:_em_tomography.axis1_angle_increment']} })
+         'exact_mappings': ['mmCIF:_em_tomography.axis1_angle_increment',
+                            'cdp:Tiltseries.tilt_step']} })
     tilt_axis_angle: Optional[QuantityValue] = Field(default=None, description="""In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_axis_angle',
-         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition']} })
+         'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
+         'exact_mappings': ['cdp:Tiltseries.tilt_axis']} })
     number_of_tilt_images: Optional[QuantityValue] = Field(default=None, description="""Number of images collected in the tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'number_of_tilt_images',
          'comments': ['Record the actual count, since tilts are often skipped or '
                       'discarded.',
@@ -8231,7 +8462,8 @@ class TiltSeriesAcquisition(AttributeGroup):
          'comments': ['Corresponds to total_flux on a portal Tiltseries.'],
          'domain_of': ['ExperimentRun',
                        'TiltSeriesAcquisition',
-                       'DataCollectionStrategy']} })
+                       'DataCollectionStrategy'],
+         'exact_mappings': ['cdp:Tiltseries.total_flux']} })
     dual_tilt_axis_rotation: Optional[QuantityValue] = Field(default=None, description="""Rotation between the two tilt axes in a dual-axis acquisition, typically specified in degrees. Omit for the far more common single-axis case.""", json_schema_extra = { "linkml_meta": {'alias': 'dual_tilt_axis_rotation',
          'domain_of': ['ExperimentRun', 'TiltSeriesAcquisition'],
          'exact_mappings': ['mmCIF:_em_tomography.dual_tilt_axis_rotation']} })
@@ -8254,12 +8486,48 @@ class TiltSeriesAlignment(NamedThing):
                       'its core Affine is 3x3, so the 4x4 matrix here does not map '
                       'onto it directly. A CETS mapping is left until its converter '
                       'profiles settle; see docs/background/tomobabel-cets.md.'],
+         'exact_mappings': ['cdp:Alignment'],
          'from_schema': 'http://w3id.org/lambda/'})
 
+    additional_metrics: Optional[list[QuantityValue]] = Field(default=None, description="""Numeric values the source reports that have no named slot on this class, each a QuantityValue whose attribute names the source item it came from (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts a value here only after checking that no named slot fits; a value that recurs across sources should get a named slot instead.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_metrics',
+         'domain_of': ['Sample',
+                       'Protein',
+                       'ProteinConstruct',
+                       'NucleicAcid',
+                       'SmallMolecule',
+                       'SampleComponent',
+                       'SamplePreparation',
+                       'Instrument',
+                       'ExperimentRun',
+                       'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
+                       'SpatialAnnotation',
+                       'ResolutionShell']} })
+    additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
+         'domain_of': ['Sample',
+                       'Protein',
+                       'ProteinConstruct',
+                       'NucleicAcid',
+                       'SmallMolecule',
+                       'SampleComponent',
+                       'SamplePreparation',
+                       'Instrument',
+                       'ExperimentRun',
+                       'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
+                       'SpatialAnnotation']} })
     tilt_series_id: str = Field(default=..., description="""The tilt series this alignment registers""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id',
          'domain_of': ['TiltSeriesAlignment', 'Image2D', 'Tomogram']} })
-    alignment_type: Optional[AlignmentTypeEnum] = Field(default=None, description="""Whether only a rigid alignment of each image is available (global_alignment) or a non-rigid one too (local_alignment)""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_type', 'domain_of': ['TiltSeriesAlignment']} })
-    alignment_method: Optional[AlignmentMethodEnum] = Field(default=None, description="""What the alignment was computed from""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_method', 'domain_of': ['TiltSeriesAlignment']} })
+    alignment_type: Optional[AlignmentTypeEnum] = Field(default=None, description="""Whether only a rigid alignment of each image is available (global_alignment) or a non-rigid one too (local_alignment)""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_type',
+         'domain_of': ['TiltSeriesAlignment'],
+         'exact_mappings': ['cdp:Alignment.alignment_type']} })
+    alignment_method: Optional[AlignmentMethodEnum] = Field(default=None, description="""What the alignment was computed from""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_method',
+         'domain_of': ['TiltSeriesAlignment'],
+         'exact_mappings': ['cdp:Alignment.alignment_method']} })
     software_name: Optional[str] = Field(default=None, description="""Software that produced the alignment (e.g., IMOD, AreTomo)""", json_schema_extra = { "linkml_meta": {'alias': 'software_name',
          'domain_of': ['WorkflowRun', 'TiltSeriesAlignment', 'SpatialAnnotation']} })
     workflow_id: Optional[str] = Field(default=None, description="""The workflow run that produced this alignment""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_id',
@@ -8276,19 +8544,34 @@ class TiltSeriesAlignment(NamedThing):
                       "Alignment. The portal's class text says voxels, but its fields "
                       "and data are in Angstroms: TS_026's 12940.8 is its tomogram's "
                       '960 voxels times 13.48 Angstroms.'],
-         'domain_of': ['TiltSeriesAlignment']} })
-    volume_dimension_y: Optional[QuantityValue] = Field(default=None, description="""Size along y of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_dimension_y', 'domain_of': ['TiltSeriesAlignment']} })
-    volume_dimension_z: Optional[QuantityValue] = Field(default=None, description="""Size along z of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_dimension_z', 'domain_of': ['TiltSeriesAlignment']} })
+         'domain_of': ['TiltSeriesAlignment'],
+         'exact_mappings': ['cdp:Alignment.volume_x_dimension']} })
+    volume_dimension_y: Optional[QuantityValue] = Field(default=None, description="""Size along y of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_dimension_y',
+         'domain_of': ['TiltSeriesAlignment'],
+         'exact_mappings': ['cdp:Alignment.volume_y_dimension']} })
+    volume_dimension_z: Optional[QuantityValue] = Field(default=None, description="""Size along z of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_dimension_z',
+         'domain_of': ['TiltSeriesAlignment'],
+         'exact_mappings': ['cdp:Alignment.volume_z_dimension']} })
     volume_offset_x: Optional[QuantityValue] = Field(default=None, description="""Shift along x of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_offset_x',
          'comments': ['Corresponds to volume_x_offset (and _y, _z) on a portal '
                       'Alignment, which describes it as relative to the canonical '
                       'tomogram.'],
-         'domain_of': ['TiltSeriesAlignment']} })
-    volume_offset_y: Optional[QuantityValue] = Field(default=None, description="""Shift along y of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_offset_y', 'domain_of': ['TiltSeriesAlignment']} })
-    volume_offset_z: Optional[QuantityValue] = Field(default=None, description="""Shift along z of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_offset_z', 'domain_of': ['TiltSeriesAlignment']} })
-    x_rotation_offset: Optional[QuantityValue] = Field(default=None, description="""Additional rotation of the reconstruction volume about its x-axis, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'x_rotation_offset', 'domain_of': ['TiltSeriesAlignment']} })
-    tilt_offset: Optional[QuantityValue] = Field(default=None, description="""Additional tilt offset, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_offset', 'domain_of': ['TiltSeriesAlignment']} })
+         'domain_of': ['TiltSeriesAlignment'],
+         'exact_mappings': ['cdp:Alignment.volume_x_offset']} })
+    volume_offset_y: Optional[QuantityValue] = Field(default=None, description="""Shift along y of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_offset_y',
+         'domain_of': ['TiltSeriesAlignment'],
+         'exact_mappings': ['cdp:Alignment.volume_y_offset']} })
+    volume_offset_z: Optional[QuantityValue] = Field(default=None, description="""Shift along z of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_offset_z',
+         'domain_of': ['TiltSeriesAlignment'],
+         'exact_mappings': ['cdp:Alignment.volume_z_offset']} })
+    x_rotation_offset: Optional[QuantityValue] = Field(default=None, description="""Additional rotation of the reconstruction volume about its x-axis, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'x_rotation_offset',
+         'domain_of': ['TiltSeriesAlignment'],
+         'exact_mappings': ['cdp:Alignment.x_rotation_offset']} })
+    tilt_offset: Optional[QuantityValue] = Field(default=None, description="""Additional tilt offset, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_offset',
+         'domain_of': ['TiltSeriesAlignment'],
+         'exact_mappings': ['cdp:Alignment.tilt_offset']} })
     affine_transformation_matrix: Optional[Matrix4x4] = Field(default=None, description="""A 4x4 homogeneous affine transformation of the volume, such as the flip or rotation the portal records for an author-submitted tomogram. Omitted means none was recorded; the portal's default is the identity.""", json_schema_extra = { "linkml_meta": {'alias': 'affine_transformation_matrix',
+         'close_mappings': ['cdp:Alignment.affine_transformation_matrix'],
          'comments': ['Copied as the source gives it. Neither the portal nor this '
                       'schema fixes the direction of the mapping, the axis order, the '
                       'origin or the handedness, so two matrices from different '
@@ -8316,6 +8599,7 @@ class TiltSeriesAlignmentParameters(ConfiguredBaseModel):
                       'The image the row describes is the Image2D with the same '
                       "tilt_index whose tilt_series_id is the alignment's tilt "
                       'series.'],
+         'exact_mappings': ['cdp:PerSectionAlignmentParameters'],
          'from_schema': 'http://w3id.org/lambda/'})
 
     alignment_id: str = Field(default=..., description="""The alignment these parameters belong to""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_id',
@@ -8323,23 +8607,32 @@ class TiltSeriesAlignmentParameters(ConfiguredBaseModel):
                        'Tomogram',
                        'AnnotationFileReconstructionAssociation']} })
     tilt_index: int = Field(default=..., description="""Zero-based position of the image in the tilt-series stack, as ordered in the stack file; the same numbering as Image2D.tilt_index""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
-         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
-    x_offset: Optional[QuantityValue] = Field(default=None, description="""In-plane shift along x of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'x_offset', 'domain_of': ['TiltSeriesAlignmentParameters']} })
-    y_offset: Optional[QuantityValue] = Field(default=None, description="""In-plane shift along y of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'y_offset', 'domain_of': ['TiltSeriesAlignmentParameters']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D'],
+         'exact_mappings': ['cdp:PerSectionAlignmentParameters.z_index']} })
+    x_offset: Optional[QuantityValue] = Field(default=None, description="""In-plane shift along x of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'x_offset',
+         'domain_of': ['TiltSeriesAlignmentParameters'],
+         'exact_mappings': ['cdp:PerSectionAlignmentParameters.x_offset']} })
+    y_offset: Optional[QuantityValue] = Field(default=None, description="""In-plane shift along y of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'y_offset',
+         'domain_of': ['TiltSeriesAlignmentParameters'],
+         'exact_mappings': ['cdp:PerSectionAlignmentParameters.y_offset']} })
     in_plane_rotation: Optional[Matrix2x2] = Field(default=None, description="""In-plane rotation of this image, as a 2x2 rotation matrix""", json_schema_extra = { "linkml_meta": {'alias': 'in_plane_rotation',
+         'close_mappings': ['cdp:PerSectionAlignmentParameters.in_plane_rotation'],
          'comments': ["A matrix, as in the portal's core schema and its data; the "
                       "portal's API slot text calls it an angle in degrees. In TS_026 "
                       'it encodes a rotation of about 85 degrees, close to the '
                       'tilt-axis angle, so it is not a small correction.'],
          'domain_of': ['TiltSeriesAlignmentParameters']} })
-    volume_x_rotation: Optional[QuantityValue] = Field(default=None, description="""Rotation about the x-axis for this image, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_x_rotation', 'domain_of': ['TiltSeriesAlignmentParameters']} })
+    volume_x_rotation: Optional[QuantityValue] = Field(default=None, description="""Rotation about the x-axis for this image, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'volume_x_rotation',
+         'domain_of': ['TiltSeriesAlignmentParameters'],
+         'exact_mappings': ['cdp:PerSectionAlignmentParameters.volume_x_rotation']} })
     alignment_tilt_angle: Optional[QuantityValue] = Field(default=None, description="""Tilt angle of this image as the alignment used it, refined or as given to the alignment, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_tilt_angle',
          'comments': ['Corresponds to tilt_angle on a portal '
                       'PerSectionAlignmentParameters. Image2D.tilt_angle is the '
                       'nominal angle the microscope reported; this one belongs to the '
                       'alignment, and tomograms reconstructed from different '
                       'alignments may use different values.'],
-         'domain_of': ['TiltSeriesAlignmentParameters']} })
+         'domain_of': ['TiltSeriesAlignmentParameters'],
+         'exact_mappings': ['cdp:PerSectionAlignmentParameters.tilt_angle']} })
 
 
 class Matrix4x4(ConfiguredBaseModel):
@@ -8439,12 +8732,16 @@ class Image2D(Image):
                       'not here.',
                       'For a single-orientation acquisition at a fixed tilt, use '
                       'ExperimentRun.stage_tilt instead.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:PerSectionParameters.raw_angle']} })
     tilt_index: Optional[int] = Field(default=None, description="""Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'comments': ['Use acquisition_order for the order in which the tilts were '
                       'collected; in a dose-symmetric scheme the two differ.'],
-         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
-    acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order', 'domain_of': ['Image2D']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D'],
+         'exact_mappings': ['cdp:PerSectionParameters.z_index']} })
+    acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order',
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:Frame.acquisition_order']} })
     accumulated_dose: Optional[QuantityValue] = Field(default=None, description="""Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'accumulated_dose',
          'comments': ["Prior dose only, excluding this image's own exposure (recorded "
                       'in dose), as in the SerialEM mdoc PriorRecordDose field. It is '
@@ -8452,7 +8749,8 @@ class Image2D(Image):
                       'Some sources report a cumulative dose that includes the current '
                       "exposure; subtract the image's own dose when converting from "
                       'them.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:Frame.accumulated_dose']} })
     image_type: Literal["Image2D"] = Field(default="Image2D", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
          'comments': ['Write it whenever an image record uses fields of an Image '
                       'subclass, e.g. `image_type: Micrograph` for an image with '
@@ -8493,7 +8791,9 @@ class Image3D(Image):
                               'IHMCIF:_ihm_localization_density_files']})
 
     dimensions_z: Optional[QuantityValue] = Field(default=None, description="""Image depth, typically specified in pixels or slices. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_z', 'domain_of': ['TiltSeries', 'Image3D']} })
-    voxel_size: Optional[QuantityValue] = Field(default=None, description="""Voxel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'voxel_size', 'domain_of': ['Image3D']} })
+    voxel_size: Optional[QuantityValue] = Field(default=None, description="""Voxel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'voxel_size',
+         'close_mappings': ['cdp:Tomogram.voxel_spacing'],
+         'domain_of': ['Image3D']} })
     reconstruction_method: Optional[str] = Field(default=None, description="""Method used for 3D reconstruction""", json_schema_extra = { "linkml_meta": {'alias': 'reconstruction_method', 'domain_of': ['Image3D', 'Tomogram']} })
     image_type: Literal["Image3D"] = Field(default="Image3D", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
          'comments': ['Write it whenever an image record uses fields of an Image '
@@ -8559,12 +8859,16 @@ class Movie(Image2D):
                       'not here.',
                       'For a single-orientation acquisition at a fixed tilt, use '
                       'ExperimentRun.stage_tilt instead.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:PerSectionParameters.raw_angle']} })
     tilt_index: Optional[int] = Field(default=None, description="""Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'comments': ['Use acquisition_order for the order in which the tilts were '
                       'collected; in a dose-symmetric scheme the two differ.'],
-         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
-    acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order', 'domain_of': ['Image2D']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D'],
+         'exact_mappings': ['cdp:PerSectionParameters.z_index']} })
+    acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order',
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:Frame.acquisition_order']} })
     accumulated_dose: Optional[QuantityValue] = Field(default=None, description="""Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'accumulated_dose',
          'comments': ["Prior dose only, excluding this image's own exposure (recorded "
                       'in dose), as in the SerialEM mdoc PriorRecordDose field. It is '
@@ -8572,7 +8876,8 @@ class Movie(Image2D):
                       'Some sources report a cumulative dose that includes the current '
                       "exposure; subtract the image's own dose when converting from "
                       'them.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:Frame.accumulated_dose']} })
     image_type: Literal["Movie"] = Field(default="Movie", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
          'comments': ['Write it whenever an image record uses fields of an Image '
                       'subclass, e.g. `image_type: Micrograph` for an image with '
@@ -8610,17 +8915,28 @@ class Micrograph(Image2D):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://w3id.org/lambda/'})
 
-    dose: Optional[QuantityValue] = Field(default=None, description="""Total electron dose in e-/Angstrom^2""", json_schema_extra = { "linkml_meta": {'alias': 'dose', 'domain_of': ['Image', 'Micrograph']} })
+    dose: Optional[QuantityValue] = Field(default=None, description="""Total electron dose in e-/Angstrom^2""", json_schema_extra = { "linkml_meta": {'alias': 'dose',
+         'close_mappings': ['cdp:Frame.exposure_dose'],
+         'domain_of': ['Image', 'Micrograph']} })
     origin_movie_id: Optional[str] = Field(default=None, description="""Reference to original movie file""", json_schema_extra = { "linkml_meta": {'alias': 'origin_movie_id', 'domain_of': ['Micrograph']} })
-    defocus_u: Optional[QuantityValue] = Field(default=None, description="""Defocus U, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus_u', 'domain_of': ['Micrograph']} })
-    defocus_v: Optional[QuantityValue] = Field(default=None, description="""Defocus V, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus_v', 'domain_of': ['Micrograph']} })
-    astigmatism_angle: Optional[QuantityValue] = Field(default=None, description="""Astigmatism angle, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism_angle', 'domain_of': ['Micrograph']} })
-    resolution_fit_limit: Optional[QuantityValue] = Field(default=None, description="""Resolution fit limit, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'resolution_fit_limit', 'domain_of': ['Micrograph']} })
+    defocus_u: Optional[QuantityValue] = Field(default=None, description="""Defocus U, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus_u',
+         'close_mappings': ['cdp:PerSectionParameters.major_defocus'],
+         'domain_of': ['Micrograph']} })
+    defocus_v: Optional[QuantityValue] = Field(default=None, description="""Defocus V, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus_v',
+         'close_mappings': ['cdp:PerSectionParameters.minor_defocus'],
+         'domain_of': ['Micrograph']} })
+    astigmatism_angle: Optional[QuantityValue] = Field(default=None, description="""Astigmatism angle, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism_angle',
+         'domain_of': ['Micrograph'],
+         'exact_mappings': ['cdp:PerSectionParameters.astigmatic_angle']} })
+    resolution_fit_limit: Optional[QuantityValue] = Field(default=None, description="""Resolution fit limit, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'resolution_fit_limit',
+         'domain_of': ['Micrograph'],
+         'exact_mappings': ['cdp:PerSectionParameters.max_resolution']} })
     ctf_quality_score: Optional[QuantityValue] = Field(default=None, description="""CTF estimation quality score""", json_schema_extra = { "linkml_meta": {'alias': 'ctf_quality_score', 'domain_of': ['Micrograph']} })
     phase_shift: Optional[QuantityValue] = Field(default=None, description="""Additional phase shift estimated during CTF fitting, as from a phase plate, typically specified in radians. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'phase_shift',
          'comments': ['Omit when no phase plate was used and the fit did not estimate '
                       'a phase shift.'],
-         'domain_of': ['Micrograph']} })
+         'domain_of': ['Micrograph'],
+         'exact_mappings': ['cdp:PerSectionParameters.phase_shift']} })
     defocus: Optional[QuantityValue] = Field(default=None, description="""Defocus value, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'defocus', 'domain_of': ['Image2D']} })
     astigmatism: Optional[QuantityValue] = Field(default=None, description="""Astigmatism value, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'astigmatism', 'domain_of': ['Image2D']} })
     tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this image is one tilt of""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id',
@@ -8633,12 +8949,16 @@ class Micrograph(Image2D):
                       'not here.',
                       'For a single-orientation acquisition at a fixed tilt, use '
                       'ExperimentRun.stage_tilt instead.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:PerSectionParameters.raw_angle']} })
     tilt_index: Optional[int] = Field(default=None, description="""Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'comments': ['Use acquisition_order for the order in which the tilts were '
                       'collected; in a dose-symmetric scheme the two differ.'],
-         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
-    acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order', 'domain_of': ['Image2D']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D'],
+         'exact_mappings': ['cdp:PerSectionParameters.z_index']} })
+    acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order',
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:Frame.acquisition_order']} })
     accumulated_dose: Optional[QuantityValue] = Field(default=None, description="""Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'accumulated_dose',
          'comments': ["Prior dose only, excluding this image's own exposure (recorded "
                       'in dose), as in the SerialEM mdoc PriorRecordDose field. It is '
@@ -8646,7 +8966,8 @@ class Micrograph(Image2D):
                       'Some sources report a cumulative dose that includes the current '
                       "exposure; subtract the image's own dose when converting from "
                       'them.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:Frame.accumulated_dose']} })
     image_type: Literal["Micrograph"] = Field(default="Micrograph", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
          'comments': ['Write it whenever an image record uses fields of an Image '
                       'subclass, e.g. `image_type: Micrograph` for an image with '
@@ -8686,8 +9007,40 @@ class Tomogram(Image3D):
                       'inherited from Image and Image3D.',
                       'In a Dataset, write `image_type: Tomogram` on the entry in '
                       'images.'],
+         'exact_mappings': ['cdp:Tomogram'],
          'from_schema': 'http://w3id.org/lambda/'})
 
+    additional_metrics: Optional[list[QuantityValue]] = Field(default=None, description="""Numeric values the source reports that have no named slot on this class, each a QuantityValue whose attribute names the source item it came from (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts a value here only after checking that no named slot fits; a value that recurs across sources should get a named slot instead.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_metrics',
+         'domain_of': ['Sample',
+                       'Protein',
+                       'ProteinConstruct',
+                       'NucleicAcid',
+                       'SmallMolecule',
+                       'SampleComponent',
+                       'SamplePreparation',
+                       'Instrument',
+                       'ExperimentRun',
+                       'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
+                       'SpatialAnnotation',
+                       'ResolutionShell']} })
+    additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
+         'domain_of': ['Sample',
+                       'Protein',
+                       'ProteinConstruct',
+                       'NucleicAcid',
+                       'SmallMolecule',
+                       'SampleComponent',
+                       'SamplePreparation',
+                       'Instrument',
+                       'ExperimentRun',
+                       'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
+                       'SpatialAnnotation']} })
     tilt_series_id: Optional[str] = Field(default=None, description="""The tilt series this tomogram was reconstructed from""", json_schema_extra = { "linkml_meta": {'alias': 'tilt_series_id',
          'domain_of': ['TiltSeriesAlignment', 'Image2D', 'Tomogram']} })
     alignment_id: Optional[str] = Field(default=None, description="""The alignment of the tilt series this tomogram was reconstructed from. Tomograms that share an alignment share a coordinate frame.""", json_schema_extra = { "linkml_meta": {'alias': 'alignment_id',
@@ -8697,21 +9050,41 @@ class Tomogram(Image3D):
     reconstruction_method: Optional[TomogramReconstructionMethodEnum] = Field(default=None, description="""Algorithm used to reconstruct the tomogram from the aligned tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'reconstruction_method',
          'comments': ['Image3D.reconstruction_method is free text; a Tomogram takes a '
                       'value from the enum.'],
-         'domain_of': ['Image3D', 'Tomogram']} })
-    reconstruction_software: Optional[str] = Field(default=None, description="""Software used for reconstruction (e.g., IMOD, AreTomo)""", json_schema_extra = { "linkml_meta": {'alias': 'reconstruction_software', 'domain_of': ['Tomogram']} })
-    fiducial_alignment_status: Optional[FiducialAlignmentStatusEnum] = Field(default=None, description="""Whether the alignment the tomogram was reconstructed from used fiducial markers""", json_schema_extra = { "linkml_meta": {'alias': 'fiducial_alignment_status', 'domain_of': ['Tomogram']} })
-    processing: Optional[TomogramProcessingEnum] = Field(default=None, description="""Processing applied after reconstruction""", json_schema_extra = { "linkml_meta": {'alias': 'processing', 'domain_of': ['Tomogram']} })
-    processing_software: Optional[str] = Field(default=None, description="""Software used for that processing, where there was any""", json_schema_extra = { "linkml_meta": {'alias': 'processing_software', 'domain_of': ['Tomogram']} })
-    ctf_corrected: Optional[bool] = Field(default=None, description="""Whether the tomogram was corrected for the contrast transfer function""", json_schema_extra = { "linkml_meta": {'alias': 'ctf_corrected', 'domain_of': ['Tomogram']} })
+         'domain_of': ['Image3D', 'Tomogram'],
+         'exact_mappings': ['cdp:Tomogram.reconstruction_method']} })
+    reconstruction_software: Optional[str] = Field(default=None, description="""Software used for reconstruction (e.g., IMOD, AreTomo)""", json_schema_extra = { "linkml_meta": {'alias': 'reconstruction_software',
+         'domain_of': ['Tomogram'],
+         'exact_mappings': ['cdp:Tomogram.reconstruction_software']} })
+    fiducial_alignment_status: Optional[FiducialAlignmentStatusEnum] = Field(default=None, description="""Whether the alignment the tomogram was reconstructed from used fiducial markers""", json_schema_extra = { "linkml_meta": {'alias': 'fiducial_alignment_status',
+         'domain_of': ['Tomogram'],
+         'exact_mappings': ['cdp:Tomogram.fiducial_alignment_status']} })
+    processing: Optional[TomogramProcessingEnum] = Field(default=None, description="""Processing applied after reconstruction""", json_schema_extra = { "linkml_meta": {'alias': 'processing',
+         'domain_of': ['Tomogram'],
+         'exact_mappings': ['cdp:Tomogram.processing']} })
+    processing_software: Optional[str] = Field(default=None, description="""Software used for that processing, where there was any""", json_schema_extra = { "linkml_meta": {'alias': 'processing_software',
+         'domain_of': ['Tomogram'],
+         'exact_mappings': ['cdp:Tomogram.processing_software']} })
+    ctf_corrected: Optional[bool] = Field(default=None, description="""Whether the tomogram was corrected for the contrast transfer function""", json_schema_extra = { "linkml_meta": {'alias': 'ctf_corrected',
+         'domain_of': ['Tomogram'],
+         'exact_mappings': ['cdp:Tomogram.ctf_corrected']} })
     offset_x: Optional[QuantityValue] = Field(default=None, description="""Offset along x of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'offset_x',
          'comments': ['The portal reports offsets as whole pixels; record them with '
                       'unit voxels.'],
-         'domain_of': ['Tomogram']} })
-    offset_y: Optional[QuantityValue] = Field(default=None, description="""Offset along y of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'offset_y', 'domain_of': ['Tomogram']} })
-    offset_z: Optional[QuantityValue] = Field(default=None, description="""Offset along z of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'offset_z', 'domain_of': ['Tomogram']} })
-    is_author_submitted: Optional[bool] = Field(default=None, description="""Whether the dataset's authors deposited this tomogram, as opposed to an archive or portal reconstructing it from the deposited tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'is_author_submitted', 'domain_of': ['Tomogram']} })
+         'domain_of': ['Tomogram'],
+         'exact_mappings': ['cdp:Tomogram.offset_x']} })
+    offset_y: Optional[QuantityValue] = Field(default=None, description="""Offset along y of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'offset_y',
+         'domain_of': ['Tomogram'],
+         'exact_mappings': ['cdp:Tomogram.offset_y']} })
+    offset_z: Optional[QuantityValue] = Field(default=None, description="""Offset along z of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'offset_z',
+         'domain_of': ['Tomogram'],
+         'exact_mappings': ['cdp:Tomogram.offset_z']} })
+    is_author_submitted: Optional[bool] = Field(default=None, description="""Whether the dataset's authors deposited this tomogram, as opposed to an archive or portal reconstructing it from the deposited tilt series""", json_schema_extra = { "linkml_meta": {'alias': 'is_author_submitted',
+         'domain_of': ['Tomogram'],
+         'exact_mappings': ['cdp:Tomogram.is_author_submitted']} })
     dimensions_z: Optional[QuantityValue] = Field(default=None, description="""Image depth, typically specified in pixels or slices. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'dimensions_z', 'domain_of': ['TiltSeries', 'Image3D']} })
-    voxel_size: Optional[QuantityValue] = Field(default=None, description="""Voxel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'voxel_size', 'domain_of': ['Image3D']} })
+    voxel_size: Optional[QuantityValue] = Field(default=None, description="""Voxel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'voxel_size',
+         'close_mappings': ['cdp:Tomogram.voxel_spacing'],
+         'domain_of': ['Image3D']} })
     image_type: Literal["Tomogram"] = Field(default="Tomogram", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
          'comments': ['Write it whenever an image record uses fields of an Image '
                       'subclass, e.g. `image_type: Micrograph` for an image with '
@@ -8814,12 +9187,16 @@ class FluorescenceImage(Image2D):
                       'not here.',
                       'For a single-orientation acquisition at a fixed tilt, use '
                       'ExperimentRun.stage_tilt instead.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:PerSectionParameters.raw_angle']} })
     tilt_index: Optional[int] = Field(default=None, description="""Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'comments': ['Use acquisition_order for the order in which the tilts were '
                       'collected; in a dose-symmetric scheme the two differ.'],
-         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
-    acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order', 'domain_of': ['Image2D']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D'],
+         'exact_mappings': ['cdp:PerSectionParameters.z_index']} })
+    acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order',
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:Frame.acquisition_order']} })
     accumulated_dose: Optional[QuantityValue] = Field(default=None, description="""Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'accumulated_dose',
          'comments': ["Prior dose only, excluding this image's own exposure (recorded "
                       'in dose), as in the SerialEM mdoc PriorRecordDose field. It is '
@@ -8827,7 +9204,8 @@ class FluorescenceImage(Image2D):
                       'Some sources report a cumulative dose that includes the current '
                       "exposure; subtract the image's own dose when converting from "
                       'them.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:Frame.accumulated_dose']} })
     image_type: Literal["FluorescenceImage"] = Field(default="FluorescenceImage", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
          'comments': ['Write it whenever an image record uses fields of an Image '
                       'subclass, e.g. `image_type: Micrograph` for an image with '
@@ -8883,12 +9261,16 @@ class OpticalImage(Image2D):
                       'not here.',
                       'For a single-orientation acquisition at a fixed tilt, use '
                       'ExperimentRun.stage_tilt instead.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:PerSectionParameters.raw_angle']} })
     tilt_index: Optional[int] = Field(default=None, description="""Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'comments': ['Use acquisition_order for the order in which the tilts were '
                       'collected; in a dose-symmetric scheme the two differ.'],
-         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
-    acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order', 'domain_of': ['Image2D']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D'],
+         'exact_mappings': ['cdp:PerSectionParameters.z_index']} })
+    acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order',
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:Frame.acquisition_order']} })
     accumulated_dose: Optional[QuantityValue] = Field(default=None, description="""Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'accumulated_dose',
          'comments': ["Prior dose only, excluding this image's own exposure (recorded "
                       'in dose), as in the SerialEM mdoc PriorRecordDose field. It is '
@@ -8896,7 +9278,8 @@ class OpticalImage(Image2D):
                       'Some sources report a cumulative dose that includes the current '
                       "exposure; subtract the image's own dose when converting from "
                       'them.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:Frame.accumulated_dose']} })
     image_type: Literal["OpticalImage"] = Field(default="OpticalImage", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
          'comments': ['Write it whenever an image record uses fields of an Image '
                       'subclass, e.g. `image_type: Micrograph` for an image with '
@@ -8963,12 +9346,16 @@ class XRFImage(Image2D):
                       'not here.',
                       'For a single-orientation acquisition at a fixed tilt, use '
                       'ExperimentRun.stage_tilt instead.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:PerSectionParameters.raw_angle']} })
     tilt_index: Optional[int] = Field(default=None, description="""Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'tilt_index',
          'comments': ['Use acquisition_order for the order in which the tilts were '
                       'collected; in a dose-symmetric scheme the two differ.'],
-         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D']} })
-    acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order', 'domain_of': ['Image2D']} })
+         'domain_of': ['TiltSeriesAlignmentParameters', 'Image2D'],
+         'exact_mappings': ['cdp:PerSectionParameters.z_index']} })
+    acquisition_order: Optional[int] = Field(default=None, description="""Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'acquisition_order',
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:Frame.acquisition_order']} })
     accumulated_dose: Optional[QuantityValue] = Field(default=None, description="""Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'accumulated_dose',
          'comments': ["Prior dose only, excluding this image's own exposure (recorded "
                       'in dose), as in the SerialEM mdoc PriorRecordDose field. It is '
@@ -8976,7 +9363,8 @@ class XRFImage(Image2D):
                       'Some sources report a cumulative dose that includes the current '
                       "exposure; subtract the image's own dose when converting from "
                       'them.'],
-         'domain_of': ['Image2D']} })
+         'domain_of': ['Image2D'],
+         'exact_mappings': ['cdp:Frame.accumulated_dose']} })
     image_type: Literal["XRFImage"] = Field(default="XRFImage", description="""Which Image class this record is: `Image` or the name of one of its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick the class, so an entry in a collection typed Image (Dataset.images) can carry the subclass's fields.""", json_schema_extra = { "linkml_meta": {'alias': 'image_type',
          'comments': ['Write it whenever an image record uses fields of an Image '
                       'subclass, e.g. `image_type: Micrograph` for an image with '
@@ -9038,6 +9426,7 @@ class SpatialAnnotation(NamedThing):
                       'function, and must not be copied into ProteinAnnotation. '
                       'Assertions about a protein are made there, on their own '
                       'evidence.'],
+         'exact_mappings': ['cdp:Annotation'],
          'from_schema': 'http://w3id.org/lambda/'})
 
     additional_metrics: Optional[list[QuantityValue]] = Field(default=None, description="""Numeric values the source reports that have no named slot on this class, each a QuantityValue whose attribute names the source item it came from (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts a value here only after checking that no named slot fits; a value that recurs across sources should get a named slot instead.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_metrics',
@@ -9051,6 +9440,9 @@ class SpatialAnnotation(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     additional_properties: Optional[list[TextValue]] = Field(default=None, description="""Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.""", json_schema_extra = { "linkml_meta": {'alias': 'additional_properties',
@@ -9064,8 +9456,12 @@ class SpatialAnnotation(NamedThing):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation']} })
     annotated_object: Optional[str] = Field(default=None, description="""Ontology or database term for the kind of object located, as a CURIE: GO for a complex or organelle (GO:0022626, cytosolic ribosome), uniprot for a protein, CHEBI, CL, UBERON, pdb for a solved structure of the object, or CDPO for the specimen itself, support film, contamination and image artifacts.""", json_schema_extra = { "linkml_meta": {'alias': 'annotated_object',
+         'close_mappings': ['cdp:Annotation.object_id'],
          'comments': ["Only the CURIE is stored; write the term's name in object_name.",
                       "Portal identifiers are normalized to this schema's prefixes: "
                       'UniProtKB:P03630 becomes uniprot:P03630, and PDB-7BLG becomes '
@@ -9073,24 +9469,36 @@ class SpatialAnnotation(NamedThing):
                       'it in additional_properties.'],
          'domain_of': ['SpatialAnnotation'],
          'recommended': True} })
-    object_name: str = Field(default=..., description="""Name of the kind of object located, as the annotator gave it (e.g., cytosolic ribosome, membrane, microtubule)""", json_schema_extra = { "linkml_meta": {'alias': 'object_name', 'domain_of': ['SpatialAnnotation']} })
-    object_description: Optional[str] = Field(default=None, description="""Anything about the located objects that the name and state do not say""", json_schema_extra = { "linkml_meta": {'alias': 'object_description', 'domain_of': ['SpatialAnnotation']} })
-    object_state: Optional[str] = Field(default=None, description="""State of the located objects, where the annotation distinguishes one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)""", json_schema_extra = { "linkml_meta": {'alias': 'object_state', 'domain_of': ['SpatialAnnotation']} })
+    object_name: str = Field(default=..., description="""Name of the kind of object located, as the annotator gave it (e.g., cytosolic ribosome, membrane, microtubule)""", json_schema_extra = { "linkml_meta": {'alias': 'object_name',
+         'domain_of': ['SpatialAnnotation'],
+         'exact_mappings': ['cdp:Annotation.object_name']} })
+    object_description: Optional[str] = Field(default=None, description="""Anything about the located objects that the name and state do not say""", json_schema_extra = { "linkml_meta": {'alias': 'object_description',
+         'domain_of': ['SpatialAnnotation'],
+         'exact_mappings': ['cdp:Annotation.object_description']} })
+    object_state: Optional[str] = Field(default=None, description="""State of the located objects, where the annotation distinguishes one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)""", json_schema_extra = { "linkml_meta": {'alias': 'object_state',
+         'domain_of': ['SpatialAnnotation'],
+         'exact_mappings': ['cdp:Annotation.object_state']} })
     object_count: Optional[int] = Field(default=None, description="""Number of objects located. 0 means they were looked for and none were found. Omit it when they were not counted, as for a mask of all membrane.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'object_count',
          'comments': ["The portal gives 0 for many masks, such as TS_026's membrane. "
                       'That is read here as not counted rather than none found, so '
                       'leave the field out instead of copying a 0 that comes with a '
                       'mask.'],
-         'domain_of': ['SpatialAnnotation']} })
+         'domain_of': ['SpatialAnnotation'],
+         'exact_mappings': ['cdp:Annotation.object_count']} })
     sample_component_id: Optional[str] = Field(default=None, description="""The constituent of the sample that the located objects are, where the sample's inventory lists it. This joins where an object is to what it is made of and what it binds.""", json_schema_extra = { "linkml_meta": {'alias': 'sample_component_id',
          'comments': ['The component has to belong to the sample that was imaged. '
                       "Nothing in the schema checks this, or that the component's kind "
                       'agrees with annotated_object.'],
          'domain_of': ['SpatialAnnotation']} })
-    method_type: Optional[AnnotationMethodTypeEnum] = Field(default=None, description="""How far the annotation was made by hand or by software""", json_schema_extra = { "linkml_meta": {'alias': 'method_type', 'domain_of': ['SpatialAnnotation']} })
-    method_description: Optional[str] = Field(default=None, description="""How the annotation was made, in words (e.g., template matching followed by visual filtering)""", json_schema_extra = { "linkml_meta": {'alias': 'method_description', 'domain_of': ['SpatialAnnotation']} })
+    method_type: Optional[AnnotationMethodTypeEnum] = Field(default=None, description="""How far the annotation was made by hand or by software""", json_schema_extra = { "linkml_meta": {'alias': 'method_type',
+         'domain_of': ['SpatialAnnotation'],
+         'exact_mappings': ['cdp:Annotation.method_type']} })
+    method_description: Optional[str] = Field(default=None, description="""How the annotation was made, in words (e.g., template matching followed by visual filtering)""", json_schema_extra = { "linkml_meta": {'alias': 'method_description',
+         'domain_of': ['SpatialAnnotation'],
+         'exact_mappings': ['cdp:Annotation.annotation_method']} })
     software_name: Optional[str] = Field(default=None, description="""Software used to make the annotation""", json_schema_extra = { "linkml_meta": {'alias': 'software_name',
-         'domain_of': ['WorkflowRun', 'TiltSeriesAlignment', 'SpatialAnnotation']} })
+         'domain_of': ['WorkflowRun', 'TiltSeriesAlignment', 'SpatialAnnotation'],
+         'exact_mappings': ['cdp:Annotation.annotation_software']} })
     workflow_id: Optional[str] = Field(default=None, description="""The workflow run that produced this annotation, such as a segmentation, template_matching or particle_picking run""", json_schema_extra = { "linkml_meta": {'alias': 'workflow_id',
          'comments': ['Preferred over software_name alone, since the run can carry '
                       'parameters, inputs and outputs. Where both are given they must '
@@ -9103,13 +9511,20 @@ class SpatialAnnotation(NamedThing):
                        'WorkflowOutputAssociation',
                        'WorkflowPersonAssociation']} })
     method_links: Optional[list[AnnotationMethodLink]] = Field(default=None, description="""Links to the method's source code, model weights, documentation or website""", json_schema_extra = { "linkml_meta": {'alias': 'method_links', 'domain_of': ['SpatialAnnotation']} })
-    ground_truth_status: Optional[bool] = Field(default=None, description="""Whether the annotator considers this annotation ground truth""", json_schema_extra = { "linkml_meta": {'alias': 'ground_truth_status', 'domain_of': ['SpatialAnnotation']} })
-    confidence_precision: Optional[QuantityValue] = Field(default=None, description="""Share of the located objects that are truly the object, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'confidence_precision', 'domain_of': ['SpatialAnnotation']} })
-    confidence_recall: Optional[QuantityValue] = Field(default=None, description="""Share of the true objects that were located, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'confidence_recall', 'domain_of': ['SpatialAnnotation']} })
+    ground_truth_status: Optional[bool] = Field(default=None, description="""Whether the annotator considers this annotation ground truth""", json_schema_extra = { "linkml_meta": {'alias': 'ground_truth_status',
+         'domain_of': ['SpatialAnnotation'],
+         'exact_mappings': ['cdp:Annotation.ground_truth_status']} })
+    confidence_precision: Optional[QuantityValue] = Field(default=None, description="""Share of the located objects that are truly the object, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'confidence_precision',
+         'domain_of': ['SpatialAnnotation'],
+         'exact_mappings': ['cdp:Annotation.confidence_precision']} })
+    confidence_recall: Optional[QuantityValue] = Field(default=None, description="""Share of the true objects that were located, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue.""", json_schema_extra = { "linkml_meta": {'alias': 'confidence_recall',
+         'domain_of': ['SpatialAnnotation'],
+         'exact_mappings': ['cdp:Annotation.confidence_recall']} })
     ground_truth_used: Optional[str] = Field(default=None, description="""What the precision and recall were measured against: another annotation, a file, or the authors' own estimate""", json_schema_extra = { "linkml_meta": {'alias': 'ground_truth_used',
          'comments': ['The portal defines this as a filename, but its published values '
                       'are text such as "author estimation".'],
-         'domain_of': ['SpatialAnnotation']} })
+         'domain_of': ['SpatialAnnotation'],
+         'exact_mappings': ['cdp:Annotation.ground_truth_used']} })
     annotation_version: Optional[str] = Field(default=None, description="""Version of the annotation, as its source gives it (e.g., 1.0)""", json_schema_extra = { "linkml_meta": {'alias': 'annotation_version', 'domain_of': ['SpatialAnnotation']} })
     id: str = Field(default=..., description="""Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.""", json_schema_extra = { "linkml_meta": {'alias': 'id', 'domain_of': ['Attribute', 'NamedThing']} })
     title: Optional[str] = Field(default=None, description="""A human-readable name or title for this entity""", json_schema_extra = { "linkml_meta": {'alias': 'title', 'domain_of': ['NamedThing'], 'slot_uri': 'dcterms:title'} })
@@ -9123,14 +9538,20 @@ class AnnotationMethodLink(AttributeGroup):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Corresponds to a Biohub CryoET Data Portal '
                       'AnnotationMethodLink.'],
+         'exact_mappings': ['cdp:AnnotationMethodLink'],
          'from_schema': 'http://w3id.org/lambda/'})
 
-    link_url: str = Field(default=..., description="""Address of the resource""", json_schema_extra = { "linkml_meta": {'alias': 'link_url', 'domain_of': ['AnnotationMethodLink']} })
-    link_type: Optional[AnnotationMethodLinkTypeEnum] = Field(default=None, description="""What the link points at""", json_schema_extra = { "linkml_meta": {'alias': 'link_type', 'domain_of': ['AnnotationMethodLink']} })
+    link_url: str = Field(default=..., description="""Address of the resource""", json_schema_extra = { "linkml_meta": {'alias': 'link_url',
+         'domain_of': ['AnnotationMethodLink'],
+         'exact_mappings': ['cdp:AnnotationMethodLink.link']} })
+    link_type: Optional[AnnotationMethodLinkTypeEnum] = Field(default=None, description="""What the link points at""", json_schema_extra = { "linkml_meta": {'alias': 'link_type',
+         'domain_of': ['AnnotationMethodLink'],
+         'exact_mappings': ['cdp:AnnotationMethodLink.link_type']} })
     link_name: Optional[str] = Field(default=None, description="""Readable name for the link (e.g., DeePiCt on GitHub)""", json_schema_extra = { "linkml_meta": {'alias': 'link_name',
          'comments': ["Corresponds to custom_name in the portal's annotation metadata "
                       'files.'],
-         'domain_of': ['AnnotationMethodLink']} })
+         'domain_of': ['AnnotationMethodLink'],
+         'exact_mappings': ['cdp:AnnotationMethodLink.name']} })
     description: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'alias': 'description',
          'domain_of': ['NamedThing', 'AttributeGroup', 'SampleComponentInteraction']} })
 
@@ -9140,11 +9561,14 @@ class AnnotationShape(NamedThing):
     One geometric representation of a spatial annotation. An annotation can have several, such as the same ribosomes as oriented points and as an instance mask. The coordinates or voxels are in the files linked by AnnotationShapeFileAssociation.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['Corresponds to a Biohub CryoET Data Portal AnnotationShape.'],
+         'exact_mappings': ['cdp:AnnotationShape'],
          'from_schema': 'http://w3id.org/lambda/'})
 
     annotation_id: str = Field(default=..., description="""The spatial annotation this shape represents""", json_schema_extra = { "linkml_meta": {'alias': 'annotation_id',
          'domain_of': ['AnnotationShape', 'SpatialAnnotationPersonAssociation']} })
-    shape_type: AnnotationShapeTypeEnum = Field(default=..., description="""Kind of geometry""", json_schema_extra = { "linkml_meta": {'alias': 'shape_type', 'domain_of': ['AnnotationShape']} })
+    shape_type: AnnotationShapeTypeEnum = Field(default=..., description="""Kind of geometry""", json_schema_extra = { "linkml_meta": {'alias': 'shape_type',
+         'domain_of': ['AnnotationShape'],
+         'exact_mappings': ['cdp:AnnotationShape.shape_type']} })
     id: str = Field(default=..., description="""Globally unique identifier as an IRI or CURIE for machine processing and external references. Used for linking data across systems and semantic web integration.""", json_schema_extra = { "linkml_meta": {'alias': 'id', 'domain_of': ['Attribute', 'NamedThing']} })
     title: Optional[str] = Field(default=None, description="""A human-readable name or title for this entity""", json_schema_extra = { "linkml_meta": {'alias': 'title', 'domain_of': ['NamedThing'], 'slot_uri': 'dcterms:title'} })
     description: Optional[str] = Field(default=None, description="""A detailed textual description of this entity""", json_schema_extra = { "linkml_meta": {'alias': 'description',
@@ -9771,6 +10195,9 @@ class ResolutionShell(AttributeGroup):
                        'Instrument',
                        'ExperimentRun',
                        'WorkflowRun',
+                       'TiltSeries',
+                       'TiltSeriesAlignment',
+                       'Tomogram',
                        'SpatialAnnotation',
                        'ResolutionShell']} })
     resolution_high: Optional[QuantityValue] = Field(default=None, description="""High-resolution limit of the shell""", json_schema_extra = { "linkml_meta": {'alias': 'resolution_high',
@@ -10323,13 +10750,7 @@ class StudyPersonAssociation(ConfiguredBaseModel):
     """
     M:N link between Study and Person with role metadata. This is where authorship and responsibility for a body of work live - principal investigator, author, curator.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['There is no primary_author slot here, unlike '
-                      'SpatialAnnotationPersonAssociation. The Biohub CryoET Data '
-                      'Portal marks primary authors of datasets too '
-                      '(DatasetAuthor.primary_author_status), and that flag is not '
-                      'carried yet. Do not stand in author_position 1 for it, since a '
-                      'dataset can have several primary authors.'],
-         'from_schema': 'http://w3id.org/lambda/'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'http://w3id.org/lambda/'})
 
     study_id: str = Field(default=..., description="""Reference to the study""", json_schema_extra = { "linkml_meta": {'alias': 'study_id',
          'domain_of': ['StudyPublicationAssociation',
@@ -10358,9 +10779,17 @@ class StudyPersonAssociation(ConfiguredBaseModel):
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
     author_position: Optional[int] = Field(default=None, description="""Position in the author list, where authorship order is meaningful. 1 is first author. Absent when the source does not state an order; do not invent one.""", json_schema_extra = { "linkml_meta": {'alias': 'author_position',
-         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation']} })
+         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation'],
+         'exact_mappings': ['cdp:DatasetAuthor.author_list_order']} })
     corresponding: Optional[bool] = Field(default=None, description="""Whether this person is a corresponding author for the study""", json_schema_extra = { "linkml_meta": {'alias': 'corresponding',
-         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation']} })
+         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation'],
+         'exact_mappings': ['cdp:DatasetAuthor.corresponding_author_status']} })
+    primary_author: Optional[bool] = Field(default=None, description="""Whether the source names this person as one of the main contributors to the study""", json_schema_extra = { "linkml_meta": {'alias': 'primary_author',
+         'comments': ["Corresponds to the portal's primary_author_status. Not the same "
+                      'as author_position 1: a portal dataset can name several primary '
+                      'authors.'],
+         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation'],
+         'exact_mappings': ['cdp:DatasetAuthor.primary_author_status']} })
 
 
 class ExperimentPersonAssociation(ConfiguredBaseModel):
@@ -10462,14 +10891,17 @@ class SpatialAnnotationPersonAssociation(ConfiguredBaseModel):
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
     author_position: Optional[int] = Field(default=None, description="""Position in the annotation's author list. 1 is first author. Absent when the source does not state an order; do not invent one.""", json_schema_extra = { "linkml_meta": {'alias': 'author_position',
-         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation']} })
+         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation'],
+         'exact_mappings': ['cdp:AnnotationAuthor.author_list_order']} })
     corresponding: Optional[bool] = Field(default=None, description="""Whether this person is a corresponding author for the annotation""", json_schema_extra = { "linkml_meta": {'alias': 'corresponding',
-         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation']} })
+         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation'],
+         'exact_mappings': ['cdp:AnnotationAuthor.corresponding_author_status']} })
     primary_author: Optional[bool] = Field(default=None, description="""Whether this person is one of the main people who made the annotation""", json_schema_extra = { "linkml_meta": {'alias': 'primary_author',
          'comments': ["Corresponds to the portal's primary_author_status. Not the same "
                       'as author_position 1: some portal annotations name eight '
                       'primary authors.'],
-         'domain_of': ['SpatialAnnotationPersonAssociation']} })
+         'domain_of': ['StudyPersonAssociation', 'SpatialAnnotationPersonAssociation'],
+         'exact_mappings': ['cdp:AnnotationAuthor.primary_author_status']} })
 
 
 class AnnotationShapeFileAssociation(ConfiguredBaseModel):
@@ -10557,7 +10989,9 @@ class StudyOrganizationAssociation(ConfiguredBaseModel):
                        'SpatialAnnotationPersonAssociation',
                        'StudyOrganizationAssociation',
                        'PersonOrganizationAssociation']} })
-    award_number: Optional[str] = Field(default=None, description="""Grant or award number, where the organization is a funder. Distinct from Study.proposal_id, which is the facility's beamtime allocation rather than the funding that paid for the science.""", json_schema_extra = { "linkml_meta": {'alias': 'award_number', 'domain_of': ['StudyOrganizationAssociation']} })
+    award_number: Optional[str] = Field(default=None, description="""Grant or award number, where the organization is a funder. Distinct from Study.proposal_id, which is the facility's beamtime allocation rather than the funding that paid for the science.""", json_schema_extra = { "linkml_meta": {'alias': 'award_number',
+         'domain_of': ['StudyOrganizationAssociation'],
+         'exact_mappings': ['cdp:DatasetFunding.grant_id']} })
 
 
 class PersonOrganizationAssociation(ConfiguredBaseModel):

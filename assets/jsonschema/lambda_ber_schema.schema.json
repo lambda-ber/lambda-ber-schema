@@ -2584,6 +2584,7 @@
                 "modomics",
                 "emdb",
                 "empiar",
+                "cryoet_portal",
                 "bmrb",
                 "sasbdb",
                 "pdb_ihm",
@@ -11193,6 +11194,13 @@
                     ],
                     "description": "Sample concentration, typically specified in mg/mL or \u00b5M. Data providers may specify alternative units (e.g., molar, g/L) by including the unit in the QuantityValue."
                 },
+                "condition": {
+                    "description": "State of health of the organism or cells the sample was taken from: a disease, as a MONDO term where one exists (MONDO:0004975 for Alzheimer disease), or PATO:0000461 where the source says it was normal.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "conformational_ensemble": {
                     "anyOf": [
                         {
@@ -11230,13 +11238,6 @@
                 },
                 "development_stage": {
                     "description": "Developmental stage of the organism the sample was taken from (e.g., an HsapDv or UBERON stage term).",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "disease": {
-                    "description": "Disease or condition of the organism the sample was taken from, as a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).",
                     "type": [
                         "string",
                         "null"
@@ -12471,7 +12472,12 @@
                 "virus",
                 "organelle",
                 "cell",
-                "tissue"
+                "tissue",
+                "organism",
+                "organoid",
+                "in_vitro",
+                "in_silico",
+                "other"
             ],
             "title": "SampleTypeEnum",
             "type": "string"
@@ -13199,6 +13205,13 @@
                     "description": "Reference to the person",
                     "type": "string"
                 },
+                "primary_author": {
+                    "description": "Whether the source names this person as one of the main contributors to the study",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
                 "role": {
                     "$ref": "#/$defs/PersonRoleEnum",
                     "description": "Capacity in which the person is attached to the study"
@@ -13407,6 +13420,26 @@
                         }
                     ],
                     "description": "How the tilt series was collected: tilt range, increment, scheme, axis and dose"
+                },
+                "additional_metrics": {
+                    "description": "Numeric values the source reports that have no named slot on this class, each a QuantityValue whose attribute names the source item it came from (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts a value here only after checking that no named slot fits; a value that recurs across sources should get a named slot instead.",
+                    "items": {
+                        "$ref": "#/$defs/QuantityValue"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "additional_properties": {
+                    "description": "Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.",
+                    "items": {
+                        "$ref": "#/$defs/TextValue"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
                 },
                 "aligned_tilt_series_binning": {
                     "description": "Binning factor of the aligned tilt series derived from this one, where the source reports it",
@@ -13653,6 +13686,26 @@
             "additionalProperties": false,
             "description": "One alignment of a tilt series: the transforms that register its images to a common frame so a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.",
             "properties": {
+                "additional_metrics": {
+                    "description": "Numeric values the source reports that have no named slot on this class, each a QuantityValue whose attribute names the source item it came from (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts a value here only after checking that no named slot fits; a value that recurs across sources should get a named slot instead.",
+                    "items": {
+                        "$ref": "#/$defs/QuantityValue"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "additional_properties": {
+                    "description": "Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.",
+                    "items": {
+                        "$ref": "#/$defs/TextValue"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "affine_transformation_matrix": {
                     "anyOf": [
                         {
@@ -13896,7 +13949,8 @@
                 "none",
                 "dose_symmetric",
                 "linear",
-                "continuous"
+                "continuous",
+                "bidirectional"
             ],
             "title": "TiltingSchemeEnum",
             "type": "string"
@@ -13909,6 +13963,26 @@
                     "description": "Date image was acquired",
                     "type": [
                         "string",
+                        "null"
+                    ]
+                },
+                "additional_metrics": {
+                    "description": "Numeric values the source reports that have no named slot on this class, each a QuantityValue whose attribute names the source item it came from (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts a value here only after checking that no named slot fits; a value that recurs across sources should get a named slot instead.",
+                    "items": {
+                        "$ref": "#/$defs/QuantityValue"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "additional_properties": {
+                    "description": "Text values the source reports that have no named slot on this class, each a TextValue whose attribute names the source item it came from. The same rule as additional_metrics applies.",
+                    "items": {
+                        "$ref": "#/$defs/TextValue"
+                    },
+                    "type": [
+                        "array",
                         "null"
                     ]
                 },

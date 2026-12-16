@@ -321,6 +321,7 @@ enum DatabaseNameEnum
     modomics
     emdb
     empiar
+    cryoet_portal
     bmrb
     sasbdb
     pdb_ihm
@@ -1017,6 +1018,11 @@ enum SampleTypeEnum
     organelle
     cell
     tissue
+    organism
+    organoid
+    in_vitro
+    in_silico
+    other
   }
 
 enum SecondaryStructureEnum
@@ -1125,6 +1131,7 @@ enum TiltingSchemeEnum
     dose_symmetric
     linear
     continuous
+    bidirectional
   }
 
 enum TomogramProcessingEnum
@@ -2536,7 +2543,7 @@ type Sample
     strainOrCellLine: OntologyTerm
     cellularComponent: OntologyTerm
     developmentStage: OntologyTerm
-    disease: OntologyTerm
+    condition: OntologyTerm
     parentSampleId: Sample
     purityPercentage: QuantityValue
     qualityMetrics: String
@@ -2905,6 +2912,7 @@ type StudyPersonAssociation
     role: PersonRoleEnum
     authorPosition: Integer
     corresponding: Boolean
+    primaryAuthor: Boolean
   }
 
 type StudyPublicationAssociation
@@ -2946,6 +2954,8 @@ type TiltSeries
     id: Uriorcurie!
     title: String
     description: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     experimentId: ExperimentRun!
     runName: String
     acquisition: TiltSeriesAcquisition
@@ -2981,6 +2991,8 @@ type TiltSeriesAlignment
     id: Uriorcurie!
     title: String
     description: String
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     tiltSeriesId: TiltSeries!
     alignmentType: AlignmentTypeEnum
     alignmentMethod: AlignmentMethodEnum
@@ -3024,6 +3036,8 @@ type Tomogram
     dose: QuantityValue
     dimensionsZ: QuantityValue
     voxelSize: QuantityValue
+    additionalMetrics: [QuantityValue]
+    additionalProperties: [TextValue]
     tiltSeriesId: TiltSeries
     alignmentId: TiltSeriesAlignment
     reconstructionMethod: TomogramReconstructionMethodEnum

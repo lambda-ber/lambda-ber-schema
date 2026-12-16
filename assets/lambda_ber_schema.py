@@ -1,5 +1,5 @@
 # Auto generated from lambda_ber_schema.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-16T11:52:55
+# Generation date: 2026-12-16T17:06:09
 # Schema: lambda-ber-schema
 #
 # id: http://w3id.org/lambda/
@@ -212,6 +212,7 @@ metamodel_version = "1.7.0"
 version = "0.1.2.post450.dev0+4d15a93b"
 
 # Namespaces
+BTO = CurieNamespace('BTO', 'http://purl.obolibrary.org/obo/BTO_')
 CDPO = CurieNamespace('CDPO', 'http://purl.obolibrary.org/obo/CDPO_')
 CHEBI = CurieNamespace('CHEBI', 'http://purl.obolibrary.org/obo/CHEBI_')
 CHMO = CurieNamespace('CHMO', 'http://purl.obolibrary.org/obo/CHMO_')
@@ -221,13 +222,18 @@ GO = CurieNamespace('GO', 'http://purl.obolibrary.org/obo/GO_')
 HSAPDV = CurieNamespace('HsapDv', 'http://purl.obolibrary.org/obo/HsapDv_')
 IHMCIF = CurieNamespace('IHMCIF', 'https://mmcif.wwpdb.org/dictionaries/mmcif_ihm_ext.dic/Items/')
 MONDO = CurieNamespace('MONDO', 'http://purl.obolibrary.org/obo/MONDO_')
+MMUSDV = CurieNamespace('MmusDv', 'http://purl.obolibrary.org/obo/MmusDv_')
 NCBITAXON = CurieNamespace('NCBITaxon', 'http://purl.obolibrary.org/obo/NCBITaxon_')
+PATO = CurieNamespace('PATO', 'http://purl.obolibrary.org/obo/PATO_')
 PANET = CurieNamespace('PaNET', 'http://purl.org/pan-science/PaNET/PaNET')
 ROR = CurieNamespace('ROR', 'https://ror.org/')
 UBERON = CurieNamespace('UBERON', 'http://purl.obolibrary.org/obo/UBERON_')
 UO = CurieNamespace('UO', 'http://purl.obolibrary.org/obo/UO_')
+WBBT = CurieNamespace('WBbt', 'http://purl.obolibrary.org/obo/WBbt_')
+WBLS = CurieNamespace('WBls', 'http://purl.obolibrary.org/obo/WBls_')
 ANL_LAMBDA = CurieNamespace('anl-lambda', 'https://sg.bio.anl.gov/lambda/')
 BMRB = CurieNamespace('bmrb', 'https://bmrb.io/data_library/summary/index.php?bmrbId=')
+CDP = CurieNamespace('cdp', 'https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#')
 CHEMBL_COMPOUND = CurieNamespace('chembl_compound', 'https://www.ebi.ac.uk/chembl/compound_report_card/')
 DCTERMS = CurieNamespace('dcterms', 'http://purl.org/dc/terms/')
 DOI = CurieNamespace('doi', 'https://doi.org/')
@@ -1080,7 +1086,7 @@ class Sample(NamedThing):
     strain_or_cell_line: Optional[Union[str, OntologyTermId]] = None
     cellular_component: Optional[Union[str, OntologyTermId]] = None
     development_stage: Optional[Union[str, OntologyTermId]] = None
-    disease: Optional[Union[str, OntologyTermId]] = None
+    condition: Optional[Union[str, OntologyTermId]] = None
     parent_sample_id: Optional[Union[str, SampleId]] = None
     purity_percentage: Optional[Union[dict, "QuantityValue"]] = None
     quality_metrics: Optional[str] = None
@@ -1162,8 +1168,8 @@ class Sample(NamedThing):
         if self.development_stage is not None and not isinstance(self.development_stage, OntologyTermId):
             self.development_stage = OntologyTermId(self.development_stage)
 
-        if self.disease is not None and not isinstance(self.disease, OntologyTermId):
-            self.disease = OntologyTermId(self.disease)
+        if self.condition is not None and not isinstance(self.condition, OntologyTermId):
+            self.condition = OntologyTermId(self.condition)
 
         if self.parent_sample_id is not None and not isinstance(self.parent_sample_id, SampleId):
             self.parent_sample_id = SampleId(self.parent_sample_id)
@@ -3409,6 +3415,8 @@ class TiltSeries(NamedThing):
 
     id: Union[str, TiltSeriesId] = None
     experiment_id: Union[str, ExperimentRunId] = None
+    additional_metrics: Optional[Union[Union[dict, "QuantityValue"], list[Union[dict, "QuantityValue"]]]] = empty_list()
+    additional_properties: Optional[Union[Union[dict, "TextValue"], list[Union[dict, "TextValue"]]]] = empty_list()
     run_name: Optional[str] = None
     acquisition: Optional[Union[dict, "TiltSeriesAcquisition"]] = None
     file_id: Optional[Union[str, DataFileId]] = None
@@ -3433,6 +3441,14 @@ class TiltSeries(NamedThing):
             self.MissingRequiredField("experiment_id")
         if not isinstance(self.experiment_id, ExperimentRunId):
             self.experiment_id = ExperimentRunId(self.experiment_id)
+
+        if not isinstance(self.additional_metrics, list):
+            self.additional_metrics = [self.additional_metrics] if self.additional_metrics is not None else []
+        self.additional_metrics = [v if isinstance(v, QuantityValue) else QuantityValue(**as_dict(v)) for v in self.additional_metrics]
+
+        if not isinstance(self.additional_properties, list):
+            self.additional_properties = [self.additional_properties] if self.additional_properties is not None else []
+        self.additional_properties = [v if isinstance(v, TextValue) else TextValue(**as_dict(v)) for v in self.additional_properties]
 
         if self.run_name is not None and not isinstance(self.run_name, str):
             self.run_name = str(self.run_name)
@@ -3546,6 +3562,8 @@ class TiltSeriesAlignment(NamedThing):
 
     id: Union[str, TiltSeriesAlignmentId] = None
     tilt_series_id: Union[str, TiltSeriesId] = None
+    additional_metrics: Optional[Union[Union[dict, "QuantityValue"], list[Union[dict, "QuantityValue"]]]] = empty_list()
+    additional_properties: Optional[Union[Union[dict, "TextValue"], list[Union[dict, "TextValue"]]]] = empty_list()
     alignment_type: Optional[Union[str, "AlignmentTypeEnum"]] = None
     alignment_method: Optional[Union[str, "AlignmentMethodEnum"]] = None
     software_name: Optional[str] = None
@@ -3571,6 +3589,14 @@ class TiltSeriesAlignment(NamedThing):
             self.MissingRequiredField("tilt_series_id")
         if not isinstance(self.tilt_series_id, TiltSeriesId):
             self.tilt_series_id = TiltSeriesId(self.tilt_series_id)
+
+        if not isinstance(self.additional_metrics, list):
+            self.additional_metrics = [self.additional_metrics] if self.additional_metrics is not None else []
+        self.additional_metrics = [v if isinstance(v, QuantityValue) else QuantityValue(**as_dict(v)) for v in self.additional_metrics]
+
+        if not isinstance(self.additional_properties, list):
+            self.additional_properties = [self.additional_properties] if self.additional_properties is not None else []
+        self.additional_properties = [v if isinstance(v, TextValue) else TextValue(**as_dict(v)) for v in self.additional_properties]
 
         if self.alignment_type is not None and not isinstance(self.alignment_type, AlignmentTypeEnum):
             self.alignment_type = AlignmentTypeEnum(self.alignment_type)
@@ -4144,6 +4170,8 @@ class Tomogram(Image3D):
 
     id: Union[str, TomogramId] = None
     file_name: str = None
+    additional_metrics: Optional[Union[Union[dict, "QuantityValue"], list[Union[dict, "QuantityValue"]]]] = empty_list()
+    additional_properties: Optional[Union[Union[dict, "TextValue"], list[Union[dict, "TextValue"]]]] = empty_list()
     tilt_series_id: Optional[Union[str, TiltSeriesId]] = None
     alignment_id: Optional[Union[str, TiltSeriesAlignmentId]] = None
     reconstruction_method: Optional[Union[str, "TomogramReconstructionMethodEnum"]] = None
@@ -4162,6 +4190,14 @@ class Tomogram(Image3D):
             self.MissingRequiredField("id")
         if not isinstance(self.id, TomogramId):
             self.id = TomogramId(self.id)
+
+        if not isinstance(self.additional_metrics, list):
+            self.additional_metrics = [self.additional_metrics] if self.additional_metrics is not None else []
+        self.additional_metrics = [v if isinstance(v, QuantityValue) else QuantityValue(**as_dict(v)) for v in self.additional_metrics]
+
+        if not isinstance(self.additional_properties, list):
+            self.additional_properties = [self.additional_properties] if self.additional_properties is not None else []
+        self.additional_properties = [v if isinstance(v, TextValue) else TextValue(**as_dict(v)) for v in self.additional_properties]
 
         if self.tilt_series_id is not None and not isinstance(self.tilt_series_id, TiltSeriesId):
             self.tilt_series_id = TiltSeriesId(self.tilt_series_id)
@@ -6464,6 +6500,7 @@ class StudyPersonAssociation(YAMLRoot):
     role: Optional[Union[str, "PersonRoleEnum"]] = None
     author_position: Optional[int] = None
     corresponding: Optional[Union[bool, Bool]] = None
+    primary_author: Optional[Union[bool, Bool]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.study_id):
@@ -6484,6 +6521,9 @@ class StudyPersonAssociation(YAMLRoot):
 
         if self.corresponding is not None and not isinstance(self.corresponding, Bool):
             self.corresponding = Bool(self.corresponding)
+
+        if self.primary_author is not None and not isinstance(self.primary_author, Bool):
+            self.primary_author = Bool(self.primary_author)
 
         super().__post_init__(**kwargs)
 
@@ -7838,6 +7878,21 @@ class SampleTypeEnum(EnumDefinitionImpl):
     tissue = PermissibleValue(
         text="tissue",
         description="Tissue or tissue section")
+    organism = PermissibleValue(
+        text="organism",
+        description="Whole small multicellular organism, or sections through one")
+    organoid = PermissibleValue(
+        text="organoid",
+        description="Organoid, or sections through one")
+    in_vitro = PermissibleValue(
+        text="in_vitro",
+        description="""Reconstituted system or mixture made outside a cell, such as purified proteins added to a lysate""")
+    in_silico = PermissibleValue(
+        text="in_silico",
+        description="Simulated specimen that never existed physically")
+    other = PermissibleValue(
+        text="other",
+        description="Any other kind of sample; say what it is in the description")
 
     _defn = EnumDefinition(
         name="SampleTypeEnum",
@@ -10274,6 +10329,9 @@ class TiltingSchemeEnum(EnumDefinitionImpl):
     continuous = PermissibleValue(
         text="continuous",
         description="Continuous rotation data collection (e.g., used in MicroED/3DED)")
+    bidirectional = PermissibleValue(
+        text="bidirectional",
+        description="""Two sweeps from a starting tilt: out to one end of the range, then back to the start and out to the other end""")
 
     _defn = EnumDefinition(
         name="TiltingSchemeEnum",
@@ -11253,6 +11311,9 @@ class DatabaseNameEnum(EnumDefinitionImpl):
     empiar = PermissibleValue(
         text="empiar",
         description="Electron Microscopy Public Image Archive")
+    cryoet_portal = PermissibleValue(
+        text="cryoet_portal",
+        description="Biohub CryoET Data Portal: datasets (DS-10000), depositions (CZCDP-10310) and runs (RN-241)")
     bmrb = PermissibleValue(
         text="bmrb",
         description="Biological Magnetic Resonance Data Bank")
@@ -11689,8 +11750,8 @@ slots.sample__cellular_component = Slot(uri=LAMBDA.cellular_component, name="sam
 slots.sample__development_stage = Slot(uri=LAMBDA.development_stage, name="sample__development_stage", curie=LAMBDA.curie('development_stage'),
                    model_uri=LAMBDA.sample__development_stage, domain=None, range=Optional[Union[str, OntologyTermId]])
 
-slots.sample__disease = Slot(uri=LAMBDA.disease, name="sample__disease", curie=LAMBDA.curie('disease'),
-                   model_uri=LAMBDA.sample__disease, domain=None, range=Optional[Union[str, OntologyTermId]])
+slots.sample__condition = Slot(uri=LAMBDA.condition, name="sample__condition", curie=LAMBDA.curie('condition'),
+                   model_uri=LAMBDA.sample__condition, domain=None, range=Optional[Union[str, OntologyTermId]])
 
 slots.sample__parent_sample_id = Slot(uri=LAMBDA.parent_sample_id, name="sample__parent_sample_id", curie=LAMBDA.curie('parent_sample_id'),
                    model_uri=LAMBDA.sample__parent_sample_id, domain=None, range=Optional[Union[str, SampleId]])
@@ -14357,6 +14418,9 @@ slots.studyPersonAssociation__author_position = Slot(uri=LAMBDA.author_position,
 
 slots.studyPersonAssociation__corresponding = Slot(uri=LAMBDA.corresponding, name="studyPersonAssociation__corresponding", curie=LAMBDA.curie('corresponding'),
                    model_uri=LAMBDA.studyPersonAssociation__corresponding, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.studyPersonAssociation__primary_author = Slot(uri=LAMBDA.primary_author, name="studyPersonAssociation__primary_author", curie=LAMBDA.curie('primary_author'),
+                   model_uri=LAMBDA.studyPersonAssociation__primary_author, domain=None, range=Optional[Union[bool, Bool]])
 
 slots.experimentPersonAssociation__experiment_id = Slot(uri=LAMBDA.experiment_id, name="experimentPersonAssociation__experiment_id", curie=LAMBDA.curie('experiment_id'),
                    model_uri=LAMBDA.experimentPersonAssociation__experiment_id, domain=None, range=Union[str, ExperimentRunId])

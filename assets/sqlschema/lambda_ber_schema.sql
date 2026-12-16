@@ -87,7 +87,7 @@
 --     * Slot: strain_or_cell_line Description: Strain or cell line the sample itself was taken from, for a cellular or tissue sample (e.g., CVCL:0030 for HeLa, or a strain-level NCBITaxon term). Use a Cellosaurus CURIE for a cell line where one exists.
 --     * Slot: cellular_component Description: The part of the cell this sample consists of or was prepared to target, as a GO cellular component term. Examples: GO:0005739 (mitochondrion) for a preparation of purified mitochondria, or GO:0005634 (nucleus) for cells milled so the lamellae pass through the nucleus.
 --     * Slot: development_stage Description: Developmental stage of the organism the sample was taken from (e.g., an HsapDv or UBERON stage term).
---     * Slot: disease Description: Disease or condition of the organism the sample was taken from, as a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).
+--     * Slot: condition Description: State of health of the organism or cells the sample was taken from: a disease, as a MONDO term where one exists (MONDO:0004975 for Alzheimer disease), or PATO:0000461 where the source says it was normal.
 --     * Slot: parent_sample_id Description: Reference to parent sample for derivation tracking
 --     * Slot: quality_metrics Description: Quality control metrics for the sample
 --     * Slot: protein_name Description: Name of the protein as the facility or depositor recorded it. A display and search field; the canonical name, sequence and identifiers live on the linked Protein.
@@ -1381,6 +1381,7 @@
 --     * Slot: role Description: Capacity in which the person is attached to the study
 --     * Slot: author_position Description: Position in the author list, where authorship order is meaningful. 1 is first author. Absent when the source does not state an order; do not invent one.
 --     * Slot: corresponding Description: Whether this person is a corresponding author for the study
+--     * Slot: primary_author Description: Whether the source names this person as one of the main contributors to the study
 --     * Slot: Dataset_id Description: Autocreated FK slot
 -- # Class: ExperimentPersonAssociation Description: M:N link between ExperimentRun and Person with role metadata - who actually collected the data, and who was the local contact.
 --     * Slot: id
@@ -1465,6 +1466,9 @@
 --     * Slot: BeamlineInstrument_id Description: Autocreated FK slot
 --     * Slot: ExperimentRun_id Description: Autocreated FK slot
 --     * Slot: WorkflowRun_id Description: Autocreated FK slot
+--     * Slot: TiltSeries_id Description: Autocreated FK slot
+--     * Slot: TiltSeriesAlignment_id Description: Autocreated FK slot
+--     * Slot: Tomogram_id Description: Autocreated FK slot
 --     * Slot: SpatialAnnotation_id Description: Autocreated FK slot
 --     * Slot: ResolutionShell_id Description: Autocreated FK slot
 --     * Slot: attribute_uid Description: The attribute being represented.
@@ -1489,6 +1493,9 @@
 --     * Slot: BeamlineInstrument_id Description: Autocreated FK slot
 --     * Slot: ExperimentRun_id Description: Autocreated FK slot
 --     * Slot: WorkflowRun_id Description: Autocreated FK slot
+--     * Slot: TiltSeries_id Description: Autocreated FK slot
+--     * Slot: TiltSeriesAlignment_id Description: Autocreated FK slot
+--     * Slot: Tomogram_id Description: Autocreated FK slot
 --     * Slot: SpatialAnnotation_id Description: Autocreated FK slot
 --     * Slot: attribute_uid Description: The attribute being represented.
 -- # Class: DateTimeValue Description: A date or date and time value.
@@ -1900,7 +1907,7 @@ CREATE TABLE "Sample" (
 	strain_or_cell_line TEXT,
 	cellular_component TEXT,
 	development_stage TEXT,
-	disease TEXT,
+	condition TEXT,
 	parent_sample_id TEXT,
 	quality_metrics TEXT,
 	protein_name TEXT,
@@ -1929,7 +1936,7 @@ CREATE TABLE "Sample" (
 	FOREIGN KEY(strain_or_cell_line) REFERENCES "OntologyTerm" (id),
 	FOREIGN KEY(cellular_component) REFERENCES "OntologyTerm" (id),
 	FOREIGN KEY(development_stage) REFERENCES "OntologyTerm" (id),
-	FOREIGN KEY(disease) REFERENCES "OntologyTerm" (id),
+	FOREIGN KEY(condition) REFERENCES "OntologyTerm" (id),
 	FOREIGN KEY(parent_sample_id) REFERENCES "Sample" (id),
 	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id),
 	FOREIGN KEY(molecular_composition_id) REFERENCES "MolecularComposition" (id),
@@ -2645,6 +2652,109 @@ CREATE TABLE "WorkflowRun" (
 	FOREIGN KEY(refinement_params_id) REFERENCES "RefinementParameters" (id),
 	FOREIGN KEY(fsc_curve_id) REFERENCES "FSCCurve" (id)
 );CREATE INDEX "ix_WorkflowRun_id" ON "WorkflowRun" (id);
+CREATE TABLE "DataFile" (
+	file_name TEXT NOT NULL,
+	file_path TEXT,
+	file_format VARCHAR(10) NOT NULL,
+	checksum TEXT,
+	creation_date TEXT,
+	data_type VARCHAR(26),
+	storage_uri TEXT,
+	related_entity TEXT,
+	file_role TEXT,
+	id TEXT NOT NULL,
+	title TEXT,
+	description TEXT,
+	"Dataset_id" TEXT,
+	file_size_bytes_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id),
+	FOREIGN KEY(file_size_bytes_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_DataFile_id" ON "DataFile" (id);
+CREATE TABLE "TiltSeries" (
+	experiment_id TEXT NOT NULL,
+	run_name TEXT,
+	file_id TEXT,
+	binning_from_frames FLOAT,
+	aligned_tilt_series_binning INTEGER,
+	is_aligned BOOLEAN,
+	tilt_series_quality INTEGER,
+	microscope_image_corrector TEXT,
+	related_empiar_entry TEXT,
+	id TEXT NOT NULL,
+	title TEXT,
+	description TEXT,
+	"Dataset_id" TEXT,
+	acquisition_id INTEGER,
+	pixel_size_id INTEGER,
+	dimensions_x_id INTEGER,
+	dimensions_y_id INTEGER,
+	dimensions_z_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(experiment_id) REFERENCES "ExperimentRun" (id),
+	FOREIGN KEY(file_id) REFERENCES "DataFile" (id),
+	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id),
+	FOREIGN KEY(acquisition_id) REFERENCES "TiltSeriesAcquisition" (id),
+	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_z_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_TiltSeries_id" ON "TiltSeries" (id);
+CREATE TABLE "TiltSeriesAcquisition" (
+	id INTEGER NOT NULL,
+	tilting_scheme VARCHAR(14),
+	description TEXT,
+	tilt_angle_min_id INTEGER,
+	tilt_angle_max_id INTEGER,
+	tilt_angle_increment_id INTEGER,
+	tilt_axis_angle_id INTEGER,
+	number_of_tilt_images_id INTEGER,
+	dose_per_tilt_id INTEGER,
+	total_dose_id INTEGER,
+	dual_tilt_axis_rotation_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(tilt_angle_min_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(tilt_angle_max_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(tilt_angle_increment_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(tilt_axis_angle_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(number_of_tilt_images_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dose_per_tilt_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(total_dose_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dual_tilt_axis_rotation_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_TiltSeriesAcquisition_id" ON "TiltSeriesAcquisition" (id);
+CREATE TABLE "TiltSeriesAlignment" (
+	tilt_series_id TEXT NOT NULL,
+	alignment_type VARCHAR(16),
+	alignment_method VARCHAR(19),
+	software_name TEXT,
+	workflow_id TEXT,
+	id TEXT NOT NULL,
+	title TEXT,
+	description TEXT,
+	"Dataset_id" TEXT,
+	volume_dimension_x_id INTEGER,
+	volume_dimension_y_id INTEGER,
+	volume_dimension_z_id INTEGER,
+	volume_offset_x_id INTEGER,
+	volume_offset_y_id INTEGER,
+	volume_offset_z_id INTEGER,
+	x_rotation_offset_id INTEGER,
+	tilt_offset_id INTEGER,
+	affine_transformation_matrix_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
+	FOREIGN KEY(workflow_id) REFERENCES "WorkflowRun" (id),
+	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id),
+	FOREIGN KEY(volume_dimension_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(volume_dimension_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(volume_dimension_z_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(volume_offset_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(volume_offset_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(volume_offset_z_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(x_rotation_offset_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(tilt_offset_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(affine_transformation_matrix_id) REFERENCES "Matrix4x4" (id)
+);CREATE INDEX "ix_TiltSeriesAlignment_id" ON "TiltSeriesAlignment" (id);
 CREATE TABLE "Matrix4x4" (
 	id INTEGER NOT NULL,
 	m11 FLOAT NOT NULL,
@@ -2673,6 +2783,46 @@ CREATE TABLE "Matrix2x2" (
 	m22 FLOAT NOT NULL,
 	PRIMARY KEY (id)
 );CREATE INDEX "ix_Matrix2x2_id" ON "Matrix2x2" (id);
+CREATE TABLE "Tomogram" (
+	tilt_series_id TEXT,
+	alignment_id TEXT,
+	reconstruction_method VARCHAR(13),
+	reconstruction_software TEXT,
+	fiducial_alignment_status VARCHAR(12),
+	processing VARCHAR(13),
+	processing_software TEXT,
+	ctf_corrected BOOLEAN,
+	is_author_submitted BOOLEAN,
+	image_type TEXT,
+	file_name TEXT NOT NULL,
+	acquisition_date TEXT,
+	id TEXT NOT NULL,
+	title TEXT,
+	description TEXT,
+	offset_x_id INTEGER,
+	offset_y_id INTEGER,
+	offset_z_id INTEGER,
+	dimensions_z_id INTEGER,
+	voxel_size_id INTEGER,
+	pixel_size_id INTEGER,
+	dimensions_x_id INTEGER,
+	dimensions_y_id INTEGER,
+	exposure_time_id INTEGER,
+	dose_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
+	FOREIGN KEY(alignment_id) REFERENCES "TiltSeriesAlignment" (id),
+	FOREIGN KEY(offset_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(offset_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(offset_z_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_z_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(voxel_size_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_Tomogram_id" ON "Tomogram" (id);
 CREATE TABLE "ImageFeature" (
 	id INTEGER NOT NULL,
 	description TEXT,
@@ -3222,6 +3372,9 @@ CREATE TABLE "QuantityValue" (
 	"BeamlineInstrument_id" TEXT,
 	"ExperimentRun_id" TEXT,
 	"WorkflowRun_id" TEXT,
+	"TiltSeries_id" TEXT,
+	"TiltSeriesAlignment_id" TEXT,
+	"Tomogram_id" TEXT,
 	"SpatialAnnotation_id" TEXT,
 	"ResolutionShell_id" INTEGER,
 	attribute_uid INTEGER,
@@ -3242,6 +3395,9 @@ CREATE TABLE "QuantityValue" (
 	FOREIGN KEY("BeamlineInstrument_id") REFERENCES "BeamlineInstrument" (id),
 	FOREIGN KEY("ExperimentRun_id") REFERENCES "ExperimentRun" (id),
 	FOREIGN KEY("WorkflowRun_id") REFERENCES "WorkflowRun" (id),
+	FOREIGN KEY("TiltSeries_id") REFERENCES "TiltSeries" (id),
+	FOREIGN KEY("TiltSeriesAlignment_id") REFERENCES "TiltSeriesAlignment" (id),
+	FOREIGN KEY("Tomogram_id") REFERENCES "Tomogram" (id),
 	FOREIGN KEY("SpatialAnnotation_id") REFERENCES "SpatialAnnotation" (id),
 	FOREIGN KEY("ResolutionShell_id") REFERENCES "ResolutionShell" (id),
 	FOREIGN KEY(attribute_uid) REFERENCES "Attribute" (uid)
@@ -3385,47 +3541,25 @@ CREATE TABLE "SANSDetector" (
 	FOREIGN KEY(beam_trap_position_x_id) REFERENCES "QuantityValue" (id),
 	FOREIGN KEY(beam_trap_position_y_id) REFERENCES "QuantityValue" (id)
 );CREATE INDEX "ix_SANSDetector_id" ON "SANSDetector" (id);
-CREATE TABLE "DataFile" (
-	file_name TEXT NOT NULL,
-	file_path TEXT,
-	file_format VARCHAR(10) NOT NULL,
-	checksum TEXT,
-	creation_date TEXT,
-	data_type VARCHAR(26),
-	storage_uri TEXT,
-	related_entity TEXT,
-	file_role TEXT,
-	id TEXT NOT NULL,
-	title TEXT,
-	description TEXT,
-	"Dataset_id" TEXT,
-	file_size_bytes_id INTEGER,
-	PRIMARY KEY (id),
-	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id),
-	FOREIGN KEY(file_size_bytes_id) REFERENCES "QuantityValue" (id)
-);CREATE INDEX "ix_DataFile_id" ON "DataFile" (id);
-CREATE TABLE "TiltSeriesAcquisition" (
+CREATE TABLE "TiltSeriesAlignmentParameters" (
 	id INTEGER NOT NULL,
-	tilting_scheme VARCHAR(14),
-	description TEXT,
-	tilt_angle_min_id INTEGER,
-	tilt_angle_max_id INTEGER,
-	tilt_angle_increment_id INTEGER,
-	tilt_axis_angle_id INTEGER,
-	number_of_tilt_images_id INTEGER,
-	dose_per_tilt_id INTEGER,
-	total_dose_id INTEGER,
-	dual_tilt_axis_rotation_id INTEGER,
+	alignment_id TEXT NOT NULL,
+	tilt_index INTEGER NOT NULL,
+	"Dataset_id" TEXT,
+	x_offset_id INTEGER,
+	y_offset_id INTEGER,
+	in_plane_rotation_id INTEGER,
+	volume_x_rotation_id INTEGER,
+	alignment_tilt_angle_id INTEGER,
 	PRIMARY KEY (id),
-	FOREIGN KEY(tilt_angle_min_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(tilt_angle_max_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(tilt_angle_increment_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(tilt_axis_angle_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(number_of_tilt_images_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dose_per_tilt_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(total_dose_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dual_tilt_axis_rotation_id) REFERENCES "QuantityValue" (id)
-);CREATE INDEX "ix_TiltSeriesAcquisition_id" ON "TiltSeriesAcquisition" (id);
+	FOREIGN KEY(alignment_id) REFERENCES "TiltSeriesAlignment" (id),
+	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id),
+	FOREIGN KEY(x_offset_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(y_offset_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(in_plane_rotation_id) REFERENCES "Matrix2x2" (id),
+	FOREIGN KEY(volume_x_rotation_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(alignment_tilt_angle_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_TiltSeriesAlignmentParameters_id" ON "TiltSeriesAlignmentParameters" (id);
 CREATE TABLE "Image" (
 	image_type TEXT,
 	file_name TEXT NOT NULL,
@@ -3447,6 +3581,37 @@ CREATE TABLE "Image" (
 	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
 	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
 );CREATE INDEX "ix_Image_id" ON "Image" (id);
+CREATE TABLE "Image2D" (
+	tilt_series_id TEXT,
+	tilt_index INTEGER,
+	acquisition_order INTEGER,
+	image_type TEXT,
+	file_name TEXT NOT NULL,
+	acquisition_date TEXT,
+	id TEXT NOT NULL,
+	title TEXT,
+	description TEXT,
+	defocus_id INTEGER,
+	astigmatism_id INTEGER,
+	tilt_angle_id INTEGER,
+	accumulated_dose_id INTEGER,
+	pixel_size_id INTEGER,
+	dimensions_x_id INTEGER,
+	dimensions_y_id INTEGER,
+	exposure_time_id INTEGER,
+	dose_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
+	FOREIGN KEY(defocus_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(astigmatism_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(tilt_angle_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(accumulated_dose_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_Image2D_id" ON "Image2D" (id);
 CREATE TABLE "Image3D" (
 	reconstruction_method TEXT,
 	image_type TEXT,
@@ -3471,6 +3636,106 @@ CREATE TABLE "Image3D" (
 	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
 	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
 );CREATE INDEX "ix_Image3D_id" ON "Image3D" (id);
+CREATE TABLE "Movie" (
+	super_resolution BOOLEAN,
+	timestamp TEXT,
+	grid_square_id TEXT,
+	hole_id TEXT,
+	acquisition_group TEXT,
+	tilt_series_id TEXT,
+	tilt_index INTEGER,
+	acquisition_order INTEGER,
+	image_type TEXT,
+	file_name TEXT NOT NULL,
+	acquisition_date TEXT,
+	id TEXT NOT NULL,
+	title TEXT,
+	description TEXT,
+	frames_id INTEGER,
+	pixel_size_unbinned_id INTEGER,
+	stage_position_x_id INTEGER,
+	stage_position_y_id INTEGER,
+	stage_position_z_id INTEGER,
+	nominal_defocus_id INTEGER,
+	dose_per_frame_id INTEGER,
+	beam_shift_x_id INTEGER,
+	beam_shift_y_id INTEGER,
+	ice_thickness_estimate_id INTEGER,
+	defocus_id INTEGER,
+	astigmatism_id INTEGER,
+	tilt_angle_id INTEGER,
+	accumulated_dose_id INTEGER,
+	pixel_size_id INTEGER,
+	dimensions_x_id INTEGER,
+	dimensions_y_id INTEGER,
+	exposure_time_id INTEGER,
+	dose_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
+	FOREIGN KEY(frames_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(pixel_size_unbinned_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(stage_position_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(stage_position_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(stage_position_z_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(nominal_defocus_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dose_per_frame_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(beam_shift_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(beam_shift_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(ice_thickness_estimate_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(defocus_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(astigmatism_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(tilt_angle_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(accumulated_dose_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_Movie_id" ON "Movie" (id);
+CREATE TABLE "Micrograph" (
+	origin_movie_id TEXT,
+	tilt_series_id TEXT,
+	tilt_index INTEGER,
+	acquisition_order INTEGER,
+	image_type TEXT,
+	file_name TEXT NOT NULL,
+	acquisition_date TEXT,
+	id TEXT NOT NULL,
+	title TEXT,
+	description TEXT,
+	dose_id INTEGER,
+	defocus_u_id INTEGER,
+	defocus_v_id INTEGER,
+	astigmatism_angle_id INTEGER,
+	resolution_fit_limit_id INTEGER,
+	ctf_quality_score_id INTEGER,
+	phase_shift_id INTEGER,
+	defocus_id INTEGER,
+	astigmatism_id INTEGER,
+	tilt_angle_id INTEGER,
+	accumulated_dose_id INTEGER,
+	pixel_size_id INTEGER,
+	dimensions_x_id INTEGER,
+	dimensions_y_id INTEGER,
+	exposure_time_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
+	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(defocus_u_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(defocus_v_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(astigmatism_angle_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(resolution_fit_limit_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(ctf_quality_score_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(phase_shift_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(defocus_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(astigmatism_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(tilt_angle_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(accumulated_dose_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_Micrograph_id" ON "Micrograph" (id);
 CREATE TABLE "FTIRImage" (
 	apodization_function TEXT,
 	background_correction TEXT,
@@ -3500,6 +3765,132 @@ CREATE TABLE "FTIRImage" (
 	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
 	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
 );CREATE INDEX "ix_FTIRImage_id" ON "FTIRImage" (id);
+CREATE TABLE "FluorescenceImage" (
+	excitation_filter TEXT,
+	emission_filter TEXT,
+	fluorophore TEXT,
+	channel_name TEXT,
+	tilt_series_id TEXT,
+	tilt_index INTEGER,
+	acquisition_order INTEGER,
+	image_type TEXT,
+	file_name TEXT NOT NULL,
+	acquisition_date TEXT,
+	id TEXT NOT NULL,
+	title TEXT,
+	description TEXT,
+	excitation_wavelength_id INTEGER,
+	emission_wavelength_id INTEGER,
+	laser_power_id INTEGER,
+	pinhole_size_id INTEGER,
+	quantum_yield_id INTEGER,
+	defocus_id INTEGER,
+	astigmatism_id INTEGER,
+	tilt_angle_id INTEGER,
+	accumulated_dose_id INTEGER,
+	pixel_size_id INTEGER,
+	dimensions_x_id INTEGER,
+	dimensions_y_id INTEGER,
+	exposure_time_id INTEGER,
+	dose_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
+	FOREIGN KEY(excitation_wavelength_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(emission_wavelength_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(laser_power_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(pinhole_size_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(quantum_yield_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(defocus_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(astigmatism_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(tilt_angle_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(accumulated_dose_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_FluorescenceImage_id" ON "FluorescenceImage" (id);
+CREATE TABLE "OpticalImage" (
+	illumination_type VARCHAR(14),
+	white_balance TEXT,
+	contrast_method TEXT,
+	tilt_series_id TEXT,
+	tilt_index INTEGER,
+	acquisition_order INTEGER,
+	image_type TEXT,
+	file_name TEXT NOT NULL,
+	acquisition_date TEXT,
+	id TEXT NOT NULL,
+	title TEXT,
+	description TEXT,
+	magnification_id INTEGER,
+	numerical_aperture_id INTEGER,
+	defocus_id INTEGER,
+	astigmatism_id INTEGER,
+	tilt_angle_id INTEGER,
+	accumulated_dose_id INTEGER,
+	pixel_size_id INTEGER,
+	dimensions_x_id INTEGER,
+	dimensions_y_id INTEGER,
+	exposure_time_id INTEGER,
+	dose_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
+	FOREIGN KEY(magnification_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(numerical_aperture_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(defocus_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(astigmatism_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(tilt_angle_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(accumulated_dose_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_OpticalImage_id" ON "OpticalImage" (id);
+CREATE TABLE "XRFImage" (
+	source_type VARCHAR(14),
+	detector_technology VARCHAR(24),
+	detector_model TEXT,
+	calibration_standard TEXT,
+	tilt_series_id TEXT,
+	tilt_index INTEGER,
+	acquisition_order INTEGER,
+	image_type TEXT,
+	file_name TEXT NOT NULL,
+	acquisition_date TEXT,
+	id TEXT NOT NULL,
+	title TEXT,
+	description TEXT,
+	beam_energy_id INTEGER,
+	beam_size_id INTEGER,
+	dwell_time_id INTEGER,
+	flux_id INTEGER,
+	defocus_id INTEGER,
+	astigmatism_id INTEGER,
+	tilt_angle_id INTEGER,
+	accumulated_dose_id INTEGER,
+	pixel_size_id INTEGER,
+	dimensions_x_id INTEGER,
+	dimensions_y_id INTEGER,
+	exposure_time_id INTEGER,
+	dose_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
+	FOREIGN KEY(beam_energy_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(beam_size_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dwell_time_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(flux_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(defocus_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(astigmatism_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(tilt_angle_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(accumulated_dose_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
+	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_XRFImage_id" ON "XRFImage" (id);
 CREATE TABLE "AnnotationMethodLink" (
 	id INTEGER NOT NULL,
 	link_url TEXT NOT NULL,
@@ -3614,6 +4005,44 @@ CREATE TABLE "WorkflowExperimentAssociation" (
 	FOREIGN KEY(experiment_id) REFERENCES "ExperimentRun" (id),
 	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id)
 );CREATE INDEX "ix_WorkflowExperimentAssociation_id" ON "WorkflowExperimentAssociation" (id);
+CREATE TABLE "WorkflowInputAssociation" (
+	id INTEGER NOT NULL,
+	workflow_id TEXT NOT NULL,
+	file_id TEXT NOT NULL,
+	input_type VARCHAR(21),
+	"Dataset_id" TEXT,
+	PRIMARY KEY (id),
+	FOREIGN KEY(workflow_id) REFERENCES "WorkflowRun" (id),
+	FOREIGN KEY(file_id) REFERENCES "DataFile" (id),
+	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id)
+);CREATE INDEX "ix_WorkflowInputAssociation_id" ON "WorkflowInputAssociation" (id);
+CREATE TABLE "WorkflowOutputAssociation" (
+	id INTEGER NOT NULL,
+	workflow_id TEXT NOT NULL,
+	file_id TEXT NOT NULL,
+	output_type VARCHAR(21),
+	conformational_state TEXT,
+	number_of_particles INTEGER,
+	"Dataset_id" TEXT,
+	PRIMARY KEY (id),
+	FOREIGN KEY(workflow_id) REFERENCES "WorkflowRun" (id),
+	FOREIGN KEY(file_id) REFERENCES "DataFile" (id),
+	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id)
+);CREATE INDEX "ix_WorkflowOutputAssociation_id" ON "WorkflowOutputAssociation" (id);
+CREATE TABLE "AnnotationFileReconstructionAssociation" (
+	id INTEGER NOT NULL,
+	file_id TEXT NOT NULL,
+	tomogram_id TEXT,
+	alignment_id TEXT,
+	"Dataset_id" TEXT,
+	voxel_spacing_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(file_id) REFERENCES "DataFile" (id),
+	FOREIGN KEY(tomogram_id) REFERENCES "Tomogram" (id),
+	FOREIGN KEY(alignment_id) REFERENCES "TiltSeriesAlignment" (id),
+	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id),
+	FOREIGN KEY(voxel_spacing_id) REFERENCES "QuantityValue" (id)
+);CREATE INDEX "ix_AnnotationFileReconstructionAssociation_id" ON "AnnotationFileReconstructionAssociation" (id);
 CREATE TABLE "AttributeValue" (
 	id INTEGER NOT NULL,
 	raw_value TEXT,
@@ -3660,7 +4089,7 @@ CREATE TABLE "Dataset_keywords" (
 	keywords TEXT,
 	PRIMARY KEY ("Dataset_id", keywords),
 	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id)
-);CREATE INDEX "ix_Dataset_keywords_Dataset_id" ON "Dataset_keywords" ("Dataset_id");CREATE INDEX "ix_Dataset_keywords_keywords" ON "Dataset_keywords" (keywords);
+);CREATE INDEX "ix_Dataset_keywords_keywords" ON "Dataset_keywords" (keywords);CREATE INDEX "ix_Dataset_keywords_Dataset_id" ON "Dataset_keywords" ("Dataset_id");
 CREATE TABLE "Protein_ec_numbers" (
 	"Protein_id" TEXT,
 	ec_numbers TEXT,
@@ -3672,13 +4101,13 @@ CREATE TABLE "Protein_go_terms" (
 	go_terms TEXT,
 	PRIMARY KEY ("Protein_id", go_terms),
 	FOREIGN KEY("Protein_id") REFERENCES "Protein" (id)
-);CREATE INDEX "ix_Protein_go_terms_Protein_id" ON "Protein_go_terms" ("Protein_id");CREATE INDEX "ix_Protein_go_terms_go_terms" ON "Protein_go_terms" (go_terms);
+);CREATE INDEX "ix_Protein_go_terms_go_terms" ON "Protein_go_terms" (go_terms);CREATE INDEX "ix_Protein_go_terms_Protein_id" ON "Protein_go_terms" ("Protein_id");
 CREATE TABLE "Protein_pdb_entries" (
 	"Protein_id" TEXT,
 	pdb_entries TEXT,
 	PRIMARY KEY ("Protein_id", pdb_entries),
 	FOREIGN KEY("Protein_id") REFERENCES "Protein" (id)
-);CREATE INDEX "ix_Protein_pdb_entries_pdb_entries" ON "Protein_pdb_entries" (pdb_entries);CREATE INDEX "ix_Protein_pdb_entries_Protein_id" ON "Protein_pdb_entries" ("Protein_id");
+);CREATE INDEX "ix_Protein_pdb_entries_Protein_id" ON "Protein_pdb_entries" ("Protein_id");CREATE INDEX "ix_Protein_pdb_entries_pdb_entries" ON "Protein_pdb_entries" (pdb_entries);
 CREATE TABLE "NucleicAcid_rfam_families" (
 	"NucleicAcid_id" TEXT,
 	rfam_families TEXT,
@@ -3715,18 +4144,32 @@ CREATE TABLE "BeamlineInstrument_techniques_supported" (
 	PRIMARY KEY ("BeamlineInstrument_id", techniques_supported),
 	FOREIGN KEY("BeamlineInstrument_id") REFERENCES "BeamlineInstrument" (id)
 );CREATE INDEX "ix_BeamlineInstrument_techniques_supported_BeamlineInstrument_id" ON "BeamlineInstrument_techniques_supported" ("BeamlineInstrument_id");CREATE INDEX "ix_BeamlineInstrument_techniques_supported_techniques_supported" ON "BeamlineInstrument_techniques_supported" (techniques_supported);
+CREATE TABLE "WorkflowRun_output_files" (
+	"WorkflowRun_id" TEXT,
+	output_files_id TEXT,
+	PRIMARY KEY ("WorkflowRun_id", output_files_id),
+	FOREIGN KEY("WorkflowRun_id") REFERENCES "WorkflowRun" (id),
+	FOREIGN KEY(output_files_id) REFERENCES "DataFile" (id)
+);CREATE INDEX "ix_WorkflowRun_output_files_output_files_id" ON "WorkflowRun_output_files" (output_files_id);CREATE INDEX "ix_WorkflowRun_output_files_WorkflowRun_id" ON "WorkflowRun_output_files" ("WorkflowRun_id");
+CREATE TABLE "TiltSeriesAlignment_file_ids" (
+	"TiltSeriesAlignment_id" TEXT,
+	file_ids_id TEXT,
+	PRIMARY KEY ("TiltSeriesAlignment_id", file_ids_id),
+	FOREIGN KEY("TiltSeriesAlignment_id") REFERENCES "TiltSeriesAlignment" (id),
+	FOREIGN KEY(file_ids_id) REFERENCES "DataFile" (id)
+);CREATE INDEX "ix_TiltSeriesAlignment_file_ids_TiltSeriesAlignment_id" ON "TiltSeriesAlignment_file_ids" ("TiltSeriesAlignment_id");CREATE INDEX "ix_TiltSeriesAlignment_file_ids_file_ids_id" ON "TiltSeriesAlignment_file_ids" (file_ids_id);
 CREATE TABLE "MolecularComposition_sequences" (
 	"MolecularComposition_id" INTEGER,
 	sequences TEXT,
 	PRIMARY KEY ("MolecularComposition_id", sequences),
 	FOREIGN KEY("MolecularComposition_id") REFERENCES "MolecularComposition" (id)
-);CREATE INDEX "ix_MolecularComposition_sequences_sequences" ON "MolecularComposition_sequences" (sequences);CREATE INDEX "ix_MolecularComposition_sequences_MolecularComposition_id" ON "MolecularComposition_sequences" ("MolecularComposition_id");
+);CREATE INDEX "ix_MolecularComposition_sequences_MolecularComposition_id" ON "MolecularComposition_sequences" ("MolecularComposition_id");CREATE INDEX "ix_MolecularComposition_sequences_sequences" ON "MolecularComposition_sequences" (sequences);
 CREATE TABLE "MolecularComposition_modifications" (
 	"MolecularComposition_id" INTEGER,
 	modifications TEXT,
 	PRIMARY KEY ("MolecularComposition_id", modifications),
 	FOREIGN KEY("MolecularComposition_id") REFERENCES "MolecularComposition" (id)
-);CREATE INDEX "ix_MolecularComposition_modifications_modifications" ON "MolecularComposition_modifications" (modifications);CREATE INDEX "ix_MolecularComposition_modifications_MolecularComposition_id" ON "MolecularComposition_modifications" ("MolecularComposition_id");
+);CREATE INDEX "ix_MolecularComposition_modifications_MolecularComposition_id" ON "MolecularComposition_modifications" ("MolecularComposition_id");CREATE INDEX "ix_MolecularComposition_modifications_modifications" ON "MolecularComposition_modifications" (modifications);
 CREATE TABLE "MolecularComposition_ligands" (
 	"MolecularComposition_id" INTEGER,
 	ligands TEXT,
@@ -3750,25 +4193,25 @@ CREATE TABLE "MDSimulationParameters_ion_species" (
 	ion_species TEXT,
 	PRIMARY KEY ("MDSimulationParameters_id", ion_species),
 	FOREIGN KEY("MDSimulationParameters_id") REFERENCES "MDSimulationParameters" (id)
-);CREATE INDEX "ix_MDSimulationParameters_ion_species_ion_species" ON "MDSimulationParameters_ion_species" (ion_species);CREATE INDEX "ix_MDSimulationParameters_ion_species_MDSimulationParameters_id" ON "MDSimulationParameters_ion_species" ("MDSimulationParameters_id");
+);CREATE INDEX "ix_MDSimulationParameters_ion_species_MDSimulationParameters_id" ON "MDSimulationParameters_ion_species" ("MDSimulationParameters_id");CREATE INDEX "ix_MDSimulationParameters_ion_species_ion_species" ON "MDSimulationParameters_ion_species" (ion_species);
 CREATE TABLE "ProteinAnnotation_publication_ids" (
 	"ProteinAnnotation_id" TEXT,
 	publication_ids TEXT,
 	PRIMARY KEY ("ProteinAnnotation_id", publication_ids),
 	FOREIGN KEY("ProteinAnnotation_id") REFERENCES "ProteinAnnotation" (id)
-);CREATE INDEX "ix_ProteinAnnotation_publication_ids_publication_ids" ON "ProteinAnnotation_publication_ids" (publication_ids);CREATE INDEX "ix_ProteinAnnotation_publication_ids_ProteinAnnotation_id" ON "ProteinAnnotation_publication_ids" ("ProteinAnnotation_id");
+);CREATE INDEX "ix_ProteinAnnotation_publication_ids_ProteinAnnotation_id" ON "ProteinAnnotation_publication_ids" ("ProteinAnnotation_id");CREATE INDEX "ix_ProteinAnnotation_publication_ids_publication_ids" ON "ProteinAnnotation_publication_ids" (publication_ids);
 CREATE TABLE "ConformationalEnsemble_principal_motions" (
 	"ConformationalEnsemble_id" TEXT,
 	principal_motions TEXT,
 	PRIMARY KEY ("ConformationalEnsemble_id", principal_motions),
 	FOREIGN KEY("ConformationalEnsemble_id") REFERENCES "ConformationalEnsemble" (id)
-);CREATE INDEX "ix_ConformationalEnsemble_principal_motions_principal_motions" ON "ConformationalEnsemble_principal_motions" (principal_motions);CREATE INDEX "ix_ConformationalEnsemble_principal_motions_ConformationalEnsemble_id" ON "ConformationalEnsemble_principal_motions" ("ConformationalEnsemble_id");
+);CREATE INDEX "ix_ConformationalEnsemble_principal_motions_ConformationalEnsemble_id" ON "ConformationalEnsemble_principal_motions" ("ConformationalEnsemble_id");CREATE INDEX "ix_ConformationalEnsemble_principal_motions_principal_motions" ON "ConformationalEnsemble_principal_motions" (principal_motions);
 CREATE TABLE "EvolutionaryConservation_conserved_residues" (
 	"EvolutionaryConservation_id" TEXT,
 	conserved_residues TEXT,
 	PRIMARY KEY ("EvolutionaryConservation_id", conserved_residues),
 	FOREIGN KEY("EvolutionaryConservation_id") REFERENCES "EvolutionaryConservation" (id)
-);CREATE INDEX "ix_EvolutionaryConservation_conserved_residues_conserved_residues" ON "EvolutionaryConservation_conserved_residues" (conserved_residues);CREATE INDEX "ix_EvolutionaryConservation_conserved_residues_EvolutionaryConservation_id" ON "EvolutionaryConservation_conserved_residues" ("EvolutionaryConservation_id");
+);CREATE INDEX "ix_EvolutionaryConservation_conserved_residues_EvolutionaryConservation_id" ON "EvolutionaryConservation_conserved_residues" ("EvolutionaryConservation_id");CREATE INDEX "ix_EvolutionaryConservation_conserved_residues_conserved_residues" ON "EvolutionaryConservation_conserved_residues" (conserved_residues);
 CREATE TABLE "EvolutionaryConservation_variable_residues" (
 	"EvolutionaryConservation_id" TEXT,
 	variable_residues TEXT,
@@ -3786,7 +4229,7 @@ CREATE TABLE "EvolutionaryConservation_publication_ids" (
 	publication_ids TEXT,
 	PRIMARY KEY ("EvolutionaryConservation_id", publication_ids),
 	FOREIGN KEY("EvolutionaryConservation_id") REFERENCES "EvolutionaryConservation" (id)
-);CREATE INDEX "ix_EvolutionaryConservation_publication_ids_publication_ids" ON "EvolutionaryConservation_publication_ids" (publication_ids);CREATE INDEX "ix_EvolutionaryConservation_publication_ids_EvolutionaryConservation_id" ON "EvolutionaryConservation_publication_ids" ("EvolutionaryConservation_id");
+);CREATE INDEX "ix_EvolutionaryConservation_publication_ids_EvolutionaryConservation_id" ON "EvolutionaryConservation_publication_ids" ("EvolutionaryConservation_id");CREATE INDEX "ix_EvolutionaryConservation_publication_ids_publication_ids" ON "EvolutionaryConservation_publication_ids" (publication_ids);
 CREATE TABLE "StudyPublicationAssociation" (
 	id INTEGER NOT NULL,
 	study_id TEXT NOT NULL,
@@ -3819,35 +4262,6 @@ CREATE TABLE "Instrument" (
 	FOREIGN KEY(facility_organization_id) REFERENCES "Organization" (id),
 	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id)
 );CREATE INDEX "ix_Instrument_id" ON "Instrument" (id);
-CREATE TABLE "TiltSeries" (
-	experiment_id TEXT NOT NULL,
-	run_name TEXT,
-	file_id TEXT,
-	binning_from_frames FLOAT,
-	aligned_tilt_series_binning INTEGER,
-	is_aligned BOOLEAN,
-	tilt_series_quality INTEGER,
-	microscope_image_corrector TEXT,
-	related_empiar_entry TEXT,
-	id TEXT NOT NULL,
-	title TEXT,
-	description TEXT,
-	"Dataset_id" TEXT,
-	acquisition_id INTEGER,
-	pixel_size_id INTEGER,
-	dimensions_x_id INTEGER,
-	dimensions_y_id INTEGER,
-	dimensions_z_id INTEGER,
-	PRIMARY KEY (id),
-	FOREIGN KEY(experiment_id) REFERENCES "ExperimentRun" (id),
-	FOREIGN KEY(file_id) REFERENCES "DataFile" (id),
-	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id),
-	FOREIGN KEY(acquisition_id) REFERENCES "TiltSeriesAcquisition" (id),
-	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_z_id) REFERENCES "QuantityValue" (id)
-);CREATE INDEX "ix_TiltSeries_id" ON "TiltSeries" (id);
 CREATE TABLE "StudySampleAssociation" (
 	id INTEGER NOT NULL,
 	study_id TEXT NOT NULL,
@@ -3880,30 +4294,6 @@ CREATE TABLE "StudyWorkflowAssociation" (
 	FOREIGN KEY(workflow_id) REFERENCES "WorkflowRun" (id),
 	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id)
 );CREATE INDEX "ix_StudyWorkflowAssociation_id" ON "StudyWorkflowAssociation" (id);
-CREATE TABLE "WorkflowInputAssociation" (
-	id INTEGER NOT NULL,
-	workflow_id TEXT NOT NULL,
-	file_id TEXT NOT NULL,
-	input_type VARCHAR(21),
-	"Dataset_id" TEXT,
-	PRIMARY KEY (id),
-	FOREIGN KEY(workflow_id) REFERENCES "WorkflowRun" (id),
-	FOREIGN KEY(file_id) REFERENCES "DataFile" (id),
-	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id)
-);CREATE INDEX "ix_WorkflowInputAssociation_id" ON "WorkflowInputAssociation" (id);
-CREATE TABLE "WorkflowOutputAssociation" (
-	id INTEGER NOT NULL,
-	workflow_id TEXT NOT NULL,
-	file_id TEXT NOT NULL,
-	output_type VARCHAR(21),
-	conformational_state TEXT,
-	number_of_particles INTEGER,
-	"Dataset_id" TEXT,
-	PRIMARY KEY (id),
-	FOREIGN KEY(workflow_id) REFERENCES "WorkflowRun" (id),
-	FOREIGN KEY(file_id) REFERENCES "DataFile" (id),
-	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id)
-);CREATE INDEX "ix_WorkflowOutputAssociation_id" ON "WorkflowOutputAssociation" (id);
 CREATE TABLE "StudyPersonAssociation" (
 	id INTEGER NOT NULL,
 	study_id TEXT NOT NULL,
@@ -3911,6 +4301,7 @@ CREATE TABLE "StudyPersonAssociation" (
 	role VARCHAR(22),
 	author_position INTEGER,
 	corresponding BOOLEAN,
+	primary_author BOOLEAN,
 	"Dataset_id" TEXT,
 	PRIMARY KEY (id),
 	FOREIGN KEY(study_id) REFERENCES "Study" (id),
@@ -4175,26 +4566,31 @@ CREATE TABLE "Study_keywords" (
 	keywords TEXT,
 	PRIMARY KEY ("Study_id", keywords),
 	FOREIGN KEY("Study_id") REFERENCES "Study" (id)
-);CREATE INDEX "ix_Study_keywords_Study_id" ON "Study_keywords" ("Study_id");CREATE INDEX "ix_Study_keywords_keywords" ON "Study_keywords" (keywords);
+);CREATE INDEX "ix_Study_keywords_keywords" ON "Study_keywords" (keywords);CREATE INDEX "ix_Study_keywords_Study_id" ON "Study_keywords" ("Study_id");
 CREATE TABLE "Publication_authors" (
 	"Publication_id" TEXT,
 	authors TEXT,
 	PRIMARY KEY ("Publication_id", authors),
 	FOREIGN KEY("Publication_id") REFERENCES "Publication" (id)
 );CREATE INDEX "ix_Publication_authors_Publication_id" ON "Publication_authors" ("Publication_id");CREATE INDEX "ix_Publication_authors_authors" ON "Publication_authors" (authors);
-CREATE TABLE "WorkflowRun_output_files" (
-	"WorkflowRun_id" TEXT,
-	output_files_id TEXT,
-	PRIMARY KEY ("WorkflowRun_id", output_files_id),
-	FOREIGN KEY("WorkflowRun_id") REFERENCES "WorkflowRun" (id),
-	FOREIGN KEY(output_files_id) REFERENCES "DataFile" (id)
-);CREATE INDEX "ix_WorkflowRun_output_files_WorkflowRun_id" ON "WorkflowRun_output_files" ("WorkflowRun_id");CREATE INDEX "ix_WorkflowRun_output_files_output_files_id" ON "WorkflowRun_output_files" (output_files_id);
 CREATE TABLE "FTIRImage_molecular_signatures" (
 	"FTIRImage_id" TEXT,
 	molecular_signatures TEXT,
 	PRIMARY KEY ("FTIRImage_id", molecular_signatures),
 	FOREIGN KEY("FTIRImage_id") REFERENCES "FTIRImage" (id)
 );CREATE INDEX "ix_FTIRImage_molecular_signatures_FTIRImage_id" ON "FTIRImage_molecular_signatures" ("FTIRImage_id");CREATE INDEX "ix_FTIRImage_molecular_signatures_molecular_signatures" ON "FTIRImage_molecular_signatures" (molecular_signatures);
+CREATE TABLE "OpticalImage_color_channels" (
+	"OpticalImage_id" TEXT,
+	color_channels TEXT,
+	PRIMARY KEY ("OpticalImage_id", color_channels),
+	FOREIGN KEY("OpticalImage_id") REFERENCES "OpticalImage" (id)
+);CREATE INDEX "ix_OpticalImage_color_channels_color_channels" ON "OpticalImage_color_channels" (color_channels);CREATE INDEX "ix_OpticalImage_color_channels_OpticalImage_id" ON "OpticalImage_color_channels" ("OpticalImage_id");
+CREATE TABLE "XRFImage_elements_measured" (
+	"XRFImage_id" TEXT,
+	elements_measured TEXT,
+	PRIMARY KEY ("XRFImage_id", elements_measured),
+	FOREIGN KEY("XRFImage_id") REFERENCES "XRFImage" (id)
+);CREATE INDEX "ix_XRFImage_elements_measured_elements_measured" ON "XRFImage_elements_measured" (elements_measured);CREATE INDEX "ix_XRFImage_elements_measured_XRFImage_id" ON "XRFImage_elements_measured" ("XRFImage_id");
 CREATE TABLE "SampleProteinAssociation_chain_ids" (
 	"SampleProteinAssociation_id" INTEGER,
 	chain_ids TEXT,
@@ -4206,7 +4602,7 @@ CREATE TABLE "SampleProteinAssociation_modifications" (
 	modifications TEXT,
 	PRIMARY KEY ("SampleProteinAssociation_id", modifications),
 	FOREIGN KEY("SampleProteinAssociation_id") REFERENCES "SampleProteinAssociation" (id)
-);CREATE INDEX "ix_SampleProteinAssociation_modifications_modifications" ON "SampleProteinAssociation_modifications" (modifications);CREATE INDEX "ix_SampleProteinAssociation_modifications_SampleProteinAssociation_id" ON "SampleProteinAssociation_modifications" ("SampleProteinAssociation_id");
+);CREATE INDEX "ix_SampleProteinAssociation_modifications_SampleProteinAssociation_id" ON "SampleProteinAssociation_modifications" ("SampleProteinAssociation_id");CREATE INDEX "ix_SampleProteinAssociation_modifications_modifications" ON "SampleProteinAssociation_modifications" (modifications);
 CREATE TABLE "SampleNucleicAcidAssociation_chain_ids" (
 	"SampleNucleicAcidAssociation_id" INTEGER,
 	chain_ids TEXT,
@@ -4218,13 +4614,13 @@ CREATE TABLE "SampleNucleicAcidAssociation_modifications" (
 	modifications TEXT,
 	PRIMARY KEY ("SampleNucleicAcidAssociation_id", modifications),
 	FOREIGN KEY("SampleNucleicAcidAssociation_id") REFERENCES "SampleNucleicAcidAssociation" (id)
-);CREATE INDEX "ix_SampleNucleicAcidAssociation_modifications_SampleNucleicAcidAssociation_id" ON "SampleNucleicAcidAssociation_modifications" ("SampleNucleicAcidAssociation_id");CREATE INDEX "ix_SampleNucleicAcidAssociation_modifications_modifications" ON "SampleNucleicAcidAssociation_modifications" (modifications);
+);CREATE INDEX "ix_SampleNucleicAcidAssociation_modifications_modifications" ON "SampleNucleicAcidAssociation_modifications" (modifications);CREATE INDEX "ix_SampleNucleicAcidAssociation_modifications_SampleNucleicAcidAssociation_id" ON "SampleNucleicAcidAssociation_modifications" ("SampleNucleicAcidAssociation_id");
 CREATE TABLE "SampleComponentInteraction_evidence" (
 	"SampleComponentInteraction_id" INTEGER,
 	evidence VARCHAR(14),
 	PRIMARY KEY ("SampleComponentInteraction_id", evidence),
 	FOREIGN KEY("SampleComponentInteraction_id") REFERENCES "SampleComponentInteraction" (id)
-);CREATE INDEX "ix_SampleComponentInteraction_evidence_evidence" ON "SampleComponentInteraction_evidence" (evidence);CREATE INDEX "ix_SampleComponentInteraction_evidence_SampleComponentInteraction_id" ON "SampleComponentInteraction_evidence" ("SampleComponentInteraction_id");
+);CREATE INDEX "ix_SampleComponentInteraction_evidence_SampleComponentInteraction_id" ON "SampleComponentInteraction_evidence" ("SampleComponentInteraction_id");CREATE INDEX "ix_SampleComponentInteraction_evidence_evidence" ON "SampleComponentInteraction_evidence" (evidence);
 CREATE TABLE "ConformationalState_pdb_entries" (
 	"ConformationalState_id" INTEGER,
 	pdb_entries TEXT,
@@ -4236,303 +4632,13 @@ CREATE TABLE "ConformationalState_characteristic_features" (
 	characteristic_features TEXT,
 	PRIMARY KEY ("ConformationalState_id", characteristic_features),
 	FOREIGN KEY("ConformationalState_id") REFERENCES "ConformationalState" (id)
-);CREATE INDEX "ix_ConformationalState_characteristic_features_characteristic_features" ON "ConformationalState_characteristic_features" (characteristic_features);CREATE INDEX "ix_ConformationalState_characteristic_features_ConformationalState_id" ON "ConformationalState_characteristic_features" ("ConformationalState_id");
+);CREATE INDEX "ix_ConformationalState_characteristic_features_ConformationalState_id" ON "ConformationalState_characteristic_features" ("ConformationalState_id");CREATE INDEX "ix_ConformationalState_characteristic_features_characteristic_features" ON "ConformationalState_characteristic_features" (characteristic_features);
 CREATE TABLE "AggregatedProteinView_pdb_entries" (
 	"AggregatedProteinView_id" TEXT,
 	pdb_entries TEXT,
 	PRIMARY KEY ("AggregatedProteinView_id", pdb_entries),
 	FOREIGN KEY("AggregatedProteinView_id") REFERENCES "AggregatedProteinView" (id)
-);CREATE INDEX "ix_AggregatedProteinView_pdb_entries_pdb_entries" ON "AggregatedProteinView_pdb_entries" (pdb_entries);CREATE INDEX "ix_AggregatedProteinView_pdb_entries_AggregatedProteinView_id" ON "AggregatedProteinView_pdb_entries" ("AggregatedProteinView_id");
-CREATE TABLE "TiltSeriesAlignment" (
-	tilt_series_id TEXT NOT NULL,
-	alignment_type VARCHAR(16),
-	alignment_method VARCHAR(19),
-	software_name TEXT,
-	workflow_id TEXT,
-	id TEXT NOT NULL,
-	title TEXT,
-	description TEXT,
-	"Dataset_id" TEXT,
-	volume_dimension_x_id INTEGER,
-	volume_dimension_y_id INTEGER,
-	volume_dimension_z_id INTEGER,
-	volume_offset_x_id INTEGER,
-	volume_offset_y_id INTEGER,
-	volume_offset_z_id INTEGER,
-	x_rotation_offset_id INTEGER,
-	tilt_offset_id INTEGER,
-	affine_transformation_matrix_id INTEGER,
-	PRIMARY KEY (id),
-	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
-	FOREIGN KEY(workflow_id) REFERENCES "WorkflowRun" (id),
-	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id),
-	FOREIGN KEY(volume_dimension_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(volume_dimension_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(volume_dimension_z_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(volume_offset_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(volume_offset_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(volume_offset_z_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(x_rotation_offset_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(tilt_offset_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(affine_transformation_matrix_id) REFERENCES "Matrix4x4" (id)
-);CREATE INDEX "ix_TiltSeriesAlignment_id" ON "TiltSeriesAlignment" (id);
-CREATE TABLE "Image2D" (
-	tilt_series_id TEXT,
-	tilt_index INTEGER,
-	acquisition_order INTEGER,
-	image_type TEXT,
-	file_name TEXT NOT NULL,
-	acquisition_date TEXT,
-	id TEXT NOT NULL,
-	title TEXT,
-	description TEXT,
-	defocus_id INTEGER,
-	astigmatism_id INTEGER,
-	tilt_angle_id INTEGER,
-	accumulated_dose_id INTEGER,
-	pixel_size_id INTEGER,
-	dimensions_x_id INTEGER,
-	dimensions_y_id INTEGER,
-	exposure_time_id INTEGER,
-	dose_id INTEGER,
-	PRIMARY KEY (id),
-	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
-	FOREIGN KEY(defocus_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(astigmatism_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(tilt_angle_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(accumulated_dose_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
-);CREATE INDEX "ix_Image2D_id" ON "Image2D" (id);
-CREATE TABLE "Movie" (
-	super_resolution BOOLEAN,
-	timestamp TEXT,
-	grid_square_id TEXT,
-	hole_id TEXT,
-	acquisition_group TEXT,
-	tilt_series_id TEXT,
-	tilt_index INTEGER,
-	acquisition_order INTEGER,
-	image_type TEXT,
-	file_name TEXT NOT NULL,
-	acquisition_date TEXT,
-	id TEXT NOT NULL,
-	title TEXT,
-	description TEXT,
-	frames_id INTEGER,
-	pixel_size_unbinned_id INTEGER,
-	stage_position_x_id INTEGER,
-	stage_position_y_id INTEGER,
-	stage_position_z_id INTEGER,
-	nominal_defocus_id INTEGER,
-	dose_per_frame_id INTEGER,
-	beam_shift_x_id INTEGER,
-	beam_shift_y_id INTEGER,
-	ice_thickness_estimate_id INTEGER,
-	defocus_id INTEGER,
-	astigmatism_id INTEGER,
-	tilt_angle_id INTEGER,
-	accumulated_dose_id INTEGER,
-	pixel_size_id INTEGER,
-	dimensions_x_id INTEGER,
-	dimensions_y_id INTEGER,
-	exposure_time_id INTEGER,
-	dose_id INTEGER,
-	PRIMARY KEY (id),
-	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
-	FOREIGN KEY(frames_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(pixel_size_unbinned_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(stage_position_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(stage_position_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(stage_position_z_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(nominal_defocus_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dose_per_frame_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(beam_shift_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(beam_shift_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(ice_thickness_estimate_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(defocus_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(astigmatism_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(tilt_angle_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(accumulated_dose_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
-);CREATE INDEX "ix_Movie_id" ON "Movie" (id);
-CREATE TABLE "Micrograph" (
-	origin_movie_id TEXT,
-	tilt_series_id TEXT,
-	tilt_index INTEGER,
-	acquisition_order INTEGER,
-	image_type TEXT,
-	file_name TEXT NOT NULL,
-	acquisition_date TEXT,
-	id TEXT NOT NULL,
-	title TEXT,
-	description TEXT,
-	dose_id INTEGER,
-	defocus_u_id INTEGER,
-	defocus_v_id INTEGER,
-	astigmatism_angle_id INTEGER,
-	resolution_fit_limit_id INTEGER,
-	ctf_quality_score_id INTEGER,
-	phase_shift_id INTEGER,
-	defocus_id INTEGER,
-	astigmatism_id INTEGER,
-	tilt_angle_id INTEGER,
-	accumulated_dose_id INTEGER,
-	pixel_size_id INTEGER,
-	dimensions_x_id INTEGER,
-	dimensions_y_id INTEGER,
-	exposure_time_id INTEGER,
-	PRIMARY KEY (id),
-	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
-	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(defocus_u_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(defocus_v_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(astigmatism_angle_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(resolution_fit_limit_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(ctf_quality_score_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(phase_shift_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(defocus_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(astigmatism_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(tilt_angle_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(accumulated_dose_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id)
-);CREATE INDEX "ix_Micrograph_id" ON "Micrograph" (id);
-CREATE TABLE "FluorescenceImage" (
-	excitation_filter TEXT,
-	emission_filter TEXT,
-	fluorophore TEXT,
-	channel_name TEXT,
-	tilt_series_id TEXT,
-	tilt_index INTEGER,
-	acquisition_order INTEGER,
-	image_type TEXT,
-	file_name TEXT NOT NULL,
-	acquisition_date TEXT,
-	id TEXT NOT NULL,
-	title TEXT,
-	description TEXT,
-	excitation_wavelength_id INTEGER,
-	emission_wavelength_id INTEGER,
-	laser_power_id INTEGER,
-	pinhole_size_id INTEGER,
-	quantum_yield_id INTEGER,
-	defocus_id INTEGER,
-	astigmatism_id INTEGER,
-	tilt_angle_id INTEGER,
-	accumulated_dose_id INTEGER,
-	pixel_size_id INTEGER,
-	dimensions_x_id INTEGER,
-	dimensions_y_id INTEGER,
-	exposure_time_id INTEGER,
-	dose_id INTEGER,
-	PRIMARY KEY (id),
-	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
-	FOREIGN KEY(excitation_wavelength_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(emission_wavelength_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(laser_power_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(pinhole_size_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(quantum_yield_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(defocus_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(astigmatism_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(tilt_angle_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(accumulated_dose_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
-);CREATE INDEX "ix_FluorescenceImage_id" ON "FluorescenceImage" (id);
-CREATE TABLE "OpticalImage" (
-	illumination_type VARCHAR(14),
-	white_balance TEXT,
-	contrast_method TEXT,
-	tilt_series_id TEXT,
-	tilt_index INTEGER,
-	acquisition_order INTEGER,
-	image_type TEXT,
-	file_name TEXT NOT NULL,
-	acquisition_date TEXT,
-	id TEXT NOT NULL,
-	title TEXT,
-	description TEXT,
-	magnification_id INTEGER,
-	numerical_aperture_id INTEGER,
-	defocus_id INTEGER,
-	astigmatism_id INTEGER,
-	tilt_angle_id INTEGER,
-	accumulated_dose_id INTEGER,
-	pixel_size_id INTEGER,
-	dimensions_x_id INTEGER,
-	dimensions_y_id INTEGER,
-	exposure_time_id INTEGER,
-	dose_id INTEGER,
-	PRIMARY KEY (id),
-	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
-	FOREIGN KEY(magnification_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(numerical_aperture_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(defocus_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(astigmatism_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(tilt_angle_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(accumulated_dose_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
-);CREATE INDEX "ix_OpticalImage_id" ON "OpticalImage" (id);
-CREATE TABLE "XRFImage" (
-	source_type VARCHAR(14),
-	detector_technology VARCHAR(24),
-	detector_model TEXT,
-	calibration_standard TEXT,
-	tilt_series_id TEXT,
-	tilt_index INTEGER,
-	acquisition_order INTEGER,
-	image_type TEXT,
-	file_name TEXT NOT NULL,
-	acquisition_date TEXT,
-	id TEXT NOT NULL,
-	title TEXT,
-	description TEXT,
-	beam_energy_id INTEGER,
-	beam_size_id INTEGER,
-	dwell_time_id INTEGER,
-	flux_id INTEGER,
-	defocus_id INTEGER,
-	astigmatism_id INTEGER,
-	tilt_angle_id INTEGER,
-	accumulated_dose_id INTEGER,
-	pixel_size_id INTEGER,
-	dimensions_x_id INTEGER,
-	dimensions_y_id INTEGER,
-	exposure_time_id INTEGER,
-	dose_id INTEGER,
-	PRIMARY KEY (id),
-	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
-	FOREIGN KEY(beam_energy_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(beam_size_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dwell_time_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(flux_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(defocus_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(astigmatism_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(tilt_angle_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(accumulated_dose_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
-);CREATE INDEX "ix_XRFImage_id" ON "XRFImage" (id);
+);CREATE INDEX "ix_AggregatedProteinView_pdb_entries_AggregatedProteinView_id" ON "AggregatedProteinView_pdb_entries" ("AggregatedProteinView_id");CREATE INDEX "ix_AggregatedProteinView_pdb_entries_pdb_entries" ON "AggregatedProteinView_pdb_entries" (pdb_entries);
 CREATE TABLE "ExperimentInstrumentAssociation" (
 	id INTEGER NOT NULL,
 	experiment_id TEXT NOT NULL,
@@ -4565,6 +4671,9 @@ CREATE TABLE "TextValue" (
 	"BeamlineInstrument_id" TEXT,
 	"ExperimentRun_id" TEXT,
 	"WorkflowRun_id" TEXT,
+	"TiltSeries_id" TEXT,
+	"TiltSeriesAlignment_id" TEXT,
+	"Tomogram_id" TEXT,
 	"SpatialAnnotation_id" TEXT,
 	attribute_uid INTEGER,
 	PRIMARY KEY (id),
@@ -4584,6 +4693,9 @@ CREATE TABLE "TextValue" (
 	FOREIGN KEY("BeamlineInstrument_id") REFERENCES "BeamlineInstrument" (id),
 	FOREIGN KEY("ExperimentRun_id") REFERENCES "ExperimentRun" (id),
 	FOREIGN KEY("WorkflowRun_id") REFERENCES "WorkflowRun" (id),
+	FOREIGN KEY("TiltSeries_id") REFERENCES "TiltSeries" (id),
+	FOREIGN KEY("TiltSeriesAlignment_id") REFERENCES "TiltSeriesAlignment" (id),
+	FOREIGN KEY("Tomogram_id") REFERENCES "Tomogram" (id),
 	FOREIGN KEY("SpatialAnnotation_id") REFERENCES "SpatialAnnotation" (id),
 	FOREIGN KEY(attribute_uid) REFERENCES "Attribute" (uid)
 );CREATE INDEX "ix_TextValue_id" ON "TextValue" (id);
@@ -4638,13 +4750,13 @@ CREATE TABLE "FunctionalSite_go_terms" (
 	go_terms TEXT,
 	PRIMARY KEY ("FunctionalSite_id", go_terms),
 	FOREIGN KEY("FunctionalSite_id") REFERENCES "FunctionalSite" (id)
-);CREATE INDEX "ix_FunctionalSite_go_terms_FunctionalSite_id" ON "FunctionalSite_go_terms" ("FunctionalSite_id");CREATE INDEX "ix_FunctionalSite_go_terms_go_terms" ON "FunctionalSite_go_terms" (go_terms);
+);CREATE INDEX "ix_FunctionalSite_go_terms_go_terms" ON "FunctionalSite_go_terms" (go_terms);CREATE INDEX "ix_FunctionalSite_go_terms_FunctionalSite_id" ON "FunctionalSite_go_terms" ("FunctionalSite_id");
 CREATE TABLE "FunctionalSite_publication_ids" (
 	"FunctionalSite_id" TEXT,
 	publication_ids TEXT,
 	PRIMARY KEY ("FunctionalSite_id", publication_ids),
 	FOREIGN KEY("FunctionalSite_id") REFERENCES "FunctionalSite" (id)
-);CREATE INDEX "ix_FunctionalSite_publication_ids_publication_ids" ON "FunctionalSite_publication_ids" (publication_ids);CREATE INDEX "ix_FunctionalSite_publication_ids_FunctionalSite_id" ON "FunctionalSite_publication_ids" ("FunctionalSite_id");
+);CREATE INDEX "ix_FunctionalSite_publication_ids_FunctionalSite_id" ON "FunctionalSite_publication_ids" ("FunctionalSite_id");CREATE INDEX "ix_FunctionalSite_publication_ids_publication_ids" ON "FunctionalSite_publication_ids" (publication_ids);
 CREATE TABLE "StructuralFeature_publication_ids" (
 	"StructuralFeature_id" TEXT,
 	publication_ids TEXT,
@@ -4662,19 +4774,19 @@ CREATE TABLE "ProteinProteinInteraction_partner_interface_residues" (
 	partner_interface_residues TEXT,
 	PRIMARY KEY ("ProteinProteinInteraction_id", partner_interface_residues),
 	FOREIGN KEY("ProteinProteinInteraction_id") REFERENCES "ProteinProteinInteraction" (id)
-);CREATE INDEX "ix_ProteinProteinInteraction_partner_interface_residues_partner_interface_residues" ON "ProteinProteinInteraction_partner_interface_residues" (partner_interface_residues);CREATE INDEX "ix_ProteinProteinInteraction_partner_interface_residues_ProteinProteinInteraction_id" ON "ProteinProteinInteraction_partner_interface_residues" ("ProteinProteinInteraction_id");
+);CREATE INDEX "ix_ProteinProteinInteraction_partner_interface_residues_ProteinProteinInteraction_id" ON "ProteinProteinInteraction_partner_interface_residues" ("ProteinProteinInteraction_id");CREATE INDEX "ix_ProteinProteinInteraction_partner_interface_residues_partner_interface_residues" ON "ProteinProteinInteraction_partner_interface_residues" (partner_interface_residues);
 CREATE TABLE "ProteinProteinInteraction_interaction_evidence" (
 	"ProteinProteinInteraction_id" TEXT,
 	interaction_evidence VARCHAR(14),
 	PRIMARY KEY ("ProteinProteinInteraction_id", interaction_evidence),
 	FOREIGN KEY("ProteinProteinInteraction_id") REFERENCES "ProteinProteinInteraction" (id)
-);CREATE INDEX "ix_ProteinProteinInteraction_interaction_evidence_interaction_evidence" ON "ProteinProteinInteraction_interaction_evidence" (interaction_evidence);CREATE INDEX "ix_ProteinProteinInteraction_interaction_evidence_ProteinProteinInteraction_id" ON "ProteinProteinInteraction_interaction_evidence" ("ProteinProteinInteraction_id");
+);CREATE INDEX "ix_ProteinProteinInteraction_interaction_evidence_ProteinProteinInteraction_id" ON "ProteinProteinInteraction_interaction_evidence" ("ProteinProteinInteraction_id");CREATE INDEX "ix_ProteinProteinInteraction_interaction_evidence_interaction_evidence" ON "ProteinProteinInteraction_interaction_evidence" (interaction_evidence);
 CREATE TABLE "ProteinProteinInteraction_publication_ids" (
 	"ProteinProteinInteraction_id" TEXT,
 	publication_ids TEXT,
 	PRIMARY KEY ("ProteinProteinInteraction_id", publication_ids),
 	FOREIGN KEY("ProteinProteinInteraction_id") REFERENCES "ProteinProteinInteraction" (id)
-);CREATE INDEX "ix_ProteinProteinInteraction_publication_ids_ProteinProteinInteraction_id" ON "ProteinProteinInteraction_publication_ids" ("ProteinProteinInteraction_id");CREATE INDEX "ix_ProteinProteinInteraction_publication_ids_publication_ids" ON "ProteinProteinInteraction_publication_ids" (publication_ids);
+);CREATE INDEX "ix_ProteinProteinInteraction_publication_ids_publication_ids" ON "ProteinProteinInteraction_publication_ids" (publication_ids);CREATE INDEX "ix_ProteinProteinInteraction_publication_ids_ProteinProteinInteraction_id" ON "ProteinProteinInteraction_publication_ids" ("ProteinProteinInteraction_id");
 CREATE TABLE "MutationEffect_publication_ids" (
 	"MutationEffect_id" TEXT,
 	publication_ids TEXT,
@@ -4687,101 +4799,9 @@ CREATE TABLE "PostTranslationalModification_publication_ids" (
 	PRIMARY KEY ("PostTranslationalModification_id", publication_ids),
 	FOREIGN KEY("PostTranslationalModification_id") REFERENCES "PostTranslationalModification" (id)
 );CREATE INDEX "ix_PostTranslationalModification_publication_ids_PostTranslationalModification_id" ON "PostTranslationalModification_publication_ids" ("PostTranslationalModification_id");CREATE INDEX "ix_PostTranslationalModification_publication_ids_publication_ids" ON "PostTranslationalModification_publication_ids" (publication_ids);
-CREATE TABLE "TiltSeriesAlignmentParameters" (
-	id INTEGER NOT NULL,
-	alignment_id TEXT NOT NULL,
-	tilt_index INTEGER NOT NULL,
-	"Dataset_id" TEXT,
-	x_offset_id INTEGER,
-	y_offset_id INTEGER,
-	in_plane_rotation_id INTEGER,
-	volume_x_rotation_id INTEGER,
-	alignment_tilt_angle_id INTEGER,
-	PRIMARY KEY (id),
-	FOREIGN KEY(alignment_id) REFERENCES "TiltSeriesAlignment" (id),
-	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id),
-	FOREIGN KEY(x_offset_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(y_offset_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(in_plane_rotation_id) REFERENCES "Matrix2x2" (id),
-	FOREIGN KEY(volume_x_rotation_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(alignment_tilt_angle_id) REFERENCES "QuantityValue" (id)
-);CREATE INDEX "ix_TiltSeriesAlignmentParameters_id" ON "TiltSeriesAlignmentParameters" (id);
-CREATE TABLE "Tomogram" (
-	tilt_series_id TEXT,
-	alignment_id TEXT,
-	reconstruction_method VARCHAR(13),
-	reconstruction_software TEXT,
-	fiducial_alignment_status VARCHAR(12),
-	processing VARCHAR(13),
-	processing_software TEXT,
-	ctf_corrected BOOLEAN,
-	is_author_submitted BOOLEAN,
-	image_type TEXT,
-	file_name TEXT NOT NULL,
-	acquisition_date TEXT,
-	id TEXT NOT NULL,
-	title TEXT,
-	description TEXT,
-	offset_x_id INTEGER,
-	offset_y_id INTEGER,
-	offset_z_id INTEGER,
-	dimensions_z_id INTEGER,
-	voxel_size_id INTEGER,
-	pixel_size_id INTEGER,
-	dimensions_x_id INTEGER,
-	dimensions_y_id INTEGER,
-	exposure_time_id INTEGER,
-	dose_id INTEGER,
-	PRIMARY KEY (id),
-	FOREIGN KEY(tilt_series_id) REFERENCES "TiltSeries" (id),
-	FOREIGN KEY(alignment_id) REFERENCES "TiltSeriesAlignment" (id),
-	FOREIGN KEY(offset_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(offset_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(offset_z_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_z_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(voxel_size_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(pixel_size_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_x_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dimensions_y_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(exposure_time_id) REFERENCES "QuantityValue" (id),
-	FOREIGN KEY(dose_id) REFERENCES "QuantityValue" (id)
-);CREATE INDEX "ix_Tomogram_id" ON "Tomogram" (id);
-CREATE TABLE "TiltSeriesAlignment_file_ids" (
-	"TiltSeriesAlignment_id" TEXT,
-	file_ids_id TEXT,
-	PRIMARY KEY ("TiltSeriesAlignment_id", file_ids_id),
-	FOREIGN KEY("TiltSeriesAlignment_id") REFERENCES "TiltSeriesAlignment" (id),
-	FOREIGN KEY(file_ids_id) REFERENCES "DataFile" (id)
-);CREATE INDEX "ix_TiltSeriesAlignment_file_ids_file_ids_id" ON "TiltSeriesAlignment_file_ids" (file_ids_id);CREATE INDEX "ix_TiltSeriesAlignment_file_ids_TiltSeriesAlignment_id" ON "TiltSeriesAlignment_file_ids" ("TiltSeriesAlignment_id");
-CREATE TABLE "OpticalImage_color_channels" (
-	"OpticalImage_id" TEXT,
-	color_channels TEXT,
-	PRIMARY KEY ("OpticalImage_id", color_channels),
-	FOREIGN KEY("OpticalImage_id") REFERENCES "OpticalImage" (id)
-);CREATE INDEX "ix_OpticalImage_color_channels_OpticalImage_id" ON "OpticalImage_color_channels" ("OpticalImage_id");CREATE INDEX "ix_OpticalImage_color_channels_color_channels" ON "OpticalImage_color_channels" (color_channels);
-CREATE TABLE "XRFImage_elements_measured" (
-	"XRFImage_id" TEXT,
-	elements_measured TEXT,
-	PRIMARY KEY ("XRFImage_id", elements_measured),
-	FOREIGN KEY("XRFImage_id") REFERENCES "XRFImage" (id)
-);CREATE INDEX "ix_XRFImage_elements_measured_XRFImage_id" ON "XRFImage_elements_measured" ("XRFImage_id");CREATE INDEX "ix_XRFImage_elements_measured_elements_measured" ON "XRFImage_elements_measured" (elements_measured);
 CREATE TABLE "LigandInteraction_binding_site_residues" (
 	"LigandInteraction_id" INTEGER,
 	binding_site_residues TEXT,
 	PRIMARY KEY ("LigandInteraction_id", binding_site_residues),
 	FOREIGN KEY("LigandInteraction_id") REFERENCES "LigandInteraction" (id)
 );CREATE INDEX "ix_LigandInteraction_binding_site_residues_binding_site_residues" ON "LigandInteraction_binding_site_residues" (binding_site_residues);CREATE INDEX "ix_LigandInteraction_binding_site_residues_LigandInteraction_id" ON "LigandInteraction_binding_site_residues" ("LigandInteraction_id");
-CREATE TABLE "AnnotationFileReconstructionAssociation" (
-	id INTEGER NOT NULL,
-	file_id TEXT NOT NULL,
-	tomogram_id TEXT,
-	alignment_id TEXT,
-	"Dataset_id" TEXT,
-	voxel_spacing_id INTEGER,
-	PRIMARY KEY (id),
-	FOREIGN KEY(file_id) REFERENCES "DataFile" (id),
-	FOREIGN KEY(tomogram_id) REFERENCES "Tomogram" (id),
-	FOREIGN KEY(alignment_id) REFERENCES "TiltSeriesAlignment" (id),
-	FOREIGN KEY("Dataset_id") REFERENCES "Dataset" (id),
-	FOREIGN KEY(voxel_spacing_id) REFERENCES "QuantityValue" (id)
-);CREATE INDEX "ix_AnnotationFileReconstructionAssociation_id" ON "AnnotationFileReconstructionAssociation" (id);

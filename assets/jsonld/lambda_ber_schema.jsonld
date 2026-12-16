@@ -115,12 +115,36 @@
       "prefix_reference": "http://purl.obolibrary.org/obo/HsapDv_"
     },
     {
+      "prefix_prefix": "MmusDv",
+      "prefix_reference": "http://purl.obolibrary.org/obo/MmusDv_"
+    },
+    {
+      "prefix_prefix": "WBls",
+      "prefix_reference": "http://purl.obolibrary.org/obo/WBls_"
+    },
+    {
+      "prefix_prefix": "WBbt",
+      "prefix_reference": "http://purl.obolibrary.org/obo/WBbt_"
+    },
+    {
+      "prefix_prefix": "BTO",
+      "prefix_reference": "http://purl.obolibrary.org/obo/BTO_"
+    },
+    {
+      "prefix_prefix": "PATO",
+      "prefix_reference": "http://purl.obolibrary.org/obo/PATO_"
+    },
+    {
       "prefix_prefix": "CVCL",
       "prefix_reference": "https://www.cellosaurus.org/CVCL_"
     },
     {
       "prefix_prefix": "nsls2",
       "prefix_reference": "https://github.com/NSLS2/BER-LAMBDA/"
+    },
+    {
+      "prefix_prefix": "cdp",
+      "prefix_reference": "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#"
     },
     {
       "prefix_prefix": "imgCIF",
@@ -1279,19 +1303,70 @@
         },
         {
           "text": "virus",
-          "description": "Viral particle"
+          "description": "Viral particle",
+          "close_mappings": [
+            "cdp:sample_type_enum.virus"
+          ]
         },
         {
           "text": "organelle",
-          "description": "Cellular organelle"
+          "description": "Cellular organelle",
+          "close_mappings": [
+            "cdp:sample_type_enum.organelle"
+          ]
         },
         {
           "text": "cell",
-          "description": "Whole cell, as for cryo-electron tomography of a lamella"
+          "description": "Whole cell, as for cryo-electron tomography of a lamella",
+          "exact_mappings": [
+            "cdp:sample_type_enum.cell"
+          ],
+          "narrow_mappings": [
+            "cdp:sample_type_enum.cell_line",
+            "cdp:sample_type_enum.primary_cell_culture"
+          ]
         },
         {
           "text": "tissue",
-          "description": "Tissue or tissue section"
+          "description": "Tissue or tissue section",
+          "exact_mappings": [
+            "cdp:sample_type_enum.tissue"
+          ]
+        },
+        {
+          "text": "organism",
+          "description": "Whole small multicellular organism, or sections through one",
+          "exact_mappings": [
+            "cdp:sample_type_enum.organism"
+          ]
+        },
+        {
+          "text": "organoid",
+          "description": "Organoid, or sections through one",
+          "exact_mappings": [
+            "cdp:sample_type_enum.organoid"
+          ]
+        },
+        {
+          "text": "in_vitro",
+          "description": "Reconstituted system or mixture made outside a cell, such as purified proteins added to a lysate",
+          "exact_mappings": [
+            "cdp:sample_type_enum.in_vitro"
+          ]
+        },
+        {
+          "text": "in_silico",
+          "description": "Simulated specimen that never existed physically",
+          "exact_mappings": [
+            "cdp:sample_type_enum.in_silico"
+          ]
+        },
+        {
+          "text": "other",
+          "description": "Any other kind of sample; say what it is in the description",
+          "exact_mappings": [
+            "cdp:sample_type_enum.other"
+          ]
         }
       ]
     },
@@ -2848,6 +2923,9 @@
           "description": "Electron/photon counting mode",
           "comments": [
             "Individual electron/photon events are counted"
+          ],
+          "exact_mappings": [
+            "cdp:tiltseries_camera_acquire_mode_enum.counting"
           ]
         },
         {
@@ -2862,15 +2940,24 @@
           "description": "Super-resolution mode with oversampling",
           "comments": [
             "Cryo-EM mode with smaller effective pixel size via oversampling"
+          ],
+          "exact_mappings": [
+            "cdp:tiltseries_camera_acquire_mode_enum.superresolution"
           ]
         },
         {
           "text": "linear",
-          "description": "Linear response mode"
+          "description": "Linear response mode",
+          "exact_mappings": [
+            "cdp:tiltseries_camera_acquire_mode_enum.linear"
+          ]
         },
         {
           "text": "correlated_double_sampling",
-          "description": "Correlated double sampling mode"
+          "description": "Correlated double sampling mode",
+          "exact_mappings": [
+            "cdp:tiltseries_camera_acquire_mode_enum.cds"
+          ]
         }
       ]
     },
@@ -5196,11 +5283,17 @@
       "permissible_values": [
         {
           "text": "global_alignment",
-          "description": "Only a rigid alignment of each image is available"
+          "description": "Only a rigid alignment of each image is available",
+          "exact_mappings": [
+            "cdp:alignment_type_enum.GLOBAL"
+          ]
         },
         {
           "text": "local_alignment",
-          "description": "A non-rigid alignment of each image is available"
+          "description": "A non-rigid alignment of each image is available",
+          "exact_mappings": [
+            "cdp:alignment_type_enum.LOCAL"
+          ]
         }
       ]
     },
@@ -5215,19 +5308,31 @@
       "permissible_values": [
         {
           "text": "fiducial_based",
-          "description": "Computed from fiducial markers"
+          "description": "Computed from fiducial markers",
+          "exact_mappings": [
+            "cdp:alignment_method_type_enum.fiducial_based"
+          ]
         },
         {
           "text": "patch_tracking",
-          "description": "Computed by tracking patches of the specimen, without fiducials, as IMOD does"
+          "description": "Computed by tracking patches of the specimen, without fiducials, as IMOD does",
+          "close_mappings": [
+            "cdp:alignment_method_type_enum.patch_tracking"
+          ]
         },
         {
           "text": "projection_matching",
-          "description": "Computed by matching the images to projections of a reconstruction, as AreTomo does"
+          "description": "Computed by matching the images to projections of a reconstruction, as AreTomo does",
+          "close_mappings": [
+            "cdp:alignment_method_type_enum.projection_matching"
+          ]
         },
         {
           "text": "simulated",
-          "description": "Derived from the known geometry of a simulated tilt series"
+          "description": "Derived from the known geometry of a simulated tilt series",
+          "exact_mappings": [
+            "cdp:alignment_method_type_enum.simulated"
+          ]
         }
       ]
     },
@@ -5242,11 +5347,17 @@
       "permissible_values": [
         {
           "text": "fiducial",
-          "description": "Aligned with fiducial markers"
+          "description": "Aligned with fiducial markers",
+          "exact_mappings": [
+            "cdp:fiducial_alignment_status_enum.FIDUCIAL"
+          ]
         },
         {
           "text": "non_fiducial",
-          "description": "Aligned without fiducial markers"
+          "description": "Aligned without fiducial markers",
+          "exact_mappings": [
+            "cdp:fiducial_alignment_status_enum.NON_FIDUCIAL"
+          ]
         }
       ]
     },
@@ -5261,23 +5372,38 @@
       "permissible_values": [
         {
           "text": "raw",
-          "description": "Not processed after reconstruction"
+          "description": "Not processed after reconstruction",
+          "exact_mappings": [
+            "cdp:tomogram_processing_enum.raw"
+          ]
         },
         {
           "text": "denoised",
-          "description": "Denoised"
+          "description": "Denoised",
+          "exact_mappings": [
+            "cdp:tomogram_processing_enum.denoised"
+          ]
         },
         {
           "text": "filtered",
-          "description": "Filtered"
+          "description": "Filtered",
+          "exact_mappings": [
+            "cdp:tomogram_processing_enum.filtered"
+          ]
         },
         {
           "text": "filtered_even",
-          "description": "Filtered, and created from the even frames only"
+          "description": "Filtered, and created from the even frames only",
+          "exact_mappings": [
+            "cdp:tomogram_processing_enum.filtered_even"
+          ]
         },
         {
           "text": "filtered_odd",
-          "description": "Filtered, and created from the odd frames only"
+          "description": "Filtered, and created from the odd frames only",
+          "exact_mappings": [
+            "cdp:tomogram_processing_enum.filtered_odd"
+          ]
         }
       ]
     },
@@ -5292,23 +5418,38 @@
       "permissible_values": [
         {
           "text": "wbp",
-          "description": "Weighted back-projection"
+          "description": "Weighted back-projection",
+          "exact_mappings": [
+            "cdp:tomogram_reconstruction_method_enum.WBP"
+          ]
         },
         {
           "text": "sart",
-          "description": "Simultaneous algebraic reconstruction technique"
+          "description": "Simultaneous algebraic reconstruction technique",
+          "exact_mappings": [
+            "cdp:tomogram_reconstruction_method_enum.SART"
+          ]
         },
         {
           "text": "sirt",
-          "description": "Simultaneous iterative reconstruction technique"
+          "description": "Simultaneous iterative reconstruction technique",
+          "exact_mappings": [
+            "cdp:tomogram_reconstruction_method_enum.SIRT"
+          ]
         },
         {
           "text": "fourier_space",
-          "description": "Fourier-space reconstruction"
+          "description": "Fourier-space reconstruction",
+          "exact_mappings": [
+            "cdp:tomogram_reconstruction_method_enum.Fourier%20Space"
+          ]
         },
         {
           "text": "unknown",
-          "description": "The source states that the method is not known; leave the field unset when the source says nothing"
+          "description": "The source states that the method is not known; leave the field unset when the source says nothing",
+          "exact_mappings": [
+            "cdp:tomogram_reconstruction_method_enum.Unknown"
+          ]
         }
       ]
     },
@@ -5323,19 +5464,31 @@
       "permissible_values": [
         {
           "text": "manual",
-          "description": "Made by hand"
+          "description": "Made by hand",
+          "exact_mappings": [
+            "cdp:annotation_method_type_enum.manual"
+          ]
         },
         {
           "text": "automated",
-          "description": "Made by software, with no manual step"
+          "description": "Made by software, with no manual step",
+          "exact_mappings": [
+            "cdp:annotation_method_type_enum.automated"
+          ]
         },
         {
           "text": "hybrid",
-          "description": "Made by software and by hand together, such as a network's prediction that a person corrected"
+          "description": "Made by software and by hand together, such as a network's prediction that a person corrected",
+          "exact_mappings": [
+            "cdp:annotation_method_type_enum.hybrid"
+          ]
         },
         {
           "text": "simulated",
-          "description": "Known from a simulation rather than found in an image"
+          "description": "Known from a simulation rather than found in an image",
+          "exact_mappings": [
+            "cdp:annotation_method_type_enum.simulated"
+          ]
         }
       ]
     },
@@ -5350,23 +5503,38 @@
       "permissible_values": [
         {
           "text": "source_code",
-          "description": "Source code of the method"
+          "description": "Source code of the method",
+          "exact_mappings": [
+            "cdp:annotation_method_link_type_enum.source_code"
+          ]
         },
         {
           "text": "models_weights",
-          "description": "Weights of the trained model used"
+          "description": "Weights of the trained model used",
+          "exact_mappings": [
+            "cdp:annotation_method_link_type_enum.models_weights"
+          ]
         },
         {
           "text": "documentation",
-          "description": "Documentation of the method"
+          "description": "Documentation of the method",
+          "exact_mappings": [
+            "cdp:annotation_method_link_type_enum.documentation"
+          ]
         },
         {
           "text": "website",
-          "description": "Website of the method or tool"
+          "description": "Website of the method or tool",
+          "exact_mappings": [
+            "cdp:annotation_method_link_type_enum.website"
+          ]
         },
         {
           "text": "other",
-          "description": "Any other resource"
+          "description": "Any other resource",
+          "exact_mappings": [
+            "cdp:annotation_method_link_type_enum.other"
+          ]
         }
       ]
     },
@@ -5382,38 +5550,62 @@
       "permissible_values": [
         {
           "text": "point",
-          "description": "A list of positions"
+          "description": "A list of positions",
+          "exact_mappings": [
+            "cdp:annotation_file_shape_type_enum.Point"
+          ]
         },
         {
           "text": "oriented_point",
-          "description": "A list of positions, each with an orientation"
+          "description": "A list of positions, each with an orientation",
+          "exact_mappings": [
+            "cdp:annotation_file_shape_type_enum.OrientedPoint"
+          ]
         },
         {
           "text": "segmentation_mask",
-          "description": "A volume marking which voxels belong to the object"
+          "description": "A volume marking which voxels belong to the object",
+          "exact_mappings": [
+            "cdp:annotation_file_shape_type_enum.SegmentationMask"
+          ]
         },
         {
           "text": "instance_segmentation_mask",
-          "description": "A volume in which each instance of the object has its own label"
+          "description": "A volume in which each instance of the object has its own label",
+          "exact_mappings": [
+            "cdp:annotation_file_shape_type_enum.InstanceSegmentationMask"
+          ]
         },
         {
           "text": "instance_segmentation",
           "description": "A list of points, each labelled with the instance it belongs to",
           "comments": [
             "The portal's description says a volume, but every file it has published for this shape is NDJSON; its volumes are instance_segmentation_mask."
+          ],
+          "close_mappings": [
+            "cdp:annotation_file_shape_type_enum.InstanceSegmentation"
           ]
         },
         {
           "text": "mesh",
-          "description": "A surface mesh"
+          "description": "A surface mesh",
+          "exact_mappings": [
+            "cdp:annotation_file_shape_type_enum.Mesh"
+          ]
         },
         {
           "text": "global_caption",
-          "description": "A text caption for the whole tomogram"
+          "description": "A text caption for the whole tomogram",
+          "exact_mappings": [
+            "cdp:annotation_file_shape_type_enum.GlobalCaption"
+          ]
         },
         {
           "text": "annotation_caption",
-          "description": "A text caption for each instance of another shape"
+          "description": "A text caption for each instance of another shape",
+          "exact_mappings": [
+            "cdp:annotation_file_shape_type_enum.AnnotationCaption"
+          ]
         }
       ]
     },
@@ -5438,6 +5630,10 @@
         {
           "text": "continuous",
           "description": "Continuous rotation data collection (e.g., used in MicroED/3DED)"
+        },
+        {
+          "text": "bidirectional",
+          "description": "Two sweeps from a starting tilt: out to one end of the range, then back to the start and out to the other end"
         }
       ]
     },
@@ -6627,6 +6823,10 @@
           "description": "Electron Microscopy Public Image Archive"
         },
         {
+          "text": "cryoet_portal",
+          "description": "Biohub CryoET Data Portal: datasets (DS-10000), depositions (CZCDP-10310) and runs (RN-241)"
+        },
+        {
           "text": "bmrb",
           "description": "Biological Magnetic Resonance Data Bank"
         },
@@ -6748,6 +6948,9 @@
         "Instrument",
         "ExperimentRun",
         "WorkflowRun",
+        "TiltSeries",
+        "TiltSeriesAlignment",
+        "Tomogram",
         "SpatialAnnotation",
         "ResolutionShell"
       ],
@@ -6775,6 +6978,9 @@
         "Instrument",
         "ExperimentRun",
         "WorkflowRun",
+        "TiltSeries",
+        "TiltSeriesAlignment",
+        "Tomogram",
         "SpatialAnnotation"
       ],
       "range": "TextValue",
@@ -7005,7 +7211,8 @@
       "description": "Date the dataset was first deposited with the archive it was loaded from (YYYY-MM-DD)",
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
-        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_pdbx_database_status.recvd_initial_deposition_date"
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_pdbx_database_status.recvd_initial_deposition_date",
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.deposition_date"
       ],
       "slot_uri": "http://w3id.org/lambda/deposition_date",
       "alias": "deposition_date",
@@ -7020,6 +7227,9 @@
       "name": "dataset__release_date",
       "description": "Date the archive first made the dataset public (YYYY-MM-DD)",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.release_date"
+      ],
       "slot_uri": "http://w3id.org/lambda/release_date",
       "alias": "release_date",
       "owner": "Dataset",
@@ -7033,6 +7243,9 @@
       "name": "dataset__last_revision_date",
       "description": "Date of the archive's most recent revision of the dataset (YYYY-MM-DD)",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.last_modified_date"
+      ],
       "slot_uri": "http://w3id.org/lambda/last_revision_date",
       "alias": "last_revision_date",
       "owner": "Dataset",
@@ -8334,6 +8547,9 @@
       "name": "sample__sample_type",
       "description": "Coarse kind of sample, a one-word summary. The detail is in SampleComponent.",
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.sample_type"
+      ],
       "slot_uri": "http://w3id.org/lambda/sample_type",
       "alias": "sample_type",
       "owner": "Sample",
@@ -8434,6 +8650,9 @@
       "name": "sample__organism",
       "description": "Source organism for the sample (e.g., NCBITaxon:3702 for Arabidopsis thaliana)",
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.organism_taxid"
+      ],
       "slot_uri": "http://w3id.org/lambda/organism",
       "alias": "organism",
       "owner": "Sample",
@@ -8447,6 +8666,9 @@
       "name": "sample__anatomy",
       "description": "Anatomical part or tissue (e.g., UBERON:0008945 for leaf)",
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.tissue_id"
+      ],
       "slot_uri": "http://w3id.org/lambda/anatomy",
       "alias": "anatomy",
       "owner": "Sample",
@@ -8460,6 +8682,9 @@
       "name": "sample__cell_type",
       "description": "Cell type if applicable (e.g., CL:0000057 for fibroblast)",
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.cell_type_id"
+      ],
       "slot_uri": "http://w3id.org/lambda/cell_type",
       "alias": "cell_type",
       "owner": "Sample",
@@ -8476,6 +8701,9 @@
         "This is the imaged material. The host used to express a recombinant protein is SamplePreparation.host_strain_or_cell_line."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.cell_strain_id"
+      ],
       "slot_uri": "http://w3id.org/lambda/strain_or_cell_line",
       "alias": "strain_or_cell_line",
       "owner": "Sample",
@@ -8494,6 +8722,9 @@
         "Corresponds to cell_component on a Biohub CryoET Data Portal dataset."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.cell_component_id"
+      ],
       "slot_uri": "http://w3id.org/lambda/cellular_component",
       "alias": "cellular_component",
       "owner": "Sample",
@@ -8507,6 +8738,9 @@
       "name": "sample__development_stage",
       "description": "Developmental stage of the organism the sample was taken from (e.g., an HsapDv or UBERON stage term).",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.development_stage_ontology_id"
+      ],
       "slot_uri": "http://w3id.org/lambda/development_stage",
       "alias": "development_stage",
       "owner": "Sample",
@@ -8517,11 +8751,18 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "sample__disease",
-      "description": "Disease or condition of the organism the sample was taken from, as a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).",
+      "name": "sample__condition",
+      "description": "State of health of the organism or cells the sample was taken from: a disease, as a MONDO term where one exists (MONDO:0004975 for Alzheimer disease), or PATO:0000461 where the source says it was normal.",
+      "comments": [
+        "A value here does not by itself mean a disease. Leave it unset when the source says nothing: unset means not stated, and PATO:0000461 means stated to be normal.",
+        "For a cell line taken from a tumour, this is the tumour's disease. Treatments, buffers and temperatures are not conditions in this sense: they belong in the sample preparation, buffer_composition and storage_conditions."
+      ],
       "from_schema": "http://w3id.org/lambda/",
-      "slot_uri": "http://w3id.org/lambda/disease",
-      "alias": "disease",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.disease_ontology_id"
+      ],
+      "slot_uri": "http://w3id.org/lambda/condition",
+      "alias": "condition",
       "owner": "Sample",
       "domain_of": [
         "Sample"
@@ -10064,6 +10305,11 @@
       "name": "samplePreparation__protocol_description",
       "description": "Detailed protocol description",
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.sample_preparation",
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.grid_preparation",
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Dataset.other_setup"
+      ],
       "slot_uri": "http://w3id.org/lambda/protocol_description",
       "alias": "protocol_description",
       "owner": "SamplePreparation",
@@ -10818,6 +11064,9 @@
       "exact_mappings": [
         "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_imaging.accelerating_voltage"
       ],
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.acceleration_voltage"
+      ],
       "slot_uri": "http://w3id.org/lambda/accelerating_voltage",
       "alias": "accelerating_voltage",
       "owner": "CryoEMInstrument",
@@ -10887,6 +11136,9 @@
         "Examples: Gatan, ThermoFisher Scientific, DirectElectron"
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.camera_manufacturer"
+      ],
       "slot_uri": "http://w3id.org/lambda/detector_manufacturer",
       "alias": "detector_manufacturer",
       "owner": "CryoEMInstrument",
@@ -10904,7 +11156,8 @@
       ],
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
-        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_image_recording.film_or_detector_model"
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_image_recording.film_or_detector_model",
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.camera_model"
       ],
       "slot_uri": "http://w3id.org/lambda/detector_model",
       "alias": "detector_model",
@@ -10996,7 +11249,8 @@
       ],
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
-        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_imaging.nominal_cs"
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_imaging.nominal_cs",
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.spherical_aberration_constant"
       ],
       "slot_uri": "http://w3id.org/lambda/cs",
       "alias": "cs",
@@ -11046,6 +11300,9 @@
       "name": "cryoEMInstrument__phase_plate_type",
       "description": "Type of phase plate if present",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.microscope_phase_plate"
+      ],
       "slot_uri": "http://w3id.org/lambda/phase_plate_type",
       "alias": "phase_plate_type",
       "owner": "CryoEMInstrument",
@@ -11085,6 +11342,9 @@
       "name": "cryoEMInstrument__energy_filter_model",
       "description": "Energy filter model",
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.microscope_energy_filter"
+      ],
       "slot_uri": "http://w3id.org/lambda/energy_filter_model",
       "alias": "energy_filter_model",
       "owner": "CryoEMInstrument",
@@ -13019,6 +13279,9 @@
       "name": "experimentRun__acquisition_software",
       "description": "Acquisition software used (e.g., SerialEM, EPU, Leginon)",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.data_acquisition_software"
+      ],
       "slot_uri": "http://w3id.org/lambda/acquisition_software",
       "alias": "acquisition_software",
       "owner": "ExperimentRun",
@@ -14788,6 +15051,9 @@
       "name": "tiltSeries__run_name",
       "description": "Name the source gives the imaging location or run this tilt series belongs to, such as a portal run name (e.g., TS_026)",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Run.name"
+      ],
       "slot_uri": "http://w3id.org/lambda/run_name",
       "alias": "run_name",
       "owner": "TiltSeries",
@@ -14834,6 +15100,9 @@
         "Corresponds to pixel_spacing on a portal Tiltseries."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.pixel_spacing"
+      ],
       "slot_uri": "http://w3id.org/lambda/pixel_size",
       "alias": "pixel_size",
       "owner": "TiltSeries",
@@ -14848,6 +15117,9 @@
       "name": "tiltSeries__dimensions_x",
       "description": "Width of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.size_x"
+      ],
       "slot_uri": "http://w3id.org/lambda/dimensions_x",
       "alias": "dimensions_x",
       "owner": "TiltSeries",
@@ -14862,6 +15134,9 @@
       "name": "tiltSeries__dimensions_y",
       "description": "Height of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.size_y"
+      ],
       "slot_uri": "http://w3id.org/lambda/dimensions_y",
       "alias": "dimensions_y",
       "owner": "TiltSeries",
@@ -14879,6 +15154,9 @@
         "Counts what the file holds, which can be fewer than acquisition.number_of_tilt_images when tilts were discarded before deposition."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.size_z"
+      ],
       "slot_uri": "http://w3id.org/lambda/dimensions_z",
       "alias": "dimensions_z",
       "owner": "TiltSeries",
@@ -14896,6 +15174,9 @@
         "A float because the portal's is, but a factor below 1 would mean the stack was upsampled from the frames."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.binning_from_frames"
+      ],
       "slot_uri": "http://w3id.org/lambda/binning_from_frames",
       "alias": "binning_from_frames",
       "owner": "TiltSeries",
@@ -14910,6 +15191,9 @@
       "name": "tiltSeries__aligned_tilt_series_binning",
       "description": "Binning factor of the aligned tilt series derived from this one, where the source reports it",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.aligned_tiltseries_binning"
+      ],
       "slot_uri": "http://w3id.org/lambda/aligned_tilt_series_binning",
       "alias": "aligned_tilt_series_binning",
       "owner": "TiltSeries",
@@ -14924,6 +15208,9 @@
       "name": "tiltSeries__is_aligned",
       "description": "Whether the images in this stack have already been aligned to one another",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.is_aligned"
+      ],
       "slot_uri": "http://w3id.org/lambda/is_aligned",
       "alias": "is_aligned",
       "owner": "TiltSeries",
@@ -14937,6 +15224,9 @@
       "name": "tiltSeries__tilt_series_quality",
       "description": "The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.tilt_series_quality"
+      ],
       "slot_uri": "http://w3id.org/lambda/tilt_series_quality",
       "alias": "tilt_series_quality",
       "owner": "TiltSeries",
@@ -14952,6 +15242,9 @@
       "name": "tiltSeries__microscope_image_corrector",
       "description": "Image corrector setup used for this tilt series, where there was one",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.microscope_image_corrector"
+      ],
       "slot_uri": "http://w3id.org/lambda/microscope_image_corrector",
       "alias": "microscope_image_corrector",
       "owner": "TiltSeries",
@@ -14965,6 +15258,9 @@
       "name": "tiltSeries__related_empiar_entry",
       "description": "EMPIAR entry the raw data for this tilt series was deposited in (e.g., EMPIAR-10988)",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.related_empiar_entry"
+      ],
       "slot_uri": "http://w3id.org/lambda/related_empiar_entry",
       "alias": "related_empiar_entry",
       "owner": "TiltSeries",
@@ -14979,6 +15275,9 @@
       "name": "tiltSeriesAcquisition__tilting_scheme",
       "description": "Stage tilting scheme used to collect the tilt series",
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.tilting_scheme"
+      ],
       "slot_uri": "http://w3id.org/lambda/tilting_scheme",
       "alias": "tilting_scheme",
       "owner": "TiltSeriesAcquisition",
@@ -14994,7 +15293,8 @@
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
         "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_imaging.tilt_angle_min",
-        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_tomography.axis1_min_angle"
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_tomography.axis1_min_angle",
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.tilt_min"
       ],
       "slot_uri": "http://w3id.org/lambda/tilt_angle_min",
       "alias": "tilt_angle_min",
@@ -15012,7 +15312,8 @@
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
         "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_imaging.tilt_angle_max",
-        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_tomography.axis1_max_angle"
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_tomography.axis1_max_angle",
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.tilt_max"
       ],
       "slot_uri": "http://w3id.org/lambda/tilt_angle_max",
       "alias": "tilt_angle_max",
@@ -15029,7 +15330,8 @@
       "description": "Tilt angle increment between successive tilt steps, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
       "exact_mappings": [
-        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_tomography.axis1_angle_increment"
+        "http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/_em_tomography.axis1_angle_increment",
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.tilt_step"
       ],
       "slot_uri": "http://w3id.org/lambda/tilt_angle_increment",
       "alias": "tilt_angle_increment",
@@ -15045,6 +15347,9 @@
       "name": "tiltSeriesAcquisition__tilt_axis_angle",
       "description": "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.tilt_axis"
+      ],
       "slot_uri": "http://w3id.org/lambda/tilt_axis_angle",
       "alias": "tilt_axis_angle",
       "owner": "TiltSeriesAcquisition",
@@ -15100,6 +15405,9 @@
         "Corresponds to total_flux on a portal Tiltseries."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tiltseries.total_flux"
+      ],
       "slot_uri": "http://w3id.org/lambda/total_dose",
       "alias": "total_dose",
       "owner": "TiltSeriesAcquisition",
@@ -15145,6 +15453,9 @@
       "name": "tiltSeriesAlignment__alignment_type",
       "description": "Whether only a rigid alignment of each image is available (global_alignment) or a non-rigid one too (local_alignment)",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Alignment.alignment_type"
+      ],
       "slot_uri": "http://w3id.org/lambda/alignment_type",
       "alias": "alignment_type",
       "owner": "TiltSeriesAlignment",
@@ -15158,6 +15469,9 @@
       "name": "tiltSeriesAlignment__alignment_method",
       "description": "What the alignment was computed from",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Alignment.alignment_method"
+      ],
       "slot_uri": "http://w3id.org/lambda/alignment_method",
       "alias": "alignment_method",
       "owner": "TiltSeriesAlignment",
@@ -15214,6 +15528,9 @@
         "Corresponds to volume_x_dimension (and _y, _z) on a portal Alignment. The portal's class text says voxels, but its fields and data are in Angstroms: TS_026's 12940.8 is its tomogram's 960 voxels times 13.48 Angstroms."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Alignment.volume_x_dimension"
+      ],
       "slot_uri": "http://w3id.org/lambda/volume_dimension_x",
       "alias": "volume_dimension_x",
       "owner": "TiltSeriesAlignment",
@@ -15228,6 +15545,9 @@
       "name": "tiltSeriesAlignment__volume_dimension_y",
       "description": "Size along y of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Alignment.volume_y_dimension"
+      ],
       "slot_uri": "http://w3id.org/lambda/volume_dimension_y",
       "alias": "volume_dimension_y",
       "owner": "TiltSeriesAlignment",
@@ -15242,6 +15562,9 @@
       "name": "tiltSeriesAlignment__volume_dimension_z",
       "description": "Size along z of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Alignment.volume_z_dimension"
+      ],
       "slot_uri": "http://w3id.org/lambda/volume_dimension_z",
       "alias": "volume_dimension_z",
       "owner": "TiltSeriesAlignment",
@@ -15259,6 +15582,9 @@
         "Corresponds to volume_x_offset (and _y, _z) on a portal Alignment, which describes it as relative to the canonical tomogram."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Alignment.volume_x_offset"
+      ],
       "slot_uri": "http://w3id.org/lambda/volume_offset_x",
       "alias": "volume_offset_x",
       "owner": "TiltSeriesAlignment",
@@ -15273,6 +15599,9 @@
       "name": "tiltSeriesAlignment__volume_offset_y",
       "description": "Shift along y of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Alignment.volume_y_offset"
+      ],
       "slot_uri": "http://w3id.org/lambda/volume_offset_y",
       "alias": "volume_offset_y",
       "owner": "TiltSeriesAlignment",
@@ -15287,6 +15616,9 @@
       "name": "tiltSeriesAlignment__volume_offset_z",
       "description": "Shift along z of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Alignment.volume_z_offset"
+      ],
       "slot_uri": "http://w3id.org/lambda/volume_offset_z",
       "alias": "volume_offset_z",
       "owner": "TiltSeriesAlignment",
@@ -15301,6 +15633,9 @@
       "name": "tiltSeriesAlignment__x_rotation_offset",
       "description": "Additional rotation of the reconstruction volume about its x-axis, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Alignment.x_rotation_offset"
+      ],
       "slot_uri": "http://w3id.org/lambda/x_rotation_offset",
       "alias": "x_rotation_offset",
       "owner": "TiltSeriesAlignment",
@@ -15315,6 +15650,9 @@
       "name": "tiltSeriesAlignment__tilt_offset",
       "description": "Additional tilt offset, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Alignment.tilt_offset"
+      ],
       "slot_uri": "http://w3id.org/lambda/tilt_offset",
       "alias": "tilt_offset",
       "owner": "TiltSeriesAlignment",
@@ -15332,6 +15670,9 @@
         "Copied as the source gives it. Neither the portal nor this schema fixes the direction of the mapping, the axis order, the origin or the handedness, so two matrices from different sources are not comparable on their values alone."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Alignment.affine_transformation_matrix"
+      ],
       "slot_uri": "http://w3id.org/lambda/affine_transformation_matrix",
       "alias": "affine_transformation_matrix",
       "owner": "TiltSeriesAlignment",
@@ -15360,6 +15701,9 @@
       "name": "tiltSeriesAlignmentParameters__tilt_index",
       "description": "Zero-based position of the image in the tilt-series stack, as ordered in the stack file; the same numbering as Image2D.tilt_index",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionAlignmentParameters.z_index"
+      ],
       "slot_uri": "http://w3id.org/lambda/tilt_index",
       "alias": "tilt_index",
       "owner": "TiltSeriesAlignmentParameters",
@@ -15375,6 +15719,9 @@
       "name": "tiltSeriesAlignmentParameters__x_offset",
       "description": "In-plane shift along x of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionAlignmentParameters.x_offset"
+      ],
       "slot_uri": "http://w3id.org/lambda/x_offset",
       "alias": "x_offset",
       "owner": "TiltSeriesAlignmentParameters",
@@ -15389,6 +15736,9 @@
       "name": "tiltSeriesAlignmentParameters__y_offset",
       "description": "In-plane shift along y of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionAlignmentParameters.y_offset"
+      ],
       "slot_uri": "http://w3id.org/lambda/y_offset",
       "alias": "y_offset",
       "owner": "TiltSeriesAlignmentParameters",
@@ -15406,6 +15756,9 @@
         "A matrix, as in the portal's core schema and its data; the portal's API slot text calls it an angle in degrees. In TS_026 it encodes a rotation of about 85 degrees, close to the tilt-axis angle, so it is not a small correction."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionAlignmentParameters.in_plane_rotation"
+      ],
       "slot_uri": "http://w3id.org/lambda/in_plane_rotation",
       "alias": "in_plane_rotation",
       "owner": "TiltSeriesAlignmentParameters",
@@ -15420,6 +15773,9 @@
       "name": "tiltSeriesAlignmentParameters__volume_x_rotation",
       "description": "Rotation about the x-axis for this image, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionAlignmentParameters.volume_x_rotation"
+      ],
       "slot_uri": "http://w3id.org/lambda/volume_x_rotation",
       "alias": "volume_x_rotation",
       "owner": "TiltSeriesAlignmentParameters",
@@ -15437,6 +15793,9 @@
         "Corresponds to tilt_angle on a portal PerSectionAlignmentParameters. Image2D.tilt_angle is the nominal angle the microscope reported; this one belongs to the alignment, and tomograms reconstructed from different alignments may use different values."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionAlignmentParameters.tilt_angle"
+      ],
       "slot_uri": "http://w3id.org/lambda/alignment_tilt_angle",
       "alias": "alignment_tilt_angle",
       "owner": "TiltSeriesAlignmentParameters",
@@ -15876,6 +16235,9 @@
         "For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt instead."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionParameters.raw_angle"
+      ],
       "slot_uri": "http://w3id.org/lambda/tilt_angle",
       "alias": "tilt_angle",
       "owner": "Image2D",
@@ -15893,6 +16255,9 @@
         "Use acquisition_order for the order in which the tilts were collected; in a dose-symmetric scheme the two differ."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionParameters.z_index"
+      ],
       "slot_uri": "http://w3id.org/lambda/tilt_index",
       "alias": "tilt_index",
       "owner": "Image2D",
@@ -15907,6 +16272,9 @@
       "name": "image2D__acquisition_order",
       "description": "Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Frame.acquisition_order"
+      ],
       "slot_uri": "http://w3id.org/lambda/acquisition_order",
       "alias": "acquisition_order",
       "owner": "Image2D",
@@ -15925,6 +16293,9 @@
         "Some sources report a cumulative dose that includes the current exposure; subtract the image's own dose when converting from them."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Frame.accumulated_dose"
+      ],
       "slot_uri": "http://w3id.org/lambda/accumulated_dose",
       "alias": "accumulated_dose",
       "owner": "Image2D",
@@ -15953,6 +16324,9 @@
       "name": "image3D__voxel_size",
       "description": "Voxel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tomogram.voxel_spacing"
+      ],
       "slot_uri": "http://w3id.org/lambda/voxel_size",
       "alias": "voxel_size",
       "owner": "Image3D",
@@ -16185,6 +16559,9 @@
       "name": "micrograph__dose",
       "description": "Total electron dose in e-/Angstrom^2",
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Frame.exposure_dose"
+      ],
       "slot_uri": "http://w3id.org/lambda/dose",
       "alias": "dose",
       "owner": "Micrograph",
@@ -16212,6 +16589,9 @@
       "name": "micrograph__defocus_u",
       "description": "Defocus U, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionParameters.major_defocus"
+      ],
       "slot_uri": "http://w3id.org/lambda/defocus_u",
       "alias": "defocus_u",
       "owner": "Micrograph",
@@ -16226,6 +16606,9 @@
       "name": "micrograph__defocus_v",
       "description": "Defocus V, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionParameters.minor_defocus"
+      ],
       "slot_uri": "http://w3id.org/lambda/defocus_v",
       "alias": "defocus_v",
       "owner": "Micrograph",
@@ -16240,6 +16623,9 @@
       "name": "micrograph__astigmatism_angle",
       "description": "Astigmatism angle, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionParameters.astigmatic_angle"
+      ],
       "slot_uri": "http://w3id.org/lambda/astigmatism_angle",
       "alias": "astigmatism_angle",
       "owner": "Micrograph",
@@ -16254,6 +16640,9 @@
       "name": "micrograph__resolution_fit_limit",
       "description": "Resolution fit limit, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionParameters.max_resolution"
+      ],
       "slot_uri": "http://w3id.org/lambda/resolution_fit_limit",
       "alias": "resolution_fit_limit",
       "owner": "Micrograph",
@@ -16285,6 +16674,9 @@
         "Omit when no phase plate was used and the fit did not estimate a phase shift."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#PerSectionParameters.phase_shift"
+      ],
       "slot_uri": "http://w3id.org/lambda/phase_shift",
       "alias": "phase_shift",
       "owner": "Micrograph",
@@ -16328,6 +16720,9 @@
         "Image3D.reconstruction_method is free text; a Tomogram takes a value from the enum."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tomogram.reconstruction_method"
+      ],
       "slot_uri": "http://w3id.org/lambda/reconstruction_method",
       "alias": "reconstruction_method",
       "owner": "Tomogram",
@@ -16341,6 +16736,9 @@
       "name": "tomogram__reconstruction_software",
       "description": "Software used for reconstruction (e.g., IMOD, AreTomo)",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tomogram.reconstruction_software"
+      ],
       "slot_uri": "http://w3id.org/lambda/reconstruction_software",
       "alias": "reconstruction_software",
       "owner": "Tomogram",
@@ -16354,6 +16752,9 @@
       "name": "tomogram__fiducial_alignment_status",
       "description": "Whether the alignment the tomogram was reconstructed from used fiducial markers",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tomogram.fiducial_alignment_status"
+      ],
       "slot_uri": "http://w3id.org/lambda/fiducial_alignment_status",
       "alias": "fiducial_alignment_status",
       "owner": "Tomogram",
@@ -16367,6 +16768,9 @@
       "name": "tomogram__processing",
       "description": "Processing applied after reconstruction",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tomogram.processing"
+      ],
       "slot_uri": "http://w3id.org/lambda/processing",
       "alias": "processing",
       "owner": "Tomogram",
@@ -16380,6 +16784,9 @@
       "name": "tomogram__processing_software",
       "description": "Software used for that processing, where there was any",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tomogram.processing_software"
+      ],
       "slot_uri": "http://w3id.org/lambda/processing_software",
       "alias": "processing_software",
       "owner": "Tomogram",
@@ -16393,6 +16800,9 @@
       "name": "tomogram__ctf_corrected",
       "description": "Whether the tomogram was corrected for the contrast transfer function",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tomogram.ctf_corrected"
+      ],
       "slot_uri": "http://w3id.org/lambda/ctf_corrected",
       "alias": "ctf_corrected",
       "owner": "Tomogram",
@@ -16409,6 +16819,9 @@
         "The portal reports offsets as whole pixels; record them with unit voxels."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tomogram.offset_x"
+      ],
       "slot_uri": "http://w3id.org/lambda/offset_x",
       "alias": "offset_x",
       "owner": "Tomogram",
@@ -16423,6 +16836,9 @@
       "name": "tomogram__offset_y",
       "description": "Offset along y of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tomogram.offset_y"
+      ],
       "slot_uri": "http://w3id.org/lambda/offset_y",
       "alias": "offset_y",
       "owner": "Tomogram",
@@ -16437,6 +16853,9 @@
       "name": "tomogram__offset_z",
       "description": "Offset along z of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tomogram.offset_z"
+      ],
       "slot_uri": "http://w3id.org/lambda/offset_z",
       "alias": "offset_z",
       "owner": "Tomogram",
@@ -16451,6 +16870,9 @@
       "name": "tomogram__is_author_submitted",
       "description": "Whether the dataset's authors deposited this tomogram, as opposed to an archive or portal reconstructing it from the deposited tilt series",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Tomogram.is_author_submitted"
+      ],
       "slot_uri": "http://w3id.org/lambda/is_author_submitted",
       "alias": "is_author_submitted",
       "owner": "Tomogram",
@@ -16908,6 +17330,9 @@
         "Portal identifiers are normalized to this schema's prefixes: UniProtKB:P03630 becomes uniprot:P03630, and PDB-7BLG becomes pdb:7BLG. Where the source's own spelling has to be kept, put it in additional_properties."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "close_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Annotation.object_id"
+      ],
       "slot_uri": "http://w3id.org/lambda/annotated_object",
       "alias": "annotated_object",
       "owner": "SpatialAnnotation",
@@ -16922,6 +17347,9 @@
       "name": "spatialAnnotation__object_name",
       "description": "Name of the kind of object located, as the annotator gave it (e.g., cytosolic ribosome, membrane, microtubule)",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Annotation.object_name"
+      ],
       "slot_uri": "http://w3id.org/lambda/object_name",
       "alias": "object_name",
       "owner": "SpatialAnnotation",
@@ -16936,6 +17364,9 @@
       "name": "spatialAnnotation__object_description",
       "description": "Anything about the located objects that the name and state do not say",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Annotation.object_description"
+      ],
       "slot_uri": "http://w3id.org/lambda/object_description",
       "alias": "object_description",
       "owner": "SpatialAnnotation",
@@ -16949,6 +17380,9 @@
       "name": "spatialAnnotation__object_state",
       "description": "State of the located objects, where the annotation distinguishes one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Annotation.object_state"
+      ],
       "slot_uri": "http://w3id.org/lambda/object_state",
       "alias": "object_state",
       "owner": "SpatialAnnotation",
@@ -16965,6 +17399,9 @@
         "The portal gives 0 for many masks, such as TS_026's membrane. That is read here as not counted rather than none found, so leave the field out instead of copying a 0 that comes with a mask."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Annotation.object_count"
+      ],
       "slot_uri": "http://w3id.org/lambda/object_count",
       "alias": "object_count",
       "owner": "SpatialAnnotation",
@@ -16995,6 +17432,9 @@
       "name": "spatialAnnotation__method_type",
       "description": "How far the annotation was made by hand or by software",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Annotation.method_type"
+      ],
       "slot_uri": "http://w3id.org/lambda/method_type",
       "alias": "method_type",
       "owner": "SpatialAnnotation",
@@ -17008,6 +17448,9 @@
       "name": "spatialAnnotation__method_description",
       "description": "How the annotation was made, in words (e.g., template matching followed by visual filtering)",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Annotation.annotation_method"
+      ],
       "slot_uri": "http://w3id.org/lambda/method_description",
       "alias": "method_description",
       "owner": "SpatialAnnotation",
@@ -17021,6 +17464,9 @@
       "name": "spatialAnnotation__software_name",
       "description": "Software used to make the annotation",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Annotation.annotation_software"
+      ],
       "slot_uri": "http://w3id.org/lambda/software_name",
       "alias": "software_name",
       "owner": "SpatialAnnotation",
@@ -17066,6 +17512,9 @@
       "name": "spatialAnnotation__ground_truth_status",
       "description": "Whether the annotator considers this annotation ground truth",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Annotation.ground_truth_status"
+      ],
       "slot_uri": "http://w3id.org/lambda/ground_truth_status",
       "alias": "ground_truth_status",
       "owner": "SpatialAnnotation",
@@ -17079,6 +17528,9 @@
       "name": "spatialAnnotation__confidence_precision",
       "description": "Share of the located objects that are truly the object, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Annotation.confidence_precision"
+      ],
       "slot_uri": "http://w3id.org/lambda/confidence_precision",
       "alias": "confidence_precision",
       "owner": "SpatialAnnotation",
@@ -17093,6 +17545,9 @@
       "name": "spatialAnnotation__confidence_recall",
       "description": "Share of the true objects that were located, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Annotation.confidence_recall"
+      ],
       "slot_uri": "http://w3id.org/lambda/confidence_recall",
       "alias": "confidence_recall",
       "owner": "SpatialAnnotation",
@@ -17110,6 +17565,9 @@
         "The portal defines this as a filename, but its published values are text such as \"author estimation\"."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#Annotation.ground_truth_used"
+      ],
       "slot_uri": "http://w3id.org/lambda/ground_truth_used",
       "alias": "ground_truth_used",
       "owner": "SpatialAnnotation",
@@ -17136,6 +17594,9 @@
       "name": "annotationMethodLink__link_url",
       "description": "Address of the resource",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#AnnotationMethodLink.link"
+      ],
       "slot_uri": "http://w3id.org/lambda/link_url",
       "alias": "link_url",
       "owner": "AnnotationMethodLink",
@@ -17150,6 +17611,9 @@
       "name": "annotationMethodLink__link_type",
       "description": "What the link points at",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#AnnotationMethodLink.link_type"
+      ],
       "slot_uri": "http://w3id.org/lambda/link_type",
       "alias": "link_type",
       "owner": "AnnotationMethodLink",
@@ -17166,6 +17630,9 @@
         "Corresponds to custom_name in the portal's annotation metadata files."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#AnnotationMethodLink.name"
+      ],
       "slot_uri": "http://w3id.org/lambda/link_name",
       "alias": "link_name",
       "owner": "AnnotationMethodLink",
@@ -17193,6 +17660,9 @@
       "name": "annotationShape__shape_type",
       "description": "Kind of geometry",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#AnnotationShape.shape_type"
+      ],
       "slot_uri": "http://w3id.org/lambda/shape_type",
       "alias": "shape_type",
       "owner": "AnnotationShape",
@@ -21601,6 +22071,9 @@
       "name": "studyPersonAssociation__author_position",
       "description": "Position in the author list, where authorship order is meaningful. 1 is first author. Absent when the source does not state an order; do not invent one.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#DatasetAuthor.author_list_order"
+      ],
       "slot_uri": "http://w3id.org/lambda/author_position",
       "alias": "author_position",
       "owner": "StudyPersonAssociation",
@@ -21614,8 +22087,30 @@
       "name": "studyPersonAssociation__corresponding",
       "description": "Whether this person is a corresponding author for the study",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#DatasetAuthor.corresponding_author_status"
+      ],
       "slot_uri": "http://w3id.org/lambda/corresponding",
       "alias": "corresponding",
+      "owner": "StudyPersonAssociation",
+      "domain_of": [
+        "StudyPersonAssociation"
+      ],
+      "range": "boolean",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "studyPersonAssociation__primary_author",
+      "description": "Whether the source names this person as one of the main contributors to the study",
+      "comments": [
+        "Corresponds to the portal's primary_author_status. Not the same as author_position 1: a portal dataset can name several primary authors."
+      ],
+      "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#DatasetAuthor.primary_author_status"
+      ],
+      "slot_uri": "http://w3id.org/lambda/primary_author",
+      "alias": "primary_author",
       "owner": "StudyPersonAssociation",
       "domain_of": [
         "StudyPersonAssociation"
@@ -21750,6 +22245,9 @@
       "name": "spatialAnnotationPersonAssociation__author_position",
       "description": "Position in the annotation's author list. 1 is first author. Absent when the source does not state an order; do not invent one.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#AnnotationAuthor.author_list_order"
+      ],
       "slot_uri": "http://w3id.org/lambda/author_position",
       "alias": "author_position",
       "owner": "SpatialAnnotationPersonAssociation",
@@ -21763,6 +22261,9 @@
       "name": "spatialAnnotationPersonAssociation__corresponding",
       "description": "Whether this person is a corresponding author for the annotation",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#AnnotationAuthor.corresponding_author_status"
+      ],
       "slot_uri": "http://w3id.org/lambda/corresponding",
       "alias": "corresponding",
       "owner": "SpatialAnnotationPersonAssociation",
@@ -21779,6 +22280,9 @@
         "Corresponds to the portal's primary_author_status. Not the same as author_position 1: some portal annotations name eight primary authors."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#AnnotationAuthor.primary_author_status"
+      ],
       "slot_uri": "http://w3id.org/lambda/primary_author",
       "alias": "primary_author",
       "owner": "SpatialAnnotationPersonAssociation",
@@ -21928,6 +22432,9 @@
       "name": "studyOrganizationAssociation__award_number",
       "description": "Grant or award number, where the organization is a funder. Distinct from Study.proposal_id, which is the facility's beamtime allocation rather than the funding that paid for the science.",
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#DatasetFunding.grant_id"
+      ],
       "slot_uri": "http://w3id.org/lambda/award_number",
       "alias": "award_number",
       "owner": "StudyOrganizationAssociation",
@@ -23976,7 +24483,8 @@
           "name": "deposition_date",
           "description": "Date the dataset was first deposited with the archive it was loaded from (YYYY-MM-DD)",
           "exact_mappings": [
-            "mmCIF:_pdbx_database_status.recvd_initial_deposition_date"
+            "mmCIF:_pdbx_database_status.recvd_initial_deposition_date",
+            "cdp:Dataset.deposition_date"
           ],
           "range": "string",
           "@type": "SlotDefinition"
@@ -23984,12 +24492,18 @@
         {
           "name": "release_date",
           "description": "Date the archive first made the dataset public (YYYY-MM-DD)",
+          "exact_mappings": [
+            "cdp:Dataset.release_date"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
         {
           "name": "last_revision_date",
           "description": "Date of the archive's most recent revision of the dataset (YYYY-MM-DD)",
+          "exact_mappings": [
+            "cdp:Dataset.last_modified_date"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -24809,7 +25323,7 @@
         "sample__strain_or_cell_line",
         "sample__cellular_component",
         "sample__development_stage",
-        "sample__disease",
+        "sample__condition",
         "sample__parent_sample_id",
         "sample__purity_percentage",
         "sample__quality_metrics",
@@ -24842,6 +25356,9 @@
         {
           "name": "sample_type",
           "description": "Coarse kind of sample, a one-word summary. The detail is in SampleComponent.",
+          "close_mappings": [
+            "cdp:Dataset.sample_type"
+          ],
           "range": "SampleTypeEnum",
           "required": true,
           "@type": "SlotDefinition"
@@ -24889,18 +25406,27 @@
         {
           "name": "organism",
           "description": "Source organism for the sample (e.g., NCBITaxon:3702 for Arabidopsis thaliana)",
+          "close_mappings": [
+            "cdp:Dataset.organism_taxid"
+          ],
           "range": "OntologyTerm",
           "@type": "SlotDefinition"
         },
         {
           "name": "anatomy",
           "description": "Anatomical part or tissue (e.g., UBERON:0008945 for leaf)",
+          "close_mappings": [
+            "cdp:Dataset.tissue_id"
+          ],
           "range": "OntologyTerm",
           "@type": "SlotDefinition"
         },
         {
           "name": "cell_type",
           "description": "Cell type if applicable (e.g., CL:0000057 for fibroblast)",
+          "close_mappings": [
+            "cdp:Dataset.cell_type_id"
+          ],
           "range": "OntologyTerm",
           "@type": "SlotDefinition"
         },
@@ -24909,6 +25435,9 @@
           "description": "Strain or cell line the sample itself was taken from, for a cellular or tissue sample (e.g., CVCL:0030 for HeLa, or a strain-level NCBITaxon term). Use a Cellosaurus CURIE for a cell line where one exists.",
           "comments": [
             "This is the imaged material. The host used to express a recombinant protein is SamplePreparation.host_strain_or_cell_line."
+          ],
+          "close_mappings": [
+            "cdp:Dataset.cell_strain_id"
           ],
           "range": "OntologyTerm",
           "@type": "SlotDefinition"
@@ -24921,18 +25450,31 @@
             "Leave it unset for a purified protein or complex, and for whole cells or tissue imaged without targeting a particular compartment; sample_type: cell or tissue already says what the sample is.",
             "Corresponds to cell_component on a Biohub CryoET Data Portal dataset."
           ],
+          "exact_mappings": [
+            "cdp:Dataset.cell_component_id"
+          ],
           "range": "OntologyTerm",
           "@type": "SlotDefinition"
         },
         {
           "name": "development_stage",
           "description": "Developmental stage of the organism the sample was taken from (e.g., an HsapDv or UBERON stage term).",
+          "exact_mappings": [
+            "cdp:Dataset.development_stage_ontology_id"
+          ],
           "range": "OntologyTerm",
           "@type": "SlotDefinition"
         },
         {
-          "name": "disease",
-          "description": "Disease or condition of the organism the sample was taken from, as a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).",
+          "name": "condition",
+          "description": "State of health of the organism or cells the sample was taken from: a disease, as a MONDO term where one exists (MONDO:0004975 for Alzheimer disease), or PATO:0000461 where the source says it was normal.",
+          "comments": [
+            "A value here does not by itself mean a disease. Leave it unset when the source says nothing: unset means not stated, and PATO:0000461 means stated to be normal.",
+            "For a cell line taken from a tumour, this is the tumour's disease. Treatments, buffers and temperatures are not conditions in this sense: they belong in the sample preparation, buffer_composition and storage_conditions."
+          ],
+          "exact_mappings": [
+            "cdp:Dataset.disease_ontology_id"
+          ],
           "range": "OntologyTerm",
           "@type": "SlotDefinition"
         },
@@ -26133,6 +26675,11 @@
         {
           "name": "protocol_description",
           "description": "Detailed protocol description",
+          "close_mappings": [
+            "cdp:Dataset.sample_preparation",
+            "cdp:Dataset.grid_preparation",
+            "cdp:Dataset.other_setup"
+          ],
           "@type": "SlotDefinition"
         },
         {
@@ -26578,6 +27125,9 @@
           "exact_mappings": [
             "mmCIF:_em_imaging.accelerating_voltage"
           ],
+          "close_mappings": [
+            "cdp:Tiltseries.acceleration_voltage"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -26619,6 +27169,9 @@
           "comments": [
             "Examples: Gatan, ThermoFisher Scientific, DirectElectron"
           ],
+          "exact_mappings": [
+            "cdp:Tiltseries.camera_manufacturer"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -26629,7 +27182,8 @@
             "Examples: K3 BioQuantum, Falcon 4i, DE-64"
           ],
           "exact_mappings": [
-            "mmCIF:_em_image_recording.film_or_detector_model"
+            "mmCIF:_em_image_recording.film_or_detector_model",
+            "cdp:Tiltseries.camera_model"
           ],
           "range": "string",
           "@type": "SlotDefinition"
@@ -26679,7 +27233,8 @@
             "This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.cs."
           ],
           "exact_mappings": [
-            "mmCIF:_em_imaging.nominal_cs"
+            "mmCIF:_em_imaging.nominal_cs",
+            "cdp:Tiltseries.spherical_aberration_constant"
           ],
           "range": "QuantityValue",
           "inlined": true,
@@ -26708,6 +27263,9 @@
         {
           "name": "phase_plate_type",
           "description": "Type of phase plate if present",
+          "exact_mappings": [
+            "cdp:Tiltseries.microscope_phase_plate"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -26726,6 +27284,9 @@
         {
           "name": "energy_filter_model",
           "description": "Energy filter model",
+          "close_mappings": [
+            "cdp:Tiltseries.microscope_energy_filter"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -28121,6 +28682,9 @@
         {
           "name": "acquisition_software",
           "description": "Acquisition software used (e.g., SerialEM, EPU, Leginon)",
+          "exact_mappings": [
+            "cdp:Tiltseries.data_acquisition_software"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -29223,11 +29787,16 @@
         "Corresponds to a Biohub CryoET Data Portal Tiltseries; the portal Run it belongs to (one imaging location) is recorded in run_name."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "cdp:Tiltseries"
+      ],
       "is_a": "NamedThing",
       "slots": [
         "namedThing__id",
         "namedThing__title",
         "namedThing__description",
+        "additional_metrics",
+        "additional_properties",
         "tiltSeries__experiment_id",
         "tiltSeries__run_name",
         "tiltSeries__acquisition",
@@ -29255,6 +29824,9 @@
         {
           "name": "run_name",
           "description": "Name the source gives the imaging location or run this tilt series belongs to, such as a portal run name (e.g., TS_026)",
+          "exact_mappings": [
+            "cdp:Run.name"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -29280,6 +29852,9 @@
           "comments": [
             "Corresponds to pixel_spacing on a portal Tiltseries."
           ],
+          "exact_mappings": [
+            "cdp:Tiltseries.pixel_spacing"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29287,6 +29862,9 @@
         {
           "name": "dimensions_x",
           "description": "Width of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:Tiltseries.size_x"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29294,6 +29872,9 @@
         {
           "name": "dimensions_y",
           "description": "Height of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:Tiltseries.size_y"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29303,6 +29884,9 @@
           "description": "Number of images in the stack file, typically specified in images. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "comments": [
             "Counts what the file holds, which can be fewer than acquisition.number_of_tilt_images when tilts were discarded before deposition."
+          ],
+          "exact_mappings": [
+            "cdp:Tiltseries.size_z"
           ],
           "range": "QuantityValue",
           "inlined": true,
@@ -29314,6 +29898,9 @@
           "comments": [
             "A float because the portal's is, but a factor below 1 would mean the stack was upsampled from the frames."
           ],
+          "exact_mappings": [
+            "cdp:Tiltseries.binning_from_frames"
+          ],
           "range": "float",
           "minimum_value": 1,
           "@type": "SlotDefinition"
@@ -29321,6 +29908,9 @@
         {
           "name": "aligned_tilt_series_binning",
           "description": "Binning factor of the aligned tilt series derived from this one, where the source reports it",
+          "exact_mappings": [
+            "cdp:Tiltseries.aligned_tiltseries_binning"
+          ],
           "range": "integer",
           "minimum_value": 1,
           "@type": "SlotDefinition"
@@ -29328,12 +29918,18 @@
         {
           "name": "is_aligned",
           "description": "Whether the images in this stack have already been aligned to one another",
+          "exact_mappings": [
+            "cdp:Tiltseries.is_aligned"
+          ],
           "range": "boolean",
           "@type": "SlotDefinition"
         },
         {
           "name": "tilt_series_quality",
           "description": "The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)",
+          "exact_mappings": [
+            "cdp:Tiltseries.tilt_series_quality"
+          ],
           "range": "integer",
           "minimum_value": 1,
           "maximum_value": 5,
@@ -29342,12 +29938,18 @@
         {
           "name": "microscope_image_corrector",
           "description": "Image corrector setup used for this tilt series, where there was one",
+          "exact_mappings": [
+            "cdp:Tiltseries.microscope_image_corrector"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
         {
           "name": "related_empiar_entry",
           "description": "EMPIAR entry the raw data for this tilt series was deposited in (e.g., EMPIAR-10988)",
+          "exact_mappings": [
+            "cdp:Tiltseries.related_empiar_entry"
+          ],
           "range": "string",
           "pattern": "^EMPIAR-\\d+$",
           "@type": "SlotDefinition"
@@ -29383,6 +29985,9 @@
         {
           "name": "tilting_scheme",
           "description": "Stage tilting scheme used to collect the tilt series",
+          "close_mappings": [
+            "cdp:Tiltseries.tilting_scheme"
+          ],
           "range": "TiltingSchemeEnum",
           "@type": "SlotDefinition"
         },
@@ -29391,7 +29996,8 @@
           "description": "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "exact_mappings": [
             "mmCIF:_em_imaging.tilt_angle_min",
-            "mmCIF:_em_tomography.axis1_min_angle"
+            "mmCIF:_em_tomography.axis1_min_angle",
+            "cdp:Tiltseries.tilt_min"
           ],
           "range": "QuantityValue",
           "inlined": true,
@@ -29402,7 +30008,8 @@
           "description": "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "exact_mappings": [
             "mmCIF:_em_imaging.tilt_angle_max",
-            "mmCIF:_em_tomography.axis1_max_angle"
+            "mmCIF:_em_tomography.axis1_max_angle",
+            "cdp:Tiltseries.tilt_max"
           ],
           "range": "QuantityValue",
           "inlined": true,
@@ -29412,7 +30019,8 @@
           "name": "tilt_angle_increment",
           "description": "Tilt angle increment between successive tilt steps, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "exact_mappings": [
-            "mmCIF:_em_tomography.axis1_angle_increment"
+            "mmCIF:_em_tomography.axis1_angle_increment",
+            "cdp:Tiltseries.tilt_step"
           ],
           "range": "QuantityValue",
           "inlined": true,
@@ -29421,6 +30029,9 @@
         {
           "name": "tilt_axis_angle",
           "description": "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction.",
+          "exact_mappings": [
+            "cdp:Tiltseries.tilt_axis"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29455,6 +30066,9 @@
           "comments": [
             "Corresponds to total_flux on a portal Tiltseries."
           ],
+          "exact_mappings": [
+            "cdp:Tiltseries.total_flux"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29483,11 +30097,16 @@
         "The CETS standard (TomoBabel) models an alignment as an ordered sequence of transforms between named coordinate systems, and its core Affine is 3x3, so the 4x4 matrix here does not map onto it directly. A CETS mapping is left until its converter profiles settle; see docs/background/tomobabel-cets.md."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "cdp:Alignment"
+      ],
       "is_a": "NamedThing",
       "slots": [
         "namedThing__id",
         "namedThing__title",
         "namedThing__description",
+        "additional_metrics",
+        "additional_properties",
         "tiltSeriesAlignment__tilt_series_id",
         "tiltSeriesAlignment__alignment_type",
         "tiltSeriesAlignment__alignment_method",
@@ -29516,12 +30135,18 @@
         {
           "name": "alignment_type",
           "description": "Whether only a rigid alignment of each image is available (global_alignment) or a non-rigid one too (local_alignment)",
+          "exact_mappings": [
+            "cdp:Alignment.alignment_type"
+          ],
           "range": "AlignmentTypeEnum",
           "@type": "SlotDefinition"
         },
         {
           "name": "alignment_method",
           "description": "What the alignment was computed from",
+          "exact_mappings": [
+            "cdp:Alignment.alignment_method"
+          ],
           "range": "AlignmentMethodEnum",
           "@type": "SlotDefinition"
         },
@@ -29550,6 +30175,9 @@
           "comments": [
             "Corresponds to volume_x_dimension (and _y, _z) on a portal Alignment. The portal's class text says voxels, but its fields and data are in Angstroms: TS_026's 12940.8 is its tomogram's 960 voxels times 13.48 Angstroms."
           ],
+          "exact_mappings": [
+            "cdp:Alignment.volume_x_dimension"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29557,6 +30185,9 @@
         {
           "name": "volume_dimension_y",
           "description": "Size along y of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:Alignment.volume_y_dimension"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29564,6 +30195,9 @@
         {
           "name": "volume_dimension_z",
           "description": "Size along z of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:Alignment.volume_z_dimension"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29574,6 +30208,9 @@
           "comments": [
             "Corresponds to volume_x_offset (and _y, _z) on a portal Alignment, which describes it as relative to the canonical tomogram."
           ],
+          "exact_mappings": [
+            "cdp:Alignment.volume_x_offset"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29581,6 +30218,9 @@
         {
           "name": "volume_offset_y",
           "description": "Shift along y of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:Alignment.volume_y_offset"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29588,6 +30228,9 @@
         {
           "name": "volume_offset_z",
           "description": "Shift along z of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:Alignment.volume_z_offset"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29595,6 +30238,9 @@
         {
           "name": "x_rotation_offset",
           "description": "Additional rotation of the reconstruction volume about its x-axis, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:Alignment.x_rotation_offset"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29602,6 +30248,9 @@
         {
           "name": "tilt_offset",
           "description": "Additional tilt offset, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:Alignment.tilt_offset"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29611,6 +30260,9 @@
           "description": "A 4x4 homogeneous affine transformation of the volume, such as the flip or rotation the portal records for an author-submitted tomogram. Omitted means none was recorded; the portal's default is the identity.",
           "comments": [
             "Copied as the source gives it. Neither the portal nor this schema fixes the direction of the mapping, the axis order, the origin or the handedness, so two matrices from different sources are not comparable on their values alone."
+          ],
+          "close_mappings": [
+            "cdp:Alignment.affine_transformation_matrix"
           ],
           "range": "Matrix4x4",
           "inlined": true,
@@ -29631,6 +30283,9 @@
         "The image the row describes is the Image2D with the same tilt_index whose tilt_series_id is the alignment's tilt series."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "cdp:PerSectionAlignmentParameters"
+      ],
       "slots": [
         "tiltSeriesAlignmentParameters__alignment_id",
         "tiltSeriesAlignmentParameters__tilt_index",
@@ -29652,6 +30307,9 @@
         {
           "name": "tilt_index",
           "description": "Zero-based position of the image in the tilt-series stack, as ordered in the stack file; the same numbering as Image2D.tilt_index",
+          "exact_mappings": [
+            "cdp:PerSectionAlignmentParameters.z_index"
+          ],
           "range": "integer",
           "required": true,
           "minimum_value": 0,
@@ -29660,6 +30318,9 @@
         {
           "name": "x_offset",
           "description": "In-plane shift along x of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:PerSectionAlignmentParameters.x_offset"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29667,6 +30328,9 @@
         {
           "name": "y_offset",
           "description": "In-plane shift along y of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:PerSectionAlignmentParameters.y_offset"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29677,6 +30341,9 @@
           "comments": [
             "A matrix, as in the portal's core schema and its data; the portal's API slot text calls it an angle in degrees. In TS_026 it encodes a rotation of about 85 degrees, close to the tilt-axis angle, so it is not a small correction."
           ],
+          "close_mappings": [
+            "cdp:PerSectionAlignmentParameters.in_plane_rotation"
+          ],
           "range": "Matrix2x2",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29684,6 +30351,9 @@
         {
           "name": "volume_x_rotation",
           "description": "Rotation about the x-axis for this image, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:PerSectionAlignmentParameters.volume_x_rotation"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -29693,6 +30363,9 @@
           "description": "Tilt angle of this image as the alignment used it, refined or as given to the alignment, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "comments": [
             "Corresponds to tilt_angle on a portal PerSectionAlignmentParameters. Image2D.tilt_angle is the nominal angle the microscope reported; this one belongs to the alignment, and tomograms reconstructed from different alignments may use different values."
+          ],
+          "exact_mappings": [
+            "cdp:PerSectionAlignmentParameters.tilt_angle"
           ],
           "range": "QuantityValue",
           "inlined": true,
@@ -30024,6 +30697,9 @@
             "This is the raw angle the microscope reported. The refined angle from tilt-series alignment belongs with the alignment, not here.",
             "For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt instead."
           ],
+          "exact_mappings": [
+            "cdp:PerSectionParameters.raw_angle"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -30034,6 +30710,9 @@
           "comments": [
             "Use acquisition_order for the order in which the tilts were collected; in a dose-symmetric scheme the two differ."
           ],
+          "exact_mappings": [
+            "cdp:PerSectionParameters.z_index"
+          ],
           "range": "integer",
           "minimum_value": 0,
           "@type": "SlotDefinition"
@@ -30041,6 +30720,9 @@
         {
           "name": "acquisition_order",
           "description": "Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected.",
+          "exact_mappings": [
+            "cdp:Frame.acquisition_order"
+          ],
           "range": "integer",
           "minimum_value": 0,
           "@type": "SlotDefinition"
@@ -30051,6 +30733,9 @@
           "comments": [
             "Prior dose only, excluding this image's own exposure (recorded in dose), as in the SerialEM mdoc PriorRecordDose field. It is the input to dose weighting of the tilt series.",
             "Some sources report a cumulative dose that includes the current exposure; subtract the image's own dose when converting from them."
+          ],
+          "exact_mappings": [
+            "cdp:Frame.accumulated_dose"
           ],
           "range": "QuantityValue",
           "inlined": true,
@@ -30098,6 +30783,9 @@
         {
           "name": "voxel_size",
           "description": "Voxel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "close_mappings": [
+            "cdp:Tomogram.voxel_spacing"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -30296,6 +30984,9 @@
         {
           "name": "dose",
           "description": "Total electron dose in e-/Angstrom^2",
+          "close_mappings": [
+            "cdp:Frame.exposure_dose"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -30309,6 +31000,9 @@
         {
           "name": "defocus_u",
           "description": "Defocus U, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "close_mappings": [
+            "cdp:PerSectionParameters.major_defocus"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -30316,6 +31010,9 @@
         {
           "name": "defocus_v",
           "description": "Defocus V, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "close_mappings": [
+            "cdp:PerSectionParameters.minor_defocus"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -30323,6 +31020,9 @@
         {
           "name": "astigmatism_angle",
           "description": "Astigmatism angle, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:PerSectionParameters.astigmatic_angle"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -30330,6 +31030,9 @@
         {
           "name": "resolution_fit_limit",
           "description": "Resolution fit limit, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:PerSectionParameters.max_resolution"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -30346,6 +31049,9 @@
           "description": "Additional phase shift estimated during CTF fitting, as from a phase plate, typically specified in radians. Data providers may specify alternative units by including the unit in the QuantityValue.",
           "comments": [
             "Omit when no phase plate was used and the fit did not estimate a phase shift."
+          ],
+          "exact_mappings": [
+            "cdp:PerSectionParameters.phase_shift"
           ],
           "range": "QuantityValue",
           "inlined": true,
@@ -30364,6 +31070,9 @@
         "In a Dataset, write `image_type: Tomogram` on the entry in images."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "cdp:Tomogram"
+      ],
       "is_a": "Image3D",
       "slots": [
         "namedThing__id",
@@ -30379,6 +31088,8 @@
         "image__dose",
         "image3D__dimensions_z",
         "image3D__voxel_size",
+        "additional_metrics",
+        "additional_properties",
         "tomogram__tilt_series_id",
         "tomogram__alignment_id",
         "tomogram__reconstruction_method",
@@ -30412,36 +31123,54 @@
           "comments": [
             "Image3D.reconstruction_method is free text; a Tomogram takes a value from the enum."
           ],
+          "exact_mappings": [
+            "cdp:Tomogram.reconstruction_method"
+          ],
           "range": "TomogramReconstructionMethodEnum",
           "@type": "SlotDefinition"
         },
         {
           "name": "reconstruction_software",
           "description": "Software used for reconstruction (e.g., IMOD, AreTomo)",
+          "exact_mappings": [
+            "cdp:Tomogram.reconstruction_software"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
         {
           "name": "fiducial_alignment_status",
           "description": "Whether the alignment the tomogram was reconstructed from used fiducial markers",
+          "exact_mappings": [
+            "cdp:Tomogram.fiducial_alignment_status"
+          ],
           "range": "FiducialAlignmentStatusEnum",
           "@type": "SlotDefinition"
         },
         {
           "name": "processing",
           "description": "Processing applied after reconstruction",
+          "exact_mappings": [
+            "cdp:Tomogram.processing"
+          ],
           "range": "TomogramProcessingEnum",
           "@type": "SlotDefinition"
         },
         {
           "name": "processing_software",
           "description": "Software used for that processing, where there was any",
+          "exact_mappings": [
+            "cdp:Tomogram.processing_software"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
         {
           "name": "ctf_corrected",
           "description": "Whether the tomogram was corrected for the contrast transfer function",
+          "exact_mappings": [
+            "cdp:Tomogram.ctf_corrected"
+          ],
           "range": "boolean",
           "@type": "SlotDefinition"
         },
@@ -30451,6 +31180,9 @@
           "comments": [
             "The portal reports offsets as whole pixels; record them with unit voxels."
           ],
+          "exact_mappings": [
+            "cdp:Tomogram.offset_x"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -30458,6 +31190,9 @@
         {
           "name": "offset_y",
           "description": "Offset along y of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:Tomogram.offset_y"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -30465,6 +31200,9 @@
         {
           "name": "offset_z",
           "description": "Offset along z of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:Tomogram.offset_z"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -30472,6 +31210,9 @@
         {
           "name": "is_author_submitted",
           "description": "Whether the dataset's authors deposited this tomogram, as opposed to an archive or portal reconstructing it from the deposited tilt series",
+          "exact_mappings": [
+            "cdp:Tomogram.is_author_submitted"
+          ],
           "range": "boolean",
           "@type": "SlotDefinition"
         }
@@ -30875,6 +31616,9 @@
         "It says where things of a kind are, not what any protein does. A GO term in annotated_object classifies the located objects; it does not assert that a Protein has that location or function, and must not be copied into ProteinAnnotation. Assertions about a protein are made there, on their own evidence."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "cdp:Annotation"
+      ],
       "is_a": "NamedThing",
       "slots": [
         "namedThing__id",
@@ -30908,6 +31652,9 @@
             "Only the CURIE is stored; write the term's name in object_name.",
             "Portal identifiers are normalized to this schema's prefixes: UniProtKB:P03630 becomes uniprot:P03630, and PDB-7BLG becomes pdb:7BLG. Where the source's own spelling has to be kept, put it in additional_properties."
           ],
+          "close_mappings": [
+            "cdp:Annotation.object_id"
+          ],
           "range": "OntologyTerm",
           "recommended": true,
           "@type": "SlotDefinition"
@@ -30915,6 +31662,9 @@
         {
           "name": "object_name",
           "description": "Name of the kind of object located, as the annotator gave it (e.g., cytosolic ribosome, membrane, microtubule)",
+          "exact_mappings": [
+            "cdp:Annotation.object_name"
+          ],
           "range": "string",
           "required": true,
           "@type": "SlotDefinition"
@@ -30922,12 +31672,18 @@
         {
           "name": "object_description",
           "description": "Anything about the located objects that the name and state do not say",
+          "exact_mappings": [
+            "cdp:Annotation.object_description"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
         {
           "name": "object_state",
           "description": "State of the located objects, where the annotation distinguishes one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)",
+          "exact_mappings": [
+            "cdp:Annotation.object_state"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -30936,6 +31692,9 @@
           "description": "Number of objects located. 0 means they were looked for and none were found. Omit it when they were not counted, as for a mask of all membrane.",
           "comments": [
             "The portal gives 0 for many masks, such as TS_026's membrane. That is read here as not counted rather than none found, so leave the field out instead of copying a 0 that comes with a mask."
+          ],
+          "exact_mappings": [
+            "cdp:Annotation.object_count"
           ],
           "range": "integer",
           "minimum_value": 0,
@@ -30953,18 +31712,27 @@
         {
           "name": "method_type",
           "description": "How far the annotation was made by hand or by software",
+          "exact_mappings": [
+            "cdp:Annotation.method_type"
+          ],
           "range": "AnnotationMethodTypeEnum",
           "@type": "SlotDefinition"
         },
         {
           "name": "method_description",
           "description": "How the annotation was made, in words (e.g., template matching followed by visual filtering)",
+          "exact_mappings": [
+            "cdp:Annotation.annotation_method"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
         {
           "name": "software_name",
           "description": "Software used to make the annotation",
+          "exact_mappings": [
+            "cdp:Annotation.annotation_software"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -30988,12 +31756,18 @@
         {
           "name": "ground_truth_status",
           "description": "Whether the annotator considers this annotation ground truth",
+          "exact_mappings": [
+            "cdp:Annotation.ground_truth_status"
+          ],
           "range": "boolean",
           "@type": "SlotDefinition"
         },
         {
           "name": "confidence_precision",
           "description": "Share of the located objects that are truly the object, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:Annotation.confidence_precision"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -31001,6 +31775,9 @@
         {
           "name": "confidence_recall",
           "description": "Share of the true objects that were located, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue.",
+          "exact_mappings": [
+            "cdp:Annotation.confidence_recall"
+          ],
           "range": "QuantityValue",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -31010,6 +31787,9 @@
           "description": "What the precision and recall were measured against: another annotation, a file, or the authors' own estimate",
           "comments": [
             "The portal defines this as a filename, but its published values are text such as \"author estimation\"."
+          ],
+          "exact_mappings": [
+            "cdp:Annotation.ground_truth_used"
           ],
           "range": "string",
           "@type": "SlotDefinition"
@@ -31032,6 +31812,9 @@
         "Corresponds to a Biohub CryoET Data Portal AnnotationMethodLink."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "cdp:AnnotationMethodLink"
+      ],
       "is_a": "AttributeGroup",
       "slots": [
         "attributeGroup__description",
@@ -31044,6 +31827,9 @@
         {
           "name": "link_url",
           "description": "Address of the resource",
+          "exact_mappings": [
+            "cdp:AnnotationMethodLink.link"
+          ],
           "range": "uri",
           "required": true,
           "@type": "SlotDefinition"
@@ -31051,6 +31837,9 @@
         {
           "name": "link_type",
           "description": "What the link points at",
+          "exact_mappings": [
+            "cdp:AnnotationMethodLink.link_type"
+          ],
           "range": "AnnotationMethodLinkTypeEnum",
           "@type": "SlotDefinition"
         },
@@ -31059,6 +31848,9 @@
           "description": "Readable name for the link (e.g., DeePiCt on GitHub)",
           "comments": [
             "Corresponds to custom_name in the portal's annotation metadata files."
+          ],
+          "exact_mappings": [
+            "cdp:AnnotationMethodLink.name"
           ],
           "range": "string",
           "@type": "SlotDefinition"
@@ -31075,6 +31867,9 @@
         "Corresponds to a Biohub CryoET Data Portal AnnotationShape."
       ],
       "from_schema": "http://w3id.org/lambda/",
+      "exact_mappings": [
+        "cdp:AnnotationShape"
+      ],
       "is_a": "NamedThing",
       "slots": [
         "namedThing__id",
@@ -31095,6 +31890,9 @@
         {
           "name": "shape_type",
           "description": "Kind of geometry",
+          "exact_mappings": [
+            "cdp:AnnotationShape.shape_type"
+          ],
           "range": "AnnotationShapeTypeEnum",
           "required": true,
           "@type": "SlotDefinition"
@@ -34168,16 +34966,14 @@
       "name": "StudyPersonAssociation",
       "definition_uri": "http://w3id.org/lambda/StudyPersonAssociation",
       "description": "M:N link between Study and Person with role metadata. This is where authorship and responsibility for a body of work live - principal investigator, author, curator.",
-      "comments": [
-        "There is no primary_author slot here, unlike SpatialAnnotationPersonAssociation. The Biohub CryoET Data Portal marks primary authors of datasets too (DatasetAuthor.primary_author_status), and that flag is not carried yet. Do not stand in author_position 1 for it, since a dataset can have several primary authors."
-      ],
       "from_schema": "http://w3id.org/lambda/",
       "slots": [
         "studyPersonAssociation__study_id",
         "studyPersonAssociation__person_id",
         "studyPersonAssociation__role",
         "studyPersonAssociation__author_position",
-        "studyPersonAssociation__corresponding"
+        "studyPersonAssociation__corresponding",
+        "studyPersonAssociation__primary_author"
       ],
       "slot_usage": {},
       "attributes": [
@@ -34204,12 +35000,30 @@
         {
           "name": "author_position",
           "description": "Position in the author list, where authorship order is meaningful. 1 is first author. Absent when the source does not state an order; do not invent one.",
+          "exact_mappings": [
+            "cdp:DatasetAuthor.author_list_order"
+          ],
           "range": "integer",
           "@type": "SlotDefinition"
         },
         {
           "name": "corresponding",
           "description": "Whether this person is a corresponding author for the study",
+          "exact_mappings": [
+            "cdp:DatasetAuthor.corresponding_author_status"
+          ],
+          "range": "boolean",
+          "@type": "SlotDefinition"
+        },
+        {
+          "name": "primary_author",
+          "description": "Whether the source names this person as one of the main contributors to the study",
+          "comments": [
+            "Corresponds to the portal's primary_author_status. Not the same as author_position 1: a portal dataset can name several primary authors."
+          ],
+          "exact_mappings": [
+            "cdp:DatasetAuthor.primary_author_status"
+          ],
           "range": "boolean",
           "@type": "SlotDefinition"
         }
@@ -34330,12 +35144,18 @@
         {
           "name": "author_position",
           "description": "Position in the annotation's author list. 1 is first author. Absent when the source does not state an order; do not invent one.",
+          "exact_mappings": [
+            "cdp:AnnotationAuthor.author_list_order"
+          ],
           "range": "integer",
           "@type": "SlotDefinition"
         },
         {
           "name": "corresponding",
           "description": "Whether this person is a corresponding author for the annotation",
+          "exact_mappings": [
+            "cdp:AnnotationAuthor.corresponding_author_status"
+          ],
           "range": "boolean",
           "@type": "SlotDefinition"
         },
@@ -34344,6 +35164,9 @@
           "description": "Whether this person is one of the main people who made the annotation",
           "comments": [
             "Corresponds to the portal's primary_author_status. Not the same as author_position 1: some portal annotations name eight primary authors."
+          ],
+          "exact_mappings": [
+            "cdp:AnnotationAuthor.primary_author_status"
           ],
           "range": "boolean",
           "@type": "SlotDefinition"
@@ -34506,6 +35329,9 @@
         {
           "name": "award_number",
           "description": "Grant or award number, where the organization is a funder. Distinct from Study.proposal_id, which is the facility's beamtime allocation rather than the funding that paid for the science.",
+          "exact_mappings": [
+            "cdp:DatasetFunding.grant_id"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         }
@@ -35910,9 +36736,9 @@
   ],
   "metamodel_version": "1.7.0",
   "source_file": "lambda_ber_schema.yaml",
-  "source_file_date": "2026-12-16T13:50:39",
-  "source_file_size": 355992,
-  "generation_date": "2026-12-16T13:50:40",
+  "source_file_date": "2026-12-16T17:05:36",
+  "source_file_size": 368780,
+  "generation_date": "2026-12-16T17:06:03",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/jsonld/lambda_ber_schema.context.jsonld",
