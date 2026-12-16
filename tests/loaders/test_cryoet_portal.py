@@ -379,6 +379,14 @@ def test_two_runs_of_a_dataset_share_their_study_level_rows(loaded):
     assert other["experiment_runs"][0]["id"] != loaded[36766]["experiment_runs"][0]["id"]
 
 
+@pytest.mark.parametrize("text", ['{"m": [[1,2],[3,4]]}', "{{1,0},{0,1}}", "identity"])
+def test_a_matrix_in_another_form_is_refused(text):
+    raw = saved(36766)
+    raw["Alignment"][0]["affineTransformationMatrix"] = text
+    with pytest.raises(ValueError, match="Expected a .*matrix"):
+        convert(raw)
+
+
 def test_alignment_that_names_no_tilt_series():
     raw = saved(36766)
     assert one(raw["Alignment"], id=38140)["tiltseriesId"] is None

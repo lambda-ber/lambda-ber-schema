@@ -96,6 +96,19 @@ def _matrix(rows: list[list[float]], size: int) -> dict:
     return {f"m{r + 1}{c + 1}": rows[r][c] for r in range(size) for c in range(size)}
 
 
+def _nested(text: str) -> list:
+    """
+    The portal's text for a matrix, {{1,0},{0,1}}, as nested lists. Square brackets work too.
+
+    Example:
+        >>> _nested("{{1,0},{0,1}}"), _nested("[[1, 0], [0, 1]]")
+        ([[1, 0], [0, 1]], [[1, 0], [0, 1]])
+    """
+    if not re.fullmatch(r"[\s\d.,eE+{}\[\]-]+", text):
+        raise ValueError(f"Expected a matrix such as {{{{1,0}},{{0,1}}}}, got {text!r}")
+    return json.loads(text.replace("{", "[").replace("}", "]"))
+
+
 def tilting_scheme(text: str | None) -> str | None:
     """
     The enum value for the portal's free-text tilt scheme, or None when the words do not say.
@@ -584,9 +597,7 @@ class RunBuilder:
                 alignment[f"volume_dimension_{axis}"] = _quantity(row[f"volume{axis.upper()}Dimension"], "Angstroms")
                 alignment[f"volume_offset_{axis}"] = _quantity(row[f"volume{axis.upper()}Offset"], "Angstroms")
             if text := row["affineTransformationMatrix"]:
-                # The portal writes {{1,0,0,0},...}; text already in square brackets is read unchanged.
-                nested = json.loads(text.replace("{", "[").replace("}", "]"))
-                alignment["affine_transformation_matrix"] = _matrix(nested, 4)
+                alignment["affine_transformation_matrix"] = _matrix(_nested(text), 4)
             self.properties(alignment, "Alignment", row)
             self.tables["tilt_series_alignments"].append(alignment)
             for section in sorted(self.rows("PerSectionAlignmentParameters", alignmentId=row["id"]),
