@@ -69,6 +69,7 @@ def properties(row: dict) -> dict[str, list[str]]:
 
 
 def scalars(value) -> set:
+    """Every single value anywhere in a nested structure."""
     if isinstance(value, dict):
         return set().union(*map(scalars, value.values())) if value else set()
     if isinstance(value, list):

@@ -25,6 +25,7 @@ SITE_URL = "https://cryoetdataportal.czscience.com"
 #: Text the portal's records use to say that nothing was recorded.
 _ABSENT = {"", "0", "none", "unknown", "not_reported", "not reported", "undefined", "required", "n/a"}
 
+#: Portal sample types that are cells here; the portal's own word goes in additional_properties.
 _SAMPLE_TYPES = {"primary_cell_culture": "cell", "cell_line": "cell"}
 _MAKERS = {"TFS": "Thermo Fisher Scientific", "SIMULATED": "Simulated microscope"}
 
@@ -41,6 +42,7 @@ _OBJECT_PREFIXES = {"GO", "CL", "UBERON", "CHEBI", "CDPO", "uniprot", "pdb"}
 
 _EXTENSIONS = {"zarr": "ome_zarr", "tif": "tiff", "rawtlt": "tlt"}
 _FILE_FORMATS = {value.value for value in FileFormatEnum}
+#: Searched for anywhere in the text, since an ORCID can come as a bare number or a web address.
 _ORCID = re.compile(r"\d{4}-\d{4}-\d{4}-\d{3}[0-9X]")
 _ROR = re.compile(r"^(?:https?://)?(?:ror\.org/)?(0[a-z0-9]{8})$")
 _DOI = re.compile(r"^(?:doi:|https?://(?:dx\.)?doi\.org/)?(10\.\d{4,9}/\S+)$", re.IGNORECASE)
@@ -66,7 +68,12 @@ def _quantity(value: float | None, unit: str) -> dict | None:
 
 
 def _slug(text: str) -> str:
-    """A name as part of an identifier; names with no Latin letters get a digest instead."""
+    """
+    A name as part of an identifier.
+
+    A name with no Latin letters gets the first 8 digits of its digest instead. Two names could share
+    those, but the chance is about one in four billion for any pair.
+    """
     plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     slug = re.sub(r"[^A-Za-z0-9]+", "-", plain).strip("-").lower()
     return slug or hashlib.sha256(text.encode()).hexdigest()[:8]
