@@ -16,6 +16,7 @@ from pathlib import Path
 
 import pytest
 import responses
+import yaml
 from linkml.validator import Validator
 from linkml.validator.plugins import JsonschemaValidationPlugin
 
@@ -24,10 +25,12 @@ from lambda_ber_schema.loaders.base import dataset_to_dict
 from lambda_ber_schema.loaders.cryoet_portal import API_URL, FETCH_PLAN
 from lambda_ber_schema.loaders.cryoet_portal_convert import object_curie
 from lambda_ber_schema.loaders.cryoet_portal_fields import field_map
+from lambda_ber_schema.pydantic import Dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = Path(__file__).parent / "fixtures/cryoet_portal"
 SCHEMA = ROOT / "src/lambda_ber_schema/schema/lambda_ber_schema.yaml"
+CURATED = ROOT / "tests/data/valid/Dataset-cryoet-pombe-ts026.yaml"
 RUNS = (241, 36766)
 BASE = "lambda:cryoet_portal"
 
@@ -60,6 +63,14 @@ def properties(row: dict) -> dict[str, list[str]]:
     for item in row.get("additional_properties", []):
         found.setdefault(item["attribute"]["label"], []).append(item["value"])
     return found
+
+
+def scalars(value) -> set:
+    if isinstance(value, dict):
+        return set().union(*map(scalars, value.values())) if value else set()
+    if isinstance(value, list):
+        return set().union(*map(scalars, value)) if value else set()
+    return {value}
 
 
 # ---- the saved runs ----------------------------------------------------------------------------
@@ -101,6 +112,26 @@ def test_no_email_address_is_saved_or_written(loaded, run):
     assert not any("email" in person for person in loaded[run]["persons"])
 
 
+@pytest.mark.parametrize("run", RUNS)
+def test_carried_values_appear_in_the_output(loaded, run):
+    """A field cannot be marked carried, with no conversion named, and then be dropped."""
+    output = scalars(loaded[run])
+    absent = {None, "", "not_reported", "unknown", "none", "None"}
+    for record, rows in saved(run).items():
+        for name, rule in field_map()[record].items():
+            if rule.disposition not in ("to", "property") or rule.transformed or record == "TomogramAuthor":
+                continue
+            for row in rows:
+                value = row[name]
+                if value in absent:
+                    continue
+                if rule.disposition == "property":
+                    value = str(value).lower() if isinstance(value, bool) else str(value)
+                elif isinstance(value, str):
+                    value = value.strip()
+                assert value in output, (record, name, value)
+
+
 def test_every_property_is_named_after_a_portal_field(loaded, portal_fields):
     for dataset in loaded.values():
         for table in dataset.values():
@@ -108,6 +139,78 @@ def test_every_property_is_named_after_a_portal_field(loaded, portal_fields):
                 for label in properties(row) if isinstance(row, dict) else []:
                     record, _, name = label.partition(".")
                     assert name in portal_fields["schema_classes"][record], label
+
+
+# ---- agreement with the hand-made TS_026 -----------------------------------------------------------
+
+
+#: Where the hand-made file and the loader differ, and why.
+KNOWN_DIFFERENCES = {
+    ("instruments", "detector_model"): "the API writes K2 SUMMIT, the metadata file K2 Summit",
+    ("instruments", "energy_filter_make"): "split out of the filter's name by hand",
+    ("instruments", "instrument_code"): "each file makes its own code",
+    ("samples", "description"): "written by hand",
+    ("samples", "sample_code"): "each file makes its own code",
+    ("samples", "organism"): "the portal gives the strain's taxon; the species was chosen by hand",
+    ("experiment_runs", "calibrated_pixel_size"): "the loader gives the pixel size on the tilt series only",
+    ("tilt_series", "acquisition"): "the API rounds the tilt range; compared separately",
+    ("tilt_series_alignments", "software_name"): "in the alignment's metadata file, not in the API",
+    ("tilt_series_alignments", "workflow_id"): "the portal names software, not runs of it",
+    ("tilt_series_alignments", "file_ids"): "the API names the alignment's metadata file, not the files in it",
+    ("spatial_annotations", "workflow_id"): "the portal names software, not runs of it",
+    ("spatial_annotations", "sample_component_id"): "added by hand; the portal has no equivalent",
+    ("spatial_annotations", "annotation_version"): "in the annotation's metadata file, not in the API",
+}
+
+
+def paired_rows(hand: dict, ours: dict):
+    """Rows of the two datasets that describe the same thing."""
+    for table in ("instruments", "samples", "experiment_runs", "tilt_series", "tilt_series_alignments"):
+        [a], [b] = hand[table], ours[table]
+        yield table, a, b
+    for row in hand["tilt_series_alignment_parameters"]:
+        yield "tilt_series_alignment_parameters", row, one(
+            ours["tilt_series_alignment_parameters"], tilt_index=row["tilt_index"])
+    for row in hand["images"]:
+        match = {k: row[k] for k in ("image_type", "tilt_index") if k in row}
+        yield "images", row, one(ours["images"], **match)
+    for row in hand["persons"]:
+        yield "persons", row, one(ours["persons"], title=row["title"])
+
+    # An annotation is recognized by its files, since a run can have several of one object.
+    def annotation_of_file(data: dict) -> dict[str, dict]:
+        uris = {f["id"]: f["storage_uri"] for f in data["data_files"]}
+        shapes = {s["id"]: s["annotation_id"] for s in data["annotation_shapes"]}
+        rows = {a["id"]: a for a in data["spatial_annotations"]}
+        return {uris[link["file_id"]]: rows[shapes[link["shape_id"]]]
+                for link in data["annotation_shape_file_associations"]}
+    theirs = annotation_of_file(ours)
+    for uri, row in annotation_of_file(hand).items():
+        yield "spatial_annotations", row, theirs[uri]
+
+
+def test_loader_agrees_with_the_hand_made_example(loaded):
+    hand = dataset_to_dict(Dataset.model_validate(yaml.safe_load(CURATED.read_text())))
+    references = {"id", "title", "experiment_id", "tilt_series_id", "alignment_id", "file_id"}
+    differences = set()
+    for table, theirs, ours in paired_rows(hand, loaded[241]):
+        for slot in theirs.keys() - references:
+            if theirs[slot] != ours.get(slot):
+                differences.add((table, slot))
+    assert differences == set(KNOWN_DIFFERENCES)
+
+    [theirs], [ours] = hand["tilt_series"], loaded[241]["tilt_series"]
+    assert theirs["acquisition"].keys() == ours["acquisition"].keys()
+    for slot, value in theirs["acquisition"].items():
+        if isinstance(value, dict):
+            assert ours["acquisition"][slot]["unit"] == value["unit"]
+            assert ours["acquisition"][slot]["numeric_value"] == pytest.approx(value["numeric_value"], abs=0.001)
+        else:
+            assert ours["acquisition"][slot] == value
+
+    uris = {f["storage_uri"] for f in loaded[241]["data_files"]}
+    missing = {f["file_name"] for f in hand["data_files"] if f["storage_uri"] not in uris}
+    assert missing == {"TS_026.xf", "TS_026.tlt"}  # listed in the alignment's metadata file only
 
 
 # ---- conversion rules --------------------------------------------------------------------------------
