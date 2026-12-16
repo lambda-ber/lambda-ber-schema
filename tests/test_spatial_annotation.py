@@ -228,6 +228,36 @@ def test_pydantic_requires(collection, slot):
         model.Dataset(**record)
 
 
+def test_a_method_link_requires_its_address(validate):
+    """link_url is on an object inside the annotation, so it is not in the list above."""
+    record = ts026()
+    del record["spatial_annotations"][0]["method_links"][0]["link_url"]
+    assert any("link_url" in message for message in validate(record))
+    with pytest.raises(ValidationError, match="link_url"):
+        model.Dataset(**record)
+
+
+def test_slots_ts026_does_not_use(validate):
+    """Neither TS_026 annotation gives a state, a description or a measured confidence. The values
+    here are made up to exercise the slots."""
+    record = ts026()
+    values = {
+        "object_state": "apo",
+        "object_description": "Ribosomes next to the nuclear envelope",
+        "confidence_precision": {"numeric_value": 91.5, "unit": "percent"},
+        "confidence_recall": {"numeric_value": 80, "unit": "percent"},
+        "ground_truth_used": "author estimation",
+    }
+    assert not values.keys() & record["spatial_annotations"][0].keys()
+    record["spatial_annotations"][0].update(values)
+    assert validate(record) == []
+    annotation = model.Dataset(**record).spatial_annotations[0].model_dump(exclude_none=True)
+    assert {slot: annotation[slot] for slot in values} == values
+
+    record["spatial_annotations"][0]["confidence_precision"] = 91.5
+    assert any("91.5" in message for message in validate(record))
+
+
 def test_an_annotation_may_name_a_component_of_another_sample(validate):
     """Nothing in the schema follows sample_component_id to its sample, as for any other reference
     between tables. This pins that behaviour so a change to it is noticed."""
