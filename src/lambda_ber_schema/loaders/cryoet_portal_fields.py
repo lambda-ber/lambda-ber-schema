@@ -32,6 +32,8 @@ def field_map() -> dict[str, dict[str, FieldRule]]:
     """
     The rules for every record the loader fetches: record -> field -> rule.
 
+    Every caller gets the same dictionary, so do not change it.
+
     Example:
         >>> field_map()["Tiltseries"]["tiltAxis"].targets
         ('TiltSeriesAcquisition.tilt_axis_angle',)

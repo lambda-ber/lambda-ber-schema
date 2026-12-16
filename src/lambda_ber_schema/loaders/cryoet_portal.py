@@ -115,6 +115,7 @@ class CryoETPortalLoader(BaseLoader):
         while True:
             data = self.query(text, ids=ids, limit=PAGE_SIZE, offset=len(rows))
             rows.extend(data["rows"])
+            # Counted again on every page, so that rows the portal adds meanwhile are fetched too.
             aggregate = data["total"]["aggregate"]
             total = aggregate[0]["count"] if aggregate else 0
             if len(rows) >= total or not data["rows"]:

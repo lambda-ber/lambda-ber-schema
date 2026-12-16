@@ -107,6 +107,8 @@ def tilting_scheme(text: str | None) -> str | None:
         ('bidirectional', 'bidirectional')
         >>> tilting_scheme("min to max tilt"), tilting_scheme("simulated")
         ('linear', None)
+        >>> tilting_scheme(None) is None
+        True
     """
     words = re.sub(r"[-_ ]+", "", (text or "").lower())
     if "dosesymmetric" in words:
@@ -582,6 +584,7 @@ class RunBuilder:
                 alignment[f"volume_dimension_{axis}"] = _quantity(row[f"volume{axis.upper()}Dimension"], "Angstroms")
                 alignment[f"volume_offset_{axis}"] = _quantity(row[f"volume{axis.upper()}Offset"], "Angstroms")
             if text := row["affineTransformationMatrix"]:
+                # The portal writes {{1,0,0,0},...}; text already in square brackets is read unchanged.
                 nested = json.loads(text.replace("{", "[").replace("}", "]"))
                 alignment["affine_transformation_matrix"] = _matrix(nested, 4)
             self.properties(alignment, "Alignment", row)
