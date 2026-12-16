@@ -284,9 +284,10 @@ def test_annotation_file_with_no_matching_tomogram_names_the_alignment_and_spaci
     assert not validator.validate(dataset, target_class="Dataset").results
 
 
-def test_annotation_files_with_no_voxel_spacing_record_are_not_placed(validator):
+@pytest.mark.parametrize("missing", ["TomogramVoxelSpacing", "Alignment"])
+def test_annotation_files_with_no_spacing_or_alignment_record_are_not_placed(validator, missing):
     raw = saved(36766)
-    raw["TomogramVoxelSpacing"] = []
+    raw[missing] = []
     result = CryoETPortalLoader().convert(raw)
     dataset = dataset_to_dict(result.dataset)
     assert not dataset.get("annotation_file_reconstruction_associations")
