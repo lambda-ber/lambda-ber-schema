@@ -195,7 +195,7 @@ class RunBuilder:
     # ---- helpers -------------------------------------------------------------------------
 
     def rows(self, record: str, **match: Any) -> list[dict]:
-        return [r for r in self.raw.get(record) or [] if all(r.get(k) == v for k, v in match.items())]
+        return [r for r in self.raw.get(record, []) if all(r.get(k) == v for k, v in match.items())]
 
     def add_once(self, table: str, row: dict) -> bool:
         """Add a row that several records can lead to; False if its id is already there."""
