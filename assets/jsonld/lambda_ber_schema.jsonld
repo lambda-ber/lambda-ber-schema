@@ -16960,7 +16960,7 @@
     },
     {
       "name": "spatialAnnotation__object_count",
-      "description": "Number of objects located. Omit it when they were not counted, as for a mask of all membrane.",
+      "description": "Number of objects located. 0 means they were looked for and none were found. Omit it when they were not counted, as for a mask of all membrane.",
       "comments": [
         "The portal gives 0 for many masks, such as TS_026's membrane. That is read here as not counted rather than none found, so leave the field out instead of copying a 0 that comes with a mask."
       ],
@@ -30933,7 +30933,7 @@
         },
         {
           "name": "object_count",
-          "description": "Number of objects located. Omit it when they were not counted, as for a mask of all membrane.",
+          "description": "Number of objects located. 0 means they were looked for and none were found. Omit it when they were not counted, as for a mask of all membrane.",
           "comments": [
             "The portal gives 0 for many masks, such as TS_026's membrane. That is read here as not counted rather than none found, so leave the field out instead of copying a 0 that comes with a mask."
           ],
@@ -35910,9 +35910,9 @@
   ],
   "metamodel_version": "1.7.0",
   "source_file": "lambda_ber_schema.yaml",
-  "source_file_date": "2026-12-16T13:47:55",
-  "source_file_size": 355942,
-  "generation_date": "2026-12-16T13:47:57",
+  "source_file_date": "2026-12-16T13:50:39",
+  "source_file_size": 355992,
+  "generation_date": "2026-12-16T13:50:40",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/jsonld/lambda_ber_schema.context.jsonld",

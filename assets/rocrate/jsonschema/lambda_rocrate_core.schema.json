@@ -15494,7 +15494,7 @@
                     "description": "How far the annotation was made by hand or by software"
                 },
                 "object_count": {
-                    "description": "Number of objects located. Omit it when they were not counted, as for a mask of all membrane.",
+                    "description": "Number of objects located. 0 means they were looked for and none were found. Omit it when they were not counted, as for a mask of all membrane.",
                     "minimum": 0,
                     "type": [
                         "integer",

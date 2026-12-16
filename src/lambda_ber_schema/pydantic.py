@@ -9076,7 +9076,7 @@ class SpatialAnnotation(NamedThing):
     object_name: str = Field(default=..., description="""Name of the kind of object located, as the annotator gave it (e.g., cytosolic ribosome, membrane, microtubule)""", json_schema_extra = { "linkml_meta": {'alias': 'object_name', 'domain_of': ['SpatialAnnotation']} })
     object_description: Optional[str] = Field(default=None, description="""Anything about the located objects that the name and state do not say""", json_schema_extra = { "linkml_meta": {'alias': 'object_description', 'domain_of': ['SpatialAnnotation']} })
     object_state: Optional[str] = Field(default=None, description="""State of the located objects, where the annotation distinguishes one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)""", json_schema_extra = { "linkml_meta": {'alias': 'object_state', 'domain_of': ['SpatialAnnotation']} })
-    object_count: Optional[int] = Field(default=None, description="""Number of objects located. Omit it when they were not counted, as for a mask of all membrane.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'object_count',
+    object_count: Optional[int] = Field(default=None, description="""Number of objects located. 0 means they were looked for and none were found. Omit it when they were not counted, as for a mask of all membrane.""", ge=0, json_schema_extra = { "linkml_meta": {'alias': 'object_count',
          'comments': ["The portal gives 0 for many masks, such as TS_026's membrane. "
                       'That is read here as not counted rather than none found, so '
                       'leave the field out instead of copying a 0 that comes with a '

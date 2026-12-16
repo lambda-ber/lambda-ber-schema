@@ -279,6 +279,14 @@ def test_slots_ts026_does_not_use(validate):
     assert any("91.5" in message for message in validate(record))
 
 
+@pytest.mark.parametrize("count, accepted", [(0, True), (-1, False)])
+def test_object_count_may_be_zero(validate, count, accepted):
+    """0 is a finding, that none were there, so it stays allowed. Not counted is no value at all."""
+    record = ts026()
+    record["spatial_annotations"][0]["object_count"] = count
+    assert (validate(record) == []) is accepted
+
+
 def test_an_annotation_may_name_a_component_of_another_sample(validate):
     """Nothing in the schema follows sample_component_id to its sample, as for any other reference
     between tables. This pins that behaviour so a change to it is noticed."""

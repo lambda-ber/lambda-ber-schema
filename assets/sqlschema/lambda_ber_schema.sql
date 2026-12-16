@@ -958,7 +958,7 @@
 --     * Slot: object_name Description: Name of the kind of object located, as the annotator gave it (e.g., cytosolic ribosome, membrane, microtubule)
 --     * Slot: object_description Description: Anything about the located objects that the name and state do not say
 --     * Slot: object_state Description: State of the located objects, where the annotation distinguishes one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)
---     * Slot: object_count Description: Number of objects located. Omit it when they were not counted, as for a mask of all membrane.
+--     * Slot: object_count Description: Number of objects located. 0 means they were looked for and none were found. Omit it when they were not counted, as for a mask of all membrane.
 --     * Slot: sample_component_id Description: The constituent of the sample that the located objects are, where the sample's inventory lists it. This joins where an object is to what it is made of and what it binds.
 --     * Slot: method_type Description: How far the annotation was made by hand or by software
 --     * Slot: method_description Description: How the annotation was made, in words (e.g., template matching followed by visual filtering)

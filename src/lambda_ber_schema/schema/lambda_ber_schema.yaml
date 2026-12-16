@@ -3807,7 +3807,7 @@ classes:
         description: "State of the located objects, where the annotation distinguishes one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)"
         range: string
       object_count:
-        description: "Number of objects located. Omit it when they were not counted, as for a mask of all membrane."
+        description: "Number of objects located. 0 means they were looked for and none were found. Omit it when they were not counted, as for a mask of all membrane."
         range: integer
         minimum_value: 0
         comments:

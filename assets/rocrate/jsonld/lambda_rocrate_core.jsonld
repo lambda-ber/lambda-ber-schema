@@ -20889,7 +20889,7 @@
     },
     {
       "name": "spatialAnnotation__object_count",
-      "description": "Number of objects located. Omit it when they were not counted, as for a mask of all membrane.",
+      "description": "Number of objects located. 0 means they were looked for and none were found. Omit it when they were not counted, as for a mask of all membrane.",
       "comments": [
         "The portal gives 0 for many masks, such as TS_026's membrane. That is read here as not counted rather than none found, so leave the field out instead of copying a 0 that comes with a mask."
       ],
@@ -36978,7 +36978,7 @@
         },
         {
           "name": "object_count",
-          "description": "Number of objects located. Omit it when they were not counted, as for a mask of all membrane.",
+          "description": "Number of objects located. 0 means they were looked for and none were found. Omit it when they were not counted, as for a mask of all membrane.",
           "comments": [
             "The portal gives 0 for many masks, such as TS_026's membrane. That is read here as not counted rather than none found, so leave the field out instead of copying a 0 that comes with a mask."
           ],
@@ -41957,7 +41957,7 @@
   "source_file": "lambda_rocrate_core.yaml",
   "source_file_date": "2026-12-14T17:52:59",
   "source_file_size": 94945,
-  "generation_date": "2026-12-16T13:49:57",
+  "generation_date": "2026-12-16T13:53:04",
   "@type": "SchemaDefinition",
   "@context": [
     "assets/rocrate/jsonld/lambda_rocrate_core.context.jsonld",
