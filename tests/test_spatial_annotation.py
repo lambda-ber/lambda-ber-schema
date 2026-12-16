@@ -234,7 +234,9 @@ def test_validator_rejects_a_file_with_no_reconstruction(validate):
 
 
 @pytest.mark.parametrize("collection, slot", [
+    ("spatial_annotations", "id"),
     ("spatial_annotations", "object_name"),
+    ("annotation_shapes", "id"),
     ("annotation_shapes", "annotation_id"),
     ("annotation_shapes", "shape_type"),
     ("annotation_shape_file_associations", "shape_id"),
@@ -246,7 +248,7 @@ def test_validator_rejects_a_file_with_no_reconstruction(validate):
 def test_pydantic_requires(collection, slot):
     record = ts026()
     del record[collection][0][slot]
-    with pytest.raises(ValidationError, match=slot):
+    with pytest.raises(ValidationError, match=rf"{collection}\.0\.{slot}\n  Field required"):
         model.Dataset(**record)
 
 
