@@ -230,10 +230,11 @@ def test_turtle_keeps_every_cell_including_repeated_values(dataclasses):
         return str(term).rsplit("/", 1)[-1].rsplit("#", 1)[-1]
 
     def matrix_cells(slot: str) -> dict[str, float]:
-        (matrix,) = [o for _, p, o in graph if local(p) == slot]
+        matrices = [o for _, p, o in graph if local(p) == slot]
+        assert len(matrices) == 1, f"expected one {slot} in the graph, found {len(matrices)}"
         return {
             local(p): float(v)
-            for p, v in graph.predicate_objects(matrix)
+            for p, v in graph.predicate_objects(matrices[0])
             if isinstance(v, rdflib.Literal)
         }
 
