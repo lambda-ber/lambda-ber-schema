@@ -1144,6 +1144,8 @@ enums:
         description: "Electron Microscopy Data Bank"
       empiar:
         description: "Electron Microscopy Public Image Archive"
+      cryoet_portal:
+        description: "Biohub CryoET Data Portal: datasets (DS-10000), depositions (CZCDP-10310) and runs (RN-241)"
       bmrb:
         description: "Biological Magnetic Resonance Data Bank"
       sasbdb:

@@ -182,6 +182,10 @@ prefixes:
   CDPO: http://purl.obolibrary.org/obo/CDPO_
   MONDO: http://purl.obolibrary.org/obo/MONDO_
   HsapDv: http://purl.obolibrary.org/obo/HsapDv_
+  MmusDv: http://purl.obolibrary.org/obo/MmusDv_
+  WBls: http://purl.obolibrary.org/obo/WBls_
+  WBbt: http://purl.obolibrary.org/obo/WBbt_
+  BTO: http://purl.obolibrary.org/obo/BTO_
   PATO: http://purl.obolibrary.org/obo/PATO_
   CVCL: https://www.cellosaurus.org/CVCL_
   nsls2: https://github.com/NSLS2/BER-LAMBDA/
