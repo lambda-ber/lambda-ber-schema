@@ -91,9 +91,14 @@ class CryoETPortalLoader(BaseLoader):
 
     def query(self, query: str, **variables: Any) -> dict[str, Any]:
         """Run one GraphQL query; the API reports a bad query in a 200 response, so check for that."""
-        response = self.session.post(
-            self.base_url, json={"query": query, "variables": variables}, timeout=TIMEOUT
-        )
+        try:
+            response = self.session.post(
+                self.base_url, json={"query": query, "variables": variables}, timeout=TIMEOUT
+            )
+        except requests.ConnectTimeout as error:
+            raise requests.ConnectTimeout(
+                f"No connection to the CryoET Data Portal within {TIMEOUT[0]} seconds; try again"
+            ) from error
         response.raise_for_status()
         body = response.json()
         if body.get("errors"):

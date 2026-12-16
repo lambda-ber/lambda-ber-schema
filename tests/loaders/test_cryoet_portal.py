@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 
 import pytest
+import requests
 import responses
 import yaml
 from linkml.validator import Validator
@@ -513,6 +514,13 @@ def test_load_by_dataset_and_name_and_missing_runs():
 def test_api_errors_in_a_200_response_are_raised():
     responses.add(responses.POST, API_URL, json={"errors": [{"message": "Cannot query field"}]})
     with pytest.raises(ValueError, match="Cannot query field"):
+        CryoETPortalLoader().load("241")
+
+
+@responses.activate
+def test_a_connection_that_does_not_open_is_explained():
+    responses.add(responses.POST, API_URL, body=requests.ConnectTimeout("timed out"))
+    with pytest.raises(requests.ConnectTimeout, match="within 10 seconds; try again"):
         CryoETPortalLoader().load("241")
 
 
