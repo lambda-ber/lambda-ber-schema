@@ -438,6 +438,7 @@ class RunBuilder:
         }
         self.property(instrument, "Tiltseries", "microscopeAdditionalInfo", row["microscopeAdditionalInfo"])
         # The portal has no microscope record, so one set of values within a portal dataset is one row.
+        # That includes the free-text additional information: different text makes another row.
         digest = hashlib.sha256(json.dumps(instrument, sort_keys=True).encode()).hexdigest()[:8]
         instrument["id"] = f"{self.study_id}/instrument/{digest}"
         instrument["instrument_code"] = f"{self.code}-{digest}"

@@ -128,6 +128,7 @@ def test_carried_values_appear_in_the_output(loaded, run):
     absent = {None, "", "not_reported", "unknown", "none", "None"}
     for record, rows in saved(run).items():
         for name, rule in field_map()[record].items():
+            # Tomogram authors are joined into one property, so no single name is a value there.
             if rule.disposition not in ("to", "property") or rule.transformed or record == "TomogramAuthor":
                 continue
             for row in rows:
