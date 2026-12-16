@@ -22,6 +22,7 @@ URI: [lambda:OutputTypeEnum](http://w3id.org/lambda/OutputTypeEnum)
 | statistics | None | Processing statistics or quality metrics |
 | processed_data | None | Processed or derived data files |
 | log | None | Processing log files |
+| particle_coordinates | None | Positions of particles or other objects picked in a micrograph or tomogram |
 | particle_assignments | None | Per-particle poses, state or class assignments, and confidence scores |
 | tilt_series_alignment | None | Per-tilt shifts, rotations and refined angles that align a tilt series |
 | tomogram | None | Tomogram reconstructed from a tilt series, or a processed version of one (den... |
@@ -94,6 +95,10 @@ permissible_values:
   log:
     text: log
     description: Processing log files
+  particle_coordinates:
+    text: particle_coordinates
+    description: Positions of particles or other objects picked in a micrograph or
+      tomogram
   particle_assignments:
     text: particle_assignments
     description: Per-particle poses, state or class assignments, and confidence scores

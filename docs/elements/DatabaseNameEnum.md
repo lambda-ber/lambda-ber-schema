@@ -43,6 +43,7 @@ URI: [lambda:DatabaseNameEnum](http://w3id.org/lambda/DatabaseNameEnum)
 | modomics | None | MODOMICS, modified RNA nucleosides |
 | emdb | None | Electron Microscopy Data Bank |
 | empiar | None | Electron Microscopy Public Image Archive |
+| cryoet_portal | None | Biohub CryoET Data Portal: datasets (DS-10000), depositions (CZCDP-10310) and... |
 | bmrb | None | Biological Magnetic Resonance Data Bank |
 | sasbdb | None | Small Angle Scattering Biological Data Bank |
 | pdb_ihm | None | PDB-IHM, the archive of integrative structures |
@@ -193,6 +194,10 @@ permissible_values:
   empiar:
     text: empiar
     description: Electron Microscopy Public Image Archive
+  cryoet_portal:
+    text: cryoet_portal
+    description: 'Biohub CryoET Data Portal: datasets (DS-10000), depositions (CZCDP-10310)
+      and runs (RN-241)'
   bmrb:
     text: bmrb
     description: Biological Magnetic Resonance Data Bank

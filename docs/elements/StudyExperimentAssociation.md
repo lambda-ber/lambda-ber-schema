@@ -129,8 +129,8 @@ attributes:
     name: experiment_id
     description: Reference to the experiment run
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     domain_of:
+    - TiltSeries
     - StudyExperimentAssociation
     - ExperimentSampleAssociation
     - ExperimentInstrumentAssociation
@@ -169,10 +169,10 @@ attributes:
     name: experiment_id
     description: Reference to the experiment run
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: experiment_id
     owner: StudyExperimentAssociation
     domain_of:
+    - TiltSeries
     - StudyExperimentAssociation
     - ExperimentSampleAssociation
     - ExperimentInstrumentAssociation

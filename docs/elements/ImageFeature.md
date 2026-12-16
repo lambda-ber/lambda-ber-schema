@@ -64,6 +64,10 @@ URI: [lambda:ImageFeature](http://w3id.org/lambda/ImageFeature)
 
 
 
+## Comments
+
+* Only a list of terms, and no slot uses this class. For objects located in a tomogram, with their method, confidence, authors and files, use SpatialAnnotation.
+
 ## Identifier and Mapping Information
 
 
@@ -102,6 +106,9 @@ URI: [lambda:ImageFeature](http://w3id.org/lambda/ImageFeature)
 name: ImageFeature
 description: Semantic annotations describing features identified in images using controlled
   vocabulary terms
+comments:
+- Only a list of terms, and no slot uses this class. For objects located in a tomogram,
+  with their method, confidence, authors and files, use SpatialAnnotation.
 from_schema: http://w3id.org/lambda/
 is_a: AttributeGroup
 attributes:
@@ -128,6 +135,9 @@ attributes:
 name: ImageFeature
 description: Semantic annotations describing features identified in images using controlled
   vocabulary terms
+comments:
+- Only a list of terms, and no slot uses this class. For objects located in a tomogram,
+  with their method, confidence, authors and files, use SpatialAnnotation.
 from_schema: http://w3id.org/lambda/
 is_a: AttributeGroup
 attributes:

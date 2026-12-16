@@ -691,6 +691,8 @@ URI: [lambda:WorkflowRun](http://w3id.org/lambda/WorkflowRun)
 | used by | used in | type | used |
 | ---  | --- | --- | --- |
 | [Dataset](Dataset.md) | [workflow_runs](workflow_runs.md) | range | [WorkflowRun](WorkflowRun.md) |
+| [TiltSeriesAlignment](TiltSeriesAlignment.md) | [workflow_id](workflow_id.md) | range | [WorkflowRun](WorkflowRun.md) |
+| [SpatialAnnotation](SpatialAnnotation.md) | [workflow_id](workflow_id.md) | range | [WorkflowRun](WorkflowRun.md) |
 | [StudyWorkflowAssociation](StudyWorkflowAssociation.md) | [workflow_id](workflow_id.md) | range | [WorkflowRun](WorkflowRun.md) |
 | [WorkflowExperimentAssociation](WorkflowExperimentAssociation.md) | [workflow_id](workflow_id.md) | range | [WorkflowRun](WorkflowRun.md) |
 | [WorkflowInputAssociation](WorkflowInputAssociation.md) | [workflow_id](workflow_id.md) | range | [WorkflowRun](WorkflowRun.md) |
@@ -792,6 +794,8 @@ attributes:
     rank: 1000
     domain_of:
     - WorkflowRun
+    - TiltSeriesAlignment
+    - SpatialAnnotation
     required: true
   software_version:
     name: software_version
@@ -1509,6 +1513,8 @@ attributes:
     owner: WorkflowRun
     domain_of:
     - WorkflowRun
+    - TiltSeriesAlignment
+    - SpatialAnnotation
     range: string
     required: true
   software_version:
@@ -2325,6 +2331,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     - ResolutionShell
     range: QuantityValue
     multivalued: true
@@ -2350,6 +2360,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     range: TextValue
     multivalued: true
     inlined: true

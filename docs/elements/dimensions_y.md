@@ -3,11 +3,6 @@
 # Slot: dimensions_y 
 
 
-_Image height, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue._
-
-
-
-
 
 URI: [lambda:dimensions_y](http://w3id.org/lambda/dimensions_y)
 Alias: dimensions_y
@@ -22,15 +17,17 @@ Alias: dimensions_y
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [Image](Image.md) | An image file from structural biology experiments |  no  |
-| [XRFImage](XRFImage.md) | X-ray fluorescence (XRF) image showing elemental distribution |  no  |
-| [Image2D](Image2D.md) | A 2D image (micrograph, diffraction pattern) |  no  |
 | [Movie](Movie.md) | Raw cryo-EM movie with frame-by-frame metadata for motion correction |  no  |
-| [Micrograph](Micrograph.md) | Motion-corrected micrograph derived from movie |  no  |
-| [OpticalImage](OpticalImage.md) | Visible light optical microscopy or photography image |  no  |
 | [FluorescenceImage](FluorescenceImage.md) | Fluorescence microscopy image capturing specific molecular targets through fl... |  no  |
-| [FTIRImage](FTIRImage.md) | Fourier Transform Infrared (FTIR) spectroscopy image capturing molecular comp... |  no  |
+| [Tomogram](Tomogram.md) | A 3D volume reconstructed from an aligned tilt series |  no  |
+| [Image](Image.md) | An image file from structural biology experiments |  no  |
+| [Image2D](Image2D.md) | A 2D image (micrograph, diffraction pattern) |  no  |
+| [Micrograph](Micrograph.md) | Motion-corrected micrograph derived from movie |  no  |
 | [Image3D](Image3D.md) | A 3D volume or tomogram |  no  |
+| [XRFImage](XRFImage.md) | X-ray fluorescence (XRF) image showing elemental distribution |  no  |
+| [OpticalImage](OpticalImage.md) | Visible light optical microscopy or photography image |  no  |
+| [TiltSeries](TiltSeries.md) | One tilt series: the stack of images of one specimen area recorded over a ran... |  no  |
+| [FTIRImage](FTIRImage.md) | Fourier Transform Infrared (FTIR) spectroscopy image capturing molecular comp... |  no  |
 
 
 
@@ -39,7 +36,7 @@ Alias: dimensions_y
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
@@ -48,13 +45,6 @@ Alias: dimensions_y
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -74,16 +64,11 @@ Alias: dimensions_y
 <details>
 ```yaml
 name: dimensions_y
-description: Image height, typically specified in pixels. Data providers may specify
-  alternative units by including the unit in the QuantityValue.
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: dimensions_y
-owner: Image
 domain_of:
+- TiltSeries
 - Image
-range: QuantityValue
-inlined: true
+range: string
 
 ```
 </details>

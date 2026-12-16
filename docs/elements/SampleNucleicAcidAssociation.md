@@ -230,6 +230,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: SampleNucleicAcidRoleEnum
@@ -392,6 +393,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: SampleNucleicAcidRoleEnum

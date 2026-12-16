@@ -59,6 +59,7 @@ Alias: sample_type
 | ---  | ---  |
 | self | lambda:sample_type |
 | native | lambda:sample_type |
+| close | cdp:Dataset.sample_type |
 
 
 
@@ -70,6 +71,8 @@ Alias: sample_type
 name: sample_type
 description: Coarse kind of sample, a one-word summary. The detail is in SampleComponent.
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Dataset.sample_type
 rank: 1000
 alias: sample_type
 owner: Sample

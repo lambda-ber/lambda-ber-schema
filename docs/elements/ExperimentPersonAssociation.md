@@ -136,6 +136,7 @@ attributes:
     description: Reference to the experiment run
     from_schema: http://w3id.org/lambda/
     domain_of:
+    - TiltSeries
     - StudyExperimentAssociation
     - ExperimentSampleAssociation
     - ExperimentInstrumentAssociation
@@ -151,6 +152,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - PersonOrganizationAssociation
     range: Person
     required: true
@@ -168,6 +170,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: PersonRoleEnum
@@ -193,6 +196,7 @@ attributes:
     alias: experiment_id
     owner: ExperimentPersonAssociation
     domain_of:
+    - TiltSeries
     - StudyExperimentAssociation
     - ExperimentSampleAssociation
     - ExperimentInstrumentAssociation
@@ -210,6 +214,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - PersonOrganizationAssociation
     range: Person
     required: true
@@ -229,6 +234,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: PersonRoleEnum

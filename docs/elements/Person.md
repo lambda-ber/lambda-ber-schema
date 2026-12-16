@@ -85,6 +85,7 @@ URI: [lambda:Person](http://w3id.org/lambda/Person)
 | [StudyPersonAssociation](StudyPersonAssociation.md) | [person_id](person_id.md) | range | [Person](Person.md) |
 | [ExperimentPersonAssociation](ExperimentPersonAssociation.md) | [person_id](person_id.md) | range | [Person](Person.md) |
 | [WorkflowPersonAssociation](WorkflowPersonAssociation.md) | [person_id](person_id.md) | range | [Person](Person.md) |
+| [SpatialAnnotationPersonAssociation](SpatialAnnotationPersonAssociation.md) | [person_id](person_id.md) | range | [Person](Person.md) |
 | [PersonOrganizationAssociation](PersonOrganizationAssociation.md) | [person_id](person_id.md) | range | [Person](Person.md) |
 
 

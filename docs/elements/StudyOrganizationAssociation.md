@@ -165,6 +165,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: OrganizationRoleEnum
@@ -174,6 +175,8 @@ attributes:
       from Study.proposal_id, which is the facility's beamtime allocation rather than
       the funding that paid for the science.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:DatasetFunding.grant_id
     rank: 1000
     domain_of:
     - StudyOrganizationAssociation
@@ -234,6 +237,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: OrganizationRoleEnum
@@ -243,6 +247,8 @@ attributes:
       from Study.proposal_id, which is the facility's beamtime allocation rather than
       the funding that paid for the science.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:DatasetFunding.grant_id
     rank: 1000
     alias: award_number
     owner: StudyOrganizationAssociation

@@ -3,11 +3,6 @@
 # Slot: author_position 
 
 
-_Position in the author list, where authorship order is meaningful. 1 is first author. Absent when the source does not state an order; do not invent one._
-
-
-
-
 
 URI: [lambda:author_position](http://w3id.org/lambda/author_position)
 Alias: author_position
@@ -22,6 +17,7 @@ Alias: author_position
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [SpatialAnnotationPersonAssociation](SpatialAnnotationPersonAssociation.md) | M:N link between SpatialAnnotation and Person with role metadata - who made t... |  no  |
 | [StudyPersonAssociation](StudyPersonAssociation.md) | M:N link between Study and Person with role metadata |  no  |
 
 
@@ -31,7 +27,7 @@ Alias: author_position
 
 ## Properties
 
-* Range: [Integer](Integer.md)
+* Range: [String](String.md)
 
 
 
@@ -40,13 +36,6 @@ Alias: author_position
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -66,15 +55,11 @@ Alias: author_position
 <details>
 ```yaml
 name: author_position
-description: Position in the author list, where authorship order is meaningful. 1
-  is first author. Absent when the source does not state an order; do not invent one.
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: author_position
-owner: StudyPersonAssociation
 domain_of:
 - StudyPersonAssociation
-range: integer
+- SpatialAnnotationPersonAssociation
+range: string
 
 ```
 </details>

@@ -22,12 +22,12 @@ Alias: tilt_angle
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [XRFImage](XRFImage.md) | X-ray fluorescence (XRF) image showing elemental distribution |  no  |
-| [Image2D](Image2D.md) | A 2D image (micrograph, diffraction pattern) |  no  |
 | [Movie](Movie.md) | Raw cryo-EM movie with frame-by-frame metadata for motion correction |  no  |
-| [OpticalImage](OpticalImage.md) | Visible light optical microscopy or photography image |  no  |
-| [Micrograph](Micrograph.md) | Motion-corrected micrograph derived from movie |  no  |
 | [FluorescenceImage](FluorescenceImage.md) | Fluorescence microscopy image capturing specific molecular targets through fl... |  no  |
+| [Micrograph](Micrograph.md) | Motion-corrected micrograph derived from movie |  no  |
+| [Image2D](Image2D.md) | A 2D image (micrograph, diffraction pattern) |  no  |
+| [XRFImage](XRFImage.md) | X-ray fluorescence (XRF) image showing elemental distribution |  no  |
+| [OpticalImage](OpticalImage.md) | Visible light optical microscopy or photography image |  no  |
 
 
 
@@ -67,6 +67,7 @@ Alias: tilt_angle
 | ---  | ---  |
 | self | lambda:tilt_angle |
 | native | lambda:tilt_angle |
+| exact | cdp:PerSectionParameters.raw_angle |
 
 
 
@@ -85,6 +86,8 @@ comments:
 - For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt
   instead.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:PerSectionParameters.raw_angle
 rank: 1000
 alias: tilt_angle
 owner: Image2D

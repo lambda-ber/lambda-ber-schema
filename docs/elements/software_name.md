@@ -3,11 +3,6 @@
 # Slot: software_name 
 
 
-_Software used for processing_
-
-
-
-
 
 URI: [lambda:software_name](http://w3id.org/lambda/software_name)
 Alias: software_name
@@ -23,6 +18,8 @@ Alias: software_name
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [WorkflowRun](WorkflowRun.md) | A computational processing workflow execution |  no  |
+| [SpatialAnnotation](SpatialAnnotation.md) | A statement that objects of one kind were located in a tomogram: what they ar... |  no  |
+| [TiltSeriesAlignment](TiltSeriesAlignment.md) | One alignment of a tilt series: the transforms that register its images to a ... |  no  |
 
 
 
@@ -32,8 +29,6 @@ Alias: software_name
 ## Properties
 
 * Range: [String](String.md)
-
-* Required: True
 
 
 
@@ -45,13 +40,6 @@ Alias: software_name
 
 
 
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
-
-
-
 
 ## Mappings
 
@@ -59,7 +47,6 @@ Alias: software_name
 | ---  | ---  |
 | self | lambda:software_name |
 | native | lambda:software_name |
-| related | IHMCIF:_ihm_modeling_protocol_details.software_id |
 
 
 
@@ -69,17 +56,12 @@ Alias: software_name
 <details>
 ```yaml
 name: software_name
-description: Software used for processing
-from_schema: http://w3id.org/lambda/
-related_mappings:
-- IHMCIF:_ihm_modeling_protocol_details.software_id
-rank: 1000
 alias: software_name
-owner: WorkflowRun
 domain_of:
 - WorkflowRun
+- TiltSeriesAlignment
+- SpatialAnnotation
 range: string
-required: true
 
 ```
 </details>

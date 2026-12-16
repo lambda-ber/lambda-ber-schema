@@ -57,6 +57,7 @@ Alias: last_revision_date
 | ---  | ---  |
 | self | lambda:last_revision_date |
 | native | lambda:last_revision_date |
+| exact | cdp:Dataset.last_modified_date |
 
 
 
@@ -68,6 +69,8 @@ Alias: last_revision_date
 name: last_revision_date
 description: Date of the archive's most recent revision of the dataset (YYYY-MM-DD)
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Dataset.last_modified_date
 rank: 1000
 alias: last_revision_date
 owner: Dataset

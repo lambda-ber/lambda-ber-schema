@@ -22,6 +22,11 @@ URI: [lambda:Image3D](http://w3id.org/lambda/Image3D)
       Image <|-- Image3D
         click Image href "../Image/"
       
+
+      Image3D <|-- Tomogram
+        click Tomogram href "../Tomogram/"
+      
+
       Image3D : acquisition_date
         
       Image3D : description
@@ -85,6 +90,8 @@ URI: [lambda:Image3D](http://w3id.org/lambda/Image3D)
         
       Image3D : id
         
+      Image3D : image_type
+        
       Image3D : pixel_size
         
           
@@ -122,6 +129,7 @@ URI: [lambda:Image3D](http://w3id.org/lambda/Image3D)
 * [NamedThing](NamedThing.md)
     * [Image](Image.md)
         * **Image3D**
+            * [Tomogram](Tomogram.md)
 
 
 
@@ -132,6 +140,7 @@ URI: [lambda:Image3D](http://w3id.org/lambda/Image3D)
 | [dimensions_z](dimensions_z.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Image depth, typically specified in pixels or slices | direct |
 | [voxel_size](voxel_size.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Voxel size, typically specified in Angstroms | direct |
 | [reconstruction_method](reconstruction_method.md) | 0..1 <br/> [String](String.md) | Method used for 3D reconstruction | direct |
+| [image_type](image_type.md) | 0..1 <br/> [String](String.md) | Which Image class this record is: `Image` or the name of one of its subclasse... | [Image](Image.md) |
 | [file_name](file_name.md) | 1 <br/> [String](String.md) | Image file name | [Image](Image.md) |
 | [acquisition_date](acquisition_date.md) | 0..1 <br/> [String](String.md) | Date image was acquired | [Image](Image.md) |
 | [pixel_size](pixel_size.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Pixel size, typically specified in Angstroms | [Image](Image.md) |
@@ -201,8 +210,8 @@ attributes:
     description: Image depth, typically specified in pixels or slices. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     domain_of:
+    - TiltSeries
     - Image3D
     range: QuantityValue
     inlined: true
@@ -211,6 +220,8 @@ attributes:
     description: Voxel size, typically specified in Angstroms. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Tomogram.voxel_spacing
     rank: 1000
     domain_of:
     - Image3D
@@ -223,6 +234,7 @@ attributes:
     rank: 1000
     domain_of:
     - Image3D
+    - Tomogram
 
 ```
 </details>
@@ -244,10 +256,10 @@ attributes:
     description: Image depth, typically specified in pixels or slices. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: dimensions_z
     owner: Image3D
     domain_of:
+    - TiltSeries
     - Image3D
     range: QuantityValue
     inlined: true
@@ -256,6 +268,8 @@ attributes:
     description: Voxel size, typically specified in Angstroms. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Tomogram.voxel_spacing
     rank: 1000
     alias: voxel_size
     owner: Image3D
@@ -272,6 +286,30 @@ attributes:
     owner: Image3D
     domain_of:
     - Image3D
+    - Tomogram
+    range: string
+  image_type:
+    name: image_type
+    description: 'Which Image class this record is: `Image` or the name of one of
+      its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick
+      the class, so an entry in a collection typed Image (Dataset.images) can carry
+      the subclass''s fields.'
+    comments:
+    - 'Write it whenever an image record uses fields of an Image subclass, e.g. `image_type:
+      Micrograph` for an image with `defocus_u`, or `image_type: Tomogram` for one
+      with `processing`. A record without it loads as a plain Image, and the Python
+      loader then rejects the subclass fields.'
+    - 'Code that builds an image object need not set it: the generated classes fill
+      it in from the class.'
+    - A schema-wide slot rather than an Image attribute for the same reason as instrument_type
+      (linkml/linkml#2107), and its value is the class name for the same reason (linkml/linkml#3836).
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    designates_type: true
+    alias: image_type
+    owner: Image3D
+    domain_of:
+    - Image
     range: string
   file_name:
     name: file_name
@@ -299,10 +337,10 @@ attributes:
     description: Pixel size, typically specified in Angstroms. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: pixel_size
     owner: Image3D
     domain_of:
+    - TiltSeries
     - Image
     - RefinementParameters
     range: QuantityValue
@@ -312,10 +350,10 @@ attributes:
     description: Image width, typically specified in pixels. Data providers may specify
       alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: dimensions_x
     owner: Image3D
     domain_of:
+    - TiltSeries
     - Image
     range: QuantityValue
     inlined: true
@@ -324,10 +362,10 @@ attributes:
     description: Image height, typically specified in pixels. Data providers may specify
       alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: dimensions_y
     owner: Image3D
     domain_of:
+    - TiltSeries
     - Image
     range: QuantityValue
     inlined: true

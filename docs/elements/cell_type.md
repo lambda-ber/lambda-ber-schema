@@ -57,6 +57,7 @@ Alias: cell_type
 | ---  | ---  |
 | self | lambda:cell_type |
 | native | lambda:cell_type |
+| close | cdp:Dataset.cell_type_id |
 
 
 
@@ -68,6 +69,8 @@ Alias: cell_type
 name: cell_type
 description: Cell type if applicable (e.g., CL:0000057 for fibroblast)
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Dataset.cell_type_id
 rank: 1000
 alias: cell_type
 owner: Sample

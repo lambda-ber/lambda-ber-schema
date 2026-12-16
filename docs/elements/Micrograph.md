@@ -153,6 +153,8 @@ URI: [lambda:Micrograph](http://w3id.org/lambda/Micrograph)
         
       Micrograph : id
         
+      Micrograph : image_type
+        
       Micrograph : origin_movie_id
         
       Micrograph : phase_shift
@@ -201,6 +203,17 @@ URI: [lambda:Micrograph](http://w3id.org/lambda/Micrograph)
         
       Micrograph : tilt_index
         
+      Micrograph : tilt_series_id
+        
+          
+    
+        
+        
+        Micrograph --> "0..1" TiltSeries : tilt_series_id
+        click TiltSeries href "../TiltSeries/"
+    
+
+        
       Micrograph : title
         
       
@@ -232,10 +245,12 @@ URI: [lambda:Micrograph](http://w3id.org/lambda/Micrograph)
 | [phase_shift](phase_shift.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Additional phase shift estimated during CTF fitting, as from a phase plate, t... | direct |
 | [defocus](defocus.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Defocus value, typically specified in micrometers | [Image2D](Image2D.md) |
 | [astigmatism](astigmatism.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Astigmatism value, typically specified in Angstroms | [Image2D](Image2D.md) |
+| [tilt_series_id](tilt_series_id.md) | 0..1 <br/> [TiltSeries](TiltSeries.md) | The tilt series this image is one tilt of | [Image2D](Image2D.md) |
 | [tilt_angle](tilt_angle.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Nominal stage tilt angle at which this image was acquired, as reported by the... | [Image2D](Image2D.md) |
 | [tilt_index](tilt_index.md) | 0..1 <br/> [Integer](Integer.md) | Zero-based position of this image in the tilt-series stack, as ordered in the... | [Image2D](Image2D.md) |
 | [acquisition_order](acquisition_order.md) | 0..1 <br/> [Integer](Integer.md) | Position of this image in the order of acquisition within its tilt series, st... | [Image2D](Image2D.md) |
 | [accumulated_dose](accumulated_dose.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Electron dose the specimen had received before this image was acquired, typic... | [Image2D](Image2D.md) |
+| [image_type](image_type.md) | 0..1 <br/> [String](String.md) | Which Image class this record is: `Image` or the name of one of its subclasse... | [Image](Image.md) |
 | [file_name](file_name.md) | 1 <br/> [String](String.md) | Image file name | [Image](Image.md) |
 | [acquisition_date](acquisition_date.md) | 0..1 <br/> [String](String.md) | Date image was acquired | [Image](Image.md) |
 | [pixel_size](pixel_size.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Pixel size, typically specified in Angstroms | [Image](Image.md) |
@@ -299,6 +314,8 @@ attributes:
     name: dose
     description: Total electron dose in e-/Angstrom^2
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Frame.exposure_dose
     domain_of:
     - Image
     - Micrograph
@@ -317,6 +334,8 @@ attributes:
     description: Defocus U, typically specified in micrometers. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:PerSectionParameters.major_defocus
     rank: 1000
     domain_of:
     - Micrograph
@@ -327,6 +346,8 @@ attributes:
     description: Defocus V, typically specified in micrometers. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:PerSectionParameters.minor_defocus
     rank: 1000
     domain_of:
     - Micrograph
@@ -337,6 +358,8 @@ attributes:
     description: Astigmatism angle, typically specified in degrees. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.astigmatic_angle
     rank: 1000
     domain_of:
     - Micrograph
@@ -347,6 +370,8 @@ attributes:
     description: Resolution fit limit, typically specified in Angstroms. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.max_resolution
     rank: 1000
     domain_of:
     - Micrograph
@@ -369,6 +394,8 @@ attributes:
     comments:
     - Omit when no phase plate was used and the fit did not estimate a phase shift.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.phase_shift
     rank: 1000
     domain_of:
     - Micrograph
@@ -391,6 +418,8 @@ attributes:
     name: dose
     description: Total electron dose in e-/Angstrom^2
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Frame.exposure_dose
     alias: dose
     owner: Micrograph
     domain_of:
@@ -413,6 +442,8 @@ attributes:
     description: Defocus U, typically specified in micrometers. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:PerSectionParameters.major_defocus
     rank: 1000
     alias: defocus_u
     owner: Micrograph
@@ -425,6 +456,8 @@ attributes:
     description: Defocus V, typically specified in micrometers. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:PerSectionParameters.minor_defocus
     rank: 1000
     alias: defocus_v
     owner: Micrograph
@@ -437,6 +470,8 @@ attributes:
     description: Astigmatism angle, typically specified in degrees. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.astigmatic_angle
     rank: 1000
     alias: astigmatism_angle
     owner: Micrograph
@@ -449,6 +484,8 @@ attributes:
     description: Resolution fit limit, typically specified in Angstroms. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.max_resolution
     rank: 1000
     alias: resolution_fit_limit
     owner: Micrograph
@@ -475,6 +512,8 @@ attributes:
     comments:
     - Omit when no phase plate was used and the fit did not estimate a phase shift.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.phase_shift
     rank: 1000
     alias: phase_shift
     owner: Micrograph
@@ -506,6 +545,20 @@ attributes:
     - Image2D
     range: QuantityValue
     inlined: true
+  tilt_series_id:
+    name: tilt_series_id
+    description: The tilt series this image is one tilt of
+    comments:
+    - On Image2D so that both the Movie recorded at a tilt and the Micrograph made
+      from it can name their tilt series.
+    from_schema: http://w3id.org/lambda/
+    alias: tilt_series_id
+    owner: Micrograph
+    domain_of:
+    - TiltSeriesAlignment
+    - Image2D
+    - Tomogram
+    range: TiltSeries
   tilt_angle:
     name: tilt_angle
     description: Nominal stage tilt angle at which this image was acquired, as reported
@@ -517,6 +570,8 @@ attributes:
     - For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt
       instead.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.raw_angle
     rank: 1000
     alias: tilt_angle
     owner: Micrograph
@@ -532,10 +587,12 @@ attributes:
     - Use acquisition_order for the order in which the tilts were collected; in a
       dose-symmetric scheme the two differ.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
+    exact_mappings:
+    - cdp:PerSectionParameters.z_index
     alias: tilt_index
     owner: Micrograph
     domain_of:
+    - TiltSeriesAlignmentParameters
     - Image2D
     range: integer
     minimum_value: 0
@@ -544,6 +601,8 @@ attributes:
     description: Position of this image in the order of acquisition within its tilt
       series, starting at 0 for the first image collected.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Frame.acquisition_order
     rank: 1000
     alias: acquisition_order
     owner: Micrograph
@@ -563,6 +622,8 @@ attributes:
     - Some sources report a cumulative dose that includes the current exposure; subtract
       the image's own dose when converting from them.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Frame.accumulated_dose
     rank: 1000
     alias: accumulated_dose
     owner: Micrograph
@@ -570,6 +631,29 @@ attributes:
     - Image2D
     range: QuantityValue
     inlined: true
+  image_type:
+    name: image_type
+    description: 'Which Image class this record is: `Image` or the name of one of
+      its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick
+      the class, so an entry in a collection typed Image (Dataset.images) can carry
+      the subclass''s fields.'
+    comments:
+    - 'Write it whenever an image record uses fields of an Image subclass, e.g. `image_type:
+      Micrograph` for an image with `defocus_u`, or `image_type: Tomogram` for one
+      with `processing`. A record without it loads as a plain Image, and the Python
+      loader then rejects the subclass fields.'
+    - 'Code that builds an image object need not set it: the generated classes fill
+      it in from the class.'
+    - A schema-wide slot rather than an Image attribute for the same reason as instrument_type
+      (linkml/linkml#2107), and its value is the class name for the same reason (linkml/linkml#3836).
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    designates_type: true
+    alias: image_type
+    owner: Micrograph
+    domain_of:
+    - Image
+    range: string
   file_name:
     name: file_name
     description: Image file name
@@ -596,10 +680,10 @@ attributes:
     description: Pixel size, typically specified in Angstroms. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: pixel_size
     owner: Micrograph
     domain_of:
+    - TiltSeries
     - Image
     - RefinementParameters
     range: QuantityValue
@@ -609,10 +693,10 @@ attributes:
     description: Image width, typically specified in pixels. Data providers may specify
       alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: dimensions_x
     owner: Micrograph
     domain_of:
+    - TiltSeries
     - Image
     range: QuantityValue
     inlined: true
@@ -621,10 +705,10 @@ attributes:
     description: Image height, typically specified in pixels. Data providers may specify
       alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: dimensions_y
     owner: Micrograph
     domain_of:
+    - TiltSeries
     - Image
     range: QuantityValue
     inlined: true

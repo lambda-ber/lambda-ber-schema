@@ -57,6 +57,7 @@ Alias: resolution_fit_limit
 | ---  | ---  |
 | self | lambda:resolution_fit_limit |
 | native | lambda:resolution_fit_limit |
+| exact | cdp:PerSectionParameters.max_resolution |
 
 
 
@@ -69,6 +70,8 @@ name: resolution_fit_limit
 description: Resolution fit limit, typically specified in Angstroms. Data providers
   may specify alternative units by including the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:PerSectionParameters.max_resolution
 rank: 1000
 alias: resolution_fit_limit
 owner: Micrograph

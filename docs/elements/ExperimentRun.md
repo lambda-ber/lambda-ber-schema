@@ -934,6 +934,7 @@ URI: [lambda:ExperimentRun](http://w3id.org/lambda/ExperimentRun)
 | used by | used in | type | used |
 | ---  | --- | --- | --- |
 | [Dataset](Dataset.md) | [experiment_runs](experiment_runs.md) | range | [ExperimentRun](ExperimentRun.md) |
+| [TiltSeries](TiltSeries.md) | [experiment_id](experiment_id.md) | range | [ExperimentRun](ExperimentRun.md) |
 | [StudyExperimentAssociation](StudyExperimentAssociation.md) | [experiment_id](experiment_id.md) | range | [ExperimentRun](ExperimentRun.md) |
 | [ExperimentSampleAssociation](ExperimentSampleAssociation.md) | [experiment_id](experiment_id.md) | range | [ExperimentRun](ExperimentRun.md) |
 | [ExperimentInstrumentAssociation](ExperimentInstrumentAssociation.md) | [experiment_id](experiment_id.md) | range | [ExperimentRun](ExperimentRun.md) |
@@ -1206,12 +1207,17 @@ attributes:
     name: total_dose
     description: Total electron dose, typically specified in e-/Angstrom^2. Data providers
       may specify alternative units by including the unit in the QuantityValue.
+    comments:
+    - For a run described with TiltSeries rows, record each tilt series's total dose
+      on TiltSeries.acquisition. If the run has one tilt series and this is also set
+      here, the two must agree; with several, this is not a per-series value.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_image_recording.avg_electron_dose_per_image
     rank: 1000
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     - DataCollectionStrategy
     range: QuantityValue
     inlined: true
@@ -1363,16 +1369,25 @@ attributes:
     description: Stage tilting scheme used during data collection. Use `none` for
       untilted acquisitions such as single-particle collection; the other values describe
       tomographic and continuous-rotation (MicroED) collection.
+    comments:
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: TiltingSchemeEnum
   tilt_angle_min:
     name: tilt_angle_min
     description: Lowest (most negative) tilt angle in the tilt series, typically specified
       in degrees. Data providers may specify alternative units by including the unit
       in the QuantityValue.
+    comments:
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.tilt_angle_min
@@ -1380,6 +1395,7 @@ attributes:
     rank: 1000
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   tilt_angle_max:
@@ -1387,6 +1403,10 @@ attributes:
     description: Highest (most positive) tilt angle in the tilt series, typically
       specified in degrees. Data providers may specify alternative units by including
       the unit in the QuantityValue.
+    comments:
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.tilt_angle_max
@@ -1394,28 +1414,39 @@ attributes:
     rank: 1000
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   tilt_angle_increment:
     name: tilt_angle_increment
     description: Tilt angle increment between successive tilt steps. Data providers
       may specify alternative units by including the unit in the QuantityValue.
+    comments:
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_tomography.axis1_angle_increment
     rank: 1000
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   tilt_axis_angle:
     name: tilt_axis_angle
     description: In-plane azimuth of the tilt axis relative to the detector x-axis,
       typically specified in degrees. Required for tilt series alignment and reconstruction.
+    comments:
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   number_of_tilt_images:
@@ -1424,10 +1455,14 @@ attributes:
     comments:
     - For a symmetric series this is usually (tilt_angle_max - tilt_angle_min) / tilt_angle_increment
       + 1, but record the actual count since tilts are often skipped or discarded.
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   dose_per_tilt:
@@ -1436,24 +1471,33 @@ attributes:
       Data providers may specify alternative units by including the unit in the QuantityValue.
     comments:
     - Use total_dose for the accumulated dose across the whole tilt series.
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     close_mappings:
     - mmCIF:_em_image_recording.avg_electron_dose_per_image
     rank: 1000
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   dual_tilt_axis_rotation:
     name: dual_tilt_axis_rotation
     description: Rotation between the two tilt axes in a dual-axis tomography acquisition,
       typically specified in degrees. Omit for the far more common single-axis case.
+    comments:
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_tomography.dual_tilt_axis_rotation
     rank: 1000
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   fiducial_size:
@@ -1531,6 +1575,8 @@ attributes:
     name: acquisition_software
     description: Acquisition software used (e.g., SerialEM, EPU, Leginon)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tiltseries.data_acquisition_software
     rank: 1000
     domain_of:
     - ExperimentRun
@@ -2218,6 +2264,10 @@ attributes:
     name: total_dose
     description: Total electron dose, typically specified in e-/Angstrom^2. Data providers
       may specify alternative units by including the unit in the QuantityValue.
+    comments:
+    - For a run described with TiltSeries rows, record each tilt series's total dose
+      on TiltSeries.acquisition. If the run has one tilt series and this is also set
+      here, the two must agree; with several, this is not a per-series value.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_image_recording.avg_electron_dose_per_image
@@ -2226,6 +2276,7 @@ attributes:
     owner: ExperimentRun
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     - DataCollectionStrategy
     range: QuantityValue
     inlined: true
@@ -2403,18 +2454,27 @@ attributes:
     description: Stage tilting scheme used during data collection. Use `none` for
       untilted acquisitions such as single-particle collection; the other values describe
       tomographic and continuous-rotation (MicroED) collection.
+    comments:
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     alias: tilting_scheme
     owner: ExperimentRun
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: TiltingSchemeEnum
   tilt_angle_min:
     name: tilt_angle_min
     description: Lowest (most negative) tilt angle in the tilt series, typically specified
       in degrees. Data providers may specify alternative units by including the unit
       in the QuantityValue.
+    comments:
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.tilt_angle_min
@@ -2424,6 +2484,7 @@ attributes:
     owner: ExperimentRun
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   tilt_angle_max:
@@ -2431,6 +2492,10 @@ attributes:
     description: Highest (most positive) tilt angle in the tilt series, typically
       specified in degrees. Data providers may specify alternative units by including
       the unit in the QuantityValue.
+    comments:
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.tilt_angle_max
@@ -2440,12 +2505,17 @@ attributes:
     owner: ExperimentRun
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   tilt_angle_increment:
     name: tilt_angle_increment
     description: Tilt angle increment between successive tilt steps. Data providers
       may specify alternative units by including the unit in the QuantityValue.
+    comments:
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_tomography.axis1_angle_increment
@@ -2454,18 +2524,24 @@ attributes:
     owner: ExperimentRun
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   tilt_axis_angle:
     name: tilt_axis_angle
     description: In-plane azimuth of the tilt axis relative to the detector x-axis,
       typically specified in degrees. Required for tilt series alignment and reconstruction.
+    comments:
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     alias: tilt_axis_angle
     owner: ExperimentRun
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   number_of_tilt_images:
@@ -2474,12 +2550,16 @@ attributes:
     comments:
     - For a symmetric series this is usually (tilt_angle_max - tilt_angle_min) / tilt_angle_increment
       + 1, but record the actual count since tilts are often skipped or discarded.
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     rank: 1000
     alias: number_of_tilt_images
     owner: ExperimentRun
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   dose_per_tilt:
@@ -2488,6 +2568,9 @@ attributes:
       Data providers may specify alternative units by including the unit in the QuantityValue.
     comments:
     - Use total_dose for the accumulated dose across the whole tilt series.
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     close_mappings:
     - mmCIF:_em_image_recording.avg_electron_dose_per_image
@@ -2496,12 +2579,17 @@ attributes:
     owner: ExperimentRun
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   dual_tilt_axis_rotation:
     name: dual_tilt_axis_rotation
     description: Rotation between the two tilt axes in a dual-axis tomography acquisition,
       typically specified in degrees. Omit for the far more common single-axis case.
+    comments:
+    - For a run described with TiltSeries rows, record this on TiltSeries.acquisition
+      instead. If the run has one tilt series and this is also set here, the two must
+      agree; with several tilt series, leave it unset here.
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_tomography.dual_tilt_axis_rotation
@@ -2510,6 +2598,7 @@ attributes:
     owner: ExperimentRun
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     range: QuantityValue
     inlined: true
   fiducial_size:
@@ -2601,6 +2690,8 @@ attributes:
     name: acquisition_software
     description: Acquisition software used (e.g., SerialEM, EPU, Leginon)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tiltseries.data_acquisition_software
     rank: 1000
     alias: acquisition_software
     owner: ExperimentRun
@@ -3101,6 +3192,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     - ResolutionShell
     range: QuantityValue
     multivalued: true
@@ -3126,6 +3221,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     range: TextValue
     multivalued: true
     inlined: true

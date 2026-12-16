@@ -57,6 +57,7 @@ Alias: acquisition_software
 | ---  | ---  |
 | self | lambda:acquisition_software |
 | native | lambda:acquisition_software |
+| exact | cdp:Tiltseries.data_acquisition_software |
 
 
 
@@ -68,6 +69,8 @@ Alias: acquisition_software
 name: acquisition_software
 description: Acquisition software used (e.g., SerialEM, EPU, Leginon)
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Tiltseries.data_acquisition_software
 rank: 1000
 alias: acquisition_software
 owner: ExperimentRun

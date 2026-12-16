@@ -61,6 +61,7 @@ Alias: phase_shift
 | ---  | ---  |
 | self | lambda:phase_shift |
 | native | lambda:phase_shift |
+| exact | cdp:PerSectionParameters.phase_shift |
 
 
 
@@ -76,6 +77,8 @@ description: Additional phase shift estimated during CTF fitting, as from a phas
 comments:
 - Omit when no phase plate was used and the fit did not estimate a phase shift.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:PerSectionParameters.phase_shift
 rank: 1000
 alias: phase_shift
 owner: Micrograph

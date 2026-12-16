@@ -122,6 +122,8 @@ URI: [lambda:Image2D](http://w3id.org/lambda/Image2D)
         
       Image2D : id
         
+      Image2D : image_type
+        
       Image2D : pixel_size
         
           
@@ -145,6 +147,17 @@ URI: [lambda:Image2D](http://w3id.org/lambda/Image2D)
 
         
       Image2D : tilt_index
+        
+      Image2D : tilt_series_id
+        
+          
+    
+        
+        
+        Image2D --> "0..1" TiltSeries : tilt_series_id
+        click TiltSeries href "../TiltSeries/"
+    
+
         
       Image2D : title
         
@@ -173,10 +186,12 @@ URI: [lambda:Image2D](http://w3id.org/lambda/Image2D)
 | ---  | --- | --- | --- |
 | [defocus](defocus.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Defocus value, typically specified in micrometers | direct |
 | [astigmatism](astigmatism.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Astigmatism value, typically specified in Angstroms | direct |
+| [tilt_series_id](tilt_series_id.md) | 0..1 <br/> [TiltSeries](TiltSeries.md) | The tilt series this image is one tilt of | direct |
 | [tilt_angle](tilt_angle.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Nominal stage tilt angle at which this image was acquired, as reported by the... | direct |
 | [tilt_index](tilt_index.md) | 0..1 <br/> [Integer](Integer.md) | Zero-based position of this image in the tilt-series stack, as ordered in the... | direct |
 | [acquisition_order](acquisition_order.md) | 0..1 <br/> [Integer](Integer.md) | Position of this image in the order of acquisition within its tilt series, st... | direct |
 | [accumulated_dose](accumulated_dose.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Electron dose the specimen had received before this image was acquired, typic... | direct |
+| [image_type](image_type.md) | 0..1 <br/> [String](String.md) | Which Image class this record is: `Image` or the name of one of its subclasse... | [Image](Image.md) |
 | [file_name](file_name.md) | 1 <br/> [String](String.md) | Image file name | [Image](Image.md) |
 | [acquisition_date](acquisition_date.md) | 0..1 <br/> [String](String.md) | Date image was acquired | [Image](Image.md) |
 | [pixel_size](pixel_size.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Pixel size, typically specified in Angstroms | [Image](Image.md) |
@@ -257,6 +272,18 @@ attributes:
     - Image2D
     range: QuantityValue
     inlined: true
+  tilt_series_id:
+    name: tilt_series_id
+    description: The tilt series this image is one tilt of
+    comments:
+    - On Image2D so that both the Movie recorded at a tilt and the Micrograph made
+      from it can name their tilt series.
+    from_schema: http://w3id.org/lambda/
+    domain_of:
+    - TiltSeriesAlignment
+    - Image2D
+    - Tomogram
+    range: TiltSeries
   tilt_angle:
     name: tilt_angle
     description: Nominal stage tilt angle at which this image was acquired, as reported
@@ -268,6 +295,8 @@ attributes:
     - For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt
       instead.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.raw_angle
     rank: 1000
     domain_of:
     - Image2D
@@ -281,8 +310,10 @@ attributes:
     - Use acquisition_order for the order in which the tilts were collected; in a
       dose-symmetric scheme the two differ.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
+    exact_mappings:
+    - cdp:PerSectionParameters.z_index
     domain_of:
+    - TiltSeriesAlignmentParameters
     - Image2D
     range: integer
     minimum_value: 0
@@ -291,6 +322,8 @@ attributes:
     description: Position of this image in the order of acquisition within its tilt
       series, starting at 0 for the first image collected.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Frame.acquisition_order
     rank: 1000
     domain_of:
     - Image2D
@@ -308,6 +341,8 @@ attributes:
     - Some sources report a cumulative dose that includes the current exposure; subtract
       the image's own dose when converting from them.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Frame.accumulated_dose
     rank: 1000
     domain_of:
     - Image2D
@@ -350,6 +385,20 @@ attributes:
     - Image2D
     range: QuantityValue
     inlined: true
+  tilt_series_id:
+    name: tilt_series_id
+    description: The tilt series this image is one tilt of
+    comments:
+    - On Image2D so that both the Movie recorded at a tilt and the Micrograph made
+      from it can name their tilt series.
+    from_schema: http://w3id.org/lambda/
+    alias: tilt_series_id
+    owner: Image2D
+    domain_of:
+    - TiltSeriesAlignment
+    - Image2D
+    - Tomogram
+    range: TiltSeries
   tilt_angle:
     name: tilt_angle
     description: Nominal stage tilt angle at which this image was acquired, as reported
@@ -361,6 +410,8 @@ attributes:
     - For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt
       instead.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.raw_angle
     rank: 1000
     alias: tilt_angle
     owner: Image2D
@@ -376,10 +427,12 @@ attributes:
     - Use acquisition_order for the order in which the tilts were collected; in a
       dose-symmetric scheme the two differ.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
+    exact_mappings:
+    - cdp:PerSectionParameters.z_index
     alias: tilt_index
     owner: Image2D
     domain_of:
+    - TiltSeriesAlignmentParameters
     - Image2D
     range: integer
     minimum_value: 0
@@ -388,6 +441,8 @@ attributes:
     description: Position of this image in the order of acquisition within its tilt
       series, starting at 0 for the first image collected.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Frame.acquisition_order
     rank: 1000
     alias: acquisition_order
     owner: Image2D
@@ -407,6 +462,8 @@ attributes:
     - Some sources report a cumulative dose that includes the current exposure; subtract
       the image's own dose when converting from them.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Frame.accumulated_dose
     rank: 1000
     alias: accumulated_dose
     owner: Image2D
@@ -414,6 +471,29 @@ attributes:
     - Image2D
     range: QuantityValue
     inlined: true
+  image_type:
+    name: image_type
+    description: 'Which Image class this record is: `Image` or the name of one of
+      its subclasses, such as `Micrograph` or `Tomogram`. A loader uses it to pick
+      the class, so an entry in a collection typed Image (Dataset.images) can carry
+      the subclass''s fields.'
+    comments:
+    - 'Write it whenever an image record uses fields of an Image subclass, e.g. `image_type:
+      Micrograph` for an image with `defocus_u`, or `image_type: Tomogram` for one
+      with `processing`. A record without it loads as a plain Image, and the Python
+      loader then rejects the subclass fields.'
+    - 'Code that builds an image object need not set it: the generated classes fill
+      it in from the class.'
+    - A schema-wide slot rather than an Image attribute for the same reason as instrument_type
+      (linkml/linkml#2107), and its value is the class name for the same reason (linkml/linkml#3836).
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    designates_type: true
+    alias: image_type
+    owner: Image2D
+    domain_of:
+    - Image
+    range: string
   file_name:
     name: file_name
     description: Image file name
@@ -440,10 +520,10 @@ attributes:
     description: Pixel size, typically specified in Angstroms. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: pixel_size
     owner: Image2D
     domain_of:
+    - TiltSeries
     - Image
     - RefinementParameters
     range: QuantityValue
@@ -453,10 +533,10 @@ attributes:
     description: Image width, typically specified in pixels. Data providers may specify
       alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: dimensions_x
     owner: Image2D
     domain_of:
+    - TiltSeries
     - Image
     range: QuantityValue
     inlined: true
@@ -465,10 +545,10 @@ attributes:
     description: Image height, typically specified in pixels. Data providers may specify
       alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: dimensions_y
     owner: Image2D
     domain_of:
+    - TiltSeries
     - Image
     range: QuantityValue
     inlined: true

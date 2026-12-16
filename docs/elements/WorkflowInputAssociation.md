@@ -133,6 +133,8 @@ attributes:
     description: Reference to the workflow run
     from_schema: http://w3id.org/lambda/
     domain_of:
+    - TiltSeriesAlignment
+    - SpatialAnnotation
     - StudyWorkflowAssociation
     - WorkflowExperimentAssociation
     - WorkflowInputAssociation
@@ -144,10 +146,12 @@ attributes:
     name: file_id
     description: Reference to the input data file
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     domain_of:
+    - TiltSeries
     - WorkflowInputAssociation
     - WorkflowOutputAssociation
+    - AnnotationShapeFileAssociation
+    - AnnotationFileReconstructionAssociation
     range: DataFile
     required: true
   input_type:
@@ -180,6 +184,8 @@ attributes:
     alias: workflow_id
     owner: WorkflowInputAssociation
     domain_of:
+    - TiltSeriesAlignment
+    - SpatialAnnotation
     - StudyWorkflowAssociation
     - WorkflowExperimentAssociation
     - WorkflowInputAssociation
@@ -191,12 +197,14 @@ attributes:
     name: file_id
     description: Reference to the input data file
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: file_id
     owner: WorkflowInputAssociation
     domain_of:
+    - TiltSeries
     - WorkflowInputAssociation
     - WorkflowOutputAssociation
+    - AnnotationShapeFileAssociation
+    - AnnotationFileReconstructionAssociation
     range: DataFile
     required: true
   input_type:

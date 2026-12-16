@@ -57,6 +57,7 @@ Alias: protocol_description
 | ---  | ---  |
 | self | lambda:protocol_description |
 | native | lambda:protocol_description |
+| close | cdp:Dataset.sample_preparation, cdp:Dataset.grid_preparation, cdp:Dataset.other_setup |
 
 
 
@@ -68,6 +69,10 @@ Alias: protocol_description
 name: protocol_description
 description: Detailed protocol description
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Dataset.sample_preparation
+- cdp:Dataset.grid_preparation
+- cdp:Dataset.other_setup
 rank: 1000
 alias: protocol_description
 owner: SamplePreparation

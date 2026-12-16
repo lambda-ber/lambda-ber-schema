@@ -417,6 +417,8 @@ attributes:
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.accelerating_voltage
+    close_mappings:
+    - cdp:Tiltseries.acceleration_voltage
     rank: 1000
     domain_of:
     - CryoEMInstrument
@@ -465,6 +467,8 @@ attributes:
     comments:
     - 'Examples: Gatan, ThermoFisher Scientific, DirectElectron'
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tiltseries.camera_manufacturer
     rank: 1000
     domain_of:
     - CryoEMInstrument
@@ -478,6 +482,7 @@ attributes:
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_image_recording.film_or_detector_model
+    - cdp:Tiltseries.camera_model
     rank: 1000
     domain_of:
     - CryoEMInstrument
@@ -540,6 +545,7 @@ attributes:
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.nominal_cs
+    - cdp:Tiltseries.spherical_aberration_constant
     rank: 1000
     domain_of:
     - CryoEMInstrument
@@ -574,6 +580,8 @@ attributes:
     name: phase_plate_type
     description: Type of phase plate if present
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tiltseries.microscope_phase_plate
     rank: 1000
     domain_of:
     - CryoEMInstrument
@@ -598,6 +606,8 @@ attributes:
     name: energy_filter_model
     description: Energy filter model
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Tiltseries.microscope_energy_filter
     rank: 1000
     domain_of:
     - CryoEMInstrument
@@ -740,6 +750,8 @@ attributes:
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.accelerating_voltage
+    close_mappings:
+    - cdp:Tiltseries.acceleration_voltage
     rank: 1000
     alias: accelerating_voltage
     owner: CryoEMInstrument
@@ -796,6 +808,8 @@ attributes:
     comments:
     - 'Examples: Gatan, ThermoFisher Scientific, DirectElectron'
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tiltseries.camera_manufacturer
     rank: 1000
     alias: detector_manufacturer
     owner: CryoEMInstrument
@@ -811,6 +825,7 @@ attributes:
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_image_recording.film_or_detector_model
+    - cdp:Tiltseries.camera_model
     rank: 1000
     alias: detector_model
     owner: CryoEMInstrument
@@ -885,6 +900,7 @@ attributes:
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_em_imaging.nominal_cs
+    - cdp:Tiltseries.spherical_aberration_constant
     rank: 1000
     alias: cs
     owner: CryoEMInstrument
@@ -925,6 +941,8 @@ attributes:
     name: phase_plate_type
     description: Type of phase plate if present
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tiltseries.microscope_phase_plate
     rank: 1000
     alias: phase_plate_type
     owner: CryoEMInstrument
@@ -955,6 +973,8 @@ attributes:
     name: energy_filter_model
     description: Energy filter model
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Tiltseries.microscope_energy_filter
     rank: 1000
     alias: energy_filter_model
     owner: CryoEMInstrument
@@ -1148,6 +1168,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     - ResolutionShell
     range: QuantityValue
     multivalued: true
@@ -1173,6 +1197,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     range: TextValue
     multivalued: true
     inlined: true

@@ -17,8 +17,9 @@ Alias: total_dose
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [DataCollectionStrategy](DataCollectionStrategy.md) | Strategy for data collection |  no  |
 | [ExperimentRun](ExperimentRun.md) | An experimental data collection session |  no  |
+| [DataCollectionStrategy](DataCollectionStrategy.md) | Strategy for data collection |  no  |
+| [TiltSeriesAcquisition](TiltSeriesAcquisition.md) | How one electron tilt series was collected: the tilt range, increment, scheme... |  no  |
 
 
 
@@ -58,6 +59,7 @@ name: total_dose
 alias: total_dose
 domain_of:
 - ExperimentRun
+- TiltSeriesAcquisition
 - DataCollectionStrategy
 range: string
 

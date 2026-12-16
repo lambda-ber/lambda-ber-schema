@@ -71,6 +71,10 @@ All entities are stored in flat collections at the Dataset level:
   - [OpticalImage](OpticalImage.md): Brightfield/phase contrast microscopy
   - [XRFImage](XRFImage.md): Elemental distribution maps
 
+- [Spatial Annotations](SpatialAnnotation.md): What was located in a tomogram and how: the kind of
+  object, the method, its confidence and its authors. The geometry stays in the annotation's files,
+  reached through [AnnotationShape](AnnotationShape.md).
+
 **Logical Groupings**
 - [Studies](Study.md): Lightweight groupings representing focused investigations of specific
   biological questions. For example, a study might investigate "Heat stress response in Arabidopsis"
@@ -107,6 +111,9 @@ relationship metadata (e.g., the role of a sample in an experiment):
 - **StudyPersonAssociation**: Links people to studies (with role, author position, corresponding flag)
 - **ExperimentPersonAssociation**: Links people to experiment runs (with role: operator, local contact)
 - **WorkflowPersonAssociation**: Links people to workflow runs (with role: analyst, reviewer)
+- **SpatialAnnotationPersonAssociation**: Links people to spatial annotations (with role, author position)
+- **AnnotationShapeFileAssociation**: Links annotation shapes to the files that hold their geometry
+- **AnnotationFileReconstructionAssociation**: Links annotation files to the tomograms, or the alignment, whose coordinates they use
 - **StudyOrganizationAssociation**: Links organizations to studies (with role and award number)
 - **PersonOrganizationAssociation**: Links people to organizations (with role and affiliation dates)
 

@@ -129,8 +129,9 @@ attributes:
     name: workflow_id
     description: Reference to the workflow run
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     domain_of:
+    - TiltSeriesAlignment
+    - SpatialAnnotation
     - StudyWorkflowAssociation
     - WorkflowExperimentAssociation
     - WorkflowInputAssociation
@@ -169,10 +170,11 @@ attributes:
     name: workflow_id
     description: Reference to the workflow run
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: workflow_id
     owner: StudyWorkflowAssociation
     domain_of:
+    - TiltSeriesAlignment
+    - SpatialAnnotation
     - StudyWorkflowAssociation
     - WorkflowExperimentAssociation
     - WorkflowInputAssociation

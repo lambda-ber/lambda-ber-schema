@@ -57,6 +57,7 @@ Alias: release_date
 | ---  | ---  |
 | self | lambda:release_date |
 | native | lambda:release_date |
+| exact | cdp:Dataset.release_date |
 
 
 
@@ -68,6 +69,8 @@ Alias: release_date
 name: release_date
 description: Date the archive first made the dataset public (YYYY-MM-DD)
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Dataset.release_date
 rank: 1000
 alias: release_date
 owner: Dataset

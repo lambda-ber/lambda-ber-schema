@@ -459,6 +459,10 @@ attributes:
     name: protocol_description
     description: Detailed protocol description
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.sample_preparation
+    - cdp:Dataset.grid_preparation
+    - cdp:Dataset.other_setup
     rank: 1000
     domain_of:
     - SamplePreparation
@@ -871,6 +875,10 @@ attributes:
     name: protocol_description
     description: Detailed protocol description
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.sample_preparation
+    - cdp:Dataset.grid_preparation
+    - cdp:Dataset.other_setup
     rank: 1000
     alias: protocol_description
     owner: SamplePreparation
@@ -1348,6 +1356,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     - ResolutionShell
     range: QuantityValue
     multivalued: true
@@ -1373,6 +1385,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     range: TextValue
     multivalued: true
     inlined: true

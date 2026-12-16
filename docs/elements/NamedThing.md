@@ -53,8 +53,16 @@ URI: [lambda:NamedThing](http://w3id.org/lambda/NamedThing)
         click WorkflowRun href "../WorkflowRun/"
       NamedThing <|-- DataFile
         click DataFile href "../DataFile/"
+      NamedThing <|-- TiltSeries
+        click TiltSeries href "../TiltSeries/"
+      NamedThing <|-- TiltSeriesAlignment
+        click TiltSeriesAlignment href "../TiltSeriesAlignment/"
       NamedThing <|-- Image
         click Image href "../Image/"
+      NamedThing <|-- SpatialAnnotation
+        click SpatialAnnotation href "../SpatialAnnotation/"
+      NamedThing <|-- AnnotationShape
+        click AnnotationShape href "../AnnotationShape/"
       NamedThing <|-- OntologyTerm
         click OntologyTerm href "../OntologyTerm/"
       NamedThing <|-- ProteinAnnotation
@@ -97,7 +105,11 @@ URI: [lambda:NamedThing](http://w3id.org/lambda/NamedThing)
     * [ExperimentRun](ExperimentRun.md)
     * [WorkflowRun](WorkflowRun.md)
     * [DataFile](DataFile.md)
+    * [TiltSeries](TiltSeries.md)
+    * [TiltSeriesAlignment](TiltSeriesAlignment.md)
     * [Image](Image.md)
+    * [SpatialAnnotation](SpatialAnnotation.md)
+    * [AnnotationShape](AnnotationShape.md)
     * [OntologyTerm](OntologyTerm.md)
     * [ProteinAnnotation](ProteinAnnotation.md)
     * [ConformationalEnsemble](ConformationalEnsemble.md)
