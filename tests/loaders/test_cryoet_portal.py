@@ -94,6 +94,33 @@ def test_every_property_is_named_after_a_portal_field(loaded, portal_fields):
 # ---- conversion rules --------------------------------------------------------------------------------
 
 
+def test_dose_is_what_the_specimen_had_received_before_each_image(loaded):
+    for dataset in loaded.values():
+        images = sorted((i for i in dataset["images"] if "acquisition_order" in i), key=lambda i: i["acquisition_order"])
+        assert images[0]["accumulated_dose"]["numeric_value"] == 0
+        for before, image in zip(images, images[1:]):
+            if image["acquisition_order"] == before["acquisition_order"] + 1:
+                assert image["accumulated_dose"]["numeric_value"] == pytest.approx(
+                    before["accumulated_dose"]["numeric_value"] + before["dose"]["numeric_value"], abs=0.01)
+
+
+def test_movies_left_out_of_the_stack_are_kept(loaded):
+    images = loaded[241]["images"]
+    micrographs = [i for i in images if i["image_type"] == "Micrograph"]
+    movies = [i for i in images if i["image_type"] == "Movie"]
+    assert (len(micrographs), len(movies)) == (44, 7)
+    assert len(saved(241)["Frame"]) == 51
+    assert sorted(i["acquisition_order"] for i in micrographs + movies) == list(range(51))
+
+
+def test_phase_shift_is_kept_only_where_there_was_a_phase_plate(loaded):
+    def shifts(run):
+        return [i["phase_shift"]["numeric_value"] for i in loaded[run]["images"] if "phase_shift" in i]
+    assert {s["phaseShift"] for s in saved(241)["PerSectionParameters"]} == {0.0}
+    assert shifts(241) == []
+    assert sorted(shifts(36766)) == sorted(s["phaseShift"] for s in saved(36766)["PerSectionParameters"])
+
+
 def test_tissue_that_repeats_the_cell_type_is_not_called_an_anatomical_part(loaded):
     [sample] = loaded[36766]["samples"]
     assert sample["cell_type"] == "CL:0000520"

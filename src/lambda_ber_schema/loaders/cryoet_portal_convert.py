@@ -12,7 +12,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import PurePosixPath
 from typing import Any, Iterable
 
@@ -121,6 +121,7 @@ class RunBuilder:
         self.code = f"DS-{self.source['id']}"
         self.tables: dict[str, list[dict]] = defaultdict(list)
         self.warnings: list[str] = []
+        self.left_out: Counter[str] = Counter()
 
     # ---- helpers -------------------------------------------------------------------------
 
@@ -204,6 +205,7 @@ class RunBuilder:
         self.sample()
         self.experiment()
         self.tilt_series()
+        self.warnings.extend(f"{what}: {count}" for what, count in self.left_out.items())
         organism = _text(self.source["organismName"])
         return {
             "id": self.run_id,
@@ -377,11 +379,45 @@ class RunBuilder:
             self.file(self.run_id, f"gain-{row['id']}", row["s3FilePath"], "gain_reference")
         for row in self.rows("FrameAcquisitionFile"):
             self.file(self.run_id, f"mdoc-{row['id']}", row["s3MdocPath"], "metadata")
+        self.frame_files = {}
+        for row in self.rows("Frame"):
+            corrected = row["isGainCorrected"]
+            self.frame_files[row["id"]] = self.file(
+                f"{self.base}/frame/{row['id']}", "movie", row["s3FramePath"], "movie", row["fileSize"],
+                description=None if corrected is None
+                else f"Movie of one tilt; {'already' if corrected else 'not'} gain corrected",
+            )
+        used: set[int] = set()
         for row in self.rows("Tiltseries"):
-            self.one_tilt_series(row)
+            used |= self.one_tilt_series(row)
+        series = self.rows("Tiltseries")
+        for frame in self.rows("Frame"):
+            if frame["id"] in used:
+                continue
+            self.left_out["Recorded movies matched to no image in a tilt-series stack, kept as Movie rows"] += 1
+            self.tables["images"].append({
+                "id": f"{self.base}/frame/{frame['id']}",
+                "image_type": "Movie",
+                "title": f"{self.run['name']} movie {frame['acquisitionOrder']}",
+                "description": "Recorded for this run but matched to no image in a tilt-series stack",
+                "file_name": PurePosixPath(frame["s3FramePath"] or f"frame-{frame['id']}").name,
+                "tilt_series_id": self.series_id(series[0]["id"]) if len(series) == 1 else None,
+                **self.exposure(frame),
+            })
 
-    def one_tilt_series(self, row: dict) -> None:
-        """Add a tilt series and its files."""
+    @staticmethod
+    def exposure(frame: dict) -> dict:
+        # The portal's accumulatedDose is the dose before the frame, as accumulated_dose is here: it
+        # is 0 for the first frame. Its schema's wording (total accumulated dose) leaves that open.
+        unit = "electrons per Angstrom squared"
+        return {
+            "acquisition_order": frame["acquisitionOrder"],
+            "accumulated_dose": _quantity(frame["accumulatedDose"], unit),
+            "dose": _quantity(frame["exposureDose"], unit),
+        }
+
+    def one_tilt_series(self, row: dict) -> set[int]:
+        """Add a tilt series and its images; returns the ids of the frames its images came from."""
         series_id = self.series_id(row["id"])
         mrc = self.file(series_id, "mrc", row["s3MrcFile"], "tilt_series", row["fileSizeMrc"])
         zarr = self.file(series_id, "ome_zarr", row["s3OmezarrDir"], "tilt_series", row["fileSizeOmezarr"])
@@ -418,3 +454,36 @@ class RunBuilder:
                 f"Tilt scheme {row['tiltingScheme']!r} has no enum value; kept in additional_properties.")
         self.properties(series, "Tiltseries", {**row, "microscopeAdditionalInfo": None})
         self.tables["tilt_series"].append(series)
+
+        frames = {frame["id"]: frame for frame in self.rows("Frame")}
+        used: set[int] = set()
+        stack = PurePosixPath(row["s3MrcFile"] or row["s3OmezarrDir"] or self.run["name"]).name
+        for section in sorted(self.rows("PerSectionParameters", tiltseriesId=row["id"]),
+                              key=lambda s: s["zIndex"]):
+            frame = frames.get(section["frameId"])
+            phase, limit = section["phaseShift"], section["maxResolution"]
+            if phase == 0 and not _text(row["microscopePhasePlate"]):
+                phase = None
+                self.left_out["Phase shifts of 0 left out, since no phase plate is named"] += 1
+            if limit == 0:
+                limit = None
+                self.left_out["Resolution limits of 0 left out as not estimated"] += 1
+            self.tables["images"].append({
+                "id": f"{series_id}/image/{section['zIndex']}",
+                "image_type": "Micrograph",
+                "title": f"{self.run['name']} tilt image {section['zIndex']}",
+                "file_name": stack,
+                "pixel_size": _quantity(row["pixelSpacing"], "Angstroms"),
+                "tilt_series_id": series_id,
+                "tilt_index": section["zIndex"],
+                "tilt_angle": _quantity(section["rawAngle"], degrees),
+                "defocus_u": _quantity(section["majorDefocus"], "Angstroms"),
+                "defocus_v": _quantity(section["minorDefocus"], "Angstroms"),
+                "astigmatism_angle": _quantity(section["astigmaticAngle"], degrees),
+                "phase_shift": _quantity(phase, "radians"),
+                "resolution_fit_limit": _quantity(limit, "Angstroms"),
+                **({"origin_movie_id": self.frame_files[frame["id"]], **self.exposure(frame)} if frame else {}),
+            })
+            if frame:
+                used.add(frame["id"])
+        return used
