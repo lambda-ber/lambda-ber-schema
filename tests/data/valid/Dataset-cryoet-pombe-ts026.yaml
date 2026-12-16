@@ -111,6 +111,8 @@ tilt_series_alignments:
   file_ids:
   - lambdaber:file_ts026_xf
   - lambdaber:file_ts026_tlt
+  # 12940.800000000001 is the portal's own value, copied as given: the floating-point
+  # product of the tomogram's 960 voxels and its 13.48 Angstrom spacing.
   volume_dimension_x:
     numeric_value: 12940.800000000001
     unit: Angstroms
