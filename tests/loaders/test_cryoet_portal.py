@@ -1,0 +1,113 @@
+"""
+The CryoET Data Portal loader. Its field map is tested in test_cryoet_portal_fields.py.
+
+Two saved runs back these tests (scripts/import_cryoet_portal_examples.py refreshes them):
+
+- 241 is TS_026, which Dataset-cryoet-pombe-ts026.yaml describes by hand from the portal's
+  metadata files. The loader reads the API instead, so the two are compared value by value.
+- 36766 has two alignments and eight tomograms at two voxel spacings, so an annotation file fits
+  some of its tomograms and not others.
+"""
+
+import json
+from pathlib import Path
+
+import pytest
+import responses
+
+from lambda_ber_schema.loaders import CryoETPortalLoader
+from lambda_ber_schema.loaders.base import dataset_to_dict
+from lambda_ber_schema.loaders.cryoet_portal import API_URL, FETCH_PLAN
+from lambda_ber_schema.loaders.cryoet_portal_fields import field_map
+
+FIXTURES = Path(__file__).parent / "fixtures/cryoet_portal"
+RUNS = (241, 36766)
+
+
+def saved(run: int) -> dict:
+    return json.loads((FIXTURES / f"RN-{run}.json").read_text())
+
+
+def convert(raw: dict) -> dict:
+    return dataset_to_dict(CryoETPortalLoader().convert(raw).dataset)
+
+
+# ---- fetching ----------------------------------------------------------------------------------------
+
+
+def test_the_loader_fetches_exactly_the_mapped_records():
+    assert {record for record, *_ in FETCH_PLAN} == set(field_map())
+    for record, _, key, parent, parent_key in FETCH_PLAN:
+        # The loader can only filter and join by fields it asks for.
+        assert field_map()[record][key].disposition != "not_carried"
+        assert parent is None or field_map()[parent][parent_key].disposition != "not_carried"
+
+
+def serve(records: dict[str, list[dict]], short_by: int = 0):
+    """Answer GraphQL queries from saved records, as the API pages them."""
+    names = {query: (record, key) for record, query, key, *_ in FETCH_PLAN}
+
+    def answer(request):
+        body = json.loads(request.body)
+        variables = body["variables"]
+        query_name = body["query"].split("rows: ")[1].split("(")[0]
+        record, key = names[query_name]
+        rows = [r for r in records[record] if r.get(key) in variables["ids"]]
+        page = rows[variables["offset"]:variables["offset"] + variables["limit"]]
+        aggregate = [{"count": len(rows) + (short_by if record == "Frame" else 0)}] if rows else []
+        return 200, {}, json.dumps({"data": {"rows": page, "total": {"aggregate": aggregate}}})
+    responses.add_callback(responses.POST, API_URL, callback=answer)
+
+
+@responses.activate
+def test_load_pages_through_every_record(monkeypatch):
+    monkeypatch.setattr("lambda_ber_schema.loaders.cryoet_portal.PAGE_SIZE", 100)
+    raw = saved(241)
+    serve(raw)
+    result = CryoETPortalLoader().load("RN-241")
+    assert result.raw_data == raw
+    assert len(raw["AnnotationAuthor"]) > 100  # so at least one record took two pages
+    asked = [json.loads(call.request.body)["query"] for call in responses.calls]
+    assert not any("email" in query.lower() for query in asked)
+
+
+@responses.activate
+def test_load_refuses_an_incomplete_answer():
+    serve(saved(241), short_by=1)
+    with pytest.raises(ValueError, match="51 of 52 Frame rows"):
+        CryoETPortalLoader().load("241")
+
+
+@responses.activate
+def test_load_by_dataset_and_name_and_missing_runs():
+    responses.add(responses.POST, API_URL, json={"data": {"runs": []}})
+    with pytest.raises(ValueError, match="dataset 10000 has 0 runs named 'nope'"):
+        CryoETPortalLoader().load("10000/nope")
+
+
+@responses.activate
+def test_api_errors_in_a_200_response_are_raised():
+    responses.add(responses.POST, API_URL, json={"errors": [{"message": "Cannot query field"}]})
+    with pytest.raises(ValueError, match="Cannot query field"):
+        CryoETPortalLoader().load("241")
+
+
+@pytest.mark.parametrize("identifier", ["", "0", "TS_026", "RN-", "10000/", "-5"])
+def test_identifiers_that_are_not_runs(identifier):
+    with pytest.raises(ValueError):
+        CryoETPortalLoader.parse_id(identifier)
+
+
+@responses.activate
+def test_list_entries_pages_and_stops():
+    for page in ([1, 2], []):
+        responses.add(responses.POST, API_URL, json={"data": {"runs": [{"id": i} for i in page]}})
+    assert CryoETPortalLoader().list_entries(limit=5, dataset_id=10000) == ["RN-1", "RN-2"]
+    sent = json.loads(responses.calls[0].request.body)["variables"]
+    assert sent == {"limit": 5, "offset": 0, "dataset": 10000}
+
+
+@pytest.mark.integration
+def test_live_portal_still_answers_as_saved():
+    raw = CryoETPortalLoader().fetch(36766)
+    assert {k: len(v) for k, v in raw.items()} == {k: len(v) for k, v in saved(36766).items()}

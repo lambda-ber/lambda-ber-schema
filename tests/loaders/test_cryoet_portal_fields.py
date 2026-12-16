@@ -78,3 +78,16 @@ def test_mappings_and_field_map_agree(schema_view):
             continue
         cls, slot = label.split(".")
         assert any((target, f"{c}.{slot}") in carried for c in parents.get(cls, [cls])), (label, target)
+
+
+@pytest.mark.integration
+def test_live_api_has_no_field_the_map_lacks(portal_fields):
+    from lambda_ber_schema.loaders import CryoETPortalLoader
+
+    types = CryoETPortalLoader().query("{ __schema { types { name fields { name type { kind ofType { kind } } } } } }")
+    for item in types["__schema"]["types"]:
+        if item["name"] in portal_fields["records"]:
+            kinds = {f["name"]: f["type"]["ofType"]["kind"] if f["type"]["kind"] == "NON_NULL" else f["type"]["kind"]
+                     for f in item["fields"] if f["name"] != "_id"}
+            values = {name for name, kind in kinds.items() if kind in ("SCALAR", "ENUM", "LIST")}
+            assert values == set(portal_fields["records"][item["name"]]), item["name"]
