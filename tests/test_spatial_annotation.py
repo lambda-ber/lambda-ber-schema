@@ -240,6 +240,7 @@ def test_validator_rejects_a_file_with_no_reconstruction(validate):
     ("annotation_shape_file_associations", "shape_id"),
     ("annotation_shape_file_associations", "file_id"),
     ("annotation_file_reconstruction_associations", "file_id"),
+    ("spatial_annotation_person_associations", "annotation_id"),
     ("spatial_annotation_person_associations", "person_id"),
 ])
 def test_pydantic_requires(collection, slot):
