@@ -206,6 +206,8 @@ def test_validator_rejects_a_file_with_no_reconstruction(validate):
     row = record["annotation_file_reconstruction_associations"][0]
     del row["tomogram_id"], row["alignment_id"]
     assert any("alignment_id" in message for message in validate(record))
+    # The Pydantic models do not carry the schema's rules, so they let the same record through.
+    model.Dataset(**record)
 
 
 @pytest.mark.parametrize("collection, slot", [
