@@ -47,7 +47,10 @@ def field_map() -> dict[str, dict[str, FieldRule]]:
         for name, rule in fields.items():
             if rule is None:
                 continue
-            [disposition] = set(rule) & set(DISPOSITIONS)
+            found = [key for key in DISPOSITIONS if key in rule]
+            if len(found) != 1:
+                raise ValueError(f"{record}.{name} in the field map needs one of {DISPOSITIONS}, and has {found}")
+            [disposition] = found
             value = rule[disposition]
             targets = tuple(value) if isinstance(value, list) else (value,)
             rules[record][name] = FieldRule(disposition, targets, rule.get("as"))
