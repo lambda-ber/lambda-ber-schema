@@ -1231,10 +1231,10 @@ attributes:
     - Use acquisition_order for the order in which the tilts were collected; in a
       dose-symmetric scheme the two differ.
     from_schema: http://w3id.org/lambda/
-    rank: 1000
     alias: tilt_index
     owner: Micrograph
     domain_of:
+    - TiltSeriesAlignmentParameters
     - Image2D
     range: integer
     minimum_value: 0

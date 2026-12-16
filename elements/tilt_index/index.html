@@ -1271,35 +1271,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#comments" class="md-nav__link">
-    <span class="md-ellipsis">
-      Comments
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       Identifier and Mapping Information
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      Schema Source
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1341,7 +1317,6 @@
 
 
 <h1 id="slot-tilt_index">Slot: tilt_index</h1>
-<p><em>Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time).</em></p>
 <p>URI: <a href="http://w3id.org/lambda/tilt_index">lambda:tilt_index</a>
 Alias: tilt_index</p>
 <!-- no inheritance hierarchy -->
@@ -1357,18 +1332,8 @@ Alias: tilt_index</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../Image2D/">Image2D</a></td>
-<td>A 2D image (micrograph, diffraction pattern)</td>
-<td>no</td>
-</tr>
-<tr>
 <td><a href="../Movie/">Movie</a></td>
 <td>Raw cryo-EM movie with frame-by-frame metadata for motion correction</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../OpticalImage/">OpticalImage</a></td>
-<td>Visible light optical microscopy or photography image</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1382,30 +1347,32 @@ Alias: tilt_index</p>
 <td>no</td>
 </tr>
 <tr>
+<td><a href="../TiltSeriesAlignmentParameters/">TiltSeriesAlignmentParameters</a></td>
+<td>The alignment parameters for one image of an aligned tilt series: its in-plan...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../OpticalImage/">OpticalImage</a></td>
+<td>Visible light optical microscopy or photography image</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../Micrograph/">Micrograph</a></td>
 <td>Motion-corrected micrograph derived from movie</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Image2D/">Image2D</a></td>
+<td>A 2D image (micrograph, diffraction pattern)</td>
 <td>no</td>
 </tr>
 </tbody>
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>
-<p>Range: <a href="../Integer/">Integer</a></p>
-</li>
-<li>
-<p>Minimum Value: 0</p>
-</li>
-</ul>
-<h2 id="comments">Comments</h2>
-<ul>
-<li>Use acquisition_order for the order in which the tilts were collected; in a dose-symmetric scheme the two differ.</li>
+<li>Range: <a href="../String/">String</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: http://w3id.org/lambda/</li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -1429,19 +1396,11 @@ Alias: tilt_index</p>
 <details>
 
 <pre><code class="language-yaml">name: tilt_index
-description: Zero-based position of this image in the tilt-series stack, as ordered
-  in the stack file (usually by tilt angle, not by acquisition time).
-comments:
-- Use acquisition_order for the order in which the tilts were collected; in a dose-symmetric
-  scheme the two differ.
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: tilt_index
-owner: Image2D
 domain_of:
+- TiltSeriesAlignmentParameters
 - Image2D
-range: integer
-minimum_value: 0
+range: string
 
 </code></pre>
 

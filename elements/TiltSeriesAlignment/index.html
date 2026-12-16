@@ -592,6 +592,17 @@
       NamedThing &lt;|-- TiltSeriesAlignment
         click NamedThing href "../NamedThing/"
 
+      TiltSeriesAlignment : affine_transformation_matrix
+
+
+
+
+
+        TiltSeriesAlignment --&gt; "0..1" Matrix4x4 : affine_transformation_matrix
+        click Matrix4x4 href "../Matrix4x4/"
+
+
+
       TiltSeriesAlignment : alignment_method
 
 
@@ -631,6 +642,17 @@
 
       TiltSeriesAlignment : software_name
 
+      TiltSeriesAlignment : tilt_offset
+
+
+
+
+
+        TiltSeriesAlignment --&gt; "0..1" QuantityValue : tilt_offset
+        click QuantityValue href "../QuantityValue/"
+
+
+
       TiltSeriesAlignment : tilt_series_id
 
 
@@ -644,6 +666,72 @@
 
       TiltSeriesAlignment : title
 
+      TiltSeriesAlignment : volume_dimension_x
+
+
+
+
+
+        TiltSeriesAlignment --&gt; "0..1" QuantityValue : volume_dimension_x
+        click QuantityValue href "../QuantityValue/"
+
+
+
+      TiltSeriesAlignment : volume_dimension_y
+
+
+
+
+
+        TiltSeriesAlignment --&gt; "0..1" QuantityValue : volume_dimension_y
+        click QuantityValue href "../QuantityValue/"
+
+
+
+      TiltSeriesAlignment : volume_dimension_z
+
+
+
+
+
+        TiltSeriesAlignment --&gt; "0..1" QuantityValue : volume_dimension_z
+        click QuantityValue href "../QuantityValue/"
+
+
+
+      TiltSeriesAlignment : volume_offset_x
+
+
+
+
+
+        TiltSeriesAlignment --&gt; "0..1" QuantityValue : volume_offset_x
+        click QuantityValue href "../QuantityValue/"
+
+
+
+      TiltSeriesAlignment : volume_offset_y
+
+
+
+
+
+        TiltSeriesAlignment --&gt; "0..1" QuantityValue : volume_offset_y
+        click QuantityValue href "../QuantityValue/"
+
+
+
+      TiltSeriesAlignment : volume_offset_z
+
+
+
+
+
+        TiltSeriesAlignment --&gt; "0..1" QuantityValue : volume_offset_z
+        click QuantityValue href "../QuantityValue/"
+
+
+
       TiltSeriesAlignment : workflow_id
 
 
@@ -652,6 +740,17 @@
 
         TiltSeriesAlignment --&gt; "0..1" WorkflowRun : workflow_id
         click WorkflowRun href "../WorkflowRun/"
+
+
+
+      TiltSeriesAlignment : x_rotation_offset
+
+
+
+
+
+        TiltSeriesAlignment --&gt; "0..1" QuantityValue : x_rotation_offset
+        click QuantityValue href "../QuantityValue/"
 
 
 
@@ -712,6 +811,60 @@
 <td>direct</td>
 </tr>
 <tr>
+<td><a href="../volume_dimension_x/">volume_dimension_x</a></td>
+<td>0..1 <br/> <a href="../QuantityValue/">QuantityValue</a></td>
+<td>Size along x of the volume this alignment reconstructs into, typically specif...</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../volume_dimension_y/">volume_dimension_y</a></td>
+<td>0..1 <br/> <a href="../QuantityValue/">QuantityValue</a></td>
+<td>Size along y of the volume this alignment reconstructs into, typically specif...</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../volume_dimension_z/">volume_dimension_z</a></td>
+<td>0..1 <br/> <a href="../QuantityValue/">QuantityValue</a></td>
+<td>Size along z of the volume this alignment reconstructs into, typically specif...</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../volume_offset_x/">volume_offset_x</a></td>
+<td>0..1 <br/> <a href="../QuantityValue/">QuantityValue</a></td>
+<td>Shift along x of the reconstruction volume, typically specified in Angstroms</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../volume_offset_y/">volume_offset_y</a></td>
+<td>0..1 <br/> <a href="../QuantityValue/">QuantityValue</a></td>
+<td>Shift along y of the reconstruction volume, typically specified in Angstroms</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../volume_offset_z/">volume_offset_z</a></td>
+<td>0..1 <br/> <a href="../QuantityValue/">QuantityValue</a></td>
+<td>Shift along z of the reconstruction volume, typically specified in Angstroms</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../x_rotation_offset/">x_rotation_offset</a></td>
+<td>0..1 <br/> <a href="../QuantityValue/">QuantityValue</a></td>
+<td>Additional rotation of the reconstruction volume about its x-axis, typically ...</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../tilt_offset/">tilt_offset</a></td>
+<td>0..1 <br/> <a href="../QuantityValue/">QuantityValue</a></td>
+<td>Additional tilt offset, typically specified in degrees</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../affine_transformation_matrix/">affine_transformation_matrix</a></td>
+<td>0..1 <br/> <a href="../Matrix4x4/">Matrix4x4</a></td>
+<td>A 4x4 homogeneous affine transformation of the volume, such as the flip or ro...</td>
+<td>direct</td>
+</tr>
+<tr>
 <td><a href="../id/">id</a></td>
 <td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
 <td>Globally unique identifier as an IRI or CURIE for machine processing and exte...</td>
@@ -749,6 +902,12 @@
 <td><a href="./">TiltSeriesAlignment</a></td>
 </tr>
 <tr>
+<td><a href="../TiltSeriesAlignmentParameters/">TiltSeriesAlignmentParameters</a></td>
+<td><a href="../alignment_id/">alignment_id</a></td>
+<td>range</td>
+<td><a href="./">TiltSeriesAlignment</a></td>
+</tr>
+<tr>
 <td><a href="../Tomogram/">Tomogram</a></td>
 <td><a href="../alignment_id/">alignment_id</a></td>
 <td>range</td>
@@ -758,7 +917,9 @@
 </table>
 <h2 id="comments">Comments</h2>
 <ul>
-<li>A minimal record for now: what was aligned, how, by which workflow and in which files. Volume offsets, the affine matrix and per-tilt parameters are to follow (#152).</li>
+<li>Corresponds to a Biohub CryoET Data Portal Alignment. Its per-section parameters are TiltSeriesAlignmentParameters rows that name this alignment in alignment_id.</li>
+<li>The portal's alignment sidecar also gives a format (e.g., IMOD): record the producing tool in software_name and the file conventions in the file_format of the files in file_ids.</li>
+<li>The CETS standard (TomoBabel) models an alignment as an ordered sequence of transforms between named coordinate systems, and its core Affine is 3x3, so the 4x4 matrix here does not map onto it directly. A CETS mapping is left until its converter profiles settle; see docs/background/tomobabel-cets.md.</li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -793,8 +954,15 @@ description: 'One alignment of a tilt series: the transforms that register its i
   to a common frame so a tomogram can be reconstructed. A tilt series can have several,
   and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.'
 comments:
-- 'A minimal record for now: what was aligned, how, by which workflow and in which
-  files. Volume offsets, the affine matrix and per-tilt parameters are to follow (#152).'
+- Corresponds to a Biohub CryoET Data Portal Alignment. Its per-section parameters
+  are TiltSeriesAlignmentParameters rows that name this alignment in alignment_id.
+- 'The portal''s alignment sidecar also gives a format (e.g., IMOD): record the producing
+  tool in software_name and the file conventions in the file_format of the files in
+  file_ids.'
+- The CETS standard (TomoBabel) models an alignment as an ordered sequence of transforms
+  between named coordinate systems, and its core Affine is 3x3, so the 4x4 matrix
+  here does not map onto it directly. A CETS mapping is left until its converter profiles
+  settle; see docs/background/tomobabel-cets.md.
 from_schema: http://w3id.org/lambda/
 is_a: NamedThing
 attributes:
@@ -857,6 +1025,115 @@ attributes:
     - TiltSeriesAlignment
     range: DataFile
     multivalued: true
+  volume_dimension_x:
+    name: volume_dimension_x
+    description: Size along x of the volume this alignment reconstructs into, typically
+      specified in Angstroms. Data providers may specify alternative units by including
+      the unit in the QuantityValue.
+    comments:
+    - 'Corresponds to volume_x_dimension (and _y, _z) on a portal Alignment. The portal''s
+      class text says voxels, but its fields and data are in Angstroms: TS_026''s
+      12940.8 is its tomogram''s 960 voxels times 13.48 Angstroms.'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  volume_dimension_y:
+    name: volume_dimension_y
+    description: Size along y of the volume this alignment reconstructs into, typically
+      specified in Angstroms. Data providers may specify alternative units by including
+      the unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  volume_dimension_z:
+    name: volume_dimension_z
+    description: Size along z of the volume this alignment reconstructs into, typically
+      specified in Angstroms. Data providers may specify alternative units by including
+      the unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  volume_offset_x:
+    name: volume_offset_x
+    description: Shift along x of the reconstruction volume, typically specified in
+      Angstroms. Data providers may specify alternative units by including the unit
+      in the QuantityValue.
+    comments:
+    - Corresponds to volume_x_offset (and _y, _z) on a portal Alignment, which describes
+      it as relative to the canonical tomogram.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  volume_offset_y:
+    name: volume_offset_y
+    description: Shift along y of the reconstruction volume, typically specified in
+      Angstroms. Data providers may specify alternative units by including the unit
+      in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  volume_offset_z:
+    name: volume_offset_z
+    description: Shift along z of the reconstruction volume, typically specified in
+      Angstroms. Data providers may specify alternative units by including the unit
+      in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  x_rotation_offset:
+    name: x_rotation_offset
+    description: Additional rotation of the reconstruction volume about its x-axis,
+      typically specified in degrees. Data providers may specify alternative units
+      by including the unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  tilt_offset:
+    name: tilt_offset
+    description: Additional tilt offset, typically specified in degrees. Data providers
+      may specify alternative units by including the unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  affine_transformation_matrix:
+    name: affine_transformation_matrix
+    description: A 4x4 homogeneous affine transformation of the volume, such as the
+      flip or rotation the portal records for an author-submitted tomogram. Omitted
+      means none was recorded; the portal's default is the identity.
+    comments:
+    - Copied as the source gives it. Neither the portal nor this schema fixes the
+      direction of the mapping, the axis order, the origin or the handedness, so two
+      matrices from different sources are not comparable on their values alone.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - TiltSeriesAlignment
+    range: Matrix4x4
+    inlined: true
 
 </code></pre>
 </details>
@@ -867,8 +1144,15 @@ description: 'One alignment of a tilt series: the transforms that register its i
   to a common frame so a tomogram can be reconstructed. A tilt series can have several,
   and each tomogram names the one it was reconstructed from in Tomogram.alignment_id.'
 comments:
-- 'A minimal record for now: what was aligned, how, by which workflow and in which
-  files. Volume offsets, the affine matrix and per-tilt parameters are to follow (#152).'
+- Corresponds to a Biohub CryoET Data Portal Alignment. Its per-section parameters
+  are TiltSeriesAlignmentParameters rows that name this alignment in alignment_id.
+- 'The portal''s alignment sidecar also gives a format (e.g., IMOD): record the producing
+  tool in software_name and the file conventions in the file_format of the files in
+  file_ids.'
+- The CETS standard (TomoBabel) models an alignment as an ordered sequence of transforms
+  between named coordinate systems, and its core Affine is 3x3, so the 4x4 matrix
+  here does not map onto it directly. A CETS mapping is left until its converter profiles
+  settle; see docs/background/tomobabel-cets.md.
 from_schema: http://w3id.org/lambda/
 is_a: NamedThing
 attributes:
@@ -943,6 +1227,133 @@ attributes:
     - TiltSeriesAlignment
     range: DataFile
     multivalued: true
+  volume_dimension_x:
+    name: volume_dimension_x
+    description: Size along x of the volume this alignment reconstructs into, typically
+      specified in Angstroms. Data providers may specify alternative units by including
+      the unit in the QuantityValue.
+    comments:
+    - 'Corresponds to volume_x_dimension (and _y, _z) on a portal Alignment. The portal''s
+      class text says voxels, but its fields and data are in Angstroms: TS_026''s
+      12940.8 is its tomogram''s 960 voxels times 13.48 Angstroms.'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: volume_dimension_x
+    owner: TiltSeriesAlignment
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  volume_dimension_y:
+    name: volume_dimension_y
+    description: Size along y of the volume this alignment reconstructs into, typically
+      specified in Angstroms. Data providers may specify alternative units by including
+      the unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: volume_dimension_y
+    owner: TiltSeriesAlignment
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  volume_dimension_z:
+    name: volume_dimension_z
+    description: Size along z of the volume this alignment reconstructs into, typically
+      specified in Angstroms. Data providers may specify alternative units by including
+      the unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: volume_dimension_z
+    owner: TiltSeriesAlignment
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  volume_offset_x:
+    name: volume_offset_x
+    description: Shift along x of the reconstruction volume, typically specified in
+      Angstroms. Data providers may specify alternative units by including the unit
+      in the QuantityValue.
+    comments:
+    - Corresponds to volume_x_offset (and _y, _z) on a portal Alignment, which describes
+      it as relative to the canonical tomogram.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: volume_offset_x
+    owner: TiltSeriesAlignment
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  volume_offset_y:
+    name: volume_offset_y
+    description: Shift along y of the reconstruction volume, typically specified in
+      Angstroms. Data providers may specify alternative units by including the unit
+      in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: volume_offset_y
+    owner: TiltSeriesAlignment
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  volume_offset_z:
+    name: volume_offset_z
+    description: Shift along z of the reconstruction volume, typically specified in
+      Angstroms. Data providers may specify alternative units by including the unit
+      in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: volume_offset_z
+    owner: TiltSeriesAlignment
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  x_rotation_offset:
+    name: x_rotation_offset
+    description: Additional rotation of the reconstruction volume about its x-axis,
+      typically specified in degrees. Data providers may specify alternative units
+      by including the unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: x_rotation_offset
+    owner: TiltSeriesAlignment
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  tilt_offset:
+    name: tilt_offset
+    description: Additional tilt offset, typically specified in degrees. Data providers
+      may specify alternative units by including the unit in the QuantityValue.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: tilt_offset
+    owner: TiltSeriesAlignment
+    domain_of:
+    - TiltSeriesAlignment
+    range: QuantityValue
+    inlined: true
+  affine_transformation_matrix:
+    name: affine_transformation_matrix
+    description: A 4x4 homogeneous affine transformation of the volume, such as the
+      flip or rotation the portal records for an author-submitted tomogram. Omitted
+      means none was recorded; the portal's default is the identity.
+    comments:
+    - Copied as the source gives it. Neither the portal nor this schema fixes the
+      direction of the mapping, the axis order, the origin or the handedness, so two
+      matrices from different sources are not comparable on their values alone.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: affine_transformation_matrix
+    owner: TiltSeriesAlignment
+    domain_of:
+    - TiltSeriesAlignment
+    range: Matrix4x4
+    inlined: true
   id:
     name: id
     description: Globally unique identifier as an IRI or CURIE for machine processing

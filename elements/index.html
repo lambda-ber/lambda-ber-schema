@@ -1817,6 +1817,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>M:N link between ExperimentRun and Sample with role metadata</td>
 </tr>
 <tr>
+<td><a href="Matrix2x2/">Matrix2x2</a></td>
+<td>A 2x2 matrix of floats, one slot per cell: m11 and m12 are the first row, m21...</td>
+</tr>
+<tr>
+<td><a href="Matrix4x4/">Matrix4x4</a></td>
+<td>A 4x4 matrix of floats, one slot per cell: m11 is row 1, column 1, m12 is row...</td>
+</tr>
+<tr>
 <td><a href="NamedThing/">NamedThing</a></td>
 <td>A named thing</td>
 </tr>
@@ -2041,6 +2049,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>M:N link between Study and WorkflowRun</td>
 </tr>
 <tr>
+<td><a href="TiltSeriesAlignmentParameters/">TiltSeriesAlignmentParameters</a></td>
+<td>The alignment parameters for one image of an aligned tilt series: its in-plan...</td>
+</tr>
+<tr>
 <td><a href="WorkflowExperimentAssociation/">WorkflowExperimentAssociation</a></td>
 <td>M:N link between WorkflowRun and source ExperimentRuns</td>
 </tr>
@@ -2128,6 +2140,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Research Organization Registry (ROR) identifier for the affiliated institutio...</td>
 </tr>
 <tr>
+<td><a href="affine_transformation_matrix/">affine_transformation_matrix</a></td>
+<td>A 4x4 homogeneous affine transformation of the volume, such as the flip or ro...</td>
+</tr>
+<tr>
 <td><a href="affinity/">affinity</a></td>
 <td>Binding affinity as a quantity with its unit (e</td>
 </tr>
@@ -2153,11 +2169,15 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 </tr>
 <tr>
 <td><a href="alignment_id/">alignment_id</a></td>
-<td>The alignment of the tilt series this tomogram was reconstructed from</td>
+<td>The alignment these parameters belong to</td>
 </tr>
 <tr>
 <td><a href="alignment_method/">alignment_method</a></td>
 <td>What the alignment was computed from</td>
+</tr>
+<tr>
+<td><a href="alignment_tilt_angle/">alignment_tilt_angle</a></td>
+<td>Tilt angle of this image as the alignment used it, refined or as given to the...</td>
 </tr>
 <tr>
 <td><a href="alignment_type/">alignment_type</a></td>
@@ -3548,6 +3568,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Imaging mode for electron microscopy</td>
 </tr>
 <tr>
+<td><a href="in_plane_rotation/">in_plane_rotation</a></td>
+<td>In-plane rotation of this image, as a 2x2 rotation matrix</td>
+</tr>
+<tr>
 <td><a href="inchi/">inchi</a></td>
 <td>IUPAC InChI string for the structure</td>
 </tr>
@@ -3794,6 +3818,70 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="lysis_method/">lysis_method</a></td>
 <td>Method used for cell lysis</td>
+</tr>
+<tr>
+<td><a href="m11/">m11</a></td>
+<td>Row 1, column 1</td>
+</tr>
+<tr>
+<td><a href="m12/">m12</a></td>
+<td>Row 1, column 2</td>
+</tr>
+<tr>
+<td><a href="m13/">m13</a></td>
+<td>Row 1, column 3</td>
+</tr>
+<tr>
+<td><a href="m14/">m14</a></td>
+<td>Row 1, column 4</td>
+</tr>
+<tr>
+<td><a href="m21/">m21</a></td>
+<td>Row 2, column 1</td>
+</tr>
+<tr>
+<td><a href="m22/">m22</a></td>
+<td>Row 2, column 2</td>
+</tr>
+<tr>
+<td><a href="m23/">m23</a></td>
+<td>Row 2, column 3</td>
+</tr>
+<tr>
+<td><a href="m24/">m24</a></td>
+<td>Row 2, column 4</td>
+</tr>
+<tr>
+<td><a href="m31/">m31</a></td>
+<td>Row 3, column 1</td>
+</tr>
+<tr>
+<td><a href="m32/">m32</a></td>
+<td>Row 3, column 2</td>
+</tr>
+<tr>
+<td><a href="m33/">m33</a></td>
+<td>Row 3, column 3</td>
+</tr>
+<tr>
+<td><a href="m34/">m34</a></td>
+<td>Row 3, column 4</td>
+</tr>
+<tr>
+<td><a href="m41/">m41</a></td>
+<td>Row 4, column 1</td>
+</tr>
+<tr>
+<td><a href="m42/">m42</a></td>
+<td>Row 4, column 2</td>
+</tr>
+<tr>
+<td><a href="m43/">m43</a></td>
+<td>Row 4, column 3</td>
+</tr>
+<tr>
+<td><a href="m44/">m44</a></td>
+<td>Row 4, column 4</td>
 </tr>
 <tr>
 <td><a href="magnification/">magnification</a></td>
@@ -5253,11 +5341,19 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 </tr>
 <tr>
 <td><a href="tilt_index/">tilt_index</a></td>
-<td>Zero-based position of this image in the tilt-series stack, as ordered in the...</td>
+<td>Zero-based position of the image in the tilt-series stack, as ordered in the ...</td>
+</tr>
+<tr>
+<td><a href="tilt_offset/">tilt_offset</a></td>
+<td>Additional tilt offset, typically specified in degrees</td>
 </tr>
 <tr>
 <td><a href="tilt_series/">tilt_series</a></td>
 <td>All tilt series, each acquired during one experiment run</td>
+</tr>
+<tr>
+<td><a href="tilt_series_alignment_parameters/">tilt_series_alignment_parameters</a></td>
+<td>Per-tilt parameters of tilt-series alignments, one row per image of the align...</td>
 </tr>
 <tr>
 <td><a href="tilt_series_alignments/">tilt_series_alignments</a></td>
@@ -5420,6 +5516,34 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td></td>
 </tr>
 <tr>
+<td><a href="volume_dimension_x/">volume_dimension_x</a></td>
+<td>Size along x of the volume this alignment reconstructs into, typically specif...</td>
+</tr>
+<tr>
+<td><a href="volume_dimension_y/">volume_dimension_y</a></td>
+<td>Size along y of the volume this alignment reconstructs into, typically specif...</td>
+</tr>
+<tr>
+<td><a href="volume_dimension_z/">volume_dimension_z</a></td>
+<td>Size along z of the volume this alignment reconstructs into, typically specif...</td>
+</tr>
+<tr>
+<td><a href="volume_offset_x/">volume_offset_x</a></td>
+<td>Shift along x of the reconstruction volume, typically specified in Angstroms</td>
+</tr>
+<tr>
+<td><a href="volume_offset_y/">volume_offset_y</a></td>
+<td>Shift along y of the reconstruction volume, typically specified in Angstroms</td>
+</tr>
+<tr>
+<td><a href="volume_offset_z/">volume_offset_z</a></td>
+<td>Shift along z of the reconstruction volume, typically specified in Angstroms</td>
+</tr>
+<tr>
+<td><a href="volume_x_rotation/">volume_x_rotation</a></td>
+<td>Rotation about the x-axis for this image, typically specified in degrees</td>
+</tr>
+<tr>
 <td><a href="voxel_size/">voxel_size</a></td>
 <td>Voxel size, typically specified in Angstroms</td>
 </tr>
@@ -5512,12 +5636,24 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Type of processing workflow</td>
 </tr>
 <tr>
+<td><a href="x_offset/">x_offset</a></td>
+<td>In-plane shift along x of this image, typically specified in Angstroms</td>
+</tr>
+<tr>
+<td><a href="x_rotation_offset/">x_rotation_offset</a></td>
+<td>Additional rotation of the reconstruction volume about its x-axis, typically ...</td>
+</tr>
+<tr>
 <td><a href="xbeam/">xbeam</a></td>
 <td>Beam center X coordinate in pixels</td>
 </tr>
 <tr>
 <td><a href="xray_preparation/">xray_preparation</a></td>
 <td>Crystallization, crystal and mounting detail, where preparation_type is xray_...</td>
+</tr>
+<tr>
+<td><a href="y_offset/">y_offset</a></td>
+<td>In-plane shift along y of this image, typically specified in Angstroms</td>
 </tr>
 <tr>
 <td><a href="ybeam/">ybeam</a></td>

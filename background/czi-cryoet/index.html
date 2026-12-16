@@ -322,6 +322,13 @@
     </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#alignment-parameters-152">
+<span class="md-ellipsis">
+      Alignment parameters (#152)
+    </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -733,6 +740,13 @@
     </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#alignment-parameters-152">
+<span class="md-ellipsis">
+      Alignment parameters (#152)
+    </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -762,7 +776,7 @@
 <p>Research date: 2026-09-15. Scope: the Biohub CryoET Data Portal metadata and API schemas, compared with this repository's current schema. This is a design assessment, not an implemented crosswalk. Selected public metadata and small assets were inspected as described below.</p>
 <h2 id="findings">Findings</h2>
 <p>For the separate CZII-funded interchange effort, see <a href="../tomobabel-cets/">TomoBabel / CETS</a>, which covers coordinate systems, processing-tool converters, spatial annotations, and their relationship to LAMBDA and the portal. How the two fit together, and which one LAMBDA follows for what, is summarized in <a href="#relationship-to-tomobabel-cets">Relationship to TomoBabel / CETS</a>.</p>
-<p>The portal is a useful reference for extending LAMBDA's cryoET support. Both projects use LinkML. LAMBDA already represents acquisition parameters, instruments, preparation, workflows, movies, 3D images and, since <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/151">#151</a>, tilt series, alignments and tomograms as their own records. The biggest remaining opportunities are alignment and coordinate-system provenance, and spatial annotation entities.</p>
+<p>The portal is a useful reference for extending LAMBDA's cryoET support. Both projects use LinkML. LAMBDA already represents acquisition parameters, instruments, preparation, workflows, movies, 3D images and, since <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/151">#151</a>, tilt series, alignments and tomograms as their own records, and since <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a> the alignment's volume, matrix and per-tilt parameters. The biggest remaining opportunities are coordinate-frame conventions and spatial annotation entities.</p>
 <p>The portal's source has several distinct schema layers; “the Biohub schema” does not identify a single interchangeable serialization. The backend snapshot inspected was <code>a991047558b09decf1a3f323adc6b24a8e8eef54</code>. The local schema baseline was <code>cdb7221a57c7439cf371847fd6a2989d7cb71678</code>.</p>
 <h2 id="authoritative-sources-and-versions">Authoritative sources and versions</h2>
 <table>
@@ -1030,7 +1044,7 @@ alignment_metadata_path: 10000/TS_026/Alignments/100/alignment_metadata.json
 <td>Alignment and coordinates</td>
 <td><code>Alignment</code> with a 4 × 4 affine, per-tilt offsets and rotation</td>
 <td>Coordinate systems and transform sequences; core <code>Affine</code> is 3 × 3, conventions set by profiles</td>
-<td>Portal fields for what is recorded, CETS for frame conventions (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a>)</td>
+<td>Portal fields for what is recorded (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a>); CETS for frame conventions, still to map</td>
 </tr>
 <tr>
 <td>Annotations</td>
@@ -1097,7 +1111,7 @@ alignment_metadata_path: 10000/TS_026/Alignments/100/alignment_metadata.json
 <tr>
 <td>Alignment and per-section parameters</td>
 <td>TiltSeriesAlignment, WorkflowRun</td>
-<td><code>TiltSeriesAlignment</code> records what was aligned, how, and in which files; volume offsets, the affine matrix and per-section parameters are <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a>.</td>
+<td>Covered since <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a>: <code>TiltSeriesAlignment</code> records what was aligned, how, in which files, the volume, offsets and affine matrix; <code>TiltSeriesAlignmentParameters</code> holds the per-section rows. See below.</td>
 </tr>
 <tr>
 <td>Annotation/Shape/File</td>
@@ -1216,7 +1230,7 @@ alignment_metadata_path: 10000/TS_026/Alignments/100/alignment_metadata.json
 <tr>
 <td><code>TiltSeriesAlignment</code> (in <code>Dataset.tilt_series_alignments</code>)</td>
 <td><code>Alignment</code></td>
-<td><code>alignment_type</code> (<code>global_alignment</code>, <code>local_alignment</code>), <code>alignment_method</code>, software, producing workflow and files. The rest is <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a></td>
+<td><code>alignment_type</code> (<code>global_alignment</code>, <code>local_alignment</code>), <code>alignment_method</code>, software, producing workflow and files. Volume, offsets, matrix and per-section parameters since <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a>; see below</td>
 </tr>
 <tr>
 <td><code>Tomogram</code> (<code>is_a: Image3D</code>, in <code>Dataset.images</code> with <code>image_type: Tomogram</code>)</td>
@@ -1226,7 +1240,57 @@ alignment_metadata_path: 10000/TS_026/Alignments/100/alignment_metadata.json
 </tbody>
 </table>
 <p><code>Dataset.images</code> now takes an <code>image_type</code> designator, as <code>Dataset.instruments</code> takes <code>instrument_type</code>, so a <code>Tomogram</code> or <code>Micrograph</code> in it keeps its own fields. The TS_026 example now carries its tilt series, alignment, tomogram and zero-degree tilt image, with the tilt values on the tilt series rather than the run.</p>
-<p>What still needs new entities is tracked in issues: alignment parameters (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a>), spatial annotations (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/153">#153</a>), and the crosswalk and loader (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/154">#154</a>). A probe-neutral acquisition group shared with X-ray micro-CT is <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/146">#146</a>.</p>
+<h3 id="alignment-parameters-152">Alignment parameters (#152)</h3>
+<p>The third step (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a>) completed the alignment record:</p>
+<table>
+<thead>
+<tr>
+<th>LAMBDA</th>
+<th>Portal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TiltSeriesAlignment.volume_dimension_x/y/z</code>, <code>volume_offset_x/y/z</code></td>
+<td><code>volume_x_dimension</code> … <code>volume_z_offset</code></td>
+<td><code>QuantityValue</code>, in Å. The portal's class text says voxels, but its fields and data are Å: TS_026's 12940.8 is 960 voxels × 13.48 Å</td>
+</tr>
+<tr>
+<td><code>TiltSeriesAlignment.x_rotation_offset</code>, <code>tilt_offset</code></td>
+<td>same names</td>
+<td><code>QuantityValue</code>, in degrees</td>
+</tr>
+<tr>
+<td><code>TiltSeriesAlignment.affine_transformation_matrix</code> (<code>Matrix4x4</code>)</td>
+<td><code>affine_transformation_matrix</code></td>
+<td>Copied as given; neither schema fixes its direction, axis order, origin or handedness</td>
+</tr>
+<tr>
+<td><code>TiltSeriesAlignmentParameters</code> (in <code>Dataset.tilt_series_alignment_parameters</code>)</td>
+<td><code>PerSectionAlignmentParameters</code></td>
+<td>One row per image, keyed by <code>alignment_id</code> and <code>tilt_index</code> (the portal's <code>z_index</code>); no <code>id</code>, like the association tables</td>
+</tr>
+<tr>
+<td><code>TiltSeriesAlignmentParameters.x_offset</code>, <code>y_offset</code>, <code>volume_x_rotation</code></td>
+<td>same names</td>
+<td>Å and degrees</td>
+</tr>
+<tr>
+<td><code>TiltSeriesAlignmentParameters.in_plane_rotation</code> (<code>Matrix2x2</code>)</td>
+<td><code>in_plane_rotation</code></td>
+<td>A 2 × 2 matrix, as in the portal's core schema and data; its API slot text calls it an angle in degrees</td>
+</tr>
+<tr>
+<td><code>TiltSeriesAlignmentParameters.alignment_tilt_angle</code></td>
+<td><code>tilt_angle</code></td>
+<td>The angle the alignment used, kept apart from the nominal <code>Image2D.tilt_angle</code></td>
+</tr>
+</tbody>
+</table>
+<p>Matrices are <code>Matrix4x4</code> and <code>Matrix2x2</code>, with one required float slot per cell (<code>m11</code> … <code>m44</code>, row then column). A flat list of floats would be compact, but the Turtle output turns it into an unordered set (an identity matrix becomes {0, 1}) and the SQL output cannot store repeated values. The LinkML array extension (<code>array:</code>, the NDArray form), which the portal's core schema uses, loads in the generated Pydantic models but not in the Python dataclasses that <code>make test</code> uses (tried at LinkML 1.9.4 and 1.12.1; reported as <a href="https://github.com/linkml/linkml/issues/4375">linkml/linkml#4375</a>). The portal's API schema gives the 4 × 4 matrix <code>range: string</code> as a placeholder, and the 2 × 2 a custom <code>Array2dFloat</code> type based on <code>float</code>, which rejects a nested list when validated.</p>
+<p>The portal sidecar's <code>format</code> (e.g., <code>IMOD</code>) and <code>is_portal_standard</code>, and the core schema's per-section <code>beam_tilt</code>, are not carried: the first is <code>software_name</code> plus the file formats of the alignment files, the second is portal bookkeeping, and the third is in neither the portal's API nor the TS_026 data. The TS_026 example carries its alignment's values and all 44 per-section rows.</p>
+<p>What still needs new entities is tracked in issues: spatial annotations (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/153">#153</a>), and the crosswalk and loader (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/154">#154</a>). A probe-neutral acquisition group shared with X-ray micro-CT is <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/146">#146</a>.</p>
 <h2 id="conversion-pitfalls">Conversion pitfalls</h2>
 <ol>
 <li><strong>Units:</strong> portal accelerating voltage is in volts; pixel/voxel spacing uses angstroms; total flux is electrons per square angstrom. Convert explicitly into LAMBDA <code>QuantityValue</code> values and units. Portal precision/recall are percentages on 0–100. <a href="https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/a991047558b09decf1a3f323adc6b24a8e8eef54/schema/core/v2.0.0/common.yaml">Common definitions</a></li>
@@ -1239,7 +1303,7 @@ alignment_metadata_path: 10000/TS_026/Alignments/100/alignment_metadata.json
 <h2 id="recommended-next-steps">Recommended next steps</h2>
 <ol>
 <li>~~Define a small cryoET profile reusing existing instruments, preparation, acquisition quantities, workflows, and files.~~ Done for fields and vocabulary; see <a href="#what-lambda-now-covers">What LAMBDA now covers</a>.</li>
-<li>~~Add explicit tilt-series records~~ Done (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/151">#151</a>); see <a href="#tilt-series-alignments-and-tomograms-151">Tilt series, alignments and tomograms</a>. Complete the alignment and coordinate records (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a>), then add spatial annotation records with object identifiers, shapes, provenance, and file applicability (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/153">#153</a>).</li>
+<li>~~Add explicit tilt-series records~~ Done (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/151">#151</a>); see <a href="#tilt-series-alignments-and-tomograms-151">Tilt series, alignments and tomograms</a>. ~~Complete the alignment records~~ Done (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/152">#152</a>). Add spatial annotation records with object identifiers, shapes, provenance, and file applicability (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/153">#153</a>).</li>
 <li>Keep new entity collections flat in Dataset; use association tables for M:N relationships, consistent with this repository's design.</li>
 <li>~~Add OME-Zarr support~~ (done); write down explicit units/identifier conversion rules (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/154">#154</a>).</li>
 <li>Validate a crosswalk against one real run with multiple reconstruction variants and annotations, checking transforms, spacing, dose units, and source provenance. Pin both upstream schema and client versions (<a href="https://github.com/lambda-ber/lambda-ber-schema/issues/154">#154</a>).</li>
