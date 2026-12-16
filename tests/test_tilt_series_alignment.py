@@ -112,19 +112,28 @@ def test_ts026_volume_dimensions_are_angstroms():
 
 
 def test_ts026_per_tilt_rows_match_the_portal_row_for_row():
+    """Compared with a tolerance far below the portal's printed precision, so that rewriting a number
+    (7.8234459018999996 as 7.8234459019) does not fail the test but a changed value does."""
+
+    def same(value):
+        return pytest.approx(value, rel=1e-12, abs=1e-12)
+
     rows = ts026()["tilt_series_alignment_parameters"]
     sections = portal()["per_section_alignment_parameters"]
     assert len(rows) == len(sections)
     for row, section in zip(rows, sections, strict=True):
         assert row["tilt_index"] == section["z_index"]
-        assert row["x_offset"] == {"numeric_value": section["x_offset"], "unit": "Angstroms"}
-        assert row["y_offset"] == {"numeric_value": section["y_offset"], "unit": "Angstroms"}
-        assert cells(row["in_plane_rotation"], 2) == section["in_plane_rotation"]
-        assert row["volume_x_rotation"]["numeric_value"] == section["volume_x_rotation"]
-        assert row["alignment_tilt_angle"] == {
-            "numeric_value": section["tilt_angle"],
-            "unit": "degrees",
-        }
+        for slot, source, unit in [
+            ("x_offset", "x_offset", "Angstroms"),
+            ("y_offset", "y_offset", "Angstroms"),
+            ("volume_x_rotation", "volume_x_rotation", "degrees"),
+            ("alignment_tilt_angle", "tilt_angle", "degrees"),
+        ]:
+            assert row[slot]["numeric_value"] == same(section[source]), (row["tilt_index"], slot)
+            assert row[slot]["unit"] == unit
+        rotation = cells(row["in_plane_rotation"], 2)
+        for ours, theirs in zip(rotation, section["in_plane_rotation"], strict=True):
+            assert ours == same(theirs), (row["tilt_index"], "in_plane_rotation")
 
 
 def test_ts026_has_one_row_per_stack_image_and_every_row_resolves():
