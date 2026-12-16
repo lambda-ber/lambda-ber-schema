@@ -275,6 +275,18 @@ def test_annotation_file_with_no_matching_tomogram_names_the_alignment_and_spaci
     assert not validator.validate(dataset, target_class="Dataset").results
 
 
+def test_annotation_files_with_no_voxel_spacing_record_are_not_placed(validator):
+    raw = saved(36766)
+    raw["TomogramVoxelSpacing"] = []
+    result = CryoETPortalLoader().convert(raw)
+    dataset = dataset_to_dict(result.dataset)
+    assert not dataset.get("annotation_file_reconstruction_associations")
+    files = len(raw["AnnotationFile"])
+    assert len(dataset["annotation_shape_file_associations"]) == files
+    assert f"Annotation files that do not say which alignment and voxel spacing they use: {files}" in result.warnings
+    assert not validator.validate(dataset, target_class="Dataset").results
+
+
 def test_phase_shift_is_kept_only_where_there_was_a_phase_plate(loaded):
     def shifts(run):
         return [i["phase_shift"]["numeric_value"] for i in loaded[run]["images"] if "phase_shift" in i]
