@@ -135,6 +135,9 @@ def test_ts026_has_one_row_per_stack_image_and_every_row_resolves():
 
     indexes = [r.tilt_index for r in rows]
     assert len(indexes) == len(set(indexes)), "two rows for one (alignment, tilt_index)"
+    # TiltSeries.dimensions_z is the depth of the image stack, 44 images here (not the tomogram's
+    # 1000 voxels). The portal's z_index is the zero-based position in that stack, and its alignment
+    # has one section per image, so the indexes run 0-43 with no gaps.
     assert sorted(indexes) == list(range(int(series.dimensions_z.numeric_value)))
     assert {r.alignment_id for r in rows} <= alignments
 
