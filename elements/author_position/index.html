@@ -1277,21 +1277,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      Schema Source
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1332,7 +1317,6 @@
 
 
 <h1 id="slot-author_position">Slot: author_position</h1>
-<p><em>Position in the author list, where authorship order is meaningful. 1 is first author. Absent when the source does not state an order; do not invent one.</em></p>
 <p>URI: <a href="http://w3id.org/lambda/author_position">lambda:author_position</a>
 Alias: author_position</p>
 <!-- no inheritance hierarchy -->
@@ -1352,17 +1336,18 @@ Alias: author_position</p>
 <td>M:N link between Study and Person with role metadata</td>
 <td>no</td>
 </tr>
+<tr>
+<td><a href="../SpatialAnnotationPersonAssociation/">SpatialAnnotationPersonAssociation</a></td>
+<td>M:N link between SpatialAnnotation and Person with role metadata - who made t...</td>
+<td>no</td>
+</tr>
 </tbody>
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../Integer/">Integer</a></li>
+<li>Range: <a href="../String/">String</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: http://w3id.org/lambda/</li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -1386,15 +1371,11 @@ Alias: author_position</p>
 <details>
 
 <pre><code class="language-yaml">name: author_position
-description: Position in the author list, where authorship order is meaningful. 1
-  is first author. Absent when the source does not state an order; do not invent one.
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: author_position
-owner: StudyPersonAssociation
 domain_of:
 - StudyPersonAssociation
-range: integer
+- SpatialAnnotationPersonAssociation
+range: string
 
 </code></pre>
 

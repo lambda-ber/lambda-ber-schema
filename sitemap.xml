@@ -165,6 +165,34 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/AnnotationFileReconstructionAssociation/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/AnnotationMethodLink/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/AnnotationMethodLinkTypeEnum/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/AnnotationMethodTypeEnum/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/AnnotationShape/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/AnnotationShapeFileAssociation/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/AnnotationShapeTypeEnum/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/AnnotationSourceEnum/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -813,6 +841,14 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/SpatialAnnotation/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/SpatialAnnotationPersonAssociation/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/StabilityEffectEnum/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -1101,7 +1137,31 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/annotated_object/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/annotation_file_reconstruction_associations/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/annotation_id/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/annotation_method/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/annotation_shape_file_associations/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/annotation_shapes/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/annotation_version/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -1538,6 +1598,14 @@
     </url>
     <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/concentration_unit/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/confidence_precision/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/confidence_recall/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -2369,6 +2437,14 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/ground_truth_status/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/ground_truth_used/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/growth_temperature_c/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -2717,6 +2793,18 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/link_name/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/link_type/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/link_url/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/location/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -2813,6 +2901,10 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/mask_label/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/mass_shift/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -2846,6 +2938,18 @@
     </url>
     <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/method/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/method_description/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/method_links/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/method_type/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -3069,11 +3173,27 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/object_count/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/object_description/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/object_id/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/object_name/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/object_site/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/object_state/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -3350,6 +3470,10 @@
     </url>
     <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/pressure/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/primary_author/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -3765,6 +3889,10 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/sample_component_id/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/sample_component_interactions/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -3870,6 +3998,14 @@
     </url>
     <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/sequences/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/shape_id/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/shape_type/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -3994,6 +4130,14 @@
     </url>
     <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/space_group/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/spatial_annotation_person_associations/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/spatial_annotations/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -4309,6 +4453,10 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/tomogram_id/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/total_dose/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -4466,6 +4614,10 @@
     </url>
     <url>
          <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/voxel_size/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://lambda-ber.github.io/lambda-ber-schema/elements/voxel_spacing/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>

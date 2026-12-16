@@ -1332,18 +1332,28 @@ Alias: file_id</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../TiltSeries/">TiltSeries</a></td>
-<td>One tilt series: the stack of images of one specimen area recorded over a ran...</td>
-<td>no</td>
-</tr>
-<tr>
 <td><a href="../WorkflowOutputAssociation/">WorkflowOutputAssociation</a></td>
 <td>Links output DataFiles to WorkflowRun</td>
 <td>no</td>
 </tr>
 <tr>
+<td><a href="../TiltSeries/">TiltSeries</a></td>
+<td>One tilt series: the stack of images of one specimen area recorded over a ran...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../AnnotationFileReconstructionAssociation/">AnnotationFileReconstructionAssociation</a></td>
+<td>M:N link between an annotation's DataFile and the reconstruction whose coordi...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../WorkflowInputAssociation/">WorkflowInputAssociation</a></td>
 <td>Links input DataFiles to WorkflowRun</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../AnnotationShapeFileAssociation/">AnnotationShapeFileAssociation</a></td>
+<td>M:N link between AnnotationShape and the DataFile that holds its geometry</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1381,6 +1391,8 @@ domain_of:
 - TiltSeries
 - WorkflowInputAssociation
 - WorkflowOutputAssociation
+- AnnotationShapeFileAssociation
+- AnnotationFileReconstructionAssociation
 range: string
 
 </code></pre>

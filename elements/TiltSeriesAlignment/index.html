@@ -913,6 +913,12 @@
 <td>range</td>
 <td><a href="./">TiltSeriesAlignment</a></td>
 </tr>
+<tr>
+<td><a href="../AnnotationFileReconstructionAssociation/">AnnotationFileReconstructionAssociation</a></td>
+<td><a href="../alignment_id/">alignment_id</a></td>
+<td>range</td>
+<td><a href="./">TiltSeriesAlignment</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="comments">Comments</h2>
@@ -1001,6 +1007,7 @@ attributes:
     domain_of:
     - WorkflowRun
     - TiltSeriesAlignment
+    - SpatialAnnotation
     range: string
   workflow_id:
     name: workflow_id
@@ -1009,6 +1016,7 @@ attributes:
     rank: 1000
     domain_of:
     - TiltSeriesAlignment
+    - SpatialAnnotation
     - StudyWorkflowAssociation
     - WorkflowExperimentAssociation
     - WorkflowInputAssociation
@@ -1199,6 +1207,7 @@ attributes:
     domain_of:
     - WorkflowRun
     - TiltSeriesAlignment
+    - SpatialAnnotation
     range: string
   workflow_id:
     name: workflow_id
@@ -1209,6 +1218,7 @@ attributes:
     owner: TiltSeriesAlignment
     domain_of:
     - TiltSeriesAlignment
+    - SpatialAnnotation
     - StudyWorkflowAssociation
     - WorkflowExperimentAssociation
     - WorkflowInputAssociation

@@ -1577,7 +1577,14 @@ A dataset might represent all data from a specific grant, collaboration, or publ
 <li><a href="FTIRImage/">FTIRImage</a>: Molecular composition maps from infrared spectroscopy</li>
 <li><a href="FluorescenceImage/">FluorescenceImage</a>: Fluorophore-labeled cellular components</li>
 <li><a href="OpticalImage/">OpticalImage</a>: Brightfield/phase contrast microscopy</li>
-<li><a href="XRFImage/">XRFImage</a>: Elemental distribution maps</li>
+<li>
+<p><a href="XRFImage/">XRFImage</a>: Elemental distribution maps</p>
+</li>
+<li>
+<p><a href="SpatialAnnotation/">Spatial Annotations</a>: What was located in a tomogram and how: the kind of
+  object, the method, its confidence and its authors. The geometry stays in the annotation's files,
+  reached through <a href="AnnotationShape/">AnnotationShape</a>.</p>
+</li>
 </ul>
 <p><strong>Logical Groupings</strong>
 - <a href="Study/">Studies</a>: Lightweight groupings representing focused investigations of specific
@@ -1613,6 +1620,9 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <li><strong>StudyPersonAssociation</strong>: Links people to studies (with role, author position, corresponding flag)</li>
 <li><strong>ExperimentPersonAssociation</strong>: Links people to experiment runs (with role: operator, local contact)</li>
 <li><strong>WorkflowPersonAssociation</strong>: Links people to workflow runs (with role: analyst, reviewer)</li>
+<li><strong>SpatialAnnotationPersonAssociation</strong>: Links people to spatial annotations (with role, author position)</li>
+<li><strong>AnnotationShapeFileAssociation</strong>: Links annotation shapes to the files that hold their geometry</li>
+<li><strong>AnnotationFileReconstructionAssociation</strong>: Links annotation files to the tomograms, or the alignment, whose coordinates they use</li>
 <li><strong>StudyOrganizationAssociation</strong>: Links organizations to studies (with role and award number)</li>
 <li><strong>PersonOrganizationAssociation</strong>: Links people to organizations (with role and affiliation dates)</li>
 </ul>
@@ -1657,6 +1667,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="AnnotationFileReconstructionAssociation/">AnnotationFileReconstructionAssociation</a></td>
+<td>M:N link between an annotation's DataFile and the reconstruction whose coordi...</td>
+</tr>
+<tr>
+<td><a href="AnnotationShapeFileAssociation/">AnnotationShapeFileAssociation</a></td>
+<td>M:N link between AnnotationShape and the DataFile that holds its geometry</td>
+</tr>
+<tr>
 <td><a href="Any/">Any</a></td>
 <td></td>
 </tr>
@@ -1667,6 +1685,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="AttributeGroup/">AttributeGroup</a></td>
 <td>A grouping of related data attributes that form a logical unit</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AnnotationMethodLink/">AnnotationMethodLink</a></td>
+<td>A link to a resource for an annotation method: its code, trained model, docum...</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="BeamCenterPixels/">BeamCenterPixels</a></td>
@@ -1833,6 +1855,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Aggregated view of all structural and functional data for a protein</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="AnnotationShape/">AnnotationShape</a></td>
+<td>One geometric representation of a spatial annotation</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="ConformationalEnsemble/">ConformationalEnsemble</a></td>
 <td>Ensemble of conformational states for a protein</td>
 </tr>
@@ -1993,6 +2019,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>A small molecule as a chemical entity: a ligand, drug, substrate, cofactor, m...</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SpatialAnnotation/">SpatialAnnotation</a></td>
+<td>A statement that objects of one kind were located in a tomogram: what they ar...</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Study/">Study</a></td>
 <td>A logical grouping of related experiments investigating a research question</td>
 </tr>
@@ -2023,6 +2053,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="SampleProteinAssociation/">SampleProteinAssociation</a></td>
 <td>M:N link between Sample and Protein</td>
+</tr>
+<tr>
+<td><a href="SpatialAnnotationPersonAssociation/">SpatialAnnotationPersonAssociation</a></td>
+<td>M:N link between SpatialAnnotation and Person with role metadata - who made t...</td>
 </tr>
 <tr>
 <td><a href="StudyExperimentAssociation/">StudyExperimentAssociation</a></td>
@@ -2208,8 +2242,32 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Whether anisotropic motion correction was applied</td>
 </tr>
 <tr>
+<td><a href="annotated_object/">annotated_object</a></td>
+<td>Ontology or database term for the kind of object located, as a CURIE: GO for ...</td>
+</tr>
+<tr>
+<td><a href="annotation_file_reconstruction_associations/">annotation_file_reconstruction_associations</a></td>
+<td>Links between annotation files and the tomograms or alignments whose coordina...</td>
+</tr>
+<tr>
+<td><a href="annotation_id/">annotation_id</a></td>
+<td>The spatial annotation this shape represents</td>
+</tr>
+<tr>
 <td><a href="annotation_method/">annotation_method</a></td>
 <td>Computational or experimental method used</td>
+</tr>
+<tr>
+<td><a href="annotation_shape_file_associations/">annotation_shape_file_associations</a></td>
+<td>Links between annotation shapes and the files that hold their geometry (M:N)</td>
+</tr>
+<tr>
+<td><a href="annotation_shapes/">annotation_shapes</a></td>
+<td>The geometric representations of the spatial annotations (points, masks, mesh...</td>
+</tr>
+<tr>
+<td><a href="annotation_version/">annotation_version</a></td>
+<td>Version of the annotation, as its source gives it (e</td>
 </tr>
 <tr>
 <td><a href="anom_corr/">anom_corr</a></td>
@@ -2638,6 +2696,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="concentration_series/">concentration_series</a></td>
 <td>Concentration values for series measurements</td>
+</tr>
+<tr>
+<td><a href="confidence_precision/">confidence_precision</a></td>
+<td>Share of the located objects that are truly the object, typically specified a...</td>
+</tr>
+<tr>
+<td><a href="confidence_recall/">confidence_recall</a></td>
+<td>Share of the true objects that were located, typically specified as a percent...</td>
 </tr>
 <tr>
 <td><a href="confidence_score/">confidence_score</a></td>
@@ -3464,6 +3530,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Type of EM grid used</td>
 </tr>
 <tr>
+<td><a href="ground_truth_status/">ground_truth_status</a></td>
+<td>Whether the annotator considers this annotation ground truth</td>
+</tr>
+<tr>
+<td><a href="ground_truth_used/">ground_truth_used</a></td>
+<td>What the precision and recall were measured against: another annotation, a fi...</td>
+</tr>
+<tr>
 <td><a href="growth_temperature_c/">growth_temperature_c</a></td>
 <td>Growth temperature, typically specified in degrees Celsius</td>
 </tr>
@@ -3804,6 +3878,18 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Laboratory Information Management System used at this beamline</td>
 </tr>
 <tr>
+<td><a href="link_name/">link_name</a></td>
+<td>Readable name for the link (e</td>
+</tr>
+<tr>
+<td><a href="link_type/">link_type</a></td>
+<td>What the link points at</td>
+</tr>
+<tr>
+<td><a href="link_url/">link_url</a></td>
+<td>Address of the resource</td>
+</tr>
+<tr>
 <td><a href="location/">location</a></td>
 <td>Free-text location, e</td>
 </tr>
@@ -3900,6 +3986,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>B-factor used for map sharpening, typically specified in Angstroms squared (Å...</td>
 </tr>
 <tr>
+<td><a href="mask_label/">mask_label</a></td>
+<td>Voxel value that marks the annotated object, for a mask file that labels seve...</td>
+</tr>
+<tr>
 <td><a href="mass_shift/">mass_shift</a></td>
 <td>Mass change due to modification (Da)</td>
 </tr>
@@ -3934,6 +4024,18 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="method/">method</a></td>
 <td>Crystallization method used</td>
+</tr>
+<tr>
+<td><a href="method_description/">method_description</a></td>
+<td>How the annotation was made, in words (e</td>
+</tr>
+<tr>
+<td><a href="method_links/">method_links</a></td>
+<td>Links to the method's source code, model weights, documentation or website</td>
+</tr>
+<tr>
+<td><a href="method_type/">method_type</a></td>
+<td>How far the annotation was made by hand or by software</td>
 </tr>
 <tr>
 <td><a href="microscope_image_corrector/">microscope_image_corrector</a></td>
@@ -4152,12 +4254,28 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Numerical aperture of the objective lens</td>
 </tr>
 <tr>
+<td><a href="object_count/">object_count</a></td>
+<td>Number of objects located</td>
+</tr>
+<tr>
+<td><a href="object_description/">object_description</a></td>
+<td>Anything about the located objects that the name and state do not say</td>
+</tr>
+<tr>
 <td><a href="object_id/">object_id</a></td>
 <td>The component acted on, bound or hosting</td>
 </tr>
 <tr>
+<td><a href="object_name/">object_name</a></td>
+<td>Name of the kind of object located, as the annotator gave it (e</td>
+</tr>
+<tr>
 <td><a href="object_site/">object_site</a></td>
 <td>Where on the object the interaction takes place, in the same form as subject_...</td>
+</tr>
+<tr>
+<td><a href="object_state/">object_state</a></td>
+<td>State of the located objects, where the annotation distinguishes one (e</td>
 </tr>
 <tr>
 <td><a href="objective_aperture/">objective_aperture</a></td>
@@ -4434,6 +4552,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="pressure/">pressure</a></td>
 <td>Pressure, typically specified in kilopascals (kPa)</td>
+</tr>
+<tr>
+<td><a href="primary_author/">primary_author</a></td>
+<td>Whether this person is one of the main people who made the annotation</td>
 </tr>
 <tr>
 <td><a href="principal_motions/">principal_motions</a></td>
@@ -4848,6 +4970,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Human-friendly laboratory identifier or facility code for the sample (e</td>
 </tr>
 <tr>
+<td><a href="sample_component_id/">sample_component_id</a></td>
+<td>The constituent of the sample that the located objects are, where the sample'...</td>
+</tr>
+<tr>
 <td><a href="sample_component_interactions/">sample_component_interactions</a></td>
 <td>Relationships between the components of a sample: which binds, inhibits, pair...</td>
 </tr>
@@ -4954,6 +5080,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="sequences/">sequences</a></td>
 <td>Amino acid or nucleotide sequences</td>
+</tr>
+<tr>
+<td><a href="shape_id/">shape_id</a></td>
+<td>Reference to the annotation shape</td>
+</tr>
+<tr>
+<td><a href="shape_type/">shape_type</a></td>
+<td>Kind of geometry</td>
 </tr>
 <tr>
 <td><a href="shots_per_hole/">shots_per_hole</a></td>
@@ -5078,6 +5212,14 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="space_group/">space_group</a></td>
 <td>Crystallographic space group</td>
+</tr>
+<tr>
+<td><a href="spatial_annotation_person_associations/">spatial_annotation_person_associations</a></td>
+<td>Links between spatial annotations and people (M:N with role)</td>
+</tr>
+<tr>
+<td><a href="spatial_annotations/">spatial_annotations</a></td>
+<td>All spatial annotations: what was located in a tomogram, how, and by whom</td>
 </tr>
 <tr>
 <td><a href="specimen_holder_model/">specimen_holder_model</a></td>
@@ -5388,6 +5530,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Whether TLS (Translation/Libration/Screw) refinement was used</td>
 </tr>
 <tr>
+<td><a href="tomogram_id/">tomogram_id</a></td>
+<td>A tomogram the file's coordinates or voxels can be read against directly</td>
+</tr>
+<tr>
 <td><a href="total_dose/">total_dose</a></td>
 <td>Total electron dose, typically specified in e-/Angstrom^2</td>
 </tr>
@@ -5548,6 +5694,10 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <td>Voxel size, typically specified in Angstroms</td>
 </tr>
 <tr>
+<td><a href="voxel_spacing/">voxel_spacing</a></td>
+<td>Voxel spacing of the grid the file's coordinates or voxels are on, typically ...</td>
+</tr>
+<tr>
 <td><a href="wait_time/">wait_time</a></td>
 <td>Wait time before blotting, typically specified in seconds</td>
 </tr>
@@ -5689,6 +5839,18 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <tr>
 <td><a href="AlignmentTypeEnum/">AlignmentTypeEnum</a></td>
 <td>Whether a tilt-series alignment is global or local</td>
+</tr>
+<tr>
+<td><a href="AnnotationMethodLinkTypeEnum/">AnnotationMethodLinkTypeEnum</a></td>
+<td>What a link to an annotation method points at</td>
+</tr>
+<tr>
+<td><a href="AnnotationMethodTypeEnum/">AnnotationMethodTypeEnum</a></td>
+<td>How far a spatial annotation was made by hand or by software</td>
+</tr>
+<tr>
+<td><a href="AnnotationShapeTypeEnum/">AnnotationShapeTypeEnum</a></td>
+<td>Kind of geometry that represents a spatial annotation</td>
 </tr>
 <tr>
 <td><a href="AnnotationSourceEnum/">AnnotationSourceEnum</a></td>
@@ -5904,7 +6066,7 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 </tr>
 <tr>
 <td><a href="PersonRoleEnum/">PersonRoleEnum</a></td>
-<td>Capacity in which a person is attached to a study, experiment run or workflow...</td>
+<td>Capacity in which a person is attached to a study, experiment run, workflow r...</td>
 </tr>
 <tr>
 <td><a href="PhasingMethodEnum/">PhasingMethodEnum</a></td>

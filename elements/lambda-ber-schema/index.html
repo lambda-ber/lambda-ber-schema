@@ -1390,7 +1390,14 @@ A dataset might represent all data from a specific grant, collaboration, or publ
 <li><a href="../FTIRImage/">FTIRImage</a>: Molecular composition maps from infrared spectroscopy</li>
 <li><a href="../FluorescenceImage/">FluorescenceImage</a>: Fluorophore-labeled cellular components</li>
 <li><a href="../OpticalImage/">OpticalImage</a>: Brightfield/phase contrast microscopy</li>
-<li><a href="../XRFImage/">XRFImage</a>: Elemental distribution maps</li>
+<li>
+<p><a href="../XRFImage/">XRFImage</a>: Elemental distribution maps</p>
+</li>
+<li>
+<p><a href="../SpatialAnnotation/">Spatial Annotations</a>: What was located in a tomogram and how: the kind of
+  object, the method, its confidence and its authors. The geometry stays in the annotation's files,
+  reached through <a href="../AnnotationShape/">AnnotationShape</a>.</p>
+</li>
 </ul>
 <p><strong>Logical Groupings</strong>
 - <a href="../Study/">Studies</a>: Lightweight groupings representing focused investigations of specific
@@ -1426,6 +1433,9 @@ relationship metadata (e.g., the role of a sample in an experiment):</p>
 <li><strong>StudyPersonAssociation</strong>: Links people to studies (with role, author position, corresponding flag)</li>
 <li><strong>ExperimentPersonAssociation</strong>: Links people to experiment runs (with role: operator, local contact)</li>
 <li><strong>WorkflowPersonAssociation</strong>: Links people to workflow runs (with role: analyst, reviewer)</li>
+<li><strong>SpatialAnnotationPersonAssociation</strong>: Links people to spatial annotations (with role, author position)</li>
+<li><strong>AnnotationShapeFileAssociation</strong>: Links annotation shapes to the files that hold their geometry</li>
+<li><strong>AnnotationFileReconstructionAssociation</strong>: Links annotation files to the tomograms, or the alignment, whose coordinates they use</li>
 <li><strong>StudyOrganizationAssociation</strong>: Links organizations to studies (with role and award number)</li>
 <li><strong>PersonOrganizationAssociation</strong>: Links people to organizations (with role and affiliation dates)</li>
 </ul>

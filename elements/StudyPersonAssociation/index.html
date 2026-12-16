@@ -513,6 +513,13 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#comments">
+<span class="md-ellipsis">
+      Comments
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#identifier-and-mapping-information">
 <span class="md-ellipsis">
       Identifier and Mapping Information
@@ -677,6 +684,10 @@
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>There is no primary_author slot here, unlike SpatialAnnotationPersonAssociation. The Biohub CryoET Data Portal marks primary authors of datasets too (DatasetAuthor.primary_author_status), and that flag is not carried yet. Do not stand in author_position 1 for it, since a dataset can have several primary authors.</li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -708,6 +719,11 @@
 <pre><code class="language-yaml">name: StudyPersonAssociation
 description: M:N link between Study and Person with role metadata. This is where authorship
   and responsibility for a body of work live - principal investigator, author, curator.
+comments:
+- There is no primary_author slot here, unlike SpatialAnnotationPersonAssociation.
+  The Biohub CryoET Data Portal marks primary authors of datasets too (DatasetAuthor.primary_author_status),
+  and that flag is not carried yet. Do not stand in author_position 1 for it, since
+  a dataset can have several primary authors.
 from_schema: http://w3id.org/lambda/
 attributes:
   study_id:
@@ -732,6 +748,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - PersonOrganizationAssociation
     range: Person
     required: true
@@ -749,6 +766,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: PersonRoleEnum
@@ -761,6 +779,7 @@ attributes:
     rank: 1000
     domain_of:
     - StudyPersonAssociation
+    - SpatialAnnotationPersonAssociation
     range: integer
   corresponding:
     name: corresponding
@@ -769,6 +788,7 @@ attributes:
     rank: 1000
     domain_of:
     - StudyPersonAssociation
+    - SpatialAnnotationPersonAssociation
     range: boolean
 
 </code></pre>
@@ -778,6 +798,11 @@ attributes:
 <pre><code class="language-yaml">name: StudyPersonAssociation
 description: M:N link between Study and Person with role metadata. This is where authorship
   and responsibility for a body of work live - principal investigator, author, curator.
+comments:
+- There is no primary_author slot here, unlike SpatialAnnotationPersonAssociation.
+  The Biohub CryoET Data Portal marks primary authors of datasets too (DatasetAuthor.primary_author_status),
+  and that flag is not carried yet. Do not stand in author_position 1 for it, since
+  a dataset can have several primary authors.
 from_schema: http://w3id.org/lambda/
 attributes:
   study_id:
@@ -806,6 +831,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - PersonOrganizationAssociation
     range: Person
     required: true
@@ -825,6 +851,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: PersonRoleEnum
@@ -839,6 +866,7 @@ attributes:
     owner: StudyPersonAssociation
     domain_of:
     - StudyPersonAssociation
+    - SpatialAnnotationPersonAssociation
     range: integer
   corresponding:
     name: corresponding
@@ -849,6 +877,7 @@ attributes:
     owner: StudyPersonAssociation
     domain_of:
     - StudyPersonAssociation
+    - SpatialAnnotationPersonAssociation
     range: boolean
 
 </code></pre>

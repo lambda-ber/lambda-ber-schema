@@ -578,6 +578,39 @@
       NamedThing &lt;|-- Dataset
         click NamedThing href "../NamedThing/"
 
+      Dataset : annotation_file_reconstruction_associations
+
+
+
+
+
+        Dataset --&gt; "*" AnnotationFileReconstructionAssociation : annotation_file_reconstruction_associations
+        click AnnotationFileReconstructionAssociation href "../AnnotationFileReconstructionAssociation/"
+
+
+
+      Dataset : annotation_shape_file_associations
+
+
+
+
+
+        Dataset --&gt; "*" AnnotationShapeFileAssociation : annotation_shape_file_associations
+        click AnnotationShapeFileAssociation href "../AnnotationShapeFileAssociation/"
+
+
+
+      Dataset : annotation_shapes
+
+
+
+
+
+        Dataset --&gt; "*" AnnotationShape : annotation_shapes
+        click AnnotationShape href "../AnnotationShape/"
+
+
+
       Dataset : data_files
 
 
@@ -820,6 +853,28 @@
 
         Dataset --&gt; "*" SmallMolecule : small_molecules
         click SmallMolecule href "../SmallMolecule/"
+
+
+
+      Dataset : spatial_annotation_person_associations
+
+
+
+
+
+        Dataset --&gt; "*" SpatialAnnotationPersonAssociation : spatial_annotation_person_associations
+        click SpatialAnnotationPersonAssociation href "../SpatialAnnotationPersonAssociation/"
+
+
+
+      Dataset : spatial_annotations
+
+
+
+
+
+        Dataset --&gt; "*" SpatialAnnotation : spatial_annotations
+        click SpatialAnnotation href "../SpatialAnnotation/"
 
 
 
@@ -1155,6 +1210,18 @@
 <td>direct</td>
 </tr>
 <tr>
+<td><a href="../spatial_annotations/">spatial_annotations</a></td>
+<td>* <br/> <a href="../SpatialAnnotation/">SpatialAnnotation</a></td>
+<td>All spatial annotations: what was located in a tomogram, how, and by whom</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../annotation_shapes/">annotation_shapes</a></td>
+<td>* <br/> <a href="../AnnotationShape/">AnnotationShape</a></td>
+<td>The geometric representations of the spatial annotations (points, masks, mesh...</td>
+<td>direct</td>
+</tr>
+<tr>
 <td><a href="../study_sample_associations/">study_sample_associations</a></td>
 <td>* <br/> <a href="../StudySampleAssociation/">StudySampleAssociation</a></td>
 <td>Links between studies and samples (M:N)</td>
@@ -1236,6 +1303,24 @@
 <td><a href="../workflow_person_associations/">workflow_person_associations</a></td>
 <td>* <br/> <a href="../WorkflowPersonAssociation/">WorkflowPersonAssociation</a></td>
 <td>Links between workflow runs and people (M:N with role)</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../spatial_annotation_person_associations/">spatial_annotation_person_associations</a></td>
+<td>* <br/> <a href="../SpatialAnnotationPersonAssociation/">SpatialAnnotationPersonAssociation</a></td>
+<td>Links between spatial annotations and people (M:N with role)</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../annotation_shape_file_associations/">annotation_shape_file_associations</a></td>
+<td>* <br/> <a href="../AnnotationShapeFileAssociation/">AnnotationShapeFileAssociation</a></td>
+<td>Links between annotation shapes and the files that hold their geometry (M:N)</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../annotation_file_reconstruction_associations/">annotation_file_reconstruction_associations</a></td>
+<td>* <br/> <a href="../AnnotationFileReconstructionAssociation/">AnnotationFileReconstructionAssociation</a></td>
+<td>Links between annotation files and the tomograms or alignments whose coordina...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -1578,6 +1663,30 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  spatial_annotations:
+    name: spatial_annotations
+    description: 'All spatial annotations: what was located in a tomogram, how, and
+      by whom'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: SpatialAnnotation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  annotation_shapes:
+    name: annotation_shapes
+    description: The geometric representations of the spatial annotations (points,
+      masks, meshes)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: AnnotationShape
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   study_sample_associations:
     name: study_sample_associations
     description: Links between studies and samples (M:N)
@@ -1733,6 +1842,41 @@ attributes:
     domain_of:
     - Dataset
     range: WorkflowPersonAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  spatial_annotation_person_associations:
+    name: spatial_annotation_person_associations
+    description: Links between spatial annotations and people (M:N with role)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: SpatialAnnotationPersonAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  annotation_shape_file_associations:
+    name: annotation_shape_file_associations
+    description: Links between annotation shapes and the files that hold their geometry
+      (M:N)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: AnnotationShapeFileAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  annotation_file_reconstruction_associations:
+    name: annotation_file_reconstruction_associations
+    description: Links between annotation files and the tomograms or alignments whose
+      coordinates they use (M:N)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: AnnotationFileReconstructionAssociation
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -2094,6 +2238,34 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  spatial_annotations:
+    name: spatial_annotations
+    description: 'All spatial annotations: what was located in a tomogram, how, and
+      by whom'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: spatial_annotations
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: SpatialAnnotation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  annotation_shapes:
+    name: annotation_shapes
+    description: The geometric representations of the spatial annotations (points,
+      masks, meshes)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: annotation_shapes
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: AnnotationShape
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   study_sample_associations:
     name: study_sample_associations
     description: Links between studies and samples (M:N)
@@ -2277,6 +2449,47 @@ attributes:
     domain_of:
     - Dataset
     range: WorkflowPersonAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  spatial_annotation_person_associations:
+    name: spatial_annotation_person_associations
+    description: Links between spatial annotations and people (M:N with role)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: spatial_annotation_person_associations
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: SpatialAnnotationPersonAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  annotation_shape_file_associations:
+    name: annotation_shape_file_associations
+    description: Links between annotation shapes and the files that hold their geometry
+      (M:N)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: annotation_shape_file_associations
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: AnnotationShapeFileAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  annotation_file_reconstruction_associations:
+    name: annotation_file_reconstruction_associations
+    description: Links between annotation files and the tomograms or alignments whose
+      coordinates they use (M:N)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: annotation_file_reconstruction_associations
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: AnnotationFileReconstructionAssociation
     multivalued: true
     inlined: true
     inlined_as_list: true

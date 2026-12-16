@@ -1332,13 +1332,18 @@ Alias: software_name</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../TiltSeriesAlignment/">TiltSeriesAlignment</a></td>
-<td>One alignment of a tilt series: the transforms that register its images to a ...</td>
+<td><a href="../WorkflowRun/">WorkflowRun</a></td>
+<td>A computational processing workflow execution</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../WorkflowRun/">WorkflowRun</a></td>
-<td>A computational processing workflow execution</td>
+<td><a href="../SpatialAnnotation/">SpatialAnnotation</a></td>
+<td>A statement that objects of one kind were located in a tomogram: what they ar...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../TiltSeriesAlignment/">TiltSeriesAlignment</a></td>
+<td>One alignment of a tilt series: the transforms that register its images to a ...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1375,6 +1380,7 @@ alias: software_name
 domain_of:
 - WorkflowRun
 - TiltSeriesAlignment
+- SpatialAnnotation
 range: string
 
 </code></pre>

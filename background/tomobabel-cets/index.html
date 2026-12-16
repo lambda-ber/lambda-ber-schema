@@ -817,7 +817,7 @@
 <h2 id="annotations-geometry-and-biological-meaning">Annotations: geometry and biological meaning</h2>
 <p>CETS defines annotation types for 2D/3D points, vectors and rotations, segmentation masks and probability maps, meshes, geometric primitives, splines, and fitted density maps. A 3D point set uses <code>origin3D</code>; oriented representations can carry rotation matrices. Some representations remain sparse: the inspected <code>TriMesh</code> has no explicit vertices/faces payload. A type name alone is therefore insufficient to establish a complete exchange format. <a href="https://github.com/TomoBabel/cets-data-models/blob/0c8c4e3c7a2885f29caba551ffcaacde45c00101/schema/linkml/annotation.yaml">Annotation schema</a></p>
 <p><strong>Core CETS has no dedicated GO or UniProt classification fields</strong>, nor a full annotation method, authorship, evidence, or confidence model. Its Python models reject unknown fields, so adding <code>ontology_id</code> directly to core JSON is not a compatible extension. The portal converter preserves biological metadata and provenance in companion files. <a href="https://github.com/TomoBabel/cets-data-models/blob/0c8c4e3c7a2885f29caba551ffcaacde45c00101/schema/linkml/annotation.yaml">Annotations</a>, <a href="https://github.com/TomoBabel/cets-data-models/blob/0c8c4e3c7a2885f29caba551ffcaacde45c00101/src/cets_data_model/models/models.py">models</a>, <a href="https://github.com/TomoBabel/cets-cryoet-data-portal/tree/1162528d8f96f5616d88fb759472dffcc440165b">portal converter</a></p>
-<p>LAMBDA already has <code>ImageFeature.terms</code> containing <code>OntologyTerm</code> values, alongside protein-level GO and UniProt support. A useful extension would link these semantic assertions to explicitly identified CETS geometries and image frames. Keep three identities distinct:</p>
+<p>Since <a href="https://github.com/lambda-ber/lambda-ber-schema/issues/153">#153</a>, LAMBDA's <code>SpatialAnnotation</code> carries the object's ontology term, method, authorship and confidence, and links through <code>AnnotationShape</code> to the files and the tomogram or alignment whose coordinates they use. A useful extension would map the shapes to CETS geometry types and image frames. Keep three identities distinct:</p>
 <ol>
 <li><strong>Object class:</strong> for example, GO's cytosolic ribosome or membrane.</li>
 <li><strong>Observed occurrence:</strong> a particular picked point or segmented region in an image.</li>
@@ -916,7 +916,7 @@
 </tr>
 <tr>
 <td>Spatial annotation</td>
-<td>ImageFeature, OntologyTerm</td>
+<td>SpatialAnnotation, AnnotationShape, OntologyTerm</td>
 <td>Link semantic assertions to identified geometries, source images, methods, and evidence</td>
 </tr>
 <tr>

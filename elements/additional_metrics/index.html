@@ -1348,18 +1348,13 @@ Alias: additional_metrics</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="../ResolutionShell/">ResolutionShell</a></td>
+<td>Data statistics within one resolution shell</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../NMRInstrument/">NMRInstrument</a></td>
 <td>An NMR spectrometer</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../SmallMolecule/">SmallMolecule</a></td>
-<td>A small molecule as a chemical entity: a ligand, drug, substrate, cofactor, m...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../BeamlineInstrument/">BeamlineInstrument</a></td>
-<td>Multi-technique synchrotron beamline that supports multiple experimental meth...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1368,13 +1363,13 @@ Alias: additional_metrics</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../CryoEMInstrument/">CryoEMInstrument</a></td>
-<td>Cryo-EM microscope specifications</td>
+<td><a href="../WorkflowRun/">WorkflowRun</a></td>
+<td>A computational processing workflow execution</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../ExperimentRun/">ExperimentRun</a></td>
-<td>An experimental data collection session</td>
+<td><a href="../SpatialAnnotation/">SpatialAnnotation</a></td>
+<td>A statement that objects of one kind were located in a tomogram: what they ar...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1383,18 +1378,18 @@ Alias: additional_metrics</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../ResolutionShell/">ResolutionShell</a></td>
-<td>Data statistics within one resolution shell</td>
+<td><a href="../ProteinConstruct/">ProteinConstruct</a></td>
+<td>Detailed information about a protein construct including cloning and sequence...</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../Protein/">Protein</a></td>
-<td>A protein as a biological entity: its sequence, source organism, gene, and th...</td>
+<td><a href="../SampleComponent/">SampleComponent</a></td>
+<td>One constituent of one sample: a protein, a nucleic acid, a small molecule, a...</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../SamplePreparation/">SamplePreparation</a></td>
-<td>A process that prepares a sample for imaging</td>
+<td><a href="../BeamlineInstrument/">BeamlineInstrument</a></td>
+<td>Multi-technique synchrotron beamline that supports multiple experimental meth...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1403,33 +1398,43 @@ Alias: additional_metrics</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../SAXSInstrument/">SAXSInstrument</a></td>
-<td>SAXS/WAXS instrument specifications</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../WorkflowRun/">WorkflowRun</a></td>
-<td>A computational processing workflow execution</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Instrument/">Instrument</a></td>
-<td>An instrument used to collect data</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../ProteinConstruct/">ProteinConstruct</a></td>
-<td>Detailed information about a protein construct including cloning and sequence...</td>
-<td>no</td>
-</tr>
-<tr>
 <td><a href="../Sample/">Sample</a></td>
 <td>A physical biological sample used in structural biology experiments</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../SampleComponent/">SampleComponent</a></td>
-<td>One constituent of one sample: a protein, a nucleic acid, a small molecule, a...</td>
+<td><a href="../ExperimentRun/">ExperimentRun</a></td>
+<td>An experimental data collection session</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../CryoEMInstrument/">CryoEMInstrument</a></td>
+<td>Cryo-EM microscope specifications</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SAXSInstrument/">SAXSInstrument</a></td>
+<td>SAXS/WAXS instrument specifications</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SamplePreparation/">SamplePreparation</a></td>
+<td>A process that prepares a sample for imaging</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SmallMolecule/">SmallMolecule</a></td>
+<td>A small molecule as a chemical entity: a ligand, drug, substrate, cofactor, m...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Protein/">Protein</a></td>
+<td>A protein as a biological entity: its sequence, source organism, gene, and th...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Instrument/">Instrument</a></td>
+<td>An instrument used to collect data</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1490,6 +1495,7 @@ domain_of:
 - Instrument
 - ExperimentRun
 - WorkflowRun
+- SpatialAnnotation
 - ResolutionShell
 range: QuantityValue
 multivalued: true

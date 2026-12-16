@@ -1277,21 +1277,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      Schema Source
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1332,7 +1317,6 @@
 
 
 <h1 id="slot-corresponding">Slot: corresponding</h1>
-<p><em>Whether this person is a corresponding author for the study</em></p>
 <p>URI: <a href="http://w3id.org/lambda/corresponding">lambda:corresponding</a>
 Alias: corresponding</p>
 <!-- no inheritance hierarchy -->
@@ -1352,17 +1336,18 @@ Alias: corresponding</p>
 <td>M:N link between Study and Person with role metadata</td>
 <td>no</td>
 </tr>
+<tr>
+<td><a href="../SpatialAnnotationPersonAssociation/">SpatialAnnotationPersonAssociation</a></td>
+<td>M:N link between SpatialAnnotation and Person with role metadata - who made t...</td>
+<td>no</td>
+</tr>
 </tbody>
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../Boolean/">Boolean</a></li>
+<li>Range: <a href="../String/">String</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: http://w3id.org/lambda/</li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -1386,14 +1371,11 @@ Alias: corresponding</p>
 <details>
 
 <pre><code class="language-yaml">name: corresponding
-description: Whether this person is a corresponding author for the study
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: corresponding
-owner: StudyPersonAssociation
 domain_of:
 - StudyPersonAssociation
-range: boolean
+- SpatialAnnotationPersonAssociation
+range: string
 
 </code></pre>
 

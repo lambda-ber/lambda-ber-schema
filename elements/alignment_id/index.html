@@ -1332,13 +1332,18 @@ Alias: alignment_id</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../TiltSeriesAlignmentParameters/">TiltSeriesAlignmentParameters</a></td>
-<td>The alignment parameters for one image of an aligned tilt series: its in-plan...</td>
+<td><a href="../AnnotationFileReconstructionAssociation/">AnnotationFileReconstructionAssociation</a></td>
+<td>M:N link between an annotation's DataFile and the reconstruction whose coordi...</td>
 <td>no</td>
 </tr>
 <tr>
 <td><a href="../Tomogram/">Tomogram</a></td>
 <td>A 3D volume reconstructed from an aligned tilt series</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../TiltSeriesAlignmentParameters/">TiltSeriesAlignmentParameters</a></td>
+<td>The alignment parameters for one image of an aligned tilt series: its in-plan...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1375,6 +1380,7 @@ alias: alignment_id
 domain_of:
 - TiltSeriesAlignmentParameters
 - Tomogram
+- AnnotationFileReconstructionAssociation
 range: string
 
 </code></pre>

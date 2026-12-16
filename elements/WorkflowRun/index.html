@@ -1638,6 +1638,12 @@
 <td><a href="./">WorkflowRun</a></td>
 </tr>
 <tr>
+<td><a href="../SpatialAnnotation/">SpatialAnnotation</a></td>
+<td><a href="../workflow_id/">workflow_id</a></td>
+<td>range</td>
+<td><a href="./">WorkflowRun</a></td>
+</tr>
+<tr>
 <td><a href="../StudyWorkflowAssociation/">StudyWorkflowAssociation</a></td>
 <td><a href="../workflow_id/">workflow_id</a></td>
 <td>range</td>
@@ -1758,6 +1764,7 @@ attributes:
     domain_of:
     - WorkflowRun
     - TiltSeriesAlignment
+    - SpatialAnnotation
     required: true
   software_version:
     name: software_version
@@ -2473,6 +2480,7 @@ attributes:
     domain_of:
     - WorkflowRun
     - TiltSeriesAlignment
+    - SpatialAnnotation
     range: string
     required: true
   software_version:
@@ -3289,6 +3297,7 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - SpatialAnnotation
     - ResolutionShell
     range: QuantityValue
     multivalued: true
@@ -3314,6 +3323,7 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - SpatialAnnotation
     range: TextValue
     multivalued: true
     inlined: true
