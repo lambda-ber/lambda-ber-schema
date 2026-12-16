@@ -1,0 +1,3311 @@
+# Run 36766 of the Biohub CryoET Data Portal (CC0), as the loader writes it.
+# Made by scripts/import_cryoet_portal_examples.py; do not edit by hand.
+id: lambda:cryoet_portal/run/36766
+title: PP7 virus-like particles in E. coli imaged with the crossed laser phase plate (xLPP) at 0.5-1.5
+  µm underfocus, run pt709_ts_002
+description: Metadata of one run of the Biohub CryoET Data Portal, https://cryoetdataportal.czscience.com/runs/36766
+keywords:
+- cryo-electron tomography
+- CryoET Data Portal
+- Escherichia coli
+deposition_date: '2026-09-11'
+release_date: '2026-09-11'
+last_revision_date: '2026-09-11'
+studies:
+- id: lambda:cryoet_portal/dataset/10520
+  title: PP7 virus-like particles in E. coli imaged with the crossed laser phase plate (xLPP) at 0.5-1.5
+    µm underfocus
+  description: Escherichia coli cells overexpressing PP7 virus-like particles imaged on a Titan Krios
+    G4 with the crossed laser phase plate (xLPP) switched on, close to focus at 0.5-1.5 µm target underfocus,
+    as part of a matched-grid comparison with conventional underfocus phase contrast. Dose-symmetric tilt
+    series (nominally ±45°, 3° steps, ~126 e/Å² total; one series stopped early) were collected using
+    PACEtomo-based SerialEM scripts with electron-to-laser alignments for each tilt on a Gatan Celtic
+    detector and processed with AreTomo3 (motion correction, CTF estimation with additional phase shift,
+    patch-based alignment, SART and WBP reconstruction); PP7 VLP positions were picked with Octopi, curated
+    by 2D classification or picked manually.
+  database_cross_references:
+  - description: Portal dataset
+    database_name: cryoet_portal
+    database_id: DS-10520
+    database_url: https://cryoetdataportal.czscience.com/datasets/10520
+  - description: Portal deposition that added the dataset
+    database_name: cryoet_portal
+    database_id: CZCDP-10363
+    database_url: https://cryoetdataportal.czscience.com/depositions/10363
+persons:
+- id: lambda:cryoet_portal/person/0000-0002-8402-0134
+  title: Mohammadreza Paraan
+  orcid: https://orcid.org/0000-0002-8402-0134
+  full_name: Mohammadreza Paraan
+- id: lambda:cryoet_portal/person/0000-0003-0466-4376
+  title: Anchi Cheng
+  orcid: https://orcid.org/0000-0003-0466-4376
+  full_name: Anchi Cheng
+- id: lambda:cryoet_portal/person/0000-0002-8620-4252
+  title: Eric Cooper
+  orcid: https://orcid.org/0000-0002-8620-4252
+  full_name: Eric Cooper
+- id: lambda:cryoet_portal/person/0000-0001-5049-4000
+  title: Joshua Dickerson
+  orcid: https://orcid.org/0000-0001-5049-4000
+  full_name: Joshua Dickerson
+- id: lambda:cryoet_portal/person/0000-0002-0107-3258
+  title: Pavel Olshin
+  orcid: https://orcid.org/0000-0002-0107-3258
+  full_name: Pavel Olshin
+- id: lambda:cryoet_portal/person/0000-0002-6731-5854
+  title: Elizabeth Montabana
+  orcid: https://orcid.org/0000-0002-6731-5854
+  full_name: Elizabeth Montabana
+- id: lambda:cryoet_portal/person/0000-0003-0188-9799
+  title: Mykhailo Kopylov
+  orcid: https://orcid.org/0000-0003-0188-9799
+  full_name: Mykhailo Kopylov
+- id: lambda:cryoet_portal/person/0009-0007-8169-0996
+  title: Mallak Ali
+  orcid: https://orcid.org/0009-0007-8169-0996
+  full_name: Mallak Ali
+- id: lambda:cryoet_portal/person/0000-0001-8247-3108
+  title: M.G. Finn
+  orcid: https://orcid.org/0000-0001-8247-3108
+  full_name: M.G. Finn
+- id: lambda:cryoet_portal/person/0000-0001-7620-2213
+  title: Tahiti Dutta
+  orcid: https://orcid.org/0000-0001-7620-2213
+  full_name: Tahiti Dutta
+- id: lambda:cryoet_portal/person/0000-0003-4685-037X
+  title: Utz Heinrich Ermel
+  orcid: https://orcid.org/0000-0003-4685-037X
+  full_name: Utz Heinrich Ermel
+- id: lambda:cryoet_portal/person/0000-0002-5940-3897
+  title: Ariana Peck
+  orcid: https://orcid.org/0000-0002-5940-3897
+  full_name: Ariana Peck
+- id: lambda:cryoet_portal/person/0000-0002-3248-9678
+  title: Yue Yu
+  orcid: https://orcid.org/0000-0002-3248-9678
+  full_name: Yue Yu
+- id: lambda:cryoet_portal/person/0000-0001-9162-0421
+  title: Bronwyn Lucas
+  orcid: https://orcid.org/0000-0001-9162-0421
+  full_name: Bronwyn Lucas
+- id: lambda:cryoet_portal/person/0000-0003-0636-5951
+  title: Holger Müller
+  orcid: https://orcid.org/0000-0003-0636-5951
+  full_name: Holger Müller
+- id: lambda:cryoet_portal/person/0000-0002-0624-5020
+  title: Bridget Carragher
+  orcid: https://orcid.org/0000-0002-0624-5020
+  full_name: Bridget Carragher
+- id: lambda:cryoet_portal/person/0000-0003-3512-695X
+  title: David Agard
+  orcid: https://orcid.org/0000-0003-3512-695X
+  full_name: David Agard
+organizations:
+- id: lambda:cryoet_portal/organization/chan-zuckerberg-initiative
+  title: Chan Zuckerberg Initiative
+  organization_type: funding_agency
+instruments:
+- id: lambda:cryoet_portal/dataset/10520/instrument/64ab5d40
+  title: TITAN KRIOS G4 with Celtic
+  instrument_type: CryoEMInstrument
+  additional_properties:
+  - attribute:
+      id: cdp:Tiltseries.microscope_additional_info
+      label: Tiltseries.microscope_additional_info
+    value: Krios G4 with XL module; crossed laser phase plate (xLPP) switched on
+  instrument_code: DS-10520-64ab5d40
+  manufacturer: Thermo Fisher Scientific
+  model: TITAN KRIOS G4
+  accelerating_voltage:
+    numeric_value: 300.0
+    unit: kV
+  phase_plate: true
+  detector_manufacturer: Gatan
+  detector_model: Celtic
+  cs:
+    numeric_value: 2.7
+    unit: mm
+  phase_plate_type: crossed laser phase plate
+  energy_filter_present: true
+  energy_filter_model: Gatan GIF
+samples:
+- id: lambda:cryoet_portal/dataset/10520/sample
+  title: Sample of portal dataset DS-10520
+  additional_properties:
+  - attribute:
+      id: cdp:Dataset.sample_type
+      label: Dataset.sample_type
+    value: primary_cell_culture
+  - attribute:
+      id: cdp:Dataset.organism_name
+      label: Dataset.organism_name
+    value: Escherichia coli
+  - attribute:
+      id: cdp:Dataset.tissue_name
+      label: Dataset.tissue_name
+    value: prokaryotic cell
+  - attribute:
+      id: cdp:Dataset.cell_name
+      label: Dataset.cell_name
+    value: prokaryotic cell
+  - attribute:
+      id: cdp:Dataset.cell_strain_name
+      label: Dataset.cell_strain_name
+    value: Escherichia coli BL21(DE3)
+  - attribute:
+      id: cdp:Dataset.cell_component_name
+      label: Dataset.cell_component_name
+    value: virus-like capsid
+  - attribute:
+      id: cdp:Dataset.disease_name
+      label: Dataset.disease_name
+    value: normal
+  - attribute:
+      id: cdp:Dataset.tissue_id
+      label: Dataset.tissue_id
+    value: CL:0000520
+  sample_code: DS-10520
+  sample_type: cell
+  organism: NCBITaxon:562
+  cell_type: CL:0000520
+  strain_or_cell_line: NCBITaxon:469008
+  cellular_component: GO:0170047
+  condition: PATO:0000461
+sample_preparations:
+- id: lambda:cryoet_portal/dataset/10520/sample/preparation
+  preparation_type: cryo_em
+  sample_id: lambda:cryoet_portal/dataset/10520/sample
+  protocol_description: 'Sample preparation: E. coli BL21(DE3) carrying PP7-dimer expression plasmids
+    grown in LB broth to OD600 0.6 and induced with IPTG to overexpress PP7 virus-like particles; cell
+    pellets collected by centrifugation and stored; before freezing a pellet was resuspended in LB broth
+    and adjusted to OD600 0.6, a concentration that yields a thin cell monolayer imageable without focused-ion-beam
+    milling.
+
+
+    Grid preparation: Quantifoil R 2/1 Au 200 mesh grids glow discharged in a Pelco easiGlow (15 mA, 45
+    s); 4 µL of cell suspension applied, blotted for 4 s and plunge frozen in liquid ethane with a Leica
+    GP2 (90% humidity, 4 °C chamber). All three datasets of this deposition were collected from the same
+    grid.
+
+
+    Other setup: Crossed laser phase plate (xLPP)'
+experiment_runs:
+- id: lambda:cryoet_portal/run/36766/experiment
+  title: DS-10520 run pt709_ts_002
+  additional_properties:
+  - attribute:
+      id: cdp:Run.id
+      label: Run.id
+    value: '36766'
+  experiment_code: DS-10520-pt709_ts_002
+  technique: cryo_et
+  raw_data_location: s3://cryoet-data-portal-public/10520/pt709_ts_002/
+  accelerating_voltage:
+    numeric_value: 300.0
+    unit: kV
+  cs:
+    numeric_value: 2.7
+    unit: mm
+  acquisition_software: SerialEM (PACEtomo)
+tilt_series:
+- id: lambda:cryoet_portal/tilt_series/36352
+  title: Tilt series pt709_ts_002
+  additional_properties:
+  - attribute:
+      id: cdp:Tiltseries.tilting_scheme
+      label: Tiltseries.tilting_scheme
+    value: dose-symmetric
+  - attribute:
+      id: cdp:Tiltseries.deposition
+      label: Tiltseries.deposition
+    value: '10363'
+  experiment_id: lambda:cryoet_portal/run/36766/experiment
+  run_name: pt709_ts_002
+  acquisition:
+    tilting_scheme: dose_symmetric
+    tilt_angle_min:
+      numeric_value: -21.01
+      unit: degrees
+    tilt_angle_max:
+      numeric_value: 23.99
+      unit: degrees
+    tilt_angle_increment:
+      numeric_value: 3.0
+      unit: degrees
+    tilt_axis_angle:
+      numeric_value: 160.0
+      unit: degrees
+    total_dose:
+      numeric_value: 64.82
+      unit: electrons per Angstrom squared
+  file_id: lambda:cryoet_portal/tilt_series/36352/file/mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dimensions_x:
+    numeric_value: 5760.0
+    unit: pixels
+  dimensions_y:
+    numeric_value: 4096.0
+    unit: pixels
+  dimensions_z:
+    numeric_value: 16.0
+    unit: images
+  binning_from_frames: 2.0
+  is_aligned: false
+  tilt_series_quality: 4
+tilt_series_alignments:
+- id: lambda:cryoet_portal/alignment/38139
+  title: pt709_ts_002 alignment 38139
+  additional_properties:
+  - attribute:
+      id: cdp:Alignment.deposition
+      label: Alignment.deposition
+    value: '10363'
+  - attribute:
+      id: cdp:Alignment.is_portal_standard
+      label: Alignment.is_portal_standard
+    value: 'true'
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  alignment_type: local_alignment
+  alignment_method: projection_matching
+  file_ids:
+  - lambda:cryoet_portal/alignment/38139/file/metadata
+  volume_dimension_x:
+    numeric_value: 9215.526
+    unit: Angstroms
+  volume_dimension_y:
+    numeric_value: 6553.93
+    unit: Angstroms
+  volume_dimension_z:
+    numeric_value: 2561.536
+    unit: Angstroms
+  volume_offset_x:
+    numeric_value: 0.0
+    unit: Angstroms
+  volume_offset_y:
+    numeric_value: 0.0
+    unit: Angstroms
+  volume_offset_z:
+    numeric_value: 0.0
+    unit: Angstroms
+  x_rotation_offset:
+    numeric_value: 0.0
+    unit: degrees
+  tilt_offset:
+    numeric_value: 0.0
+    unit: degrees
+  affine_transformation_matrix:
+    m11: 1.0
+    m12: 0.0
+    m13: 0.0
+    m14: 0.0
+    m21: 0.0
+    m22: 1.0
+    m23: 0.0
+    m24: 0.0
+    m31: 0.0
+    m32: 0.0
+    m33: 1.0
+    m34: 0.0
+    m41: 0.0
+    m42: 0.0
+    m43: 0.0
+    m44: 1.0
+- id: lambda:cryoet_portal/alignment/38140
+  title: pt709_ts_002 alignment 38140
+  additional_properties:
+  - attribute:
+      id: cdp:Alignment.deposition
+      label: Alignment.deposition
+    value: '10367'
+  - attribute:
+      id: cdp:Alignment.is_portal_standard
+      label: Alignment.is_portal_standard
+    value: 'true'
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  alignment_type: global_alignment
+  alignment_method: projection_matching
+  file_ids:
+  - lambda:cryoet_portal/alignment/38140/file/metadata
+  volume_dimension_x:
+    numeric_value: 9217.058
+    unit: Angstroms
+  volume_dimension_y:
+    numeric_value: 6553.89
+    unit: Angstroms
+  volume_dimension_z:
+    numeric_value: 2559.138
+    unit: Angstroms
+  volume_offset_x:
+    numeric_value: 0.0
+    unit: Angstroms
+  volume_offset_y:
+    numeric_value: 0.0
+    unit: Angstroms
+  volume_offset_z:
+    numeric_value: 0.0
+    unit: Angstroms
+  x_rotation_offset:
+    numeric_value: 0.0
+    unit: degrees
+  tilt_offset:
+    numeric_value: 0.0
+    unit: degrees
+  affine_transformation_matrix:
+    m11: 1.0
+    m12: 0.0
+    m13: 0.0
+    m14: 0.0
+    m21: 0.0
+    m22: 1.0
+    m23: 0.0
+    m24: 0.0
+    m31: 0.0
+    m32: 0.0
+    m33: 1.0
+    m34: 0.0
+    m41: 0.0
+    m42: 0.0
+    m43: 0.0
+    m44: 1.0
+tilt_series_alignment_parameters:
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 1
+  x_offset:
+    numeric_value: -1812.823
+    unit: Angstroms
+  y_offset:
+    numeric_value: 337.301
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -20.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 2
+  x_offset:
+    numeric_value: -129.709
+    unit: Angstroms
+  y_offset:
+    numeric_value: 511.255
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -17.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 3
+  x_offset:
+    numeric_value: 832.213
+    unit: Angstroms
+  y_offset:
+    numeric_value: 388.989
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -14.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 4
+  x_offset:
+    numeric_value: 1518.672
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1181.154
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -11.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 5
+  x_offset:
+    numeric_value: 2806.113
+    unit: Angstroms
+  y_offset:
+    numeric_value: -681.307
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -8.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 6
+  x_offset:
+    numeric_value: 1866.889
+    unit: Angstroms
+  y_offset:
+    numeric_value: -2317.451
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -5.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 7
+  x_offset:
+    numeric_value: 656.086
+    unit: Angstroms
+  y_offset:
+    numeric_value: -171.206
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -2.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 8
+  x_offset:
+    numeric_value: 0.0
+    unit: Angstroms
+  y_offset:
+    numeric_value: 0.0
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 0.79
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 9
+  x_offset:
+    numeric_value: 1140.956
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1882.638
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 3.79
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 10
+  x_offset:
+    numeric_value: 1117.356
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1889.33
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 6.79
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 11
+  x_offset:
+    numeric_value: 1025.289
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1899.787
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 9.79
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 12
+  x_offset:
+    numeric_value: 1093.952
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1832.095
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 12.78
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 13
+  x_offset:
+    numeric_value: 933.501
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1923.367
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 15.78
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 14
+  x_offset:
+    numeric_value: 1014.777
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1773.932
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 18.78
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38139
+  tilt_index: 15
+  x_offset:
+    numeric_value: 884.313
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1967.082
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 21.79
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 1
+  x_offset:
+    numeric_value: -1822.418
+    unit: Angstroms
+  y_offset:
+    numeric_value: 366.147
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -20.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 2
+  x_offset:
+    numeric_value: -105.161
+    unit: Angstroms
+  y_offset:
+    numeric_value: 546.758
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -17.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 3
+  x_offset:
+    numeric_value: 864.579
+    unit: Angstroms
+  y_offset:
+    numeric_value: 415.065
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -14.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 4
+  x_offset:
+    numeric_value: 1579.69
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1160.521
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -11.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 5
+  x_offset:
+    numeric_value: 2816.393
+    unit: Angstroms
+  y_offset:
+    numeric_value: -674.042
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -8.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 6
+  x_offset:
+    numeric_value: 1871.384
+    unit: Angstroms
+  y_offset:
+    numeric_value: -2301.543
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -5.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 7
+  x_offset:
+    numeric_value: 650.672
+    unit: Angstroms
+  y_offset:
+    numeric_value: -153.38
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: -2.21
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 8
+  x_offset:
+    numeric_value: -0.002
+    unit: Angstroms
+  y_offset:
+    numeric_value: 0.001
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 0.79
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 9
+  x_offset:
+    numeric_value: 1105.443
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1874.253
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 3.79
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 10
+  x_offset:
+    numeric_value: 1084.528
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1882.569
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 6.79
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 11
+  x_offset:
+    numeric_value: 995.369
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1896.133
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 9.79
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 12
+  x_offset:
+    numeric_value: 1065.34
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1823.698
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 12.78
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 13
+  x_offset:
+    numeric_value: 907.779
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1918.42
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 15.78
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 14
+  x_offset:
+    numeric_value: 990.262
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1766.104
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 18.78
+    unit: degrees
+- alignment_id: lambda:cryoet_portal/alignment/38140
+  tilt_index: 15
+  x_offset:
+    numeric_value: 859.817
+    unit: Angstroms
+  y_offset:
+    numeric_value: -1959.813
+    unit: Angstroms
+  in_plane_rotation:
+    m11: -0.9290647963001221
+    m12: -0.3699170235009639
+    m21: 0.3699170235009639
+    m22: -0.9290647963001221
+  volume_x_rotation:
+    numeric_value: 0.0
+    unit: degrees
+  alignment_tilt_angle:
+    numeric_value: 21.79
+    unit: degrees
+data_files:
+- id: lambda:cryoet_portal/run/36766/file/mdoc-35981
+  file_name: pt709_ts_002.mdoc
+  file_format: mdoc
+  data_type: metadata
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002.mdoc
+  related_entity: lambda:cryoet_portal/run/36766
+- id: lambda:cryoet_portal/frame/1967271/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_001_angle_pt709_ts_002_001_-0.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 202308580.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_001_angle_pt709_ts_002_001_-0.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967271
+- id: lambda:cryoet_portal/frame/1967272/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_002_angle_pt709_ts_002_001_3.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 202940798.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_002_angle_pt709_ts_002_001_3.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967272
+- id: lambda:cryoet_portal/frame/1967273/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_003_angle_pt709_ts_002_001_6.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 202727238.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_003_angle_pt709_ts_002_001_6.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967273
+- id: lambda:cryoet_portal/frame/1967274/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_004_angle_pt709_ts_002_001_-3.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 204535602.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_004_angle_pt709_ts_002_001_-3.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967274
+- id: lambda:cryoet_portal/frame/1967275/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_005_angle_pt709_ts_002_001_-6.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 200344292.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_005_angle_pt709_ts_002_001_-6.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967275
+- id: lambda:cryoet_portal/frame/1967276/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_006_angle_pt709_ts_002_001_9.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 201649248.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_006_angle_pt709_ts_002_001_9.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967276
+- id: lambda:cryoet_portal/frame/1967277/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_007_angle_pt709_ts_002_001_12.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 201543754.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_007_angle_pt709_ts_002_001_12.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967277
+- id: lambda:cryoet_portal/frame/1967278/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_008_angle_pt709_ts_002_001_-9.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 198921286.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_008_angle_pt709_ts_002_001_-9.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967278
+- id: lambda:cryoet_portal/frame/1967279/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_009_angle_pt709_ts_002_001_-12.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 205605190.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_009_angle_pt709_ts_002_001_-12.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967279
+- id: lambda:cryoet_portal/frame/1967280/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_010_angle_pt709_ts_002_001_15.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 201469422.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_010_angle_pt709_ts_002_001_15.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967280
+- id: lambda:cryoet_portal/frame/1967281/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_011_angle_pt709_ts_002_886_18.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 200908742.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_011_angle_pt709_ts_002_886_18.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967281
+- id: lambda:cryoet_portal/frame/1967282/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_012_angle_pt709_ts_002_886_-15.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 205782622.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_012_angle_pt709_ts_002_886_-15.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967282
+- id: lambda:cryoet_portal/frame/1967283/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_013_angle_pt709_ts_002_886_-18.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 184370648.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_013_angle_pt709_ts_002_886_-18.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967283
+- id: lambda:cryoet_portal/frame/1967284/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_014_angle_pt709_ts_002_886_21.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 201123696.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_014_angle_pt709_ts_002_886_21.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967284
+- id: lambda:cryoet_portal/frame/1967285/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_015_angle_pt709_ts_002_886_24.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 200471630.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_015_angle_pt709_ts_002_886_24.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967285
+- id: lambda:cryoet_portal/frame/1967286/file/movie
+  description: Movie of one tilt; not gain corrected
+  file_name: pt709_ts_002_tilt_016_angle_pt709_ts_002_886_-21.0.tif
+  file_format: tiff
+  file_size_bytes:
+    numeric_value: 132684048.0
+    unit: bytes
+  data_type: movie
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Frames/pt709_ts_002_tilt_016_angle_pt709_ts_002_886_-21.0.tif
+  related_entity: lambda:cryoet_portal/frame/1967286
+- id: lambda:cryoet_portal/tilt_series/36352/file/mrc
+  file_name: pt709_ts_002.mrc
+  file_format: mrc
+  file_size_bytes:
+    numeric_value: 1509950464.0
+    unit: bytes
+  data_type: tilt_series
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/TiltSeries/100/pt709_ts_002.mrc
+  related_entity: lambda:cryoet_portal/tilt_series/36352
+- id: lambda:cryoet_portal/tilt_series/36352/file/ome_zarr
+  file_name: pt709_ts_002.zarr
+  file_format: ome_zarr
+  file_size_bytes:
+    numeric_value: 1728825155.0
+    unit: bytes
+  data_type: tilt_series
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/TiltSeries/100/pt709_ts_002.zarr
+  related_entity: lambda:cryoet_portal/tilt_series/36352
+- id: lambda:cryoet_portal/tilt_series/36352/file/angles
+  file_name: pt709_ts_002.rawtlt
+  file_format: tlt
+  data_type: metadata
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/TiltSeries/100/pt709_ts_002.rawtlt
+  related_entity: lambda:cryoet_portal/tilt_series/36352
+- id: lambda:cryoet_portal/alignment/38139/file/metadata
+  file_name: alignment_metadata.json
+  file_format: json
+  data_type: tilt_series_alignment
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Alignments/100/alignment_metadata.json
+  related_entity: lambda:cryoet_portal/alignment/38139
+- id: lambda:cryoet_portal/alignment/38140/file/metadata
+  file_name: alignment_metadata.json
+  file_format: json
+  data_type: tilt_series_alignment
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Alignments/101/alignment_metadata.json
+  related_entity: lambda:cryoet_portal/alignment/38140
+- id: lambda:cryoet_portal/tomogram/64652/file/mrc
+  file_name: pt709_ts_002.mrc
+  file_format: mrc
+  file_size_bytes:
+    numeric_value: 549250144.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/101/pt709_ts_002.mrc
+  related_entity: lambda:cryoet_portal/tomogram/64652
+- id: lambda:cryoet_portal/tomogram/64652/file/ome_zarr
+  file_name: pt709_ts_002.zarr
+  file_format: ome_zarr
+  file_size_bytes:
+    numeric_value: 590471802.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/101/pt709_ts_002.zarr
+  related_entity: lambda:cryoet_portal/tomogram/64652
+- id: lambda:cryoet_portal/tomogram/64653/file/mrc
+  file_name: pt709_ts_002.mrc
+  file_format: mrc
+  file_size_bytes:
+    numeric_value: 549250144.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/102/pt709_ts_002.mrc
+  related_entity: lambda:cryoet_portal/tomogram/64653
+- id: lambda:cryoet_portal/tomogram/64653/file/ome_zarr
+  file_name: pt709_ts_002.zarr
+  file_format: ome_zarr
+  file_size_bytes:
+    numeric_value: 551986717.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/102/pt709_ts_002.zarr
+  related_entity: lambda:cryoet_portal/tomogram/64653
+- id: lambda:cryoet_portal/tomogram/64654/file/mrc
+  file_name: pt709_ts_002.mrc
+  file_format: mrc
+  file_size_bytes:
+    numeric_value: 549250144.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/103/pt709_ts_002.mrc
+  related_entity: lambda:cryoet_portal/tomogram/64654
+- id: lambda:cryoet_portal/tomogram/64654/file/ome_zarr
+  file_name: pt709_ts_002.zarr
+  file_format: ome_zarr
+  file_size_bytes:
+    numeric_value: 590440853.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/103/pt709_ts_002.zarr
+  related_entity: lambda:cryoet_portal/tomogram/64654
+- id: lambda:cryoet_portal/tomogram/64655/file/mrc
+  file_name: pt709_ts_002.mrc
+  file_format: mrc
+  file_size_bytes:
+    numeric_value: 549250144.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/104/pt709_ts_002.mrc
+  related_entity: lambda:cryoet_portal/tomogram/64655
+- id: lambda:cryoet_portal/tomogram/64655/file/ome_zarr
+  file_name: pt709_ts_002.zarr
+  file_format: ome_zarr
+  file_size_bytes:
+    numeric_value: 583366758.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/104/pt709_ts_002.zarr
+  related_entity: lambda:cryoet_portal/tomogram/64655
+- id: lambda:cryoet_portal/tomogram/64656/file/mrc
+  file_name: pt709_ts_002.mrc
+  file_format: mrc
+  file_size_bytes:
+    numeric_value: 549250144.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/105/pt709_ts_002.mrc
+  related_entity: lambda:cryoet_portal/tomogram/64656
+- id: lambda:cryoet_portal/tomogram/64656/file/ome_zarr
+  file_name: pt709_ts_002.zarr
+  file_format: ome_zarr
+  file_size_bytes:
+    numeric_value: 434469554.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/105/pt709_ts_002.zarr
+  related_entity: lambda:cryoet_portal/tomogram/64656
+- id: lambda:cryoet_portal/tomogram/64657/file/mrc
+  file_name: pt709_ts_002.mrc
+  file_format: mrc
+  file_size_bytes:
+    numeric_value: 549250144.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/106/pt709_ts_002.mrc
+  related_entity: lambda:cryoet_portal/tomogram/64657
+- id: lambda:cryoet_portal/tomogram/64657/file/ome_zarr
+  file_name: pt709_ts_002.zarr
+  file_format: ome_zarr
+  file_size_bytes:
+    numeric_value: 577253748.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/106/pt709_ts_002.zarr
+  related_entity: lambda:cryoet_portal/tomogram/64657
+- id: lambda:cryoet_portal/tomogram/64658/file/mrc
+  file_name: pt709_ts_002.mrc
+  file_format: mrc
+  file_size_bytes:
+    numeric_value: 549250144.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/107/pt709_ts_002.mrc
+  related_entity: lambda:cryoet_portal/tomogram/64658
+- id: lambda:cryoet_portal/tomogram/64658/file/ome_zarr
+  file_name: pt709_ts_002.zarr
+  file_format: ome_zarr
+  file_size_bytes:
+    numeric_value: 582469582.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Tomograms/107/pt709_ts_002.zarr
+  related_entity: lambda:cryoet_portal/tomogram/64658
+- id: lambda:cryoet_portal/tomogram/64659/file/mrc
+  file_name: pt709_ts_002.mrc
+  file_format: mrc
+  file_size_bytes:
+    numeric_value: 4941865984.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing5.003/Tomograms/100/pt709_ts_002.mrc
+  related_entity: lambda:cryoet_portal/tomogram/64659
+- id: lambda:cryoet_portal/tomogram/64659/file/ome_zarr
+  file_name: pt709_ts_002.zarr
+  file_format: ome_zarr
+  file_size_bytes:
+    numeric_value: 5247879613.0
+    unit: bytes
+  data_type: tomogram
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing5.003/Tomograms/100/pt709_ts_002.zarr
+  related_entity: lambda:cryoet_portal/tomogram/64659
+- id: lambda:cryoet_portal/annotation/184121/file/metadata
+  file_name: membrane-1.0.json
+  file_format: json
+  data_type: metadata
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Annotations/100/membrane-1.0.json
+  related_entity: lambda:cryoet_portal/annotation/184121
+- id: lambda:cryoet_portal/annotation_shape/300469/file/373840
+  file_name: membrane-1.0_segmentationmask.zarr
+  file_format: ome_zarr
+  file_size_bytes:
+    numeric_value: 2176539.0
+    unit: bytes
+  data_type: segmentation
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Annotations/100/membrane-1.0_segmentationmask.zarr
+  related_entity: lambda:cryoet_portal/annotation_shape/300469
+- id: lambda:cryoet_portal/annotation_shape/300469/file/373841
+  file_name: membrane-1.0_segmentationmask.mrc
+  file_format: mrc
+  file_size_bytes:
+    numeric_value: 137313304.0
+    unit: bytes
+  data_type: segmentation
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing10.403/Annotations/100/membrane-1.0_segmentationmask.mrc
+  related_entity: lambda:cryoet_portal/annotation_shape/300469
+- id: lambda:cryoet_portal/annotation/184122/file/metadata
+  file_name: virus_like_capsid-1.0.json
+  file_format: json
+  data_type: metadata
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing5.003/Annotations/100/virus_like_capsid-1.0.json
+  related_entity: lambda:cryoet_portal/annotation/184122
+- id: lambda:cryoet_portal/annotation_shape/300470/file/373842
+  file_name: virus_like_capsid-1.0_orientedpoint.ndjson
+  file_format: ndjson
+  file_size_bytes:
+    numeric_value: 662.0
+    unit: bytes
+  data_type: particle_coordinates
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing5.003/Annotations/100/virus_like_capsid-1.0_orientedpoint.ndjson
+  related_entity: lambda:cryoet_portal/annotation_shape/300470
+- id: lambda:cryoet_portal/annotation/184123/file/metadata
+  file_name: virus_like_capsid-1.0.json
+  file_format: json
+  data_type: metadata
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing5.003/Annotations/101/virus_like_capsid-1.0.json
+  related_entity: lambda:cryoet_portal/annotation/184123
+- id: lambda:cryoet_portal/annotation_shape/300471/file/373843
+  file_name: virus_like_capsid-1.0_point.ndjson
+  file_format: ndjson
+  file_size_bytes:
+    numeric_value: 212.0
+    unit: bytes
+  data_type: particle_coordinates
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing5.003/Annotations/101/virus_like_capsid-1.0_point.ndjson
+  related_entity: lambda:cryoet_portal/annotation_shape/300471
+- id: lambda:cryoet_portal/annotation/184124/file/metadata
+  file_name: virus_like_capsid-1.0.json
+  file_format: json
+  data_type: metadata
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing5.003/Annotations/102/virus_like_capsid-1.0.json
+  related_entity: lambda:cryoet_portal/annotation/184124
+- id: lambda:cryoet_portal/annotation_shape/300472/file/373844
+  file_name: virus_like_capsid-1.0_point.ndjson
+  file_format: ndjson
+  file_size_bytes:
+    numeric_value: 7162.0
+    unit: bytes
+  data_type: particle_coordinates
+  storage_uri: s3://cryoet-data-portal-public/10520/pt709_ts_002/Reconstructions/VoxelSpacing5.003/Annotations/102/virus_like_capsid-1.0_point.ndjson
+  related_entity: lambda:cryoet_portal/annotation_shape/300472
+images:
+- id: lambda:cryoet_portal/tilt_series/36352/image/0
+  title: pt709_ts_002 tilt image 0
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: -21.0079
+    unit: degrees
+  tilt_index: 0
+  acquisition_order: 15
+  accumulated_dose:
+    numeric_value: 60.767375040000005
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967286/file/movie
+  defocus_u:
+    numeric_value: 13486.53
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 10748.03
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 83.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4224
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/1
+  title: pt709_ts_002 tilt image 1
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: -18.0068
+    unit: degrees
+  tilt_index: 1
+  acquisition_order: 12
+  accumulated_dose:
+    numeric_value: 48.613900032000004
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967283/file/movie
+  defocus_u:
+    numeric_value: 11149.23
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 8885.33
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 83.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 4.0157
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4224
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/2
+  title: pt709_ts_002 tilt image 2
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: -15.0081
+    unit: degrees
+  tilt_index: 2
+  acquisition_order: 11
+  accumulated_dose:
+    numeric_value: 44.562741696
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967282/file/movie
+  defocus_u:
+    numeric_value: 9368.43
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 7466.13
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 83.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4224
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/3
+  title: pt709_ts_002 tilt image 3
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: -12.009
+    unit: degrees
+  tilt_index: 3
+  acquisition_order: 8
+  accumulated_dose:
+    numeric_value: 32.409266688
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967279/file/movie
+  defocus_u:
+    numeric_value: 7921.53
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 6313.03
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 83.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4224
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/4
+  title: pt709_ts_002 tilt image 4
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: -9.00988
+    unit: degrees
+  tilt_index: 4
+  acquisition_order: 7
+  accumulated_dose:
+    numeric_value: 28.358108352000002
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967278/file/movie
+  defocus_u:
+    numeric_value: 6257.11
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 4986.57
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 86.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.5533
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/5
+  title: pt709_ts_002 tilt image 5
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: -6.01324
+    unit: degrees
+  tilt_index: 5
+  acquisition_order: 4
+  accumulated_dose:
+    numeric_value: 16.204633344
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967275/file/movie
+  defocus_u:
+    numeric_value: 5478.01
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 4365.67
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 86.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 39.0095
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.5533
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/6
+  title: pt709_ts_002 tilt image 6
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: -3.01111
+    unit: degrees
+  tilt_index: 6
+  acquisition_order: 3
+  accumulated_dose:
+    numeric_value: 12.153475008000001
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967274/file/movie
+  defocus_u:
+    numeric_value: 5803.81
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 4625.31
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 83.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4224
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/7
+  title: pt709_ts_002 tilt image 7
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: -0.0114787
+    unit: degrees
+  tilt_index: 7
+  acquisition_order: 0
+  accumulated_dose:
+    numeric_value: 0.0
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967271/file/movie
+  defocus_u:
+    numeric_value: 6926.96
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 5520.4
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 86.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.5533
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/8
+  title: pt709_ts_002 tilt image 8
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: 2.98815
+    unit: degrees
+  tilt_index: 8
+  acquisition_order: 1
+  accumulated_dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967272/file/movie
+  defocus_u:
+    numeric_value: 5916.46
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 5090.9
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 76.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4922
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/9
+  title: pt709_ts_002 tilt image 9
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: 5.98729
+    unit: degrees
+  tilt_index: 9
+  acquisition_order: 2
+  accumulated_dose:
+    numeric_value: 8.102316672
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967273/file/movie
+  defocus_u:
+    numeric_value: 5686.07
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 4932.17
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 65.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4573
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/10
+  title: pt709_ts_002 tilt image 10
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: 8.98792
+    unit: degrees
+  tilt_index: 10
+  acquisition_order: 5
+  accumulated_dose:
+    numeric_value: 20.25579168
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967276/file/movie
+  defocus_u:
+    numeric_value: 5175.65
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 4453.47
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 63.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4922
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/11
+  title: pt709_ts_002 tilt image 11
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: 11.9856
+    unit: degrees
+  tilt_index: 11
+  acquisition_order: 6
+  accumulated_dose:
+    numeric_value: 24.306950016000002
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967277/file/movie
+  defocus_u:
+    numeric_value: 5226.48
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 4497.2
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 76.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4922
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/12
+  title: pt709_ts_002 tilt image 12
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: 14.9832
+    unit: degrees
+  tilt_index: 12
+  acquisition_order: 9
+  accumulated_dose:
+    numeric_value: 36.460425024
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967280/file/movie
+  defocus_u:
+    numeric_value: 4835.09
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 4194.03
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 65.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4573
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/13
+  title: pt709_ts_002 tilt image 13
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: 17.9818
+    unit: degrees
+  tilt_index: 13
+  acquisition_order: 10
+  accumulated_dose:
+    numeric_value: 40.51158336
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967281/file/movie
+  defocus_u:
+    numeric_value: 5156.39
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 4472.73
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 65.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4573
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/14
+  title: pt709_ts_002 tilt image 14
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: 20.982
+    unit: degrees
+  tilt_index: 14
+  acquisition_order: 13
+  accumulated_dose:
+    numeric_value: 52.665058368000004
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967284/file/movie
+  defocus_u:
+    numeric_value: 5370.59
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 4658.53
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 65.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4573
+    unit: radians
+- id: lambda:cryoet_portal/tilt_series/36352/image/15
+  title: pt709_ts_002 tilt image 15
+  image_type: Micrograph
+  file_name: pt709_ts_002.mrc
+  pixel_size:
+    numeric_value: 1.6
+    unit: Angstroms
+  dose:
+    numeric_value: 4.051158336
+    unit: electrons per Angstrom squared
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  tilt_angle:
+    numeric_value: 23.9871
+    unit: degrees
+  tilt_index: 15
+  acquisition_order: 14
+  accumulated_dose:
+    numeric_value: 56.716216704000004
+    unit: electrons per Angstrom squared
+  origin_movie_id: lambda:cryoet_portal/frame/1967285/file/movie
+  defocus_u:
+    numeric_value: 5584.79
+    unit: Angstroms
+  defocus_v:
+    numeric_value: 4844.33
+    unit: Angstroms
+  astigmatism_angle:
+    numeric_value: 65.0
+    unit: degrees
+  resolution_fit_limit:
+    numeric_value: 37.2364
+    unit: Angstroms
+  phase_shift:
+    numeric_value: 1.4573
+    unit: radians
+- id: lambda:cryoet_portal/tomogram/64652
+  title: pt709_ts_002 tomogram, raw, 10.403 Angstrom voxels
+  image_type: Tomogram
+  file_name: pt709_ts_002.mrc
+  dimensions_x:
+    numeric_value: 886.0
+    unit: voxels
+  dimensions_y:
+    numeric_value: 630.0
+    unit: voxels
+  dimensions_z:
+    numeric_value: 246.0
+    unit: voxels
+  voxel_size:
+    numeric_value: 10.403
+    unit: Angstroms
+  reconstruction_method: wbp
+  additional_properties:
+  - attribute:
+      id: cdp:Tomogram.deposition
+      label: Tomogram.deposition
+    value: '10363'
+  - attribute:
+      id: cdp:Tomogram.tomogram_version
+      label: Tomogram.tomogram_version
+    value: '1.0'
+  - attribute:
+      id: cdp:Tomogram.is_portal_standard
+      label: Tomogram.is_portal_standard
+    value: 'false'
+  - attribute:
+      id: cdp:Tomogram.deposition_date
+      label: Tomogram.deposition_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.release_date
+      label: Tomogram.release_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.last_modified_date
+      label: Tomogram.last_modified_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:TomogramAuthor.name
+      label: TomogramAuthor.name
+    value: Mohammadreza Paraan; Anchi Cheng; Eric Cooper; Joshua Dickerson; Pavel Olshin; Elizabeth Montabana;
+      Mykhailo Kopylov; Mallak Ali; M.G. Finn; Tahiti Dutta; Utz Heinrich Ermel; Ariana Peck; Yue Yu;
+      Bronwyn Lucas; Holger Müller; Bridget Carragher; David Agard
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  alignment_id: lambda:cryoet_portal/alignment/38139
+  reconstruction_software: AreTomo3 v2.3.1
+  fiducial_alignment_status: non_fiducial
+  processing: raw
+  processing_software: AreTomo3 v2.3.1
+  ctf_corrected: false
+  offset_x:
+    numeric_value: 0.0
+    unit: voxels
+  offset_y:
+    numeric_value: 0.0
+    unit: voxels
+  offset_z:
+    numeric_value: 0.0
+    unit: voxels
+  is_author_submitted: true
+- id: lambda:cryoet_portal/tomogram/64653
+  title: pt709_ts_002 tomogram, raw, 10.403 Angstrom voxels
+  image_type: Tomogram
+  file_name: pt709_ts_002.mrc
+  dimensions_x:
+    numeric_value: 886.0
+    unit: voxels
+  dimensions_y:
+    numeric_value: 630.0
+    unit: voxels
+  dimensions_z:
+    numeric_value: 246.0
+    unit: voxels
+  voxel_size:
+    numeric_value: 10.403
+    unit: Angstroms
+  reconstruction_method: sart
+  additional_properties:
+  - attribute:
+      id: cdp:Tomogram.deposition
+      label: Tomogram.deposition
+    value: '10363'
+  - attribute:
+      id: cdp:Tomogram.tomogram_version
+      label: Tomogram.tomogram_version
+    value: '1.0'
+  - attribute:
+      id: cdp:Tomogram.is_portal_standard
+      label: Tomogram.is_portal_standard
+    value: 'false'
+  - attribute:
+      id: cdp:Tomogram.deposition_date
+      label: Tomogram.deposition_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.release_date
+      label: Tomogram.release_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.last_modified_date
+      label: Tomogram.last_modified_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:TomogramAuthor.name
+      label: TomogramAuthor.name
+    value: Mohammadreza Paraan; Anchi Cheng; Eric Cooper; Joshua Dickerson; Pavel Olshin; Elizabeth Montabana;
+      Mykhailo Kopylov; Mallak Ali; M.G. Finn; Tahiti Dutta; Utz Heinrich Ermel; Ariana Peck; Yue Yu;
+      Bronwyn Lucas; Holger Müller; Bridget Carragher; David Agard
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  alignment_id: lambda:cryoet_portal/alignment/38139
+  reconstruction_software: AreTomo3 v2.3.1
+  fiducial_alignment_status: non_fiducial
+  processing: raw
+  processing_software: AreTomo3 v2.3.1
+  ctf_corrected: false
+  offset_x:
+    numeric_value: 0.0
+    unit: voxels
+  offset_y:
+    numeric_value: 0.0
+    unit: voxels
+  offset_z:
+    numeric_value: 0.0
+    unit: voxels
+  is_author_submitted: true
+- id: lambda:cryoet_portal/tomogram/64654
+  title: pt709_ts_002 tomogram, raw, 10.403 Angstrom voxels
+  image_type: Tomogram
+  file_name: pt709_ts_002.mrc
+  dimensions_x:
+    numeric_value: 886.0
+    unit: voxels
+  dimensions_y:
+    numeric_value: 630.0
+    unit: voxels
+  dimensions_z:
+    numeric_value: 246.0
+    unit: voxels
+  voxel_size:
+    numeric_value: 10.403
+    unit: Angstroms
+  reconstruction_method: wbp
+  additional_properties:
+  - attribute:
+      id: cdp:Tomogram.deposition
+      label: Tomogram.deposition
+    value: '10367'
+  - attribute:
+      id: cdp:Tomogram.tomogram_version
+      label: Tomogram.tomogram_version
+    value: '1.0'
+  - attribute:
+      id: cdp:Tomogram.is_portal_standard
+      label: Tomogram.is_portal_standard
+    value: 'false'
+  - attribute:
+      id: cdp:Tomogram.deposition_date
+      label: Tomogram.deposition_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.release_date
+      label: Tomogram.release_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.last_modified_date
+      label: Tomogram.last_modified_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:TomogramAuthor.name
+      label: TomogramAuthor.name
+    value: Mohammadreza Paraan; Anchi Cheng; Eric Cooper; Joshua Dickerson; Pavel Olshin; Elizabeth Montabana;
+      Mykhailo Kopylov; Mallak Ali; M.G. Finn; Tahiti Dutta; Utz Heinrich Ermel; Ariana Peck; Yue Yu;
+      Bronwyn Lucas; Holger Müller; Bridget Carragher; David Agard
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  reconstruction_software: AreTomo3 v2.3.0
+  fiducial_alignment_status: non_fiducial
+  processing: raw
+  processing_software: AreTomo3 v2.3.0
+  ctf_corrected: false
+  offset_x:
+    numeric_value: 0.0
+    unit: voxels
+  offset_y:
+    numeric_value: 0.0
+    unit: voxels
+  offset_z:
+    numeric_value: 0.0
+    unit: voxels
+  is_author_submitted: false
+- id: lambda:cryoet_portal/tomogram/64655
+  title: pt709_ts_002 tomogram, filtered, 10.403 Angstrom voxels
+  image_type: Tomogram
+  file_name: pt709_ts_002.mrc
+  dimensions_x:
+    numeric_value: 886.0
+    unit: voxels
+  dimensions_y:
+    numeric_value: 630.0
+    unit: voxels
+  dimensions_z:
+    numeric_value: 246.0
+    unit: voxels
+  voxel_size:
+    numeric_value: 10.403
+    unit: Angstroms
+  reconstruction_method: wbp
+  additional_properties:
+  - attribute:
+      id: cdp:Tomogram.deposition
+      label: Tomogram.deposition
+    value: '10367'
+  - attribute:
+      id: cdp:Tomogram.tomogram_version
+      label: Tomogram.tomogram_version
+    value: '1.0'
+  - attribute:
+      id: cdp:Tomogram.is_portal_standard
+      label: Tomogram.is_portal_standard
+    value: 'false'
+  - attribute:
+      id: cdp:Tomogram.deposition_date
+      label: Tomogram.deposition_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.release_date
+      label: Tomogram.release_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.last_modified_date
+      label: Tomogram.last_modified_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:TomogramAuthor.name
+      label: TomogramAuthor.name
+    value: Mohammadreza Paraan; Anchi Cheng; Eric Cooper; Joshua Dickerson; Pavel Olshin; Elizabeth Montabana;
+      Mykhailo Kopylov; Mallak Ali; M.G. Finn; Tahiti Dutta; Utz Heinrich Ermel; Ariana Peck; Yue Yu;
+      Bronwyn Lucas; Holger Müller; Bridget Carragher; David Agard
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  reconstruction_software: AreTomo3 v2.3.0
+  fiducial_alignment_status: non_fiducial
+  processing: filtered
+  processing_software: AreTomo3 v2.3.0
+  ctf_corrected: true
+  offset_x:
+    numeric_value: 0.0
+    unit: voxels
+  offset_y:
+    numeric_value: 0.0
+    unit: voxels
+  offset_z:
+    numeric_value: 0.0
+    unit: voxels
+  is_author_submitted: false
+- id: lambda:cryoet_portal/tomogram/64656
+  title: pt709_ts_002 tomogram, filtered, 10.403 Angstrom voxels
+  image_type: Tomogram
+  file_name: pt709_ts_002.mrc
+  dimensions_x:
+    numeric_value: 886.0
+    unit: voxels
+  dimensions_y:
+    numeric_value: 630.0
+    unit: voxels
+  dimensions_z:
+    numeric_value: 246.0
+    unit: voxels
+  voxel_size:
+    numeric_value: 10.403
+    unit: Angstroms
+  reconstruction_method: fourier_space
+  additional_properties:
+  - attribute:
+      id: cdp:Tomogram.deposition
+      label: Tomogram.deposition
+    value: '10367'
+  - attribute:
+      id: cdp:Tomogram.tomogram_version
+      label: Tomogram.tomogram_version
+    value: '1.0'
+  - attribute:
+      id: cdp:Tomogram.is_portal_standard
+      label: Tomogram.is_portal_standard
+    value: 'false'
+  - attribute:
+      id: cdp:Tomogram.deposition_date
+      label: Tomogram.deposition_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.release_date
+      label: Tomogram.release_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.last_modified_date
+      label: Tomogram.last_modified_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:TomogramAuthor.name
+      label: TomogramAuthor.name
+    value: Mohammadreza Paraan; Anchi Cheng; Eric Cooper; Joshua Dickerson; Pavel Olshin; Elizabeth Montabana;
+      Mykhailo Kopylov; Mallak Ali; M.G. Finn; Tahiti Dutta; Utz Heinrich Ermel; Ariana Peck; Yue Yu;
+      Bronwyn Lucas; Holger Müller; Bridget Carragher; David Agard
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  reconstruction_software: Warp 2.0.0
+  fiducial_alignment_status: non_fiducial
+  processing: filtered
+  processing_software: Warp 2.0.0
+  ctf_corrected: true
+  offset_x:
+    numeric_value: 0.0
+    unit: voxels
+  offset_y:
+    numeric_value: 0.0
+    unit: voxels
+  offset_z:
+    numeric_value: 0.0
+    unit: voxels
+  is_author_submitted: false
+- id: lambda:cryoet_portal/tomogram/64657
+  title: pt709_ts_002 tomogram, denoised, 10.403 Angstrom voxels
+  image_type: Tomogram
+  file_name: pt709_ts_002.mrc
+  dimensions_x:
+    numeric_value: 886.0
+    unit: voxels
+  dimensions_y:
+    numeric_value: 630.0
+    unit: voxels
+  dimensions_z:
+    numeric_value: 246.0
+    unit: voxels
+  voxel_size:
+    numeric_value: 10.403
+    unit: Angstroms
+  reconstruction_method: wbp
+  additional_properties:
+  - attribute:
+      id: cdp:Tomogram.deposition
+      label: Tomogram.deposition
+    value: '10367'
+  - attribute:
+      id: cdp:Tomogram.tomogram_version
+      label: Tomogram.tomogram_version
+    value: '1.0'
+  - attribute:
+      id: cdp:Tomogram.is_portal_standard
+      label: Tomogram.is_portal_standard
+    value: 'false'
+  - attribute:
+      id: cdp:Tomogram.deposition_date
+      label: Tomogram.deposition_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.release_date
+      label: Tomogram.release_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.last_modified_date
+      label: Tomogram.last_modified_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:TomogramAuthor.name
+      label: TomogramAuthor.name
+    value: Mohammadreza Paraan; Anchi Cheng; Eric Cooper; Joshua Dickerson; Pavel Olshin; Elizabeth Montabana;
+      Mykhailo Kopylov; Mallak Ali; M.G. Finn; Tahiti Dutta; Utz Heinrich Ermel; Ariana Peck; Yue Yu;
+      Bronwyn Lucas; Holger Müller; Bridget Carragher; David Agard
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  reconstruction_software: AreTomo3 v2.3.0
+  fiducial_alignment_status: non_fiducial
+  processing: denoised
+  processing_software: DeepDeWedge
+  ctf_corrected: true
+  offset_x:
+    numeric_value: 0.0
+    unit: voxels
+  offset_y:
+    numeric_value: 0.0
+    unit: voxels
+  offset_z:
+    numeric_value: 0.0
+    unit: voxels
+  is_author_submitted: false
+- id: lambda:cryoet_portal/tomogram/64658
+  title: pt709_ts_002 tomogram, denoised, 10.403 Angstrom voxels
+  image_type: Tomogram
+  file_name: pt709_ts_002.mrc
+  dimensions_x:
+    numeric_value: 886.0
+    unit: voxels
+  dimensions_y:
+    numeric_value: 630.0
+    unit: voxels
+  dimensions_z:
+    numeric_value: 246.0
+    unit: voxels
+  voxel_size:
+    numeric_value: 10.403
+    unit: Angstroms
+  reconstruction_method: wbp
+  additional_properties:
+  - attribute:
+      id: cdp:Tomogram.deposition
+      label: Tomogram.deposition
+    value: '10367'
+  - attribute:
+      id: cdp:Tomogram.tomogram_version
+      label: Tomogram.tomogram_version
+    value: '1.0'
+  - attribute:
+      id: cdp:Tomogram.is_portal_standard
+      label: Tomogram.is_portal_standard
+    value: 'false'
+  - attribute:
+      id: cdp:Tomogram.deposition_date
+      label: Tomogram.deposition_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.release_date
+      label: Tomogram.release_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.last_modified_date
+      label: Tomogram.last_modified_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:TomogramAuthor.name
+      label: TomogramAuthor.name
+    value: Mohammadreza Paraan; Anchi Cheng; Eric Cooper; Joshua Dickerson; Pavel Olshin; Elizabeth Montabana;
+      Mykhailo Kopylov; Mallak Ali; M.G. Finn; Tahiti Dutta; Utz Heinrich Ermel; Ariana Peck; Yue Yu;
+      Bronwyn Lucas; Holger Müller; Bridget Carragher; David Agard
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  reconstruction_software: AreTomo3 v2.3.0
+  fiducial_alignment_status: non_fiducial
+  processing: denoised
+  processing_software: IsoNet2
+  ctf_corrected: true
+  offset_x:
+    numeric_value: 0.0
+    unit: voxels
+  offset_y:
+    numeric_value: 0.0
+    unit: voxels
+  offset_z:
+    numeric_value: 0.0
+    unit: voxels
+  is_author_submitted: false
+- id: lambda:cryoet_portal/tomogram/64659
+  title: pt709_ts_002 tomogram, filtered, 5.003 Angstrom voxels
+  image_type: Tomogram
+  file_name: pt709_ts_002.mrc
+  dimensions_x:
+    numeric_value: 1842.0
+    unit: voxels
+  dimensions_y:
+    numeric_value: 1310.0
+    unit: voxels
+  dimensions_z:
+    numeric_value: 512.0
+    unit: voxels
+  voxel_size:
+    numeric_value: 5.003
+    unit: Angstroms
+  reconstruction_method: wbp
+  additional_properties:
+  - attribute:
+      id: cdp:Tomogram.deposition
+      label: Tomogram.deposition
+    value: '10363'
+  - attribute:
+      id: cdp:Tomogram.tomogram_version
+      label: Tomogram.tomogram_version
+    value: '1.0'
+  - attribute:
+      id: cdp:Tomogram.is_portal_standard
+      label: Tomogram.is_portal_standard
+    value: 'false'
+  - attribute:
+      id: cdp:Tomogram.deposition_date
+      label: Tomogram.deposition_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.release_date
+      label: Tomogram.release_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Tomogram.last_modified_date
+      label: Tomogram.last_modified_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:TomogramAuthor.name
+      label: TomogramAuthor.name
+    value: Mohammadreza Paraan; Anchi Cheng; Eric Cooper; Joshua Dickerson; Pavel Olshin; Elizabeth Montabana;
+      Mykhailo Kopylov; Mallak Ali; M.G. Finn; Tahiti Dutta; Utz Heinrich Ermel; Ariana Peck; Yue Yu;
+      Bronwyn Lucas; Holger Müller; Bridget Carragher; David Agard
+  tilt_series_id: lambda:cryoet_portal/tilt_series/36352
+  alignment_id: lambda:cryoet_portal/alignment/38139
+  reconstruction_software: AreTomo3 v2.3.1
+  fiducial_alignment_status: non_fiducial
+  processing: filtered
+  processing_software: AreTomo3 v2.3.1
+  ctf_corrected: true
+  offset_x:
+    numeric_value: 0.0
+    unit: voxels
+  offset_y:
+    numeric_value: 0.0
+    unit: voxels
+  offset_z:
+    numeric_value: 0.0
+    unit: voxels
+  is_author_submitted: true
+spatial_annotations:
+- id: lambda:cryoet_portal/annotation/184121
+  title: pt709_ts_002 membrane
+  additional_properties:
+  - attribute:
+      id: cdp:Annotation.deposition
+      label: Annotation.deposition
+    value: '10367'
+  - attribute:
+      id: cdp:Annotation.annotation_publication
+      label: Annotation.annotation_publication
+    value: 10.1101/2024.01.05.574336
+  - attribute:
+      id: cdp:Annotation.is_curator_recommended
+      label: Annotation.is_curator_recommended
+    value: 'true'
+  - attribute:
+      id: cdp:Annotation.deposition_date
+      label: Annotation.deposition_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Annotation.release_date
+      label: Annotation.release_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Annotation.last_modified_date
+      label: Annotation.last_modified_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:AnnotationFile.source
+      label: AnnotationFile.source
+    value: community
+  annotated_object: GO:0016020
+  object_name: membrane
+  method_type: automated
+  method_description: Automated membrane segmentation with MemBrain-seg applied to the IsoNet2-denoised,
+    miss-alignment-refined tomograms at 10.4 Å; probability maps thresholded at 0.5.
+  software_name: MemBrain-seg, IsoNet2, miss-alignment, copick
+  method_links:
+  - link_url: https://github.com/teamtomo/membrain-seg
+    link_type: source_code
+    link_name: MemBrain-seg on GitHub
+  - link_url: https://pypi.org/project/membrain-seg/
+    link_type: other
+    link_name: MemBrain-seg on PyPI
+  - link_url: https://teamtomo.org/membrain-seg/
+    link_type: documentation
+    link_name: MemBrain-seg documentation
+  - link_url: https://github.com/IsoNet-cryoET/IsoNet2
+    link_type: source_code
+    link_name: IsoNet2 on GitHub
+  - link_url: https://github.com/warpem/miss-alignment
+    link_type: source_code
+    link_name: miss-alignment on GitHub
+  - link_url: https://github.com/copick/copick
+    link_type: source_code
+    link_name: copick on GitHub
+  ground_truth_status: false
+- id: lambda:cryoet_portal/annotation/184122
+  title: pt709_ts_002 virus-like capsid
+  additional_properties:
+  - attribute:
+      id: cdp:Annotation.deposition
+      label: Annotation.deposition
+    value: '10363'
+  - attribute:
+      id: cdp:Annotation.is_curator_recommended
+      label: Annotation.is_curator_recommended
+    value: 'true'
+  - attribute:
+      id: cdp:Annotation.deposition_date
+      label: Annotation.deposition_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Annotation.release_date
+      label: Annotation.release_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Annotation.last_modified_date
+      label: Annotation.last_modified_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:AnnotationFile.source
+      label: AnnotationFile.source
+    value: dataset_author
+  annotated_object: GO:0170047
+  object_name: virus-like capsid
+  object_description: PP7 bacteriophage virus-like particle (VLP) capsid overexpressed in E. coli
+  object_count: 2
+  method_type: hybrid
+  method_description: Oriented PP7 VLP positions from RELION 5 subtomogram averaging with I2 symmetry,
+    run with the py2rely STA pipeline. To balance the number of particles across three sessions, all 13,604
+    curated candidates on ice (the smallest set of the three sessions) were aligned to a PP7 VLP reference
+    map at 9.6, 3.2, and 1.6 Å/px with repeated rounds of CTF refinement, Bayesian polishing, re-extraction
+    and 3D auto-refinement. Deposited values are those of the particle set that gave the best map (3.5
+    Å at FSC 0.143), reached after 3D refinement after the fourth polishing round. Orientations are relative
+    to the I2 reference and are defined up to the icosahedral symmetry. Averaging included two tomograms
+    that are not part of this dataset, so 11,894 of the 13,211 refined particles are deposited. Two particles
+    whose refined centre lies outside the reconstructed volume were omitted.
+  software_name: Octopi, slabpick, RELION 5.0.0, py2rely 0.7.0, DenoisET, copick
+  method_links:
+  - link_url: https://github.com/chanzuckerberg/octopi
+    link_type: source_code
+    link_name: Octopi on GitHub
+  - link_url: https://chanzuckerberg.github.io/octopi/
+    link_type: documentation
+    link_name: Octopi documentation
+  - link_url: https://github.com/copick/copick
+    link_type: source_code
+    link_name: copick on GitHub
+  - link_url: https://github.com/apeck12/slabpick
+    link_type: source_code
+    link_name: slabpick on GitHub
+  - link_url: https://github.com/chanzuckerberg/py2rely
+    link_type: source_code
+    link_name: py2rely on GitHub
+  - link_url: https://chanzuckerberg.github.io/py2rely/
+    link_type: documentation
+    link_name: py2rely documentation
+  - link_url: https://github.com/3dem/relion
+    link_type: source_code
+    link_name: RELION on GitHub
+  - link_url: https://github.com/apeck12/denoiset
+    link_type: source_code
+    link_name: DenoisET on GitHub
+  ground_truth_status: false
+- id: lambda:cryoet_portal/annotation/184123
+  title: pt709_ts_002 virus-like capsid
+  additional_properties:
+  - attribute:
+      id: cdp:Annotation.deposition
+      label: Annotation.deposition
+    value: '10363'
+  - attribute:
+      id: cdp:Annotation.is_curator_recommended
+      label: Annotation.is_curator_recommended
+    value: 'true'
+  - attribute:
+      id: cdp:Annotation.deposition_date
+      label: Annotation.deposition_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Annotation.release_date
+      label: Annotation.release_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Annotation.last_modified_date
+      label: Annotation.last_modified_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:AnnotationFile.source
+      label: AnnotationFile.source
+    value: dataset_author
+  annotated_object: GO:0170047
+  object_name: virus-like capsid
+  object_description: PP7 bacteriophage virus-like particle (VLP) capsid overexpressed in E. coli
+  object_count: 2
+  method_type: hybrid
+  method_description: PP7 VLP candidates predicted with Octopi (3D U-Net segmentation with watershed localization)
+    on DenoisET-denoised tomograms at 10 Å; 2D minislab projections of every candidate were extracted
+    with slabpick, classified into 50 2D classes (and a second round of 25 classes) in RELION 5 via py2rely,
+    classes showing intact VLPs were selected interactively and the retained candidates mapped back to
+    the tomograms; subtomogram averaging started from this curated set (see the RELION-refined annotation).
+  software_name: Octopi, slabpick, RELION 5, py2rely, DenoisET, copick
+  method_links:
+  - link_url: https://github.com/chanzuckerberg/octopi
+    link_type: source_code
+    link_name: Octopi on GitHub
+  - link_url: https://chanzuckerberg.github.io/octopi/
+    link_type: documentation
+    link_name: Octopi documentation
+  - link_url: https://github.com/copick/copick
+    link_type: source_code
+    link_name: copick on GitHub
+  - link_url: https://github.com/apeck12/slabpick
+    link_type: source_code
+    link_name: slabpick on GitHub
+  - link_url: https://github.com/chanzuckerberg/py2rely
+    link_type: source_code
+    link_name: py2rely on GitHub
+  - link_url: https://chanzuckerberg.github.io/py2rely/
+    link_type: documentation
+    link_name: py2rely documentation
+  - link_url: https://github.com/3dem/relion
+    link_type: source_code
+    link_name: RELION on GitHub
+  - link_url: https://github.com/apeck12/denoiset
+    link_type: source_code
+    link_name: DenoisET on GitHub
+  ground_truth_status: false
+- id: lambda:cryoet_portal/annotation/184124
+  title: pt709_ts_002 virus-like capsid
+  additional_properties:
+  - attribute:
+      id: cdp:Annotation.deposition
+      label: Annotation.deposition
+    value: '10363'
+  - attribute:
+      id: cdp:Annotation.is_curator_recommended
+      label: Annotation.is_curator_recommended
+    value: 'true'
+  - attribute:
+      id: cdp:Annotation.deposition_date
+      label: Annotation.deposition_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Annotation.release_date
+      label: Annotation.release_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:Annotation.last_modified_date
+      label: Annotation.last_modified_date
+    value: '2026-09-11'
+  - attribute:
+      id: cdp:AnnotationFile.source
+      label: AnnotationFile.source
+    value: dataset_author
+  annotated_object: GO:0170047
+  object_name: virus-like capsid
+  object_description: PP7 bacteriophage virus-like particle (VLP) capsid overexpressed in E. coli
+  object_count: 68
+  method_type: automated
+  method_description: Automated PP7 VLP prediction with Octopi (3D U-Net segmentation with watershed localization)
+    on DenoisET-denoised tomograms at 10 Å, before curation.
+  software_name: Octopi, DenoisET, copick
+  method_links:
+  - link_url: https://github.com/chanzuckerberg/octopi
+    link_type: source_code
+    link_name: Octopi on GitHub
+  - link_url: https://chanzuckerberg.github.io/octopi/
+    link_type: documentation
+    link_name: Octopi documentation
+  - link_url: https://github.com/copick/copick
+    link_type: source_code
+    link_name: copick on GitHub
+  - link_url: https://github.com/apeck12/denoiset
+    link_type: source_code
+    link_name: DenoisET on GitHub
+  ground_truth_status: false
+annotation_shapes:
+- id: lambda:cryoet_portal/annotation_shape/300469
+  annotation_id: lambda:cryoet_portal/annotation/184121
+  shape_type: segmentation_mask
+- id: lambda:cryoet_portal/annotation_shape/300470
+  annotation_id: lambda:cryoet_portal/annotation/184122
+  shape_type: oriented_point
+- id: lambda:cryoet_portal/annotation_shape/300471
+  annotation_id: lambda:cryoet_portal/annotation/184123
+  shape_type: point
+- id: lambda:cryoet_portal/annotation_shape/300472
+  annotation_id: lambda:cryoet_portal/annotation/184124
+  shape_type: point
+study_sample_associations:
+- study_id: lambda:cryoet_portal/dataset/10520
+  sample_id: lambda:cryoet_portal/dataset/10520/sample
+study_experiment_associations:
+- study_id: lambda:cryoet_portal/dataset/10520
+  experiment_id: lambda:cryoet_portal/run/36766/experiment
+experiment_sample_associations:
+- experiment_id: lambda:cryoet_portal/run/36766/experiment
+  sample_id: lambda:cryoet_portal/dataset/10520/sample
+experiment_instrument_associations:
+- experiment_id: lambda:cryoet_portal/run/36766/experiment
+  instrument_id: lambda:cryoet_portal/dataset/10520/instrument/64ab5d40
+study_person_associations:
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0002-8402-0134
+  role: author
+  author_position: 1
+  corresponding: false
+  primary_author: true
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0003-0466-4376
+  role: author
+  author_position: 2
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0002-8620-4252
+  role: author
+  author_position: 3
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0001-5049-4000
+  role: author
+  author_position: 4
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0002-0107-3258
+  role: author
+  author_position: 5
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0002-6731-5854
+  role: author
+  author_position: 6
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0003-0188-9799
+  role: author
+  author_position: 7
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0009-0007-8169-0996
+  role: author
+  author_position: 8
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0001-8247-3108
+  role: author
+  author_position: 9
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0001-7620-2213
+  role: author
+  author_position: 10
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0003-4685-037X
+  role: author
+  author_position: 11
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0002-5940-3897
+  role: author
+  author_position: 12
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0002-3248-9678
+  role: author
+  author_position: 13
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0001-9162-0421
+  role: author
+  author_position: 14
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0003-0636-5951
+  role: author
+  author_position: 15
+  corresponding: false
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0002-0624-5020
+  role: author
+  author_position: 16
+  corresponding: true
+  primary_author: false
+- study_id: lambda:cryoet_portal/dataset/10520
+  person_id: lambda:cryoet_portal/person/0000-0003-3512-695X
+  role: author
+  author_position: 17
+  corresponding: true
+  primary_author: false
+spatial_annotation_person_associations:
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0002-8402-0134
+  role: author
+  author_position: 1
+  corresponding: false
+  primary_author: true
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0003-0466-4376
+  role: author
+  author_position: 2
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0002-8620-4252
+  role: author
+  author_position: 3
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0001-5049-4000
+  role: author
+  author_position: 4
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0002-0107-3258
+  role: author
+  author_position: 5
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0002-6731-5854
+  role: author
+  author_position: 6
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0003-0188-9799
+  role: author
+  author_position: 7
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0009-0007-8169-0996
+  role: author
+  author_position: 8
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0001-8247-3108
+  role: author
+  author_position: 9
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0001-7620-2213
+  role: author
+  author_position: 10
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0003-4685-037X
+  role: author
+  author_position: 11
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0002-5940-3897
+  role: author
+  author_position: 12
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0002-3248-9678
+  role: author
+  author_position: 13
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0001-9162-0421
+  role: author
+  author_position: 14
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0003-0636-5951
+  role: author
+  author_position: 15
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0002-0624-5020
+  role: author
+  author_position: 16
+  corresponding: true
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184121
+  person_id: lambda:cryoet_portal/person/0000-0003-3512-695X
+  role: author
+  author_position: 17
+  corresponding: true
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0002-8402-0134
+  role: author
+  author_position: 1
+  corresponding: false
+  primary_author: true
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0003-0466-4376
+  role: author
+  author_position: 2
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0002-8620-4252
+  role: author
+  author_position: 3
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0001-5049-4000
+  role: author
+  author_position: 4
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0002-0107-3258
+  role: author
+  author_position: 5
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0002-6731-5854
+  role: author
+  author_position: 6
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0003-0188-9799
+  role: author
+  author_position: 7
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0009-0007-8169-0996
+  role: author
+  author_position: 8
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0001-8247-3108
+  role: author
+  author_position: 9
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0001-7620-2213
+  role: author
+  author_position: 10
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0003-4685-037X
+  role: author
+  author_position: 11
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0002-5940-3897
+  role: author
+  author_position: 12
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0002-3248-9678
+  role: author
+  author_position: 13
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0001-9162-0421
+  role: author
+  author_position: 14
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0003-0636-5951
+  role: author
+  author_position: 15
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0002-0624-5020
+  role: author
+  author_position: 16
+  corresponding: true
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184122
+  person_id: lambda:cryoet_portal/person/0000-0003-3512-695X
+  role: author
+  author_position: 17
+  corresponding: true
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0002-8402-0134
+  role: author
+  author_position: 1
+  corresponding: false
+  primary_author: true
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0003-0466-4376
+  role: author
+  author_position: 2
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0002-8620-4252
+  role: author
+  author_position: 3
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0001-5049-4000
+  role: author
+  author_position: 4
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0002-0107-3258
+  role: author
+  author_position: 5
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0002-6731-5854
+  role: author
+  author_position: 6
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0003-0188-9799
+  role: author
+  author_position: 7
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0009-0007-8169-0996
+  role: author
+  author_position: 8
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0001-8247-3108
+  role: author
+  author_position: 9
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0001-7620-2213
+  role: author
+  author_position: 10
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0003-4685-037X
+  role: author
+  author_position: 11
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0002-5940-3897
+  role: author
+  author_position: 12
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0002-3248-9678
+  role: author
+  author_position: 13
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0001-9162-0421
+  role: author
+  author_position: 14
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0003-0636-5951
+  role: author
+  author_position: 15
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0002-0624-5020
+  role: author
+  author_position: 16
+  corresponding: true
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184123
+  person_id: lambda:cryoet_portal/person/0000-0003-3512-695X
+  role: author
+  author_position: 17
+  corresponding: true
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0002-8402-0134
+  role: author
+  author_position: 1
+  corresponding: false
+  primary_author: true
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0003-0466-4376
+  role: author
+  author_position: 2
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0002-8620-4252
+  role: author
+  author_position: 3
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0001-5049-4000
+  role: author
+  author_position: 4
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0002-0107-3258
+  role: author
+  author_position: 5
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0002-6731-5854
+  role: author
+  author_position: 6
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0003-0188-9799
+  role: author
+  author_position: 7
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0009-0007-8169-0996
+  role: author
+  author_position: 8
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0001-8247-3108
+  role: author
+  author_position: 9
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0001-7620-2213
+  role: author
+  author_position: 10
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0003-4685-037X
+  role: author
+  author_position: 11
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0002-5940-3897
+  role: author
+  author_position: 12
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0002-3248-9678
+  role: author
+  author_position: 13
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0001-9162-0421
+  role: author
+  author_position: 14
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0003-0636-5951
+  role: author
+  author_position: 15
+  corresponding: false
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0002-0624-5020
+  role: author
+  author_position: 16
+  corresponding: true
+  primary_author: false
+- annotation_id: lambda:cryoet_portal/annotation/184124
+  person_id: lambda:cryoet_portal/person/0000-0003-3512-695X
+  role: author
+  author_position: 17
+  corresponding: true
+  primary_author: false
+annotation_shape_file_associations:
+- shape_id: lambda:cryoet_portal/annotation_shape/300469
+  file_id: lambda:cryoet_portal/annotation_shape/300469/file/373840
+- shape_id: lambda:cryoet_portal/annotation_shape/300469
+  file_id: lambda:cryoet_portal/annotation_shape/300469/file/373841
+- shape_id: lambda:cryoet_portal/annotation_shape/300470
+  file_id: lambda:cryoet_portal/annotation_shape/300470/file/373842
+- shape_id: lambda:cryoet_portal/annotation_shape/300471
+  file_id: lambda:cryoet_portal/annotation_shape/300471/file/373843
+- shape_id: lambda:cryoet_portal/annotation_shape/300472
+  file_id: lambda:cryoet_portal/annotation_shape/300472/file/373844
+annotation_file_reconstruction_associations:
+- file_id: lambda:cryoet_portal/annotation_shape/300469/file/373840
+  tomogram_id: lambda:cryoet_portal/tomogram/64654
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  voxel_spacing:
+    numeric_value: 10.403
+    unit: Angstroms
+- file_id: lambda:cryoet_portal/annotation_shape/300469/file/373840
+  tomogram_id: lambda:cryoet_portal/tomogram/64655
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  voxel_spacing:
+    numeric_value: 10.403
+    unit: Angstroms
+- file_id: lambda:cryoet_portal/annotation_shape/300469/file/373840
+  tomogram_id: lambda:cryoet_portal/tomogram/64656
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  voxel_spacing:
+    numeric_value: 10.403
+    unit: Angstroms
+- file_id: lambda:cryoet_portal/annotation_shape/300469/file/373840
+  tomogram_id: lambda:cryoet_portal/tomogram/64657
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  voxel_spacing:
+    numeric_value: 10.403
+    unit: Angstroms
+- file_id: lambda:cryoet_portal/annotation_shape/300469/file/373840
+  tomogram_id: lambda:cryoet_portal/tomogram/64658
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  voxel_spacing:
+    numeric_value: 10.403
+    unit: Angstroms
+- file_id: lambda:cryoet_portal/annotation_shape/300469/file/373841
+  tomogram_id: lambda:cryoet_portal/tomogram/64654
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  voxel_spacing:
+    numeric_value: 10.403
+    unit: Angstroms
+- file_id: lambda:cryoet_portal/annotation_shape/300469/file/373841
+  tomogram_id: lambda:cryoet_portal/tomogram/64655
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  voxel_spacing:
+    numeric_value: 10.403
+    unit: Angstroms
+- file_id: lambda:cryoet_portal/annotation_shape/300469/file/373841
+  tomogram_id: lambda:cryoet_portal/tomogram/64656
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  voxel_spacing:
+    numeric_value: 10.403
+    unit: Angstroms
+- file_id: lambda:cryoet_portal/annotation_shape/300469/file/373841
+  tomogram_id: lambda:cryoet_portal/tomogram/64657
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  voxel_spacing:
+    numeric_value: 10.403
+    unit: Angstroms
+- file_id: lambda:cryoet_portal/annotation_shape/300469/file/373841
+  tomogram_id: lambda:cryoet_portal/tomogram/64658
+  alignment_id: lambda:cryoet_portal/alignment/38140
+  voxel_spacing:
+    numeric_value: 10.403
+    unit: Angstroms
+- file_id: lambda:cryoet_portal/annotation_shape/300470/file/373842
+  tomogram_id: lambda:cryoet_portal/tomogram/64659
+  alignment_id: lambda:cryoet_portal/alignment/38139
+  voxel_spacing:
+    numeric_value: 5.003
+    unit: Angstroms
+- file_id: lambda:cryoet_portal/annotation_shape/300471/file/373843
+  tomogram_id: lambda:cryoet_portal/tomogram/64659
+  alignment_id: lambda:cryoet_portal/alignment/38139
+  voxel_spacing:
+    numeric_value: 5.003
+    unit: Angstroms
+- file_id: lambda:cryoet_portal/annotation_shape/300472/file/373844
+  tomogram_id: lambda:cryoet_portal/tomogram/64659
+  alignment_id: lambda:cryoet_portal/alignment/38139
+  voxel_spacing:
+    numeric_value: 5.003
+    unit: Angstroms
+study_organization_associations:
+- study_id: lambda:cryoet_portal/dataset/10520
+  organization_id: lambda:cryoet_portal/organization/chan-zuckerberg-initiative
+  role: funder
+  award_number: CZII-2023-327779

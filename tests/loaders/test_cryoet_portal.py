@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = Path(__file__).parent / "fixtures/cryoet_portal"
 SCHEMA = ROOT / "src/lambda_ber_schema/schema/lambda_ber_schema.yaml"
 CURATED = ROOT / "tests/data/valid/Dataset-cryoet-pombe-ts026.yaml"
+EXAMPLE = ROOT / "tests/data/valid/Dataset-cryoet-portal-multi-tomogram.yaml"
 RUNS = (241, 36766)
 BASE = "lambda:cryoet_portal"
 
@@ -74,6 +75,10 @@ def scalars(value) -> set:
 
 
 # ---- the saved runs ----------------------------------------------------------------------------
+
+
+def test_the_example_is_what_the_loader_writes(loaded):
+    assert loaded[36766] == yaml.safe_load(EXAMPLE.read_text())
 
 
 @pytest.mark.parametrize("run", RUNS)
