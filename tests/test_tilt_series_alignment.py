@@ -299,3 +299,19 @@ def test_two_alignments_of_one_tilt_series_keep_their_own_rows(dataclasses):
         (view.expand_curie(alignment), index): offset
         for (alignment, index), offset in expected.items()
     }
+
+
+def test_a_row_naming_a_missing_alignment_still_loads(dataclasses):
+    """The schema does not check that alignment_id names a row in the dataset, as it does not for
+    any other reference between tables. Whoever writes the rows has to keep them consistent. This
+    pins that behaviour so a change to it is noticed."""
+    from linkml_runtime.loaders import yaml_loader
+
+    record = ts026()
+    missing = "lambdaber:no_such_alignment"
+    record["tilt_series_alignment_parameters"][0]["alignment_id"] = missing
+    assert missing not in {a["id"] for a in record["tilt_series_alignments"]}
+
+    loaded = yaml_loader.load_any(copy.deepcopy(record), target_class=dataclasses.Dataset)
+    for dataset in (model.Dataset(**record), loaded):
+        assert str(dataset.tilt_series_alignment_parameters[0].alignment_id) == missing
