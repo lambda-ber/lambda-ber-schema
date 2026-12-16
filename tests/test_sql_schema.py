@@ -90,6 +90,17 @@ def test_our_own_reference_to_the_parent_is_not_taken_for_linkmls():
         script.rename_duplicate_columns(ddl)
 
 
+def test_a_layout_the_script_does_not_know_stops_the_build(tmp_path):
+    """Spaces for tabs: nothing is recognized, so the load check has to catch the clash."""
+    ddl = CLASH.replace("\t", "    ")
+    assert script.rename_duplicate_columns(ddl) == ddl
+    path = tmp_path / "schema.sql"
+    path.write_text(ddl, encoding="utf-8")
+    with pytest.raises(sqlite3.OperationalError, match="duplicate column name"):
+        script.main(path)
+    assert path.read_text(encoding="utf-8") == ddl
+
+
 def test_an_unrecognized_clash_stops_the_build():
     """Two of our own columns differing only in case are a schema mistake, not LinkML's doing."""
     ddl = CLASH.replace('\tFOREIGN KEY("Protein_id") REFERENCES "Protein" (id)\n', "").replace(

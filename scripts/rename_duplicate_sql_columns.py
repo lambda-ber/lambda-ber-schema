@@ -17,6 +17,10 @@ import sqlite3
 import sys
 from pathlib import Path
 
+# These patterns follow the layout LinkML 1.9.4 writes: one
+# column per line, after a tab, with its type in capitals. If a new version lays the file out
+# differently, they match nothing and the file is left as it was. main() then fails to load it, so
+# the build stops rather than writing a file with the clash in it.
 TABLE = re.compile(r'^CREATE TABLE "?(?P<name>\w+)"? \(\n(?P<body>.*?)^\)', re.M | re.S)
 COLUMN = re.compile(r'^\t"?(\w+)"? (?!KEY\b)[A-Z]', re.M)
 FOREIGN_KEY = re.compile(r'FOREIGN KEY\("?(\w+)"?\) REFERENCES "?(\w+)"? \("?(\w+)"?\)')
@@ -51,7 +55,8 @@ def rename_duplicate_columns(ddl: str) -> str:
         return text
 
     ddl = TABLE.sub(fix, ddl)
-    # The comments at the top of the file list each class's columns; keep them in step.
+    # The comments at the top of the file list each class's columns; keep them in step. Nothing checks
+    # this: if LinkML words them differently, they keep the old name and the SQL is still right.
     for table_name, column in renamed:
         ddl = re.sub(
             rf"(^-- # (?:Abstract )?Class: {table_name}\b(?:(?!^-- # ).)*?^-- +\* Slot: ){column}\b",
