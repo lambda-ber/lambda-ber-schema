@@ -553,7 +553,9 @@ annotation_shape_file_associations:
 - shape_id: lambdaber:shape_ts026_membrane_mask
   file_id: lambdaber:file_ts026_membrane_mask_mrc
 # The points and masks are in voxels of the 13.48 Angstrom tomogram, which is
-# what voxel_spacing says; the portal gives the alignment and the spacing.
+# what voxel_spacing says; the portal gives the alignment and the spacing. With
+# a tomogram_id the other two repeat what the tomogram already says and could be
+# left out. With no tomogram in the dataset, both would be required.
 annotation_file_reconstruction_associations:
 - file_id: lambdaber:file_ts026_ribosome_points
   tomogram_id: lambdaber:tomogram_ts026_raw
