@@ -513,6 +513,12 @@ def test_list_entries_pages_and_stops():
     assert sent == {"limit": 5, "offset": 0, "dataset": 10000}
 
 
+def test_list_entries_limits():
+    assert CryoETPortalLoader().list_entries(limit=0) == []
+    with pytest.raises(ValueError, match="non-negative"):
+        CryoETPortalLoader().list_entries(limit=-1)
+
+
 def test_command_converts_a_saved_run_offline(tmp_path):
     output = tmp_path / "out.yaml"
     result = CliRunner().invoke(app, [

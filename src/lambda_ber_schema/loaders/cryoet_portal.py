@@ -149,7 +149,7 @@ class CryoETPortalLoader(BaseLoader):
         return self.convert(self.cache.get_or_fetch(f"cryoet-portal/{number}", lambda: self.fetch(number)))
 
     def list_entries(self, limit: int = 100, dataset_id: int | None = None, **filters: Any) -> list[str]:
-        """List run ids (RN-241), of one portal dataset when dataset_id is given."""
+        """List run ids (RN-241), of one portal dataset when dataset_id is given; a limit of 0 lists none."""
         if limit < 0:
             raise ValueError("limit must be non-negative")
         if filters:
