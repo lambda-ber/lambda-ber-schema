@@ -294,8 +294,8 @@ def test_annotation_file_with_no_matching_tomogram_names_the_alignment_and_spaci
     assert not validator.validate(dataset, target_class="Dataset").results
 
 
-@pytest.mark.parametrize("missing", ["TomogramVoxelSpacing", "Alignment"])
-def test_annotation_files_with_no_spacing_or_alignment_record_are_not_placed(validator, missing):
+@pytest.mark.parametrize("missing,what", [("TomogramVoxelSpacing", "voxel spacing"), ("Alignment", "alignment")])
+def test_annotation_files_with_no_spacing_or_alignment_record_are_not_placed(validator, missing, what):
     raw = saved(36766)
     raw[missing] = []
     result = CryoETPortalLoader().convert(raw)
@@ -303,7 +303,24 @@ def test_annotation_files_with_no_spacing_or_alignment_record_are_not_placed(val
     assert not dataset.get("annotation_file_reconstruction_associations")
     files = len(raw["AnnotationFile"])
     assert len(dataset["annotation_shape_file_associations"]) == files
-    assert f"Annotation files whose alignment or voxel spacing is not given or not in the run: {files}" in result.warnings
+    assert (f"Annotation files not placed, since their {what} is not given or was not loaded: {files}"
+            in result.warnings)
+    assert not validator.validate(dataset, target_class="Dataset").results
+
+
+def test_annotation_files_of_an_alignment_that_is_left_out_are_not_placed(validator):
+    """With two tilt series in the run, an alignment that names neither is left out."""
+    raw = saved(36766)
+    raw["Tiltseries"].append({**raw["Tiltseries"][0], "id": 99})
+    assert one(raw["Alignment"], id=38140)["tiltseriesId"] is None
+    result = CryoETPortalLoader().convert(raw)
+    dataset = dataset_to_dict(result.dataset)
+    assert [a["id"] for a in dataset["tilt_series_alignments"]] == [f"{BASE}/alignment/38139"]
+    assert ({a["alignment_id"] for a in dataset["annotation_file_reconstruction_associations"]}
+            == {f"{BASE}/alignment/38139"})
+    files = sum(f["alignmentId"] == 38140 for f in raw["AnnotationFile"])
+    assert (f"Annotation files not placed, since their alignment is not given or was not loaded: {files}"
+            in result.warnings)
     assert not validator.validate(dataset, target_class="Dataset").results
 
 

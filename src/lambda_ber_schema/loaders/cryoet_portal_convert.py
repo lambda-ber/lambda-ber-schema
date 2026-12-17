@@ -735,7 +735,8 @@ class RunBuilder:
         alignment, spacing_id = row["alignmentId"], row["tomogramVoxelSpacingId"]
         spacing = next((s["voxelSpacing"] for s in self.rows("TomogramVoxelSpacing", id=spacing_id)), None)
         if alignment not in self.series_of or spacing is None:
-            self.left_out["Annotation files whose alignment or voxel spacing is not given or not in the run"] += 1
+            what = "voxel spacing" if alignment in self.series_of else "alignment"
+            self.left_out[f"Annotation files not placed, since their {what} is not given or was not loaded"] += 1
             return
         link = {
             "file_id": file_id,
