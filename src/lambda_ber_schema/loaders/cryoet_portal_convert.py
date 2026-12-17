@@ -25,7 +25,8 @@ SITE_URL = "https://cryoetdataportal.czscience.com"
 #: Text the portal's records use to say that nothing was recorded.
 _ABSENT = {"", "0", "none", "unknown", "not_reported", "not reported", "undefined", "required", "n/a"}
 
-#: Portal sample types that are cells here; the portal's own word goes in additional_properties.
+#: Portal sample types that are cells here, since sample_type is a one-word summary; the portal's
+#: own word goes in additional_properties.
 _SAMPLE_TYPES = {"primary_cell_culture": "cell", "cell_line": "cell"}
 _MAKERS = {"TFS": "Thermo Fisher Scientific", "SIMULATED": "Simulated microscope"}
 
@@ -157,6 +158,7 @@ def object_curie(identifier: str | None) -> str | None:
 
 
 def _file_format(path: str) -> str:
+    """The format a file name ends in, or other. RunBuilder.file reports the others, not this function."""
     extension = PurePosixPath(path).suffix.lower().lstrip(".")
     extension = _EXTENSIONS.get(extension, extension)
     return extension if extension in _FILE_FORMATS else "other"
@@ -280,6 +282,7 @@ class RunBuilder:
     # ---- the whole dataset -----------------------------------------------------------------
 
     def build(self) -> dict:
+        # The order matters: alignments fills series_of, which tomograms and annotations read.
         self.study()
         self.sample()
         self.experiment()
@@ -535,6 +538,7 @@ class RunBuilder:
 
         frames = {frame["id"]: frame for frame in self.rows("Frame")}
         used: set[int] = set()
+        # file_name is required, so with no file the images get the run's name, which has no extension.
         stack = PurePosixPath(row["s3MrcFile"] or row["s3OmezarrDir"] or self.run["name"]).name
         if not (mrc or zarr):
             self.warnings.append(f"Tilt series {row['id']} has no file; its images give the run's name as file_name.")
@@ -692,6 +696,7 @@ class RunBuilder:
                     {"link_url": link["link"], "link_type": link["linkType"], "link_name": _text(link["name"])}
                     for link in links
                 ]
+            # Kept where our spelling differs, and where the identifier is of no known kind (None here).
             if annotation["annotated_object"] != row["objectId"]:
                 self.property(annotation, "Annotation", "objectId", row["objectId"])
             self.properties(annotation, "Annotation", row)
