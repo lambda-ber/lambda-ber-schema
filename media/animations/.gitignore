@@ -1,0 +1,7 @@
+# Rendered output: regenerate with the scripts in this folder.
+*.gif
+*.mp4
+# ...except the published example GIFs.
+!examples/*.gif
+# Failure logs from render_all.sh
+logs/
