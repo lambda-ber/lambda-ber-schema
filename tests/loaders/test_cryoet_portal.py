@@ -414,6 +414,18 @@ def test_people_without_an_orcid_are_counted():
     assert warning.startswith("People with no ORCID")
 
 
+@pytest.mark.parametrize("orcid,same_person", [("0000-0002-8402-0134", True), (None, False)])
+def test_a_person_whose_name_is_spelled_two_ways(orcid, same_person):
+    """The ORCID makes them one person. Without it they become two, and the warning says so."""
+    raw = saved(36766)
+    first = raw["AnnotationAuthor"][0]
+    assert (first["name"], first["orcid"]) == ("Mohammadreza Paraan", "0000-0002-8402-0134")
+    first.update(name="M. Paraan", orcid=orcid)
+    before, after = (CryoETPortalLoader().convert(r) for r in (saved(36766), raw))
+    assert len(after.dataset.persons) == len(before.dataset.persons) + (not same_person)
+    assert any(w.startswith("People with no ORCID") for w in after.warnings) is not same_person
+
+
 def test_two_runs_of_a_dataset_share_their_study_level_rows(loaded):
     raw = saved(36766)
     raw["Run"][0].update(id=99, name="another")
