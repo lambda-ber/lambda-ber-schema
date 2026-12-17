@@ -98,11 +98,13 @@ def _matrix(rows: list[list[float]], size: int) -> dict:
 
 def _nested(text: str) -> list:
     """
-    The portal's text for a matrix, {{1,0},{0,1}}, as nested lists. Square brackets work too.
+    The portal's text for a matrix, {{1,0},{0,1}}, as nested lists. Square brackets work too, also mixed.
 
     Example:
         >>> _nested("{{1,0},{0,1}}"), _nested("[[1, 0], [0, 1]]")
         ([[1, 0], [0, 1]], [[1, 0], [0, 1]])
+        >>> _nested("[{1,0},{0,1}]")
+        [[1, 0], [0, 1]]
     """
     if not re.fullmatch(r"[\s\d.,eE+{}\[\]-]+", text):
         raise ValueError(f"Expected a matrix such as {{{{1,0}},{{0,1}}}}, got {text!r}")
@@ -120,8 +122,8 @@ def tilting_scheme(text: str | None) -> str | None:
         ('bidirectional', 'bidirectional')
         >>> tilting_scheme("min to max tilt"), tilting_scheme("simulated")
         ('linear', None)
-        >>> tilting_scheme(None) is None
-        True
+        >>> tilting_scheme(None), tilting_scheme("")
+        (None, None)
     """
     words = re.sub(r"[-_ ]+", "", (text or "").lower())
     if "dosesymmetric" in words:
