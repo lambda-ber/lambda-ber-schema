@@ -500,6 +500,7 @@ def test_rows_the_portal_adds_during_a_fetch_are_fetched_too(monkeypatch):
     for page, count in (([1, 2], 3), ([3, 4], 5), ([5], 5)):
         responses.add(responses.POST, API_URL, json={"data": {
             "rows": [{"id": i} for i in page], "total": {"aggregate": [{"count": count}]}}})
+    # The count grows from 3 to 5 after the first page. That is not an error: all 5 come back.
     rows = CryoETPortalLoader()._rows("Frame", "frames", "runId", [1])
     assert [row["id"] for row in rows] == [1, 2, 3, 4, 5]
 

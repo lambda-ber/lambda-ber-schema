@@ -120,14 +120,14 @@ class CryoETPortalLoader(BaseLoader):
         while True:
             data = self.query(text, ids=ids, limit=PAGE_SIZE, offset=len(rows))
             rows.extend(data["rows"])
-            # Counted again on every page, so that rows the portal adds meanwhile are fetched too.
+            # Each page brings a new count. Rows the portal adds meanwhile raise it, and the next
+            # page fetches them, so only a page that brings nothing more, or too much, is an error.
             aggregate = data["total"]["aggregate"]
             total = aggregate[0]["count"] if aggregate else 0
-            if len(rows) >= total or not data["rows"]:
-                break
-        if len(rows) != total:
-            raise ValueError(f"CryoET Data Portal API returned {len(rows)} of {total} {record} rows")
-        return rows
+            if len(rows) == total:
+                return rows
+            if len(rows) > total or not data["rows"]:
+                raise ValueError(f"CryoET Data Portal API returned {len(rows)} of {total} {record} rows")
 
     def fetch(self, run_id: int) -> dict[str, list[dict]]:
         """Every record of one run, as lists of rows keyed by the API's name for the record."""
