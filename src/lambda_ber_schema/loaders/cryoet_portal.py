@@ -117,13 +117,18 @@ class CryoETPortalLoader(BaseLoader):
             f" total: {query_name}Aggregate(where: {{{key}: {{_in: $ids}}}}) {{ aggregate {{ count }} }} }}"
         )
         rows: list[dict] = []
+        counted = 0
         while True:
             data = self.query(text, ids=ids, limit=PAGE_SIZE, offset=len(rows))
             rows.extend(data["rows"])
             # Each page brings a new count. Rows the portal adds meanwhile raise it, and the next
-            # page fetches them, so only a page that brings nothing more, or too much, is an error.
+            # page fetches them, so that is not an error.
             aggregate = data["total"]["aggregate"]
             total = aggregate[0]["count"] if aggregate else 0
+            if total < counted:
+                # Later rows have moved up, so this page may have skipped one.
+                raise ValueError(f"The CryoET Data Portal removed {record} rows during the fetch; try again")
+            counted = total
             if len(rows) == total:
                 return rows
             if len(rows) > total or not data["rows"]:

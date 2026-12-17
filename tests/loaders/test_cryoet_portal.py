@@ -535,6 +535,17 @@ def test_rows_the_portal_adds_during_a_fetch_are_fetched_too(monkeypatch):
 
 
 @responses.activate
+def test_rows_the_portal_removes_during_a_fetch_are_an_error(monkeypatch):
+    """Of rows 1 to 4, row 1 goes after the first page. Row 3 is then missed, though 3 rows match a count of 3."""
+    monkeypatch.setattr("lambda_ber_schema.loaders.cryoet_portal.PAGE_SIZE", 2)
+    for page, count in (([1, 2], 4), ([4], 3)):
+        responses.add(responses.POST, API_URL, json={"data": {
+            "rows": [{"id": i} for i in page], "total": {"aggregate": [{"count": count}]}}})
+    with pytest.raises(ValueError, match="removed Frame rows during the fetch"):
+        CryoETPortalLoader()._rows("Frame", "frames", "runId", [1])
+
+
+@responses.activate
 def test_load_by_dataset_and_name_and_missing_runs():
     responses.add(responses.POST, API_URL, json={"data": {"runs": []}})
     with pytest.raises(ValueError, match="dataset 10000 has 0 runs named 'nope'"):
