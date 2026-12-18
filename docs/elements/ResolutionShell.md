@@ -505,6 +505,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     - ResolutionShell
     range: QuantityValue
     multivalued: true

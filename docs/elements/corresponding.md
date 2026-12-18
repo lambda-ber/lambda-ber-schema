@@ -3,11 +3,6 @@
 # Slot: corresponding 
 
 
-_Whether this person is a corresponding author for the study_
-
-
-
-
 
 URI: [lambda:corresponding](http://w3id.org/lambda/corresponding)
 Alias: corresponding
@@ -22,6 +17,7 @@ Alias: corresponding
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [SpatialAnnotationPersonAssociation](SpatialAnnotationPersonAssociation.md) | M:N link between SpatialAnnotation and Person with role metadata - who made t... |  no  |
 | [StudyPersonAssociation](StudyPersonAssociation.md) | M:N link between Study and Person with role metadata |  no  |
 
 
@@ -31,7 +27,7 @@ Alias: corresponding
 
 ## Properties
 
-* Range: [Boolean](Boolean.md)
+* Range: [String](String.md)
 
 
 
@@ -40,13 +36,6 @@ Alias: corresponding
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -66,14 +55,11 @@ Alias: corresponding
 <details>
 ```yaml
 name: corresponding
-description: Whether this person is a corresponding author for the study
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: corresponding
-owner: StudyPersonAssociation
 domain_of:
 - StudyPersonAssociation
-range: boolean
+- SpatialAnnotationPersonAssociation
+range: string
 
 ```
 </details>

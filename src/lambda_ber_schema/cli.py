@@ -18,6 +18,7 @@ from lambda_ber_schema.loaders import (
     ANLLambdaLoader,
     BatchLoader,
     EMSLLoader,
+    CryoETPortalLoader,
     MDRepoLoader,
     PDBLoader,
     ResponseCache,
@@ -105,6 +106,46 @@ def _run_with_error_handling(
             err=True,
         )
         raise typer.Exit(1) from exc
+
+
+@etl_app.command("cryoet-portal")
+def etl_cryoet_portal(
+    run: Annotated[str | None, typer.Option("--run", "-r", help="Portal run: 241, RN-241 or 10000/TS_026")] = None,
+    metadata: Annotated[Path | None, typer.Option("--metadata", help="Convert a file saved with --raw-output, offline")] = None,
+    output: Annotated[Path | None, typer.Option("--output", "-o", help="Dataset output (default: stdout)")] = None,
+    format: Annotated[str, typer.Option("--format", "-f", help="yaml or json")] = "yaml",
+    raw_output: Annotated[Path | None, typer.Option("--raw-output", help="Save the portal's records as JSON")] = None,
+    use_cache: Annotated[bool, typer.Option("--cache/--no-cache", help="Cache the portal's records")] = False,
+) -> None:
+    """Load one run of the Biohub CryoET Data Portal: metadata only, no images.
+
+    Example: lambda-ber-schema etl cryoet-portal --run 10000/TS_026 --output dataset.yaml
+    """
+    if (run is None) == (metadata is None):
+        raise typer.BadParameter("Specify exactly one of --run and --metadata")
+    if format.lower() not in {"yaml", "json"}:
+        raise typer.BadParameter("Format must be yaml or json")
+    paths = [p.resolve() for p in (metadata, output, raw_output) if p is not None]
+    if len(paths) != len(set(paths)):
+        raise typer.BadParameter("Input, output and raw-output paths must be distinct")
+    loader = CryoETPortalLoader(cache=ResponseCache(enabled=use_cache))
+    name = run or str(metadata)
+    result = _run_with_error_handling(
+        lambda: loader.load(run) if run else loader.convert(json.loads(metadata.read_text())),
+        http_error_message=lambda status: f"Error: the CryoET Data Portal request for {name} failed{status}",
+        value_error_message=lambda exc: f"Error: {exc}",
+        unexpected_error_message=lambda exc: f"Error: could not load {name} ({exc})",
+    )
+    for warning in result.warnings:
+        typer.echo(f"Warning: {warning}", err=True)
+    if raw_output:
+        raw_output.write_text(json.dumps(result.raw_data, ensure_ascii=False) + "\n")
+    content = _serialize_dataset(result.dataset, format)
+    if output:
+        output.write_text(content)
+        typer.echo(f"Wrote output to: {output}", err=True)
+    else:
+        typer.echo(content)
 
 
 @etl_app.command("mdrepo")
@@ -749,7 +790,7 @@ def etl_list(
     source: Annotated[
         str,
         typer.Argument(
-            help="Data source: pdb, sasbdb, simplescattering, emsl, ssrl-mx, anl-lambda"),
+            help="Data source: pdb, sasbdb, simplescattering, emsl, ssrl-mx, anl-lambda, cryoet-portal"),
     ],
     molecular_type: Annotated[
         str | None,
@@ -780,6 +821,11 @@ def etl_list(
         typer.Option("--pi-name",
                      help="Principal investigator name, partial match (anl-lambda only)"),
     ] = None,
+    dataset_id: Annotated[
+        int | None,
+        typer.Option("--dataset",
+                     help="Portal dataset number whose runs to list (cryoet-portal only)"),
+    ] = None,
     limit: Annotated[
         int,
         typer.Option("--limit", "-n",
@@ -804,6 +850,8 @@ def etl_list(
         lambda-ber-schema etl list ssrl-mx --directory /path/to/snapshots
 
         lambda-ber-schema etl list anl-lambda --protein-name kinase --limit 10
+
+        lambda-ber-schema etl list cryoet-portal --dataset 10000
     """
     source_lower = source.lower()
 
@@ -854,10 +902,22 @@ def etl_list(
                 f"Error: unexpected failure listing ANL LAMBDA experiments ({exc})"
             ),
         )
+    elif source_lower == "cryoet-portal":
+        loader = CryoETPortalLoader()
+        entries = _run_with_error_handling(
+            lambda: loader.list_entries(dataset_id=dataset_id, limit=limit),
+            http_error_message=lambda status_msg: (
+                f"Error: failed to list CryoET Data Portal runs{status_msg}"
+            ),
+            value_error_message=lambda exc: f"Error: {exc}",
+            unexpected_error_message=lambda exc: (
+                f"Error: unexpected failure listing CryoET Data Portal runs ({exc})"
+            ),
+        )
     else:
         typer.echo(
             f"Unknown source: {source}. Available: pdb, sasbdb, simplescattering, emsl, "
-            "ssrl-mx, anl-lambda",
+            "ssrl-mx, anl-lambda, cryoet-portal",
             err=True,
         )
         raise typer.Exit(1)

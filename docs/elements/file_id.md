@@ -17,8 +17,11 @@ Alias: file_id
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [WorkflowOutputAssociation](WorkflowOutputAssociation.md) | Links output DataFiles to WorkflowRun |  no  |
+| [AnnotationFileReconstructionAssociation](AnnotationFileReconstructionAssociation.md) | M:N link between an annotation's DataFile and the reconstruction whose coordi... |  no  |
 | [WorkflowInputAssociation](WorkflowInputAssociation.md) | Links input DataFiles to WorkflowRun |  no  |
+| [WorkflowOutputAssociation](WorkflowOutputAssociation.md) | Links output DataFiles to WorkflowRun |  no  |
+| [TiltSeries](TiltSeries.md) | One tilt series: the stack of images of one specimen area recorded over a ran... |  no  |
+| [AnnotationShapeFileAssociation](AnnotationShapeFileAssociation.md) | M:N link between AnnotationShape and the DataFile that holds its geometry |  no  |
 
 
 
@@ -57,8 +60,11 @@ Alias: file_id
 name: file_id
 alias: file_id
 domain_of:
+- TiltSeries
 - WorkflowInputAssociation
 - WorkflowOutputAssociation
+- AnnotationShapeFileAssociation
+- AnnotationFileReconstructionAssociation
 range: string
 
 ```

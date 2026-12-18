@@ -1,0 +1,29 @@
+{
+  "source": "Biohub CryoET Data Portal",
+  "license": "CC0-1.0",
+  "api": "https://graphql.cryoetdataportal.czscience.com/graphql",
+  "runs": {
+    "241": {
+      "url": "https://cryoetdataportal.czscience.com/runs/241",
+      "retrieved": "2026-12-16",
+      "example": null,
+      "sha256": "9f54159f7f3c3c8d3127b8c36e0b5e0b4991e15f9ed0b80d869e52fb7691c82a",
+      "warnings": [
+        "People with no ORCID, told apart by the spelling of their names: 5",
+        "Phase shifts of 0 left out, since no phase plate is named: 44",
+        "Recorded movies matched to no image in a tilt-series stack, kept as Movie rows: 7",
+        "Object counts of 0 left out, on annotations with no points: 10"
+      ]
+    },
+    "36766": {
+      "url": "https://cryoetdataportal.czscience.com/runs/36766",
+      "retrieved": "2026-12-16",
+      "example": "tests/data/valid/Dataset-cryoet-portal-multi-tomogram.yaml",
+      "sha256": "9c72bfd1529cef8f9781026d360193de9b9c2728896ffba65351585ba9303a6d",
+      "warnings": [
+        "Alignment 38140 names no tilt series; the run's only one is used.",
+        "Object counts of 0 left out, on annotations with no points: 1"
+      ]
+    }
+  }
+}

@@ -57,6 +57,7 @@ Alias: defocus_u
 | ---  | ---  |
 | self | lambda:defocus_u |
 | native | lambda:defocus_u |
+| close | cdp:PerSectionParameters.major_defocus |
 
 
 
@@ -69,6 +70,8 @@ name: defocus_u
 description: Defocus U, typically specified in micrometers. Data providers may specify
   alternative units by including the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:PerSectionParameters.major_defocus
 rank: 1000
 alias: defocus_u
 owner: Micrograph

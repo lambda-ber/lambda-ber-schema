@@ -182,8 +182,17 @@ prefixes:
   CDPO: http://purl.obolibrary.org/obo/CDPO_
   MONDO: http://purl.obolibrary.org/obo/MONDO_
   HsapDv: http://purl.obolibrary.org/obo/HsapDv_
+  MmusDv: http://purl.obolibrary.org/obo/MmusDv_
+  WBls: http://purl.obolibrary.org/obo/WBls_
+  WBbt: http://purl.obolibrary.org/obo/WBbt_
+  BTO: http://purl.obolibrary.org/obo/BTO_
+  PATO: http://purl.obolibrary.org/obo/PATO_
   CVCL: https://www.cellosaurus.org/CVCL_
   nsls2: https://github.com/NSLS2/BER-LAMBDA/
+  # Schema behind the Biohub CryoET Data Portal's API. The portal gives its classes no web addresses, so
+  # this points at the schema file; the part after # is Class.attribute or enum.value as written there.
+  # Names checked against commit 9168f0e (2026-12-07); see loaders/cryoet_portal_fields.json.
+  cdp: https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#
   imgCIF: https://github.com/dials/cbflib/blob/main/doc/cif_img_1.8.6.dic#
   mmCIF: http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/
   IHMCIF: https://mmcif.wwpdb.org/dictionaries/mmcif_ihm_ext.dic/Items/
@@ -305,12 +314,17 @@ classes:
         range: string
         exact_mappings:
           - mmCIF:_pdbx_database_status.recvd_initial_deposition_date
+          - cdp:Dataset.deposition_date
       release_date:
         description: "Date the archive first made the dataset public (YYYY-MM-DD)"
         range: string
+        exact_mappings:
+          - cdp:Dataset.release_date
       last_revision_date:
         description: "Date of the archive's most recent revision of the dataset (YYYY-MM-DD)"
         range: string
+        exact_mappings:
+          - cdp:Dataset.last_modified_date
       revision:
         description: >-
           The archive's version label for the dataset as loaded, so a reload can tell whether the
@@ -793,6 +807,8 @@ classes:
         description: "Coarse kind of sample, a one-word summary. The detail is in SampleComponent."
         range: SampleTypeEnum
         required: true
+        close_mappings:
+          - cdp:Dataset.sample_type
       molecular_composition:
         description: "Free-text description of molecular composition including sequences, modifications, ligands. The structured form is the SampleComponent rows for the sample."
         range: MolecularComposition
@@ -817,17 +833,25 @@ classes:
       organism:
         description: "Source organism for the sample (e.g., NCBITaxon:3702 for Arabidopsis thaliana)"
         range: OntologyTerm
+        close_mappings:
+          - cdp:Dataset.organism_taxid
       anatomy:
         description: "Anatomical part or tissue (e.g., UBERON:0008945 for leaf)"
         range: OntologyTerm
+        close_mappings:
+          - cdp:Dataset.tissue_id
       cell_type:
         description: "Cell type if applicable (e.g., CL:0000057 for fibroblast)"
         range: OntologyTerm
+        close_mappings:
+          - cdp:Dataset.cell_type_id
       strain_or_cell_line:
         description: "Strain or cell line the sample itself was taken from, for a cellular or tissue sample (e.g., CVCL:0030 for HeLa, or a strain-level NCBITaxon term). Use a Cellosaurus CURIE for a cell line where one exists."
         range: OntologyTerm
         comments:
           - "This is the imaged material. The host used to express a recombinant protein is SamplePreparation.host_strain_or_cell_line."
+        close_mappings:
+          - cdp:Dataset.cell_strain_id
       cellular_component:
         description: "The part of the cell this sample consists of or was prepared to target, as a GO cellular component term. Examples: GO:0005739 (mitochondrion) for a preparation of purified mitochondria, or GO:0005634 (nucleus) for cells milled so the lamellae pass through the nucleus."
         range: OntologyTerm
@@ -835,12 +859,24 @@ classes:
           - "A property of the whole sample, set when it is prepared. It does not identify anything picked, segmented or otherwise located in an image: a picked ribosome or a segmented membrane is a finding about one image, not a description of the sample, and belongs in a SpatialAnnotation."
           - "Leave it unset for a purified protein or complex, and for whole cells or tissue imaged without targeting a particular compartment; sample_type: cell or tissue already says what the sample is."
           - "Corresponds to cell_component on a Biohub CryoET Data Portal dataset."
+        exact_mappings:
+          - cdp:Dataset.cell_component_id
       development_stage:
         description: "Developmental stage of the organism the sample was taken from (e.g., an HsapDv or UBERON stage term)."
         range: OntologyTerm
-      disease:
-        description: "Disease or condition of the organism the sample was taken from, as a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease)."
+        exact_mappings:
+          - cdp:Dataset.development_stage_ontology_id
+      condition:
+        description: >-
+          State of health of the organism or cells the sample was taken from: a disease, as a MONDO term
+          where one exists (MONDO:0004975 for Alzheimer disease), or PATO:0000461 where the source says it
+          was normal.
         range: OntologyTerm
+        comments:
+          - "A value here does not by itself mean a disease. Leave it unset when the source says nothing: unset means not stated, and PATO:0000461 means stated to be normal."
+          - "For a cell line taken from a tumour, this is the tumour's disease. Treatments, buffers and temperatures are not conditions in this sense: they belong in the sample preparation, buffer_composition and storage_conditions."
+        exact_mappings:
+          - cdp:Dataset.disease_ontology_id
       parent_sample_id:
         description: "Reference to parent sample for derivation tracking"
         range: Sample
@@ -1485,6 +1521,10 @@ classes:
         range: string
       protocol_description:
         description: "Detailed protocol description"
+        close_mappings:
+          - cdp:Dataset.sample_preparation
+          - cdp:Dataset.grid_preparation
+          - cdp:Dataset.other_setup
       protocol_references:
         description: >-
           Where the protocol this preparation followed is published or hosted, as a DOI CURIE
@@ -1697,6 +1737,8 @@ classes:
           - mmCIF:_em_imaging.accelerating_voltage
         comments:
           - "This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.accelerating_voltage."
+        close_mappings:
+          - cdp:Tiltseries.acceleration_voltage
       cs_corrector:
         description: "Spherical aberration corrector present"
         range: boolean
@@ -1720,11 +1762,14 @@ classes:
         range: string
         comments:
           - "Examples: Gatan, ThermoFisher Scientific, DirectElectron"
+        exact_mappings:
+          - cdp:Tiltseries.camera_manufacturer
       detector_model:
         description: "Detector model (e.g., K3, Falcon 4i, DE-64)"
         range: string
         exact_mappings:
           - mmCIF:_em_image_recording.film_or_detector_model
+          - cdp:Tiltseries.camera_model
         comments:
           - "Examples: K3 BioQuantum, Falcon 4i, DE-64"
       detector_mode:
@@ -1754,6 +1799,7 @@ classes:
         inlined: true
         exact_mappings:
           - mmCIF:_em_imaging.nominal_cs
+          - cdp:Tiltseries.spherical_aberration_constant
         comments:
           - "This is the instrument's capability or default. Record the value actually used in a session on ExperimentRun.cs."
       c2_aperture:
@@ -1771,6 +1817,8 @@ classes:
       phase_plate_type:
         description: "Type of phase plate if present"
         range: string
+        exact_mappings:
+          - cdp:Tiltseries.microscope_phase_plate
       energy_filter_present:
         description: "Whether energy filter is present"
         range: boolean
@@ -1780,6 +1828,8 @@ classes:
       energy_filter_model:
         description: "Energy filter model"
         range: string
+        close_mappings:
+          - cdp:Tiltseries.microscope_energy_filter
       energy_filter_slit_width:
         description: "Energy filter slit width in eV"
         range: QuantityValue
@@ -2421,6 +2471,8 @@ classes:
       acquisition_software:
         description: "Acquisition software used (e.g., SerialEM, EPU, Leginon)"
         range: string
+        exact_mappings:
+          - cdp:Tiltseries.data_acquisition_software
       acquisition_software_version:
         description: "Version of acquisition software"
         range: string
@@ -3034,8 +3086,13 @@ classes:
       One tilt series: the stack of images of one specimen area recorded over a range of stage tilts,
       from which a tomogram is reconstructed. An experiment run (a session) can hold several. The
       images in it point back with Image2D.tilt_series_id.
+    exact_mappings:
+      - cdp:Tiltseries
     comments:
       - "Corresponds to a Biohub CryoET Data Portal Tiltseries; the portal Run it belongs to (one imaging location) is recorded in run_name."
+    slots:
+      - additional_metrics
+      - additional_properties
     attributes:
       experiment_id:
         description: "The experiment run (data collection session) during which this tilt series was acquired"
@@ -3044,6 +3101,8 @@ classes:
       run_name:
         description: "Name the source gives the imaging location or run this tilt series belongs to, such as a portal run name (e.g., TS_026)"
         range: string
+        exact_mappings:
+          - cdp:Run.name
       acquisition:
         description: "How the tilt series was collected: tilt range, increment, scheme, axis and dose"
         range: TiltSeriesAcquisition
@@ -3059,45 +3118,65 @@ classes:
         inlined: true
         comments:
           - "Corresponds to pixel_spacing on a portal Tiltseries."
+        exact_mappings:
+          - cdp:Tiltseries.pixel_spacing
       dimensions_x:
         description: "Width of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Tiltseries.size_x
       dimensions_y:
         description: "Height of each image in the stack, typically specified in pixels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Tiltseries.size_y
       dimensions_z:
         description: "Number of images in the stack file, typically specified in images. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         comments:
           - "Counts what the file holds, which can be fewer than acquisition.number_of_tilt_images when tilts were discarded before deposition."
+        exact_mappings:
+          - cdp:Tiltseries.size_z
       binning_from_frames:
         description: "Binning factor applied going from the recorded movie frames to the images in this tilt series (1 for unbinned)"
         range: float
         minimum_value: 1
         comments:
           - "A float because the portal's is, but a factor below 1 would mean the stack was upsampled from the frames."
+        exact_mappings:
+          - cdp:Tiltseries.binning_from_frames
       aligned_tilt_series_binning:
         description: "Binning factor of the aligned tilt series derived from this one, where the source reports it"
         range: integer
         minimum_value: 1
+        exact_mappings:
+          - cdp:Tiltseries.aligned_tiltseries_binning
       is_aligned:
         description: "Whether the images in this stack have already been aligned to one another"
         range: boolean
+        exact_mappings:
+          - cdp:Tiltseries.is_aligned
       tilt_series_quality:
         description: "The authors' rating of this tilt series relative to others in the same dataset, from 1 (worst) to 5 (best)"
         range: integer
         minimum_value: 1
         maximum_value: 5
+        exact_mappings:
+          - cdp:Tiltseries.tilt_series_quality
       microscope_image_corrector:
         description: "Image corrector setup used for this tilt series, where there was one"
         range: string
+        exact_mappings:
+          - cdp:Tiltseries.microscope_image_corrector
       related_empiar_entry:
         description: "EMPIAR entry the raw data for this tilt series was deposited in (e.g., EMPIAR-10988)"
         range: string
         pattern: "^EMPIAR-\\d+$"
+        exact_mappings:
+          - cdp:Tiltseries.related_empiar_entry
 
   TiltSeriesAcquisition:
     is_a: AttributeGroup
@@ -3111,6 +3190,8 @@ classes:
       tilting_scheme:
         description: "Stage tilting scheme used to collect the tilt series"
         range: TiltingSchemeEnum
+        close_mappings:
+          - cdp:Tiltseries.tilting_scheme
       tilt_angle_min:
         description: "Lowest (most negative) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -3118,6 +3199,7 @@ classes:
         exact_mappings:
           - mmCIF:_em_imaging.tilt_angle_min
           - mmCIF:_em_tomography.axis1_min_angle
+          - cdp:Tiltseries.tilt_min
       tilt_angle_max:
         description: "Highest (most positive) tilt angle in the tilt series, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -3125,16 +3207,20 @@ classes:
         exact_mappings:
           - mmCIF:_em_imaging.tilt_angle_max
           - mmCIF:_em_tomography.axis1_max_angle
+          - cdp:Tiltseries.tilt_max
       tilt_angle_increment:
         description: "Tilt angle increment between successive tilt steps, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         exact_mappings:
           - mmCIF:_em_tomography.axis1_angle_increment
+          - cdp:Tiltseries.tilt_step
       tilt_axis_angle:
         description: "In-plane azimuth of the tilt axis relative to the detector x-axis, typically specified in degrees. Required for tilt series alignment and reconstruction."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Tiltseries.tilt_axis
       number_of_tilt_images:
         description: "Number of images collected in the tilt series"
         range: QuantityValue
@@ -3156,6 +3242,8 @@ classes:
         inlined: true
         comments:
           - "Corresponds to total_flux on a portal Tiltseries."
+        exact_mappings:
+          - cdp:Tiltseries.total_flux
       dual_tilt_axis_rotation:
         description: "Rotation between the two tilt axes in a dual-axis acquisition, typically specified in degrees. Omit for the far more common single-axis case."
         range: QuantityValue
@@ -3169,10 +3257,15 @@ classes:
       One alignment of a tilt series: the transforms that register its images to a common frame so
       a tomogram can be reconstructed. A tilt series can have several, and each tomogram names the
       one it was reconstructed from in Tomogram.alignment_id.
+    exact_mappings:
+      - cdp:Alignment
     comments:
       - "Corresponds to a Biohub CryoET Data Portal Alignment. Its per-section parameters are TiltSeriesAlignmentParameters rows that name this alignment in alignment_id."
       - "The portal's alignment sidecar also gives a format (e.g., IMOD): record the producing tool in software_name and the file conventions in the file_format of the files in file_ids."
       - "The CETS standard (TomoBabel) models an alignment as an ordered sequence of transforms between named coordinate systems, and its core Affine is 3x3, so the 4x4 matrix here does not map onto it directly. A CETS mapping is left until its converter profiles settle; see docs/background/tomobabel-cets.md."
+    slots:
+      - additional_metrics
+      - additional_properties
     attributes:
       tilt_series_id:
         description: "The tilt series this alignment registers"
@@ -3181,9 +3274,13 @@ classes:
       alignment_type:
         description: "Whether only a rigid alignment of each image is available (global_alignment) or a non-rigid one too (local_alignment)"
         range: AlignmentTypeEnum
+        exact_mappings:
+          - cdp:Alignment.alignment_type
       alignment_method:
         description: "What the alignment was computed from"
         range: AlignmentMethodEnum
+        exact_mappings:
+          - cdp:Alignment.alignment_method
       software_name:
         description: "Software that produced the alignment (e.g., IMOD, AreTomo)"
         range: string
@@ -3200,48 +3297,68 @@ classes:
         inlined: true
         comments:
           - "Corresponds to volume_x_dimension (and _y, _z) on a portal Alignment. The portal's class text says voxels, but its fields and data are in Angstroms: TS_026's 12940.8 is its tomogram's 960 voxels times 13.48 Angstroms."
+        exact_mappings:
+          - cdp:Alignment.volume_x_dimension
       volume_dimension_y:
         description: "Size along y of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Alignment.volume_y_dimension
       volume_dimension_z:
         description: "Size along z of the volume this alignment reconstructs into, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Alignment.volume_z_dimension
       volume_offset_x:
         description: "Shift along x of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         comments:
           - "Corresponds to volume_x_offset (and _y, _z) on a portal Alignment, which describes it as relative to the canonical tomogram."
+        exact_mappings:
+          - cdp:Alignment.volume_x_offset
       volume_offset_y:
         description: "Shift along y of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Alignment.volume_y_offset
       volume_offset_z:
         description: "Shift along z of the reconstruction volume, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Alignment.volume_z_offset
       x_rotation_offset:
         description: "Additional rotation of the reconstruction volume about its x-axis, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Alignment.x_rotation_offset
       tilt_offset:
         description: "Additional tilt offset, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Alignment.tilt_offset
       affine_transformation_matrix:
         description: "A 4x4 homogeneous affine transformation of the volume, such as the flip or rotation the portal records for an author-submitted tomogram. Omitted means none was recorded; the portal's default is the identity."
         range: Matrix4x4
         inlined: true
         comments:
           - "Copied as the source gives it. Neither the portal nor this schema fixes the direction of the mapping, the axis order, the origin or the handedness, so two matrices from different sources are not comparable on their values alone."
+        close_mappings:
+          - cdp:Alignment.affine_transformation_matrix
 
   TiltSeriesAlignmentParameters:
     description: >-
       The alignment parameters for one image of an aligned tilt series: its in-plane shift and
       rotation, and the tilt angle the alignment used. One row per image, keyed by the alignment and
       the image's tilt_index.
+    exact_mappings:
+      - cdp:PerSectionAlignmentParameters
     comments:
       - "Corresponds to a Biohub CryoET Data Portal PerSectionAlignmentParameters, whose z_index is tilt_index here."
       - "The portal's core schema also lists a per-section beam_tilt; its API and the TS_026 data do not carry one, so neither does this class."
@@ -3257,30 +3374,42 @@ classes:
         range: integer
         required: true
         minimum_value: 0
+        exact_mappings:
+          - cdp:PerSectionAlignmentParameters.z_index
       x_offset:
         description: "In-plane shift along x of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:PerSectionAlignmentParameters.x_offset
       y_offset:
         description: "In-plane shift along y of this image, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:PerSectionAlignmentParameters.y_offset
       in_plane_rotation:
         description: "In-plane rotation of this image, as a 2x2 rotation matrix"
         range: Matrix2x2
         inlined: true
         comments:
           - "A matrix, as in the portal's core schema and its data; the portal's API slot text calls it an angle in degrees. In TS_026 it encodes a rotation of about 85 degrees, close to the tilt-axis angle, so it is not a small correction."
+        close_mappings:
+          - cdp:PerSectionAlignmentParameters.in_plane_rotation
       volume_x_rotation:
         description: "Rotation about the x-axis for this image, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:PerSectionAlignmentParameters.volume_x_rotation
       alignment_tilt_angle:
         description: "Tilt angle of this image as the alignment used it, refined or as given to the alignment, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         comments:
           - "Corresponds to tilt_angle on a portal PerSectionAlignmentParameters. Image2D.tilt_angle is the nominal angle the microscope reported; this one belongs to the alignment, and tomograms reconstructed from different alignments may use different values."
+        exact_mappings:
+          - cdp:PerSectionAlignmentParameters.tilt_angle
 
   Matrix4x4:
     description: >-
@@ -3437,16 +3566,22 @@ classes:
         comments:
           - "This is the raw angle the microscope reported. The refined angle from tilt-series alignment belongs with the alignment, not here."
           - "For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt instead."
+        exact_mappings:
+          - cdp:PerSectionParameters.raw_angle
       tilt_index:
         description: "Zero-based position of this image in the tilt-series stack, as ordered in the stack file (usually by tilt angle, not by acquisition time)."
         range: integer
         minimum_value: 0
         comments:
           - "Use acquisition_order for the order in which the tilts were collected; in a dose-symmetric scheme the two differ."
+        exact_mappings:
+          - cdp:PerSectionParameters.z_index
       acquisition_order:
         description: "Position of this image in the order of acquisition within its tilt series, starting at 0 for the first image collected."
         range: integer
         minimum_value: 0
+        exact_mappings:
+          - cdp:Frame.acquisition_order
       accumulated_dose:
         description: "Electron dose the specimen had received before this image was acquired, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
@@ -3454,6 +3589,8 @@ classes:
         comments:
           - "Prior dose only, excluding this image's own exposure (recorded in dose), as in the SerialEM mdoc PriorRecordDose field. It is the input to dose weighting of the tilt series."
           - "Some sources report a cumulative dose that includes the current exposure; subtract the image's own dose when converting from them."
+        exact_mappings:
+          - cdp:Frame.accumulated_dose
 
   Image3D:
     is_a: Image
@@ -3470,6 +3607,8 @@ classes:
         description: "Voxel size, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        close_mappings:
+          - cdp:Tomogram.voxel_spacing
       reconstruction_method:
         description: "Method used for 3D reconstruction"
 
@@ -3541,6 +3680,8 @@ classes:
         description: "Total electron dose in e-/Angstrom^2"
         range: QuantityValue
         inlined: true
+        close_mappings:
+          - cdp:Frame.exposure_dose
       origin_movie_id:
         description: "Reference to original movie file"
         range: string
@@ -3549,18 +3690,26 @@ classes:
         description: "Defocus U, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        close_mappings:
+          - cdp:PerSectionParameters.major_defocus
       defocus_v:
         description: "Defocus V, typically specified in micrometers. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        close_mappings:
+          - cdp:PerSectionParameters.minor_defocus
       astigmatism_angle:
         description: "Astigmatism angle, typically specified in degrees. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:PerSectionParameters.astigmatic_angle
       resolution_fit_limit:
         description: "Resolution fit limit, typically specified in Angstroms. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:PerSectionParameters.max_resolution
       ctf_quality_score:
         description: "CTF estimation quality score"
         range: QuantityValue
@@ -3571,15 +3720,22 @@ classes:
         inlined: true
         comments:
           - "Omit when no phase plate was used and the fit did not estimate a phase shift."
+        exact_mappings:
+          - cdp:PerSectionParameters.phase_shift
 
   Tomogram:
     is_a: Image3D
     description: >-
       A 3D volume reconstructed from an aligned tilt series. One tilt series can yield several, such
       as a raw and a denoised tomogram, or tomograms from its even and odd frames.
+    exact_mappings:
+      - cdp:Tomogram
     comments:
       - "Corresponds to a Biohub CryoET Data Portal Tomogram. Its size and voxel spacing are dimensions_x/y/z and voxel_size, inherited from Image and Image3D."
       - "In a Dataset, write `image_type: Tomogram` on the entry in images."
+    slots:
+      - additional_metrics
+      - additional_properties
     attributes:
       tilt_series_id:
         description: "The tilt series this tomogram was reconstructed from"
@@ -3592,38 +3748,58 @@ classes:
         range: TomogramReconstructionMethodEnum
         comments:
           - "Image3D.reconstruction_method is free text; a Tomogram takes a value from the enum."
+        exact_mappings:
+          - cdp:Tomogram.reconstruction_method
       reconstruction_software:
         description: "Software used for reconstruction (e.g., IMOD, AreTomo)"
         range: string
+        exact_mappings:
+          - cdp:Tomogram.reconstruction_software
       fiducial_alignment_status:
         description: "Whether the alignment the tomogram was reconstructed from used fiducial markers"
         range: FiducialAlignmentStatusEnum
+        exact_mappings:
+          - cdp:Tomogram.fiducial_alignment_status
       processing:
         description: "Processing applied after reconstruction"
         range: TomogramProcessingEnum
+        exact_mappings:
+          - cdp:Tomogram.processing
       processing_software:
         description: "Software used for that processing, where there was any"
         range: string
+        exact_mappings:
+          - cdp:Tomogram.processing_software
       ctf_corrected:
         description: "Whether the tomogram was corrected for the contrast transfer function"
         range: boolean
+        exact_mappings:
+          - cdp:Tomogram.ctf_corrected
       offset_x:
         description: "Offset along x of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
         comments:
           - "The portal reports offsets as whole pixels; record them with unit voxels."
+        exact_mappings:
+          - cdp:Tomogram.offset_x
       offset_y:
         description: "Offset along y of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Tomogram.offset_y
       offset_z:
         description: "Offset along z of this tomogram relative to the canonical tomogram of its tilt series (the portal run), typically specified in voxels. Data providers may specify alternative units by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Tomogram.offset_z
       is_author_submitted:
         description: "Whether the dataset's authors deposited this tomogram, as opposed to an archive or portal reconstructing it from the deposited tilt series"
         range: boolean
+        exact_mappings:
+          - cdp:Tomogram.is_author_submitted
 
   FTIRImage:
     is_a: Image
@@ -3772,6 +3948,8 @@ classes:
 
   SpatialAnnotation:
     is_a: NamedThing
+    exact_mappings:
+      - cdp:Annotation
     slots:
       - additional_metrics
       - additional_properties
@@ -3796,22 +3974,32 @@ classes:
         comments:
           - "Only the CURIE is stored; write the term's name in object_name."
           - "Portal identifiers are normalized to this schema's prefixes: UniProtKB:P03630 becomes uniprot:P03630, and PDB-7BLG becomes pdb:7BLG. Where the source's own spelling has to be kept, put it in additional_properties."
+        close_mappings:
+          - cdp:Annotation.object_id
       object_name:
         description: "Name of the kind of object located, as the annotator gave it (e.g., cytosolic ribosome, membrane, microtubule)"
         range: string
         required: true
+        exact_mappings:
+          - cdp:Annotation.object_name
       object_description:
         description: "Anything about the located objects that the name and state do not say"
         range: string
+        exact_mappings:
+          - cdp:Annotation.object_description
       object_state:
         description: "State of the located objects, where the annotation distinguishes one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)"
         range: string
+        exact_mappings:
+          - cdp:Annotation.object_state
       object_count:
         description: "Number of objects located. 0 means they were looked for and none were found. Omit it when they were not counted, as for a mask of all membrane."
         range: integer
         minimum_value: 0
         comments:
           - "The portal gives 0 for many masks, such as TS_026's membrane. That is read here as not counted rather than none found, so leave the field out instead of copying a 0 that comes with a mask."
+        exact_mappings:
+          - cdp:Annotation.object_count
       sample_component_id:
         description: >-
           The constituent of the sample that the located objects are, where the sample's inventory
@@ -3822,12 +4010,18 @@ classes:
       method_type:
         description: "How far the annotation was made by hand or by software"
         range: AnnotationMethodTypeEnum
+        exact_mappings:
+          - cdp:Annotation.method_type
       method_description:
         description: "How the annotation was made, in words (e.g., template matching followed by visual filtering)"
         range: string
+        exact_mappings:
+          - cdp:Annotation.annotation_method
       software_name:
         description: "Software used to make the annotation"
         range: string
+        exact_mappings:
+          - cdp:Annotation.annotation_software
       workflow_id:
         description: "The workflow run that produced this annotation, such as a segmentation, template_matching or particle_picking run"
         range: WorkflowRun
@@ -3841,19 +4035,27 @@ classes:
       ground_truth_status:
         description: "Whether the annotator considers this annotation ground truth"
         range: boolean
+        exact_mappings:
+          - cdp:Annotation.ground_truth_status
       confidence_precision:
         description: "Share of the located objects that are truly the object, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Annotation.confidence_precision
       confidence_recall:
         description: "Share of the true objects that were located, typically specified as a percentage (0-100). Data providers may specify as a decimal fraction by including the unit in the QuantityValue."
         range: QuantityValue
         inlined: true
+        exact_mappings:
+          - cdp:Annotation.confidence_recall
       ground_truth_used:
         description: "What the precision and recall were measured against: another annotation, a file, or the authors' own estimate"
         range: string
         comments:
           - "The portal defines this as a filename, but its published values are text such as \"author estimation\"."
+        exact_mappings:
+          - cdp:Annotation.ground_truth_used
       annotation_version:
         description: "Version of the annotation, as its source gives it (e.g., 1.0)"
         range: string
@@ -3861,6 +4063,8 @@ classes:
   AnnotationMethodLink:
     is_a: AttributeGroup
     description: "A link to a resource for an annotation method: its code, trained model, documentation or website"
+    exact_mappings:
+      - cdp:AnnotationMethodLink
     comments:
       - "Corresponds to a Biohub CryoET Data Portal AnnotationMethodLink."
     attributes:
@@ -3868,14 +4072,20 @@ classes:
         description: "Address of the resource"
         range: uri
         required: true
+        exact_mappings:
+          - cdp:AnnotationMethodLink.link
       link_type:
         description: "What the link points at"
         range: AnnotationMethodLinkTypeEnum
+        exact_mappings:
+          - cdp:AnnotationMethodLink.link_type
       link_name:
         description: "Readable name for the link (e.g., DeePiCt on GitHub)"
         range: string
         comments:
           - "Corresponds to custom_name in the portal's annotation metadata files."
+        exact_mappings:
+          - cdp:AnnotationMethodLink.name
 
   AnnotationShape:
     is_a: NamedThing
@@ -3883,6 +4093,8 @@ classes:
       One geometric representation of a spatial annotation. An annotation can have several, such as
       the same ribosomes as oriented points and as an instance mask. The coordinates or voxels are in
       the files linked by AnnotationShapeFileAssociation.
+    exact_mappings:
+      - cdp:AnnotationShape
     comments:
       - "Corresponds to a Biohub CryoET Data Portal AnnotationShape."
     attributes:
@@ -3894,6 +4106,8 @@ classes:
         description: "Kind of geometry"
         range: AnnotationShapeTypeEnum
         required: true
+        exact_mappings:
+          - cdp:AnnotationShape.shape_type
 
   OntologyTerm:
     is_a: NamedThing
@@ -5429,8 +5643,6 @@ classes:
     description: >-
       M:N link between Study and Person with role metadata. This is where authorship and
       responsibility for a body of work live - principal investigator, author, curator.
-    comments:
-      - "There is no primary_author slot here, unlike SpatialAnnotationPersonAssociation. The Biohub CryoET Data Portal marks primary authors of datasets too (DatasetAuthor.primary_author_status), and that flag is not carried yet. Do not stand in author_position 1 for it, since a dataset can have several primary authors."
     attributes:
       study_id:
         description: "Reference to the study"
@@ -5448,9 +5660,20 @@ classes:
           Position in the author list, where authorship order is meaningful. 1 is first author.
           Absent when the source does not state an order; do not invent one.
         range: integer
+        exact_mappings:
+          - cdp:DatasetAuthor.author_list_order
       corresponding:
         description: "Whether this person is a corresponding author for the study"
         range: boolean
+        exact_mappings:
+          - cdp:DatasetAuthor.corresponding_author_status
+      primary_author:
+        description: "Whether the source names this person as one of the main contributors to the study"
+        range: boolean
+        comments:
+          - "Corresponds to the portal's primary_author_status. Not the same as author_position 1: a portal dataset can name several primary authors."
+        exact_mappings:
+          - cdp:DatasetAuthor.primary_author_status
 
   ExperimentPersonAssociation:
     description: >-
@@ -5509,14 +5732,20 @@ classes:
           Position in the annotation's author list. 1 is first author. Absent when the source does
           not state an order; do not invent one.
         range: integer
+        exact_mappings:
+          - cdp:AnnotationAuthor.author_list_order
       corresponding:
         description: "Whether this person is a corresponding author for the annotation"
         range: boolean
+        exact_mappings:
+          - cdp:AnnotationAuthor.corresponding_author_status
       primary_author:
         description: "Whether this person is one of the main people who made the annotation"
         range: boolean
         comments:
           - "Corresponds to the portal's primary_author_status. Not the same as author_position 1: some portal annotations name eight primary authors."
+        exact_mappings:
+          - cdp:AnnotationAuthor.primary_author_status
 
   AnnotationShapeFileAssociation:
     description: >-
@@ -5594,6 +5823,8 @@ classes:
           Study.proposal_id, which is the facility's beamtime allocation rather than the funding
           that paid for the science.
         range: string
+        exact_mappings:
+          - cdp:DatasetFunding.grant_id
 
   PersonOrganizationAssociation:
     description: >-
@@ -5887,12 +6118,43 @@ enums:
         description: "Membrane protein sample"
       virus:
         description: "Viral particle"
+        close_mappings:
+          - cdp:sample_type_enum.virus
       organelle:
         description: "Cellular organelle"
+        close_mappings:
+          - cdp:sample_type_enum.organelle
       cell:
         description: "Whole cell, as for cryo-electron tomography of a lamella"
+        exact_mappings:
+          - cdp:sample_type_enum.cell
+        narrow_mappings:
+          - cdp:sample_type_enum.cell_line
+          - cdp:sample_type_enum.primary_cell_culture
       tissue:
         description: "Tissue or tissue section"
+        exact_mappings:
+          - cdp:sample_type_enum.tissue
+      organism:
+        description: "Whole small multicellular organism, or sections through one"
+        exact_mappings:
+          - cdp:sample_type_enum.organism
+      organoid:
+        description: "Organoid, or sections through one"
+        exact_mappings:
+          - cdp:sample_type_enum.organoid
+      in_vitro:
+        description: "Reconstituted system or mixture made outside a cell, such as purified proteins added to a lysate"
+        exact_mappings:
+          - cdp:sample_type_enum.in_vitro
+      in_silico:
+        description: "Simulated specimen that never existed physically"
+        exact_mappings:
+          - cdp:sample_type_enum.in_silico
+      other:
+        description: "Any other kind of sample; say what it is in the description"
+        exact_mappings:
+          - cdp:sample_type_enum.other
 
   PreparationTypeEnum:
     description: "Types of sample preparation"
@@ -6572,6 +6834,8 @@ enums:
         description: "Electron/photon counting mode"
         comments:
           - "Individual electron/photon events are counted"
+        exact_mappings:
+          - cdp:tiltseries_camera_acquire_mode_enum.counting
       integrating:
         description: "Integrating mode (analog)"
         comments:
@@ -6580,10 +6844,16 @@ enums:
         description: "Super-resolution mode with oversampling"
         comments:
           - "Cryo-EM mode with smaller effective pixel size via oversampling"
+        exact_mappings:
+          - cdp:tiltseries_camera_acquire_mode_enum.superresolution
       linear:
         description: "Linear response mode"
+        exact_mappings:
+          - cdp:tiltseries_camera_acquire_mode_enum.linear
       correlated_double_sampling:
         description: "Correlated double sampling mode"
+        exact_mappings:
+          - cdp:tiltseries_camera_acquire_mode_enum.cds
 
   XRaySourceTypeEnum:
     description: "Types of X-ray sources"
@@ -7834,8 +8104,12 @@ enums:
     permissible_values:
       global_alignment:
         description: "Only a rigid alignment of each image is available"
+        exact_mappings:
+          - cdp:alignment_type_enum.GLOBAL
       local_alignment:
         description: "A non-rigid alignment of each image is available"
+        exact_mappings:
+          - cdp:alignment_type_enum.LOCAL
 
   AlignmentMethodEnum:
     description: "What a tilt-series alignment was computed from"
@@ -7844,12 +8118,20 @@ enums:
     permissible_values:
       fiducial_based:
         description: "Computed from fiducial markers"
+        exact_mappings:
+          - cdp:alignment_method_type_enum.fiducial_based
       patch_tracking:
         description: "Computed by tracking patches of the specimen, without fiducials, as IMOD does"
+        close_mappings:
+          - cdp:alignment_method_type_enum.patch_tracking
       projection_matching:
         description: "Computed by matching the images to projections of a reconstruction, as AreTomo does"
+        close_mappings:
+          - cdp:alignment_method_type_enum.projection_matching
       simulated:
         description: "Derived from the known geometry of a simulated tilt series"
+        exact_mappings:
+          - cdp:alignment_method_type_enum.simulated
 
   FiducialAlignmentStatusEnum:
     description: "Whether a tomogram's alignment used fiducial markers"
@@ -7858,8 +8140,12 @@ enums:
     permissible_values:
       fiducial:
         description: "Aligned with fiducial markers"
+        exact_mappings:
+          - cdp:fiducial_alignment_status_enum.FIDUCIAL
       non_fiducial:
         description: "Aligned without fiducial markers"
+        exact_mappings:
+          - cdp:fiducial_alignment_status_enum.NON_FIDUCIAL
 
   TomogramProcessingEnum:
     description: "Processing applied to a tomogram after reconstruction"
@@ -7868,14 +8154,24 @@ enums:
     permissible_values:
       raw:
         description: "Not processed after reconstruction"
+        exact_mappings:
+          - cdp:tomogram_processing_enum.raw
       denoised:
         description: "Denoised"
+        exact_mappings:
+          - cdp:tomogram_processing_enum.denoised
       filtered:
         description: "Filtered"
+        exact_mappings:
+          - cdp:tomogram_processing_enum.filtered
       filtered_even:
         description: "Filtered, and created from the even frames only"
+        exact_mappings:
+          - cdp:tomogram_processing_enum.filtered_even
       filtered_odd:
         description: "Filtered, and created from the odd frames only"
+        exact_mappings:
+          - cdp:tomogram_processing_enum.filtered_odd
 
   TomogramReconstructionMethodEnum:
     description: "Algorithm used to reconstruct a tomogram"
@@ -7884,14 +8180,24 @@ enums:
     permissible_values:
       wbp:
         description: "Weighted back-projection"
+        exact_mappings:
+          - cdp:tomogram_reconstruction_method_enum.WBP
       sart:
         description: "Simultaneous algebraic reconstruction technique"
+        exact_mappings:
+          - cdp:tomogram_reconstruction_method_enum.SART
       sirt:
         description: "Simultaneous iterative reconstruction technique"
+        exact_mappings:
+          - cdp:tomogram_reconstruction_method_enum.SIRT
       fourier_space:
         description: "Fourier-space reconstruction"
+        exact_mappings:
+          - cdp:tomogram_reconstruction_method_enum.Fourier%20Space
       unknown:
         description: "The source states that the method is not known; leave the field unset when the source says nothing"
+        exact_mappings:
+          - cdp:tomogram_reconstruction_method_enum.Unknown
 
   AnnotationMethodTypeEnum:
     description: "How far a spatial annotation was made by hand or by software"
@@ -7900,12 +8206,20 @@ enums:
     permissible_values:
       manual:
         description: "Made by hand"
+        exact_mappings:
+          - cdp:annotation_method_type_enum.manual
       automated:
         description: "Made by software, with no manual step"
+        exact_mappings:
+          - cdp:annotation_method_type_enum.automated
       hybrid:
         description: "Made by software and by hand together, such as a network's prediction that a person corrected"
+        exact_mappings:
+          - cdp:annotation_method_type_enum.hybrid
       simulated:
         description: "Known from a simulation rather than found in an image"
+        exact_mappings:
+          - cdp:annotation_method_type_enum.simulated
 
   AnnotationMethodLinkTypeEnum:
     description: "What a link to an annotation method points at"
@@ -7914,14 +8228,24 @@ enums:
     permissible_values:
       source_code:
         description: "Source code of the method"
+        exact_mappings:
+          - cdp:annotation_method_link_type_enum.source_code
       models_weights:
         description: "Weights of the trained model used"
+        exact_mappings:
+          - cdp:annotation_method_link_type_enum.models_weights
       documentation:
         description: "Documentation of the method"
+        exact_mappings:
+          - cdp:annotation_method_link_type_enum.documentation
       website:
         description: "Website of the method or tool"
+        exact_mappings:
+          - cdp:annotation_method_link_type_enum.website
       other:
         description: "Any other resource"
+        exact_mappings:
+          - cdp:annotation_method_link_type_enum.other
 
   AnnotationShapeTypeEnum:
     description: "Kind of geometry that represents a spatial annotation"
@@ -7931,22 +8255,38 @@ enums:
     permissible_values:
       point:
         description: "A list of positions"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.Point
       oriented_point:
         description: "A list of positions, each with an orientation"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.OrientedPoint
       segmentation_mask:
         description: "A volume marking which voxels belong to the object"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.SegmentationMask
       instance_segmentation_mask:
         description: "A volume in which each instance of the object has its own label"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.InstanceSegmentationMask
       instance_segmentation:
         description: "A list of points, each labelled with the instance it belongs to"
         comments:
           - "The portal's description says a volume, but every file it has published for this shape is NDJSON; its volumes are instance_segmentation_mask."
+        close_mappings:
+          - cdp:annotation_file_shape_type_enum.InstanceSegmentation
       mesh:
         description: "A surface mesh"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.Mesh
       global_caption:
         description: "A text caption for the whole tomogram"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.GlobalCaption
       annotation_caption:
         description: "A text caption for each instance of another shape"
+        exact_mappings:
+          - cdp:annotation_file_shape_type_enum.AnnotationCaption
 
   TiltingSchemeEnum:
     description: "Stage tilting scheme used during data collection, including `none` for untilted acquisitions"
@@ -7959,3 +8299,5 @@ enums:
         description: "Linear tilt scheme collecting images in a single sweep from minimum to maximum tilt"
       continuous:
         description: "Continuous rotation data collection (e.g., used in MicroED/3DED)"
+      bidirectional:
+        description: "Two sweeps from a starting tilt: out to one end of the range, then back to the start and out to the other end"

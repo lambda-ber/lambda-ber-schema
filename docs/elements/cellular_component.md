@@ -38,7 +38,7 @@ Alias: cellular_component
 
 ## Comments
 
-* A property of the whole sample, set when it is prepared. It does not identify anything picked, segmented or otherwise located in an image: a picked ribosome or a segmented membrane is a finding about one image, not a description of the sample, and this schema does not yet model those.
+* A property of the whole sample, set when it is prepared. It does not identify anything picked, segmented or otherwise located in an image: a picked ribosome or a segmented membrane is a finding about one image, not a description of the sample, and belongs in a SpatialAnnotation.
 * Leave it unset for a purified protein or complex, and for whole cells or tissue imaged without targeting a particular compartment; sample_type: cell or tissue already says what the sample is.
 * Corresponds to cell_component on a Biohub CryoET Data Portal dataset.
 
@@ -63,6 +63,7 @@ Alias: cellular_component
 | ---  | ---  |
 | self | lambda:cellular_component |
 | native | lambda:cellular_component |
+| exact | cdp:Dataset.cell_component_id |
 
 
 
@@ -79,13 +80,15 @@ description: 'The part of the cell this sample consists of or was prepared to ta
 comments:
 - 'A property of the whole sample, set when it is prepared. It does not identify anything
   picked, segmented or otherwise located in an image: a picked ribosome or a segmented
-  membrane is a finding about one image, not a description of the sample, and this
-  schema does not yet model those.'
+  membrane is a finding about one image, not a description of the sample, and belongs
+  in a SpatialAnnotation.'
 - 'Leave it unset for a purified protein or complex, and for whole cells or tissue
   imaged without targeting a particular compartment; sample_type: cell or tissue already
   says what the sample is.'
 - Corresponds to cell_component on a Biohub CryoET Data Portal dataset.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Dataset.cell_component_id
 rank: 1000
 alias: cellular_component
 owner: Sample

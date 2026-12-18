@@ -3,11 +3,6 @@
 # Slot: dimensions_z 
 
 
-_Image depth, typically specified in pixels or slices. Data providers may specify alternative units by including the unit in the QuantityValue._
-
-
-
-
 
 URI: [lambda:dimensions_z](http://w3id.org/lambda/dimensions_z)
 Alias: dimensions_z
@@ -22,6 +17,8 @@ Alias: dimensions_z
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [TiltSeries](TiltSeries.md) | One tilt series: the stack of images of one specimen area recorded over a ran... |  no  |
+| [Tomogram](Tomogram.md) | A 3D volume reconstructed from an aligned tilt series |  no  |
 | [Image3D](Image3D.md) | A 3D volume or tomogram |  no  |
 
 
@@ -31,7 +28,7 @@ Alias: dimensions_z
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
@@ -40,13 +37,6 @@ Alias: dimensions_z
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -66,16 +56,11 @@ Alias: dimensions_z
 <details>
 ```yaml
 name: dimensions_z
-description: Image depth, typically specified in pixels or slices. Data providers
-  may specify alternative units by including the unit in the QuantityValue.
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: dimensions_z
-owner: Image3D
 domain_of:
+- TiltSeries
 - Image3D
-range: QuantityValue
-inlined: true
+range: string
 
 ```
 </details>

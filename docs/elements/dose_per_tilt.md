@@ -3,11 +3,6 @@
 # Slot: dose_per_tilt 
 
 
-_Electron dose applied at each tilt step, typically specified in e-/Angstrom^2. Data providers may specify alternative units by including the unit in the QuantityValue._
-
-
-
-
 
 URI: [lambda:dose_per_tilt](http://w3id.org/lambda/dose_per_tilt)
 Alias: dose_per_tilt
@@ -23,6 +18,7 @@ Alias: dose_per_tilt
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [ExperimentRun](ExperimentRun.md) | An experimental data collection session |  no  |
+| [TiltSeriesAcquisition](TiltSeriesAcquisition.md) | How one electron tilt series was collected: the tilt range, increment, scheme... |  no  |
 
 
 
@@ -31,26 +27,15 @@ Alias: dose_per_tilt
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
-
-## Comments
-
-* Use total_dose for the accumulated dose across the whole tilt series.
 
 ## Identifier and Mapping Information
 
 
 
-
-
-
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
 
 
 
@@ -61,7 +46,6 @@ Alias: dose_per_tilt
 | ---  | ---  |
 | self | lambda:dose_per_tilt |
 | native | lambda:dose_per_tilt |
-| close | mmCIF:_em_image_recording.avg_electron_dose_per_image |
 
 
 
@@ -71,20 +55,11 @@ Alias: dose_per_tilt
 <details>
 ```yaml
 name: dose_per_tilt
-description: Electron dose applied at each tilt step, typically specified in e-/Angstrom^2.
-  Data providers may specify alternative units by including the unit in the QuantityValue.
-comments:
-- Use total_dose for the accumulated dose across the whole tilt series.
-from_schema: http://w3id.org/lambda/
-close_mappings:
-- mmCIF:_em_image_recording.avg_electron_dose_per_image
-rank: 1000
 alias: dose_per_tilt
-owner: ExperimentRun
 domain_of:
 - ExperimentRun
-range: QuantityValue
-inlined: true
+- TiltSeriesAcquisition
+range: string
 
 ```
 </details>

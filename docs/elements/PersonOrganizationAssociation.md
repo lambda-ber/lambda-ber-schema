@@ -141,6 +141,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - PersonOrganizationAssociation
     range: Person
     required: true
@@ -167,6 +168,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: OrganizationRoleEnum
@@ -211,6 +213,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - PersonOrganizationAssociation
     range: Person
     required: true
@@ -241,6 +244,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: OrganizationRoleEnum

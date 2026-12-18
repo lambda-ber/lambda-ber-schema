@@ -3,7 +3,7 @@
 
 
 
-_Capacity in which a person is attached to a study, experiment run or workflow run. One vocabulary rather than one per association, because these roles belong to the person's relationship to the work and travel across all three - a principal investigator who also collects the data holds two roles, not two differently-named ones._
+_Capacity in which a person is attached to a study, experiment run, workflow run or spatial annotation. One vocabulary rather than one per association, because these roles belong to the person's relationship to the work and travel across all of them - a principal investigator who also collects the data holds two roles, not two differently-named ones._
 
 
 
@@ -53,11 +53,11 @@ URI: [lambda:PersonRoleEnum](http://w3id.org/lambda/PersonRoleEnum)
 <details>
 ```yaml
 name: PersonRoleEnum
-description: Capacity in which a person is attached to a study, experiment run or
-  workflow run. One vocabulary rather than one per association, because these roles
-  belong to the person's relationship to the work and travel across all three - a
-  principal investigator who also collects the data holds two roles, not two differently-named
-  ones.
+description: Capacity in which a person is attached to a study, experiment run, workflow
+  run or spatial annotation. One vocabulary rather than one per association, because
+  these roles belong to the person's relationship to the work and travel across all
+  of them - a principal investigator who also collects the data holds two roles, not
+  two differently-named ones.
 from_schema: http://w3id.org/lambda/
 rank: 1000
 permissible_values:

@@ -85,6 +85,10 @@ URI: [nmdc:TextValue](https://w3id.org/nmdc/TextValue)
 | [BeamlineInstrument](BeamlineInstrument.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
 | [ExperimentRun](ExperimentRun.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
 | [WorkflowRun](WorkflowRun.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [TiltSeries](TiltSeries.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [TiltSeriesAlignment](TiltSeriesAlignment.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [Tomogram](Tomogram.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
+| [SpatialAnnotation](SpatialAnnotation.md) | [additional_properties](additional_properties.md) | range | [TextValue](TextValue.md) |
 
 
 

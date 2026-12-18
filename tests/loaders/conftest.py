@@ -2,6 +2,7 @@
 
 import gzip
 import json
+from importlib import resources
 from pathlib import Path
 
 import pytest
@@ -114,3 +115,10 @@ def ssrl_mx_loader(ssrl_mx_sample_metadata_path, ssrl_mx_processing_results_path
         metadata_file=ssrl_mx_sample_metadata_path,
         processing_results_file=ssrl_mx_processing_results_path,
     )
+
+
+@pytest.fixture(scope="session")
+def portal_fields() -> dict:
+    """The CryoET Data Portal's fields and schema names, as last listed."""
+    text = resources.files("lambda_ber_schema.loaders").joinpath("cryoet_portal_fields.json").read_text()
+    return json.loads(text)

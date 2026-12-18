@@ -181,6 +181,7 @@ URI: [lambda:SampleComponent](http://w3id.org/lambda/SampleComponent)
 | used by | used in | type | used |
 | ---  | --- | --- | --- |
 | [Dataset](Dataset.md) | [sample_components](sample_components.md) | range | [SampleComponent](SampleComponent.md) |
+| [SpatialAnnotation](SpatialAnnotation.md) | [sample_component_id](sample_component_id.md) | range | [SampleComponent](SampleComponent.md) |
 | [SampleComponentInteraction](SampleComponentInteraction.md) | [subject_id](subject_id.md) | range | [SampleComponent](SampleComponent.md) |
 | [SampleComponentInteraction](SampleComponentInteraction.md) | [object_id](object_id.md) | range | [SampleComponent](SampleComponent.md) |
 
@@ -391,6 +392,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: SampleComponentRoleEnum
@@ -613,6 +615,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: SampleComponentRoleEnum
@@ -667,6 +670,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     - ResolutionShell
     range: QuantityValue
     multivalued: true
@@ -692,6 +699,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     range: TextValue
     multivalued: true
     inlined: true

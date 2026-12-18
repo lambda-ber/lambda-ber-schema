@@ -57,6 +57,7 @@ Alias: defocus_v
 | ---  | ---  |
 | self | lambda:defocus_v |
 | native | lambda:defocus_v |
+| close | cdp:PerSectionParameters.minor_defocus |
 
 
 
@@ -69,6 +70,8 @@ name: defocus_v
 description: Defocus V, typically specified in micrometers. Data providers may specify
   alternative units by including the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:PerSectionParameters.minor_defocus
 rank: 1000
 alias: defocus_v
 owner: Micrograph

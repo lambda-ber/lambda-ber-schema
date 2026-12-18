@@ -34,6 +34,8 @@ URI: [lambda:StudyPersonAssociation](http://w3id.org/lambda/StudyPersonAssociati
     
 
         
+      StudyPersonAssociation : primary_author
+        
       StudyPersonAssociation : role
         
           
@@ -74,6 +76,7 @@ URI: [lambda:StudyPersonAssociation](http://w3id.org/lambda/StudyPersonAssociati
 | [role](role.md) | 0..1 <br/> [PersonRoleEnum](PersonRoleEnum.md) | Capacity in which the person is attached to the study | direct |
 | [author_position](author_position.md) | 0..1 <br/> [Integer](Integer.md) | Position in the author list, where authorship order is meaningful | direct |
 | [corresponding](corresponding.md) | 0..1 <br/> [Boolean](Boolean.md) | Whether this person is a corresponding author for the study | direct |
+| [primary_author](primary_author.md) | 0..1 <br/> [Boolean](Boolean.md) | Whether the source names this person as one of the main contributors to the s... | direct |
 
 
 
@@ -153,6 +156,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - PersonOrganizationAssociation
     range: Person
     required: true
@@ -170,6 +174,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: PersonRoleEnum
@@ -179,17 +184,38 @@ attributes:
       1 is first author. Absent when the source does not state an order; do not invent
       one.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:DatasetAuthor.author_list_order
     rank: 1000
     domain_of:
     - StudyPersonAssociation
+    - SpatialAnnotationPersonAssociation
     range: integer
   corresponding:
     name: corresponding
     description: Whether this person is a corresponding author for the study
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:DatasetAuthor.corresponding_author_status
     rank: 1000
     domain_of:
     - StudyPersonAssociation
+    - SpatialAnnotationPersonAssociation
+    range: boolean
+  primary_author:
+    name: primary_author
+    description: Whether the source names this person as one of the main contributors
+      to the study
+    comments:
+    - 'Corresponds to the portal''s primary_author_status. Not the same as author_position
+      1: a portal dataset can name several primary authors.'
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:DatasetAuthor.primary_author_status
+    rank: 1000
+    domain_of:
+    - StudyPersonAssociation
+    - SpatialAnnotationPersonAssociation
     range: boolean
 
 ```
@@ -230,6 +256,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - PersonOrganizationAssociation
     range: Person
     required: true
@@ -249,6 +276,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: PersonRoleEnum
@@ -258,21 +286,44 @@ attributes:
       1 is first author. Absent when the source does not state an order; do not invent
       one.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:DatasetAuthor.author_list_order
     rank: 1000
     alias: author_position
     owner: StudyPersonAssociation
     domain_of:
     - StudyPersonAssociation
+    - SpatialAnnotationPersonAssociation
     range: integer
   corresponding:
     name: corresponding
     description: Whether this person is a corresponding author for the study
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:DatasetAuthor.corresponding_author_status
     rank: 1000
     alias: corresponding
     owner: StudyPersonAssociation
     domain_of:
     - StudyPersonAssociation
+    - SpatialAnnotationPersonAssociation
+    range: boolean
+  primary_author:
+    name: primary_author
+    description: Whether the source names this person as one of the main contributors
+      to the study
+    comments:
+    - 'Corresponds to the portal''s primary_author_status. Not the same as author_position
+      1: a portal dataset can name several primary authors.'
+    from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:DatasetAuthor.primary_author_status
+    rank: 1000
+    alias: primary_author
+    owner: StudyPersonAssociation
+    domain_of:
+    - StudyPersonAssociation
+    - SpatialAnnotationPersonAssociation
     range: boolean
 
 ```

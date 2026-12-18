@@ -120,6 +120,8 @@ attributes:
     description: Reference to the workflow run
     from_schema: http://w3id.org/lambda/
     domain_of:
+    - TiltSeriesAlignment
+    - SpatialAnnotation
     - StudyWorkflowAssociation
     - WorkflowExperimentAssociation
     - WorkflowInputAssociation
@@ -132,6 +134,7 @@ attributes:
     description: Reference to the source experiment run
     from_schema: http://w3id.org/lambda/
     domain_of:
+    - TiltSeries
     - StudyExperimentAssociation
     - ExperimentSampleAssociation
     - ExperimentInstrumentAssociation
@@ -160,6 +163,8 @@ attributes:
     alias: workflow_id
     owner: WorkflowExperimentAssociation
     domain_of:
+    - TiltSeriesAlignment
+    - SpatialAnnotation
     - StudyWorkflowAssociation
     - WorkflowExperimentAssociation
     - WorkflowInputAssociation
@@ -174,6 +179,7 @@ attributes:
     alias: experiment_id
     owner: WorkflowExperimentAssociation
     domain_of:
+    - TiltSeries
     - StudyExperimentAssociation
     - ExperimentSampleAssociation
     - ExperimentInstrumentAssociation

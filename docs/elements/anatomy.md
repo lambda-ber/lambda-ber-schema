@@ -57,6 +57,7 @@ Alias: anatomy
 | ---  | ---  |
 | self | lambda:anatomy |
 | native | lambda:anatomy |
+| close | cdp:Dataset.tissue_id |
 
 
 
@@ -68,6 +69,8 @@ Alias: anatomy
 name: anatomy
 description: Anatomical part or tissue (e.g., UBERON:0008945 for leaf)
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Dataset.tissue_id
 rank: 1000
 alias: anatomy
 owner: Sample

@@ -130,6 +130,8 @@ attributes:
     description: Reference to the workflow run
     from_schema: http://w3id.org/lambda/
     domain_of:
+    - TiltSeriesAlignment
+    - SpatialAnnotation
     - StudyWorkflowAssociation
     - WorkflowExperimentAssociation
     - WorkflowInputAssociation
@@ -145,6 +147,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - PersonOrganizationAssociation
     range: Person
     required: true
@@ -162,6 +165,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: PersonRoleEnum
@@ -185,6 +189,8 @@ attributes:
     alias: workflow_id
     owner: WorkflowPersonAssociation
     domain_of:
+    - TiltSeriesAlignment
+    - SpatialAnnotation
     - StudyWorkflowAssociation
     - WorkflowExperimentAssociation
     - WorkflowInputAssociation
@@ -202,6 +208,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - PersonOrganizationAssociation
     range: Person
     required: true
@@ -221,6 +228,7 @@ attributes:
     - StudyPersonAssociation
     - ExperimentPersonAssociation
     - WorkflowPersonAssociation
+    - SpatialAnnotationPersonAssociation
     - StudyOrganizationAssociation
     - PersonOrganizationAssociation
     range: PersonRoleEnum

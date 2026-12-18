@@ -22,6 +22,7 @@ Alias: voxel_size
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
+| [Tomogram](Tomogram.md) | A 3D volume reconstructed from an aligned tilt series |  no  |
 | [Image3D](Image3D.md) | A 3D volume or tomogram |  no  |
 
 
@@ -57,6 +58,7 @@ Alias: voxel_size
 | ---  | ---  |
 | self | lambda:voxel_size |
 | native | lambda:voxel_size |
+| close | cdp:Tomogram.voxel_spacing |
 
 
 
@@ -69,6 +71,8 @@ name: voxel_size
 description: Voxel size, typically specified in Angstroms. Data providers may specify
   alternative units by including the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Tomogram.voxel_spacing
 rank: 1000
 alias: voxel_size
 owner: Image3D

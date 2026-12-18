@@ -50,6 +50,9 @@ The main schema definition is located at `src/lambda_ber_schema/schema/lambda_be
 ### PDB loader coverage
 `src/lambda_ber_schema/loaders/pdb_field_map.yaml` gives every field the RCSB Data API can return (listed in `pdb_rcsb_fields.json`, from RCSB's own JSON schemas) a disposition: the schema slot it goes to, a generic metric, or why it is not carried (derived, reference data, bookkeeping, ...). `tests/loaders/test_pdb_coverage.py` fails if a field is unclassified or if a value marked as carried is missing from the loader's output for the captured entries in `tests/loaders/fixtures/pdb/`. When RCSB adds fields, refresh `pdb_rcsb_fields.json` and classify them. `uv run lambda-ber-schema etl pdb-coverage <entry>` reports coverage for a live entry.
 
+### CryoET Data Portal loader coverage
+`src/lambda_ber_schema/loaders/cryoet_portal_field_map.yaml` does the same for the Biohub CryoET Data Portal's API, whose fields and schema names are listed in `cryoet_portal_fields.json`. The loader builds its queries and its `additional_properties` from the map. `tests/loaders/test_cryoet_portal.py` fails if a field has no entry, if a `cdp:` mapping in the schema names something the portal's schema lacks, or if a mapping and the map disagree. Refresh with `uv run python scripts/import_cryoet_portal_examples.py --refresh-fields`. `Dataset-cryoet-pombe-ts026.yaml` is hand-made and is compared with the loader's output: do not overwrite it with the loader's.
+
 ### Generated Assets
 The `assets/` directory contains auto-generated outputs from the LinkML schema:
 - Python dataclasses (`lambda_ber_schema.py`)

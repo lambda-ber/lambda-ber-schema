@@ -1321,7 +1321,7 @@ message Sample
   ontologyTerm strainOrCellLine = 0
   ontologyTerm cellularComponent = 0
   ontologyTerm developmentStage = 0
-  ontologyTerm disease = 0
+  ontologyTerm condition = 0
   sample parentSampleId = 0
   quantityValue purityPercentage = 0
   string qualityMetrics = 0
@@ -1690,6 +1690,7 @@ message StudyPersonAssociation
   personRoleEnum role = 0
   integer authorPosition = 0
   boolean corresponding = 0
+  boolean primaryAuthor = 0
  }
 // Links a study to a publication that describes it
 message StudyPublicationAssociation
@@ -1726,6 +1727,8 @@ message TiltSeries
   uriorcurie id = 0
   string title = 0
   string description = 0
+ repeated  quantityValue additionalMetrics = 0
+ repeated  textValue additionalProperties = 0
   experimentRun experimentId = 0
   string runName = 0
   tiltSeriesAcquisition acquisition = 0
@@ -1761,6 +1764,8 @@ message TiltSeriesAlignment
   uriorcurie id = 0
   string title = 0
   string description = 0
+ repeated  quantityValue additionalMetrics = 0
+ repeated  textValue additionalProperties = 0
   tiltSeries tiltSeriesId = 0
   alignmentTypeEnum alignmentType = 0
   alignmentMethodEnum alignmentMethod = 0
@@ -1804,6 +1809,8 @@ message Tomogram
   quantityValue dose = 0
   quantityValue dimensionsZ = 0
   quantityValue voxelSize = 0
+ repeated  quantityValue additionalMetrics = 0
+ repeated  textValue additionalProperties = 0
   tiltSeries tiltSeriesId = 0
   tiltSeriesAlignment alignmentId = 0
   tomogramReconstructionMethodEnum reconstructionMethod = 0

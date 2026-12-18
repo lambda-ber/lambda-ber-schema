@@ -116,8 +116,12 @@ URI: [lambda:DataFile](http://w3id.org/lambda/DataFile)
 | ---  | --- | --- | --- |
 | [Dataset](Dataset.md) | [data_files](data_files.md) | range | [DataFile](DataFile.md) |
 | [WorkflowRun](WorkflowRun.md) | [output_files](output_files.md) | range | [DataFile](DataFile.md) |
+| [TiltSeries](TiltSeries.md) | [file_id](file_id.md) | range | [DataFile](DataFile.md) |
+| [TiltSeriesAlignment](TiltSeriesAlignment.md) | [file_ids](file_ids.md) | range | [DataFile](DataFile.md) |
 | [WorkflowInputAssociation](WorkflowInputAssociation.md) | [file_id](file_id.md) | range | [DataFile](DataFile.md) |
 | [WorkflowOutputAssociation](WorkflowOutputAssociation.md) | [file_id](file_id.md) | range | [DataFile](DataFile.md) |
+| [AnnotationShapeFileAssociation](AnnotationShapeFileAssociation.md) | [file_id](file_id.md) | range | [DataFile](DataFile.md) |
+| [AnnotationFileReconstructionAssociation](AnnotationFileReconstructionAssociation.md) | [file_id](file_id.md) | range | [DataFile](DataFile.md) |
 
 
 

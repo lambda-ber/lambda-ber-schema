@@ -57,7 +57,7 @@ Alias: deposition_date
 | ---  | ---  |
 | self | lambda:deposition_date |
 | native | lambda:deposition_date |
-| exact | mmCIF:_pdbx_database_status.recvd_initial_deposition_date |
+| exact | mmCIF:_pdbx_database_status.recvd_initial_deposition_date, cdp:Dataset.deposition_date |
 
 
 
@@ -72,6 +72,7 @@ description: Date the dataset was first deposited with the archive it was loaded
 from_schema: http://w3id.org/lambda/
 exact_mappings:
 - mmCIF:_pdbx_database_status.recvd_initial_deposition_date
+- cdp:Dataset.deposition_date
 rank: 1000
 alias: deposition_date
 owner: Dataset

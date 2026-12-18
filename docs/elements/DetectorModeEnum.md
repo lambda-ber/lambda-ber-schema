@@ -69,6 +69,8 @@ permissible_values:
     description: Electron/photon counting mode
     comments:
     - Individual electron/photon events are counted
+    exact_mappings:
+    - cdp:tiltseries_camera_acquire_mode_enum.counting
   integrating:
     text: integrating
     description: Integrating mode (analog)
@@ -79,12 +81,18 @@ permissible_values:
     description: Super-resolution mode with oversampling
     comments:
     - Cryo-EM mode with smaller effective pixel size via oversampling
+    exact_mappings:
+    - cdp:tiltseries_camera_acquire_mode_enum.superresolution
   linear:
     text: linear
     description: Linear response mode
+    exact_mappings:
+    - cdp:tiltseries_camera_acquire_mode_enum.linear
   correlated_double_sampling:
     text: correlated_double_sampling
     description: Correlated double sampling mode
+    exact_mappings:
+    - cdp:tiltseries_camera_acquire_mode_enum.cds
 
 ```
 </details>

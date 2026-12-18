@@ -110,6 +110,17 @@ URI: [lambda:Sample](http://w3id.org/lambda/Sample)
     
 
         
+      Sample : condition
+        
+          
+    
+        
+        
+        Sample --> "0..1" OntologyTerm : condition
+        click OntologyTerm href "../OntologyTerm/"
+    
+
+        
       Sample : conformational_ensemble
         
           
@@ -143,17 +154,6 @@ URI: [lambda:Sample](http://w3id.org/lambda/Sample)
         
         
         Sample --> "0..1" OntologyTerm : development_stage
-        click OntologyTerm href "../OntologyTerm/"
-    
-
-        
-      Sample : disease
-        
-          
-    
-        
-        
-        Sample --> "0..1" OntologyTerm : disease
         click OntologyTerm href "../OntologyTerm/"
     
 
@@ -378,7 +378,7 @@ URI: [lambda:Sample](http://w3id.org/lambda/Sample)
 | [strain_or_cell_line](strain_or_cell_line.md) | 0..1 <br/> [OntologyTerm](OntologyTerm.md) | Strain or cell line the sample itself was taken from, for a cellular or tissu... | direct |
 | [cellular_component](cellular_component.md) | 0..1 <br/> [OntologyTerm](OntologyTerm.md) | The part of the cell this sample consists of or was prepared to target, as a ... | direct |
 | [development_stage](development_stage.md) | 0..1 <br/> [OntologyTerm](OntologyTerm.md) | Developmental stage of the organism the sample was taken from (e | direct |
-| [disease](disease.md) | 0..1 <br/> [OntologyTerm](OntologyTerm.md) | Disease or condition of the organism the sample was taken from, as a MONDO te... | direct |
+| [condition](condition.md) | 0..1 <br/> [OntologyTerm](OntologyTerm.md) | State of health of the organism or cells the sample was taken from: a disease... | direct |
 | [parent_sample_id](parent_sample_id.md) | 0..1 <br/> [Sample](Sample.md) | Reference to parent sample for derivation tracking | direct |
 | [purity_percentage](purity_percentage.md) | 0..1 <br/> [QuantityValue](QuantityValue.md) | Sample purity, typically specified as a percentage (range: 0-100) | direct |
 | [quality_metrics](quality_metrics.md) | 0..1 <br/> [String](String.md) | Quality control metrics for the sample | direct |
@@ -506,6 +506,8 @@ attributes:
     name: sample_type
     description: Coarse kind of sample, a one-word summary. The detail is in SampleComponent.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.sample_type
     rank: 1000
     domain_of:
     - Sample
@@ -575,6 +577,8 @@ attributes:
     description: Source organism for the sample (e.g., NCBITaxon:3702 for Arabidopsis
       thaliana)
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.organism_taxid
     rank: 1000
     domain_of:
     - Sample
@@ -586,6 +590,8 @@ attributes:
     name: anatomy
     description: Anatomical part or tissue (e.g., UBERON:0008945 for leaf)
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.tissue_id
     rank: 1000
     domain_of:
     - Sample
@@ -594,6 +600,8 @@ attributes:
     name: cell_type
     description: Cell type if applicable (e.g., CL:0000057 for fibroblast)
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.cell_type_id
     rank: 1000
     domain_of:
     - Sample
@@ -607,6 +615,8 @@ attributes:
     - This is the imaged material. The host used to express a recombinant protein
       is SamplePreparation.host_strain_or_cell_line.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.cell_strain_id
     rank: 1000
     domain_of:
     - Sample
@@ -621,12 +631,14 @@ attributes:
     - 'A property of the whole sample, set when it is prepared. It does not identify
       anything picked, segmented or otherwise located in an image: a picked ribosome
       or a segmented membrane is a finding about one image, not a description of the
-      sample, and this schema does not yet model those.'
+      sample, and belongs in a SpatialAnnotation.'
     - 'Leave it unset for a purified protein or complex, and for whole cells or tissue
       imaged without targeting a particular compartment; sample_type: cell or tissue
       already says what the sample is.'
     - Corresponds to cell_component on a Biohub CryoET Data Portal dataset.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.cell_component_id
     rank: 1000
     domain_of:
     - Sample
@@ -636,15 +648,26 @@ attributes:
     description: Developmental stage of the organism the sample was taken from (e.g.,
       an HsapDv or UBERON stage term).
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.development_stage_ontology_id
     rank: 1000
     domain_of:
     - Sample
     range: OntologyTerm
-  disease:
-    name: disease
-    description: Disease or condition of the organism the sample was taken from, as
-      a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).
+  condition:
+    name: condition
+    description: 'State of health of the organism or cells the sample was taken from:
+      a disease, as a MONDO term where one exists (MONDO:0004975 for Alzheimer disease),
+      or PATO:0000461 where the source says it was normal.'
+    comments:
+    - 'A value here does not by itself mean a disease. Leave it unset when the source
+      says nothing: unset means not stated, and PATO:0000461 means stated to be normal.'
+    - 'For a cell line taken from a tumour, this is the tumour''s disease. Treatments,
+      buffers and temperatures are not conditions in this sense: they belong in the
+      sample preparation, buffer_composition and storage_conditions.'
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.disease_ontology_id
     rank: 1000
     domain_of:
     - Sample
@@ -925,6 +948,8 @@ attributes:
     name: sample_type
     description: Coarse kind of sample, a one-word summary. The detail is in SampleComponent.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.sample_type
     rank: 1000
     alias: sample_type
     owner: Sample
@@ -1009,6 +1034,8 @@ attributes:
     description: Source organism for the sample (e.g., NCBITaxon:3702 for Arabidopsis
       thaliana)
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.organism_taxid
     rank: 1000
     alias: organism
     owner: Sample
@@ -1022,6 +1049,8 @@ attributes:
     name: anatomy
     description: Anatomical part or tissue (e.g., UBERON:0008945 for leaf)
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.tissue_id
     rank: 1000
     alias: anatomy
     owner: Sample
@@ -1032,6 +1061,8 @@ attributes:
     name: cell_type
     description: Cell type if applicable (e.g., CL:0000057 for fibroblast)
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.cell_type_id
     rank: 1000
     alias: cell_type
     owner: Sample
@@ -1047,6 +1078,8 @@ attributes:
     - This is the imaged material. The host used to express a recombinant protein
       is SamplePreparation.host_strain_or_cell_line.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.cell_strain_id
     rank: 1000
     alias: strain_or_cell_line
     owner: Sample
@@ -1063,12 +1096,14 @@ attributes:
     - 'A property of the whole sample, set when it is prepared. It does not identify
       anything picked, segmented or otherwise located in an image: a picked ribosome
       or a segmented membrane is a finding about one image, not a description of the
-      sample, and this schema does not yet model those.'
+      sample, and belongs in a SpatialAnnotation.'
     - 'Leave it unset for a purified protein or complex, and for whole cells or tissue
       imaged without targeting a particular compartment; sample_type: cell or tissue
       already says what the sample is.'
     - Corresponds to cell_component on a Biohub CryoET Data Portal dataset.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.cell_component_id
     rank: 1000
     alias: cellular_component
     owner: Sample
@@ -1080,19 +1115,30 @@ attributes:
     description: Developmental stage of the organism the sample was taken from (e.g.,
       an HsapDv or UBERON stage term).
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.development_stage_ontology_id
     rank: 1000
     alias: development_stage
     owner: Sample
     domain_of:
     - Sample
     range: OntologyTerm
-  disease:
-    name: disease
-    description: Disease or condition of the organism the sample was taken from, as
-      a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).
+  condition:
+    name: condition
+    description: 'State of health of the organism or cells the sample was taken from:
+      a disease, as a MONDO term where one exists (MONDO:0004975 for Alzheimer disease),
+      or PATO:0000461 where the source says it was normal.'
+    comments:
+    - 'A value here does not by itself mean a disease. Leave it unset when the source
+      says nothing: unset means not stated, and PATO:0000461 means stated to be normal.'
+    - 'For a cell line taken from a tumour, this is the tumour''s disease. Treatments,
+      buffers and temperatures are not conditions in this sense: they belong in the
+      sample preparation, buffer_composition and storage_conditions.'
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.disease_ontology_id
     rank: 1000
-    alias: disease
+    alias: condition
     owner: Sample
     domain_of:
     - Sample
@@ -1388,6 +1434,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     - ResolutionShell
     range: QuantityValue
     multivalued: true
@@ -1413,6 +1463,10 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
     range: TextValue
     multivalued: true
     inlined: true

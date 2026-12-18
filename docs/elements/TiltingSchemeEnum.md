@@ -17,6 +17,7 @@ URI: [lambda:TiltingSchemeEnum](http://w3id.org/lambda/TiltingSchemeEnum)
 | dose_symmetric | None | Dose-symmetric tilt scheme alternating around zero tilt to minimize accumulat... |
 | linear | None | Linear tilt scheme collecting images in a single sweep from minimum to maximu... |
 | continuous | None | Continuous rotation data collection (e |
+| bidirectional | None | Two sweeps from a starting tilt: out to one end of the range, then back to th... |
 
 
 
@@ -72,6 +73,10 @@ permissible_values:
   continuous:
     text: continuous
     description: Continuous rotation data collection (e.g., used in MicroED/3DED)
+  bidirectional:
+    text: bidirectional
+    description: 'Two sweeps from a starting tilt: out to one end of the range, then
+      back to the start and out to the other end'
 
 ```
 </details>

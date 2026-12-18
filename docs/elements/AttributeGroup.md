@@ -27,8 +27,12 @@ URI: [lambda:AttributeGroup](http://w3id.org/lambda/AttributeGroup)
         click SANSSource href "../SANSSource/"
       AttributeGroup <|-- SANSConfiguration
         click SANSConfiguration href "../SANSConfiguration/"
+      AttributeGroup <|-- TiltSeriesAcquisition
+        click TiltSeriesAcquisition href "../TiltSeriesAcquisition/"
       AttributeGroup <|-- ImageFeature
         click ImageFeature href "../ImageFeature/"
+      AttributeGroup <|-- AnnotationMethodLink
+        click AnnotationMethodLink href "../AnnotationMethodLink/"
       AttributeGroup <|-- MolecularComposition
         click MolecularComposition href "../MolecularComposition/"
       AttributeGroup <|-- BufferComposition
@@ -88,7 +92,9 @@ URI: [lambda:AttributeGroup](http://w3id.org/lambda/AttributeGroup)
     * [SANSDetector](SANSDetector.md)
     * [SANSSource](SANSSource.md)
     * [SANSConfiguration](SANSConfiguration.md)
+    * [TiltSeriesAcquisition](TiltSeriesAcquisition.md)
     * [ImageFeature](ImageFeature.md)
+    * [AnnotationMethodLink](AnnotationMethodLink.md)
     * [MolecularComposition](MolecularComposition.md)
     * [BufferComposition](BufferComposition.md)
     * [StorageConditions](StorageConditions.md)

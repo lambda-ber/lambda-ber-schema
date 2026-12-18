@@ -226,6 +226,7 @@ attributes:
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
     domain_of:
+    - TiltSeries
     - Image
     - RefinementParameters
     range: QuantityValue
@@ -358,6 +359,7 @@ attributes:
     alias: pixel_size
     owner: RefinementParameters
     domain_of:
+    - TiltSeries
     - Image
     - RefinementParameters
     range: QuantityValue

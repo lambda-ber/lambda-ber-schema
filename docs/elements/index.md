@@ -71,6 +71,10 @@ All entities are stored in flat collections at the Dataset level:
   - [OpticalImage](OpticalImage.md): Brightfield/phase contrast microscopy
   - [XRFImage](XRFImage.md): Elemental distribution maps
 
+- [Spatial Annotations](SpatialAnnotation.md): What was located in a tomogram and how: the kind of
+  object, the method, its confidence and its authors. The geometry stays in the annotation's files,
+  reached through [AnnotationShape](AnnotationShape.md).
+
 **Logical Groupings**
 - [Studies](Study.md): Lightweight groupings representing focused investigations of specific
   biological questions. For example, a study might investigate "Heat stress response in Arabidopsis"
@@ -107,6 +111,9 @@ relationship metadata (e.g., the role of a sample in an experiment):
 - **StudyPersonAssociation**: Links people to studies (with role, author position, corresponding flag)
 - **ExperimentPersonAssociation**: Links people to experiment runs (with role: operator, local contact)
 - **WorkflowPersonAssociation**: Links people to workflow runs (with role: analyst, reviewer)
+- **SpatialAnnotationPersonAssociation**: Links people to spatial annotations (with role, author position)
+- **AnnotationShapeFileAssociation**: Links annotation shapes to the files that hold their geometry
+- **AnnotationFileReconstructionAssociation**: Links annotation files to the tomograms, or the alignment, whose coordinates they use
 - **StudyOrganizationAssociation**: Links organizations to studies (with role and award number)
 - **PersonOrganizationAssociation**: Links people to organizations (with role and affiliation dates)
 
@@ -154,9 +161,12 @@ Name: lambda-ber-schema
 
 | Class | Description |
 | --- | --- |
+| [AnnotationFileReconstructionAssociation](AnnotationFileReconstructionAssociation.md) | M:N link between an annotation's DataFile and the reconstruction whose coordi... |
+| [AnnotationShapeFileAssociation](AnnotationShapeFileAssociation.md) | M:N link between AnnotationShape and the DataFile that holds its geometry |
 | [Any](Any.md) |  |
 | [Attribute](Attribute.md) | A domain, measurement, attribute, property, or any descriptor for additional ... |
 | [AttributeGroup](AttributeGroup.md) | A grouping of related data attributes that form a logical unit |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[AnnotationMethodLink](AnnotationMethodLink.md) | A link to a resource for an annotation method: its code, trained model, docum... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[BeamCenterPixels](BeamCenterPixels.md) | Combined beam center coordinates in detector pixel units |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[BiophysicalProperty](BiophysicalProperty.md) | Measured or calculated biophysical properties |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[BufferComposition](BufferComposition.md) | Buffer composition for sample storage |
@@ -186,6 +196,7 @@ Name: lambda-ber-schema
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[CryoEMPreparation](CryoEMPreparation.md) | Cryo-EM specific sample preparation |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SAXSPreparation](SAXSPreparation.md) | SAXS/WAXS specific preparation |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[XRayPreparation](XRayPreparation.md) | X-ray crystallography specific preparation |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[TiltSeriesAcquisition](TiltSeriesAcquisition.md) | How one electron tilt series was collected: the tilt range, increment, scheme... |
 | [AttributeValue](AttributeValue.md) | The value for any attribute of an entity |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[DateTimeValue](DateTimeValue.md) | A date or date and time value |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[QuantityValue](QuantityValue.md) | A simple quantity value, representing a measurement with a numeric value and ... |
@@ -193,8 +204,11 @@ Name: lambda-ber-schema
 | [ExperimentInstrumentAssociation](ExperimentInstrumentAssociation.md) | M:N link between ExperimentRun and Instrument |
 | [ExperimentPersonAssociation](ExperimentPersonAssociation.md) | M:N link between ExperimentRun and Person with role metadata - who actually c... |
 | [ExperimentSampleAssociation](ExperimentSampleAssociation.md) | M:N link between ExperimentRun and Sample with role metadata |
+| [Matrix2x2](Matrix2x2.md) | A 2x2 matrix of floats, one slot per cell: m11 and m12 are the first row, m21... |
+| [Matrix4x4](Matrix4x4.md) | A 4x4 matrix of floats, one slot per cell: m11 is row 1, column 1, m12 is row... |
 | [NamedThing](NamedThing.md) | A named thing |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[AggregatedProteinView](AggregatedProteinView.md) | Aggregated view of all structural and functional data for a protein |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[AnnotationShape](AnnotationShape.md) | One geometric representation of a spatial annotation |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ConformationalEnsemble](ConformationalEnsemble.md) | Ensemble of conformational states for a protein |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[DataFile](DataFile.md) | A data file generated or used in the study |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Dataset](Dataset.md) | Root container holding flat entity collections and association tables |
@@ -208,6 +222,7 @@ Name: lambda-ber-schema
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[OpticalImage](OpticalImage.md) | Visible light optical microscopy or photography image |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[XRFImage](XRFImage.md) | X-ray fluorescence (XRF) image showing elemental distribution |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Image3D](Image3D.md) | A 3D volume or tomogram |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Tomogram](Tomogram.md) | A 3D volume reconstructed from an aligned tilt series |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Instrument](Instrument.md) | An instrument used to collect data |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[BeamlineInstrument](BeamlineInstrument.md) | Multi-technique synchrotron beamline that supports multiple experimental meth... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[CryoEMInstrument](CryoEMInstrument.md) | Cryo-EM microscope specifications |
@@ -234,18 +249,23 @@ Name: lambda-ber-schema
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SampleComponent](SampleComponent.md) | One constituent of one sample: a protein, a nucleic acid, a small molecule, a... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SamplePreparation](SamplePreparation.md) | A process that prepares a sample for imaging |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SmallMolecule](SmallMolecule.md) | A small molecule as a chemical entity: a ligand, drug, substrate, cofactor, m... |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SpatialAnnotation](SpatialAnnotation.md) | A statement that objects of one kind were located in a tomogram: what they ar... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Study](Study.md) | A logical grouping of related experiments investigating a research question |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[TiltSeries](TiltSeries.md) | One tilt series: the stack of images of one specimen area recorded over a ran... |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[TiltSeriesAlignment](TiltSeriesAlignment.md) | One alignment of a tilt series: the transforms that register its images to a ... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[WorkflowRun](WorkflowRun.md) | A computational processing workflow execution |
 | [PersonOrganizationAssociation](PersonOrganizationAssociation.md) | M:N link between Person and Organization with role metadata |
 | [SampleComponentInteraction](SampleComponentInteraction.md) | A relationship between two components of one sample: this ligand binds that p... |
 | [SampleNucleicAcidAssociation](SampleNucleicAcidAssociation.md) | M:N link between Sample and NucleicAcid |
 | [SampleProteinAssociation](SampleProteinAssociation.md) | M:N link between Sample and Protein |
+| [SpatialAnnotationPersonAssociation](SpatialAnnotationPersonAssociation.md) | M:N link between SpatialAnnotation and Person with role metadata - who made t... |
 | [StudyExperimentAssociation](StudyExperimentAssociation.md) | M:N link between Study and ExperimentRun |
 | [StudyOrganizationAssociation](StudyOrganizationAssociation.md) | M:N link between Study and Organization with role metadata - the host institu... |
 | [StudyPersonAssociation](StudyPersonAssociation.md) | M:N link between Study and Person with role metadata |
 | [StudyPublicationAssociation](StudyPublicationAssociation.md) | Links a study to a publication that describes it |
 | [StudySampleAssociation](StudySampleAssociation.md) | M:N link between Study and Sample with role metadata |
 | [StudyWorkflowAssociation](StudyWorkflowAssociation.md) | M:N link between Study and WorkflowRun |
+| [TiltSeriesAlignmentParameters](TiltSeriesAlignmentParameters.md) | The alignment parameters for one image of an aligned tilt series: its in-plan... |
 | [WorkflowExperimentAssociation](WorkflowExperimentAssociation.md) | M:N link between WorkflowRun and source ExperimentRuns |
 | [WorkflowInputAssociation](WorkflowInputAssociation.md) | Links input DataFiles to WorkflowRun |
 | [WorkflowOutputAssociation](WorkflowOutputAssociation.md) | Links output DataFiles to WorkflowRun |
@@ -259,6 +279,7 @@ Name: lambda-ber-schema
 | --- | --- |
 | [accelerating_voltage](accelerating_voltage.md) | Accelerating voltage in kV |
 | [accumulated_dose](accumulated_dose.md) | Electron dose the specimen had received before this image was acquired, typic... |
+| [acquisition](acquisition.md) | How the tilt series was collected: tilt range, increment, scheme, axis and do... |
 | [acquisition_date](acquisition_date.md) | Date image was acquired |
 | [acquisition_group](acquisition_group.md) | Acquisition group identifier (e |
 | [acquisition_order](acquisition_order.md) | Position of this image in the order of acquisition within its tilt series, st... |
@@ -271,18 +292,30 @@ Name: lambda-ber-schema
 | [additives](additives.md) | Additional additives in the buffer |
 | [affiliation](affiliation.md) | Institution the person is affiliated with |
 | [affiliation_ror](affiliation_ror.md) | Research Organization Registry (ROR) identifier for the affiliated institutio... |
+| [affine_transformation_matrix](affine_transformation_matrix.md) | A 4x4 homogeneous affine transformation of the volume, such as the flip or ro... |
 | [affinity](affinity.md) | Binding affinity as a quantity with its unit (e |
 | [affinity_column](affinity_column.md) | Affinity column specifications |
 | [affinity_type](affinity_type.md) | Type of affinity chromatography |
 | [aggregation_assessment](aggregation_assessment.md) | Assessment of protein aggregation state |
+| [aligned_tilt_series_binning](aligned_tilt_series_binning.md) | Binning factor of the aligned tilt series derived from this one, where the so... |
 | [alignment_depth](alignment_depth.md) | Number of sequences in alignment |
+| [alignment_id](alignment_id.md) | The alignment these parameters belong to |
+| [alignment_method](alignment_method.md) | What the alignment was computed from |
+| [alignment_tilt_angle](alignment_tilt_angle.md) | Tilt angle of this image as the alignment used it, refined or as given to the... |
+| [alignment_type](alignment_type.md) | Whether only a rigid alignment of each image is available (global_alignment) ... |
 | [aliquoting](aliquoting.md) | How the protein was aliquoted for storage |
 | [allele_frequency](allele_frequency.md) | Population allele frequency (range: 0-1) |
 | [amino_acid_sequence](amino_acid_sequence.md) | Canonical one-letter amino acid sequence of the protein, without tags or othe... |
 | [amplitude_contrast](amplitude_contrast.md) | Amplitude contrast value |
 | [anatomy](anatomy.md) | Anatomical part or tissue (e |
 | [anisotropic_correction](anisotropic_correction.md) | Whether anisotropic motion correction was applied |
+| [annotated_object](annotated_object.md) | Ontology or database term for the kind of object located, as a CURIE: GO for ... |
+| [annotation_file_reconstruction_associations](annotation_file_reconstruction_associations.md) | Links between annotation files and the tomograms or alignments whose coordina... |
+| [annotation_id](annotation_id.md) | The spatial annotation this shape represents |
 | [annotation_method](annotation_method.md) | Computational or experimental method used |
+| [annotation_shape_file_associations](annotation_shape_file_associations.md) | Links between annotation shapes and the files that hold their geometry (M:N) |
+| [annotation_shapes](annotation_shapes.md) | The geometric representations of the spatial annotations (points, masks, mesh... |
+| [annotation_version](annotation_version.md) | Version of the annotation, as its source gives it (e |
 | [anom_corr](anom_corr.md) | Anomalous correlation |
 | [anom_sig_ano](anom_sig_ano.md) | Anomalous signal strength |
 | [anomalous_completeness](anomalous_completeness.md) | Completeness of anomalous data as a percentage (0-100) |
@@ -331,6 +364,7 @@ Name: lambda-ber-schema
 | [binding_energy](binding_energy.md) | Calculated binding energy (kcal/mol) |
 | [binding_site_residues](binding_site_residues.md) | Residues involved in ligand binding |
 | [binning](binning.md) | Binning factor applied during motion correction |
+| [binning_from_frames](binning_from_frames.md) | Binning factor applied going from the recorded movie frames to the images in ... |
 | [biological_assembly](biological_assembly.md) | Whether this represents a biological assembly |
 | [biophysical_properties](biophysical_properties.md) | Measured or predicted biophysical properties |
 | [blot_force](blot_force.md) | Blotting force setting |
@@ -389,6 +423,9 @@ Name: lambda-ber-schema
 | [concentration](concentration.md) | Sample concentration, typically specified in mg/mL or µM |
 | [concentration_method](concentration_method.md) | Method used to concentrate protein |
 | [concentration_series](concentration_series.md) | Concentration values for series measurements |
+| [condition](condition.md) | State of health of the organism or cells the sample was taken from: a disease... |
+| [confidence_precision](confidence_precision.md) | Share of the located objects that are truly the object, typically specified a... |
+| [confidence_recall](confidence_recall.md) | Share of the true objects that were located, typically specified as a percent... |
 | [confidence_score](confidence_score.md) | Confidence score for the annotation (range: 0-1) |
 | [configuration](configuration.md) | Optical/mechanical configuration details |
 | [conformational_ensemble](conformational_ensemble.md) | Conformational states and dynamics |
@@ -424,6 +461,7 @@ Name: lambda-ber-schema
 | [cs](cs.md) | Spherical aberration (Cs) in millimeters |
 | [cs_corrector](cs_corrector.md) | Spherical aberration corrector present |
 | [cs_used_in_estimation](cs_used_in_estimation.md) | Spherical aberration (Cs) value used during CTF estimation, typically specifi... |
+| [ctf_corrected](ctf_corrected.md) | Whether the tomogram was corrected for the contrast transfer function |
 | [ctf_estimation_params](ctf_estimation_params.md) | CTF estimation specific parameters |
 | [ctf_quality_score](ctf_quality_score.md) | CTF estimation quality score |
 | [culture_volume_l](culture_volume_l.md) | Culture volume, typically specified in liters (L) |
@@ -468,10 +506,9 @@ Name: lambda-ber-schema
 | [detector_type](detector_type.md) | Type of detector |
 | [detectors](detectors.md) | List of detectors associated with the instrument |
 | [development_stage](development_stage.md) | Developmental stage of the organism the sample was taken from (e |
-| [dimensions_x](dimensions_x.md) | Image width, typically specified in pixels |
-| [dimensions_y](dimensions_y.md) | Image height, typically specified in pixels |
-| [dimensions_z](dimensions_z.md) | Image depth, typically specified in pixels or slices |
-| [disease](disease.md) | Disease or condition of the organism the sample was taken from, as a MONDO te... |
+| [dimensions_x](dimensions_x.md) | Width of each image in the stack, typically specified in pixels |
+| [dimensions_y](dimensions_y.md) | Height of each image in the stack, typically specified in pixels |
+| [dimensions_z](dimensions_z.md) | Number of images in the stack file, typically specified in images |
 | [disease_association](disease_association.md) | Associated disease or phenotype |
 | [disorder_probability](disorder_probability.md) | Probability of disorder (range: 0-1) |
 | [dissociation_constant](dissociation_constant.md) | Experimental Kd if available |
@@ -529,7 +566,7 @@ Name: lambda-ber-schema
 | [excitation_wavelength](excitation_wavelength.md) | Excitation wavelength, typically specified in nanometers |
 | [experiment_code](experiment_code.md) | Human-friendly laboratory or facility identifier for the experiment (e |
 | [experiment_date](experiment_date.md) | Date of the experiment |
-| [experiment_id](experiment_id.md) | Reference to the experiment run |
+| [experiment_id](experiment_id.md) | The experiment run (data collection session) during which this tilt series wa... |
 | [experiment_instrument_associations](experiment_instrument_associations.md) | Links between experiments and instruments (M:N) |
 | [experiment_person_associations](experiment_person_associations.md) | Links between experiment runs and people (M:N with role) |
 | [experiment_runs](experiment_runs.md) | All experiment runs (data collection sessions) |
@@ -546,10 +583,12 @@ Name: lambda-ber-schema
 | [facility_type](facility_type.md) | For a research facility, the kind of facility it is |
 | [family_name](family_name.md) | Family name, where the name has been parsed into parts |
 | [feature_type](feature_type.md) | Type of structural feature |
+| [fiducial_alignment_status](fiducial_alignment_status.md) | Whether the alignment the tomogram was reconstructed from used fiducial marke... |
 | [fiducial_size](fiducial_size.md) | Size of fiducial markers used for tomographic alignment |
 | [field_strength](field_strength.md) | Magnetic field strength, as the proton frequency in MHz |
 | [file_format](file_format.md) | File format |
-| [file_id](file_id.md) | Reference to the input data file |
+| [file_id](file_id.md) | The file holding the image stack of this tilt series |
+| [file_ids](file_ids.md) | Files holding the alignment, such as IMOD  |
 | [file_name](file_name.md) | Name of the file |
 | [file_path](file_path.md) | Path to the file |
 | [file_role](file_role.md) | Role of the file (raw, intermediate, final, diagnostic, metadata) |
@@ -592,6 +631,8 @@ Name: lambda-ber-schema
 | [grid_quality](grid_quality.md) | Cryo-EM specific quality assessments of the imaged grid (ice contamination, i... |
 | [grid_square_id](grid_square_id.md) | Grid square identifier |
 | [grid_type](grid_type.md) | Type of EM grid used |
+| [ground_truth_status](ground_truth_status.md) | Whether the annotator considers this annotation ground truth |
+| [ground_truth_used](ground_truth_used.md) | What the precision and recall were measured against: another annotation, a fi... |
 | [growth_temperature_c](growth_temperature_c.md) | Growth temperature, typically specified in degrees Celsius |
 | [gunlens](gunlens.md) | Gun lens setting |
 | [harvest_timepoint](harvest_timepoint.md) | Time point when cells were harvested |
@@ -615,8 +656,10 @@ Name: lambda-ber-schema
 | [iex_column](iex_column.md) | Ion-exchange column used |
 | [illumination_mode](illumination_mode.md) | Illumination mode (FLOOD BEAM, SPOT SCAN) |
 | [illumination_type](illumination_type.md) | Type of illumination (brightfield, darkfield, phase contrast, DIC) |
+| [image_type](image_type.md) | Which Image class this record is: `Image` or the name of one of its subclasse... |
 | [images](images.md) | All images |
 | [imaging_mode](imaging_mode.md) | Imaging mode for electron microscopy |
+| [in_plane_rotation](in_plane_rotation.md) | In-plane rotation of this image, as a 2x2 rotation matrix |
 | [inchi](inchi.md) | IUPAC InChI string for the structure |
 | [inchikey](inchikey.md) | InChIKey hash of the InChI, the 27-character form used for exact-structure lo... |
 | [indexer_module](indexer_module.md) | Indexing module used (e |
@@ -645,6 +688,8 @@ Name: lambda-ber-schema
 | [ion_neutralization](ion_neutralization.md) | Whether counterions were added to neutralize the system |
 | [ion_species](ion_species.md) | Ion species added (e |
 | [ionic_strength](ionic_strength.md) | Ionic strength, typically specified in molar (mol/L) |
+| [is_aligned](is_aligned.md) | Whether the images in this stack have already been aligned to one another |
+| [is_author_submitted](is_author_submitted.md) | Whether the dataset's authors deposited this tomogram, as opposed to an archi... |
 | [is_cofactor](is_cofactor.md) | Whether the ligand is a cofactor |
 | [is_doe_facility](is_doe_facility.md) | Whether this is a US Department of Energy facility |
 | [is_drug_like](is_drug_like.md) | Whether the ligand has drug-like properties |
@@ -673,14 +718,34 @@ Name: lambda-ber-schema
 | [ligands](ligands.md) | Bound ligands or cofactors, as free text |
 | [ligands_cofactors](ligands_cofactors.md) | Ligands or cofactors modeled in the structure |
 | [lims_system](lims_system.md) | Laboratory Information Management System used at this beamline |
+| [link_name](link_name.md) | Readable name for the link (e |
+| [link_type](link_type.md) | What the link points at |
+| [link_url](link_url.md) | Address of the resource |
 | [location](location.md) | Free-text location, e |
 | [loop_size](loop_size.md) | Loop size, typically specified in micrometers |
 | [lysis_buffer](lysis_buffer.md) | Buffer composition for lysis |
 | [lysis_method](lysis_method.md) | Method used for cell lysis |
+| [m11](m11.md) | Row 1, column 1 |
+| [m12](m12.md) | Row 1, column 2 |
+| [m13](m13.md) | Row 1, column 3 |
+| [m14](m14.md) | Row 1, column 4 |
+| [m21](m21.md) | Row 2, column 1 |
+| [m22](m22.md) | Row 2, column 2 |
+| [m23](m23.md) | Row 2, column 3 |
+| [m24](m24.md) | Row 2, column 4 |
+| [m31](m31.md) | Row 3, column 1 |
+| [m32](m32.md) | Row 3, column 2 |
+| [m33](m33.md) | Row 3, column 3 |
+| [m34](m34.md) | Row 3, column 4 |
+| [m41](m41.md) | Row 4, column 1 |
+| [m42](m42.md) | Row 4, column 2 |
+| [m43](m43.md) | Row 4, column 3 |
+| [m44](m44.md) | Row 4, column 4 |
 | [magnification](magnification.md) | Magnification used during data collection |
 | [mail_in_service](mail_in_service.md) | Whether mail-in sample service is available |
 | [manufacturer](manufacturer.md) | Instrument manufacturer |
 | [map_sharpening_bfactor](map_sharpening_bfactor.md) | B-factor used for map sharpening, typically specified in Angstroms squared (Å... |
+| [mask_label](mask_label.md) | Voxel value that marks the annotated object, for a mask file that labels seve... |
 | [mass_shift](mass_shift.md) | Mass change due to modification (Da) |
 | [matthews_coefficient](matthews_coefficient.md) | Matthews coefficient V_M of the crystal, in cubic angstroms per dalton |
 | [maximum_numeric_value](maximum_numeric_value.md) | The maximum value part, expressed as a number, of the quantity value when the... |
@@ -690,6 +755,10 @@ Name: lambda-ber-schema
 | [medium](medium.md) | Growth medium used |
 | [memory_gb](memory_gb.md) | Maximum memory used, typically specified in gigabytes (GB) |
 | [method](method.md) | Crystallization method used |
+| [method_description](method_description.md) | How the annotation was made, in words (e |
+| [method_links](method_links.md) | Links to the method's source code, model weights, documentation or website |
+| [method_type](method_type.md) | How far the annotation was made by hand or by software |
+| [microscope_image_corrector](microscope_image_corrector.md) | Image corrector setup used for this tilt series, where there was one |
 | [microscope_software](microscope_software.md) | Microscope control software (e |
 | [microscope_software_version](microscope_software_version.md) | Software version |
 | [minimization_max_cycles](minimization_max_cycles.md) | Maximum number of minimization cycles |
@@ -743,11 +812,18 @@ Name: lambda-ber-schema
 | [number_of_waters](number_of_waters.md) | Number of water molecules modeled |
 | [numeric_value](numeric_value.md) | The numerical part of a quantity value, expressed as a number |
 | [numerical_aperture](numerical_aperture.md) | Numerical aperture of the objective lens |
+| [object_count](object_count.md) | Number of objects located |
+| [object_description](object_description.md) | Anything about the located objects that the name and state do not say |
 | [object_id](object_id.md) | The component acted on, bound or hosting |
+| [object_name](object_name.md) | Name of the kind of object located, as the annotator gave it (e |
 | [object_site](object_site.md) | Where on the object the interaction takes place, in the same form as subject_... |
+| [object_state](object_state.md) | State of the located objects, where the annotation distinguishes one (e |
 | [objective_aperture](objective_aperture.md) | Objective aperture size in micrometers |
 | [observed_molecular_weight](observed_molecular_weight.md) | Mass as measured for this preparation (mass spectrometry, SEC-MALS, SAXS), ty... |
 | [od600_at_induction](od600_at_induction.md) | Optical density at 600nm when induction was started |
+| [offset_x](offset_x.md) | Offset along x of this tomogram relative to the canonical tomogram of its til... |
+| [offset_y](offset_y.md) | Offset along y of this tomogram relative to the canonical tomogram of its til... |
+| [offset_z](offset_z.md) | Offset along z of this tomogram relative to the canonical tomogram of its til... |
 | [oligomeric_state](oligomeric_state.md) | Oligomeric state of the sample (e |
 | [omim_id](omim_id.md) | OMIM database identifier |
 | [ontology](ontology.md) | The ontology or controlled vocabulary this term comes from (e |
@@ -796,7 +872,7 @@ Name: lambda-ber-schema
 | [phasing_method](phasing_method.md) | Phasing method used for X-ray crystallography structure determination |
 | [picking_method](picking_method.md) | Method used (manual, template_matching, deep_learning, LoG, Topaz, other) |
 | [pinhole_size](pinhole_size.md) | Pinhole size, typically specified in Airy units for confocal microscopy |
-| [pixel_size](pixel_size.md) | Pixel size, typically specified in Angstroms |
+| [pixel_size](pixel_size.md) | Pixel size of the tilt series stack, typically specified in Angstroms |
 | [pixel_size_calibrated](pixel_size_calibrated.md) | Calibrated pixel size for this experiment, typically specified in Angstroms (... |
 | [pixel_size_physical](pixel_size_physical.md) | Physical pixel size in micrometers |
 | [pixel_size_physical_um](pixel_size_physical_um.md) | Physical pixel size of the detector in micrometers |
@@ -811,10 +887,13 @@ Name: lambda-ber-schema
 | [preparation_method](preparation_method.md) | Method used to prepare the sample |
 | [preparation_type](preparation_type.md) | Type of sample preparation |
 | [pressure](pressure.md) | Pressure, typically specified in kilopascals (kPa) |
+| [primary_author](primary_author.md) | Whether the source names this person as one of the main contributors to the s... |
 | [principal_motions](principal_motions.md) | Description of principal motions |
+| [processing](processing.md) | Processing applied after reconstruction |
 | [processing_level](processing_level.md) | Processing level (0=raw, 1=corrected, 2=derived, 3=model) |
 | [processing_notes](processing_notes.md) | Additional notes about processing |
 | [processing_parameters](processing_parameters.md) | Parameters used in processing |
+| [processing_software](processing_software.md) | Software used for that processing, where there was any |
 | [processing_status](processing_status.md) | Current processing status |
 | [production_duration_ns](production_duration_ns.md) | Duration of production MD in nanoseconds |
 | [promoter](promoter.md) | Promoter used for expression |
@@ -862,9 +941,11 @@ Name: lambda-ber-schema
 | [raw_data_location](raw_data_location.md) | Location of raw data files |
 | [raw_value](raw_value.md) | The value that was specified in raw form, i |
 | [reconstruction_method](reconstruction_method.md) | Method used for 3D reconstruction |
+| [reconstruction_software](reconstruction_software.md) | Software used for reconstruction (e |
 | [refinement_params](refinement_params.md) | 3D refinement specific parameters |
 | [refinement_resolution_a](refinement_resolution_a.md) | Resolution cutoff used for refinement in Angstroms |
 | [regulatory_role](regulatory_role.md) | Role in regulation |
+| [related_empiar_entry](related_empiar_entry.md) | EMPIAR entry the raw data for this tilt series was deposited in (e |
 | [related_entity](related_entity.md) | ID of the entity that owns this file |
 | [release_date](release_date.md) | Date the archive first made the dataset public (YYYY-MM-DD) |
 | [removal_enzyme](removal_enzyme.md) | Enzyme that removes modification |
@@ -900,6 +981,7 @@ Name: lambda-ber-schema
 | [rotation_angle](rotation_angle.md) | Rotation angle of the detector |
 | [rotation_rate](rotation_rate.md) | Continuous rotation rate during data collection (e |
 | [rpim](rpim.md) | Rpim - precision-indicating merging R-factor |
+| [run_name](run_name.md) | Name the source gives the imaging location or run this tilt series belongs to... |
 | [rwork](rwork.md) | Refinement R-factor (working set) |
 | [sample_ap_to_main_distance](sample_ap_to_main_distance.md) | Sample aperture to main instrument distance |
 | [sample_ap_to_sample_distance](sample_ap_to_sample_distance.md) | Sample aperture to sample distance |
@@ -909,6 +991,7 @@ Name: lambda-ber-schema
 | [sample_cell_type](sample_cell_type.md) | Type of sample cell used |
 | [sample_changer_capacity](sample_changer_capacity.md) | Number of samples in automatic sample changer |
 | [sample_code](sample_code.md) | Human-friendly laboratory identifier or facility code for the sample (e |
+| [sample_component_id](sample_component_id.md) | The constituent of the sample that the located objects are, where the sample'... |
 | [sample_component_interactions](sample_component_interactions.md) | Relationships between the components of a sample: which binds, inhibits, pair... |
 | [sample_components](sample_components.md) | What each sample contains, one row per constituent: the inventory behind samp... |
 | [sample_detector_distance](sample_detector_distance.md) | Distance from sample to detector |
@@ -936,6 +1019,8 @@ Name: lambda-ber-schema
 | [sequence_length_aa](sequence_length_aa.md) | Length of the protein sequence in amino acids |
 | [sequence_verified_by](sequence_verified_by.md) | Method or person who verified the sequence |
 | [sequences](sequences.md) | Amino acid or nucleotide sequences |
+| [shape_id](shape_id.md) | Reference to the annotation shape |
+| [shape_type](shape_type.md) | Kind of geometry |
 | [shots_per_hole](shots_per_hole.md) | Number of shots taken per hole |
 | [sig_anomalous](sig_anomalous.md) | Mean anomalous difference signal |
 | [signal_peptide](signal_peptide.md) | Signal peptide sequence if present |
@@ -967,6 +1052,8 @@ Name: lambda-ber-schema
 | [source_method](source_method.md) | How this strand was made for this preparation: chemical synthesis, in vitro t... |
 | [source_type](source_type.md) | Type of X-ray source |
 | [space_group](space_group.md) | Crystallographic space group |
+| [spatial_annotation_person_associations](spatial_annotation_person_associations.md) | Links between spatial annotations and people (M:N with role) |
+| [spatial_annotations](spatial_annotations.md) | All spatial annotations: what was located in a tomogram, how, and by whom |
 | [specimen_holder_model](specimen_holder_model.md) | Specimen holder model, or the autoloader for a microscope that has one |
 | [spectral_resolution](spectral_resolution.md) | Spectral resolution, typically specified in inverse centimeters (cm⁻¹) |
 | [spectrometer_type](spectrometer_type.md) | Spectrometer type as the source records it |
@@ -1032,12 +1119,19 @@ Name: lambda-ber-schema
 | [tilt_angle_max](tilt_angle_max.md) | Highest (most positive) tilt angle in the tilt series, typically specified in... |
 | [tilt_angle_min](tilt_angle_min.md) | Lowest (most negative) tilt angle in the tilt series, typically specified in ... |
 | [tilt_axis_angle](tilt_axis_angle.md) | In-plane azimuth of the tilt axis relative to the detector x-axis, typically ... |
-| [tilt_index](tilt_index.md) | Zero-based position of this image in the tilt-series stack, as ordered in the... |
+| [tilt_index](tilt_index.md) | Zero-based position of the image in the tilt-series stack, as ordered in the ... |
+| [tilt_offset](tilt_offset.md) | Additional tilt offset, typically specified in degrees |
+| [tilt_series](tilt_series.md) | All tilt series, each acquired during one experiment run |
+| [tilt_series_alignment_parameters](tilt_series_alignment_parameters.md) | Per-tilt parameters of tilt-series alignments, one row per image of the align... |
+| [tilt_series_alignments](tilt_series_alignments.md) | All tilt-series alignments |
+| [tilt_series_id](tilt_series_id.md) | The tilt series this alignment registers |
+| [tilt_series_quality](tilt_series_quality.md) | The authors' rating of this tilt series relative to others in the same datase... |
 | [tilting_scheme](tilting_scheme.md) | Stage tilting scheme used during data collection |
 | [timestamp](timestamp.md) | Acquisition timestamp |
 | [timestep](timestep.md) | Integration timestep, typically in femtoseconds |
 | [title](title.md) | A human-readable name or title for this entity |
 | [tls_used](tls_used.md) | Whether TLS (Translation/Libration/Screw) refinement was used |
+| [tomogram_id](tomogram_id.md) | A tomogram the file's coordinates or voxels can be read against directly |
 | [total_dose](total_dose.md) | Total electron dose, typically specified in e-/Angstrom^2 |
 | [total_exposure_time](total_exposure_time.md) | Total exposure time |
 | [total_frames](total_frames.md) | Total number of frames/images |
@@ -1070,7 +1164,15 @@ Name: lambda-ber-schema
 | [vitrification_method](vitrification_method.md) | Method used for vitrification |
 | [voltage_used_in_estimation](voltage_used_in_estimation.md) | Accelerating voltage value used during CTF estimation, typically specified in... |
 | [volume](volume.md) |  |
+| [volume_dimension_x](volume_dimension_x.md) | Size along x of the volume this alignment reconstructs into, typically specif... |
+| [volume_dimension_y](volume_dimension_y.md) | Size along y of the volume this alignment reconstructs into, typically specif... |
+| [volume_dimension_z](volume_dimension_z.md) | Size along z of the volume this alignment reconstructs into, typically specif... |
+| [volume_offset_x](volume_offset_x.md) | Shift along x of the reconstruction volume, typically specified in Angstroms |
+| [volume_offset_y](volume_offset_y.md) | Shift along y of the reconstruction volume, typically specified in Angstroms |
+| [volume_offset_z](volume_offset_z.md) | Shift along z of the reconstruction volume, typically specified in Angstroms |
+| [volume_x_rotation](volume_x_rotation.md) | Rotation about the x-axis for this image, typically specified in degrees |
 | [voxel_size](voxel_size.md) | Voxel size, typically specified in Angstroms |
+| [voxel_spacing](voxel_spacing.md) | Voxel spacing of the grid the file's coordinates or voxels are on, typically ... |
 | [wait_time](wait_time.md) | Wait time before blotting, typically specified in seconds |
 | [wash_buffer](wash_buffer.md) | Buffer composition for washing |
 | [water_model](water_model.md) | Explicit solvent water model (e |
@@ -1087,14 +1189,17 @@ Name: lambda-ber-schema
 | [wilson_b_factor_a2](wilson_b_factor_a2.md) | Wilson B-factor in Angstroms squared |
 | [workflow_code](workflow_code.md) | Human-friendly identifier for the computational workflow run (e |
 | [workflow_experiment_associations](workflow_experiment_associations.md) | Links between workflows and source experiments (M:N) |
-| [workflow_id](workflow_id.md) | Reference to the workflow run |
+| [workflow_id](workflow_id.md) | The workflow run that produced this alignment |
 | [workflow_input_associations](workflow_input_associations.md) | Links between workflows and input files |
 | [workflow_output_associations](workflow_output_associations.md) | Links between workflows and output files |
 | [workflow_person_associations](workflow_person_associations.md) | Links between workflow runs and people (M:N with role) |
 | [workflow_runs](workflow_runs.md) | All workflow runs (computational processing) |
 | [workflow_type](workflow_type.md) | Type of processing workflow |
+| [x_offset](x_offset.md) | In-plane shift along x of this image, typically specified in Angstroms |
+| [x_rotation_offset](x_rotation_offset.md) | Additional rotation of the reconstruction volume about its x-axis, typically ... |
 | [xbeam](xbeam.md) | Beam center X coordinate in pixels |
 | [xray_preparation](xray_preparation.md) | Crystallization, crystal and mounting detail, where preparation_type is xray_... |
+| [y_offset](y_offset.md) | In-plane shift along y of this image, typically specified in Angstroms |
 | [ybeam](ybeam.md) | Beam center Y coordinate in pixels |
 | [year](year.md) |  |
 | [yield_mg](yield_mg.md) | Total yield in milligrams |
@@ -1105,6 +1210,11 @@ Name: lambda-ber-schema
 | Enumeration | Description |
 | --- | --- |
 | [AffinityUnitEnum](AffinityUnitEnum.md) | Units for affinity measurements |
+| [AlignmentMethodEnum](AlignmentMethodEnum.md) | What a tilt-series alignment was computed from |
+| [AlignmentTypeEnum](AlignmentTypeEnum.md) | Whether a tilt-series alignment is global or local |
+| [AnnotationMethodLinkTypeEnum](AnnotationMethodLinkTypeEnum.md) | What a link to an annotation method points at |
+| [AnnotationMethodTypeEnum](AnnotationMethodTypeEnum.md) | How far a spatial annotation was made by hand or by software |
+| [AnnotationShapeTypeEnum](AnnotationShapeTypeEnum.md) | Kind of geometry that represents a spatial annotation |
 | [AnnotationSourceEnum](AnnotationSourceEnum.md) | Sources of functional annotations |
 | [BeamlineEnum](BeamlineEnum.md) | Specific beamline instances at DOE and other major structural biology facilit... |
 | [BindingAffinityTypeEnum](BindingAffinityTypeEnum.md) | Types of binding affinity measurements |
@@ -1130,6 +1240,7 @@ Name: lambda-ber-schema
 | [ExpressionSystemEnum](ExpressionSystemEnum.md) | Expression systems for recombinant protein production |
 | [FacilityEnum](FacilityEnum.md) | Major synchrotron and structural biology research facilities worldwide |
 | [FacilityTypeEnum](FacilityTypeEnum.md) | Types of research facilities |
+| [FiducialAlignmentStatusEnum](FiducialAlignmentStatusEnum.md) | Whether a tomogram's alignment used fiducial markers |
 | [FileFormatEnum](FileFormatEnum.md) | File formats |
 | [FunctionalEffectEnum](FunctionalEffectEnum.md) | Effect on protein function |
 | [FunctionalSiteTypeEnum](FunctionalSiteTypeEnum.md) | Types of functional sites in proteins |
@@ -1157,7 +1268,7 @@ Name: lambda-ber-schema
 | [OrganizationTypeEnum](OrganizationTypeEnum.md) | Kind of organization |
 | [OutputTypeEnum](OutputTypeEnum.md) | Types of outputs from computational workflows |
 | [ParticleConcentrationEnum](ParticleConcentrationEnum.md) | Assessment of particle concentration on a cryo-EM grid |
-| [PersonRoleEnum](PersonRoleEnum.md) | Capacity in which a person is attached to a study, experiment run or workflow... |
+| [PersonRoleEnum](PersonRoleEnum.md) | Capacity in which a person is attached to a study, experiment run, workflow r... |
 | [PhasingMethodEnum](PhasingMethodEnum.md) | Methods for phase determination in X-ray crystallography |
 | [PreparationTypeEnum](PreparationTypeEnum.md) | Types of sample preparation |
 | [ProcessingStatusEnum](ProcessingStatusEnum.md) | Processing status |
@@ -1175,6 +1286,8 @@ Name: lambda-ber-schema
 | [SymmetryEnum](SymmetryEnum.md) | Crystallographic and non-crystallographic symmetry groups for cryo-EM |
 | [TechniqueEnum](TechniqueEnum.md) | Structural biology techniques |
 | [TiltingSchemeEnum](TiltingSchemeEnum.md) | Stage tilting scheme used during data collection, including `none` for untilt... |
+| [TomogramProcessingEnum](TomogramProcessingEnum.md) | Processing applied to a tomogram after reconstruction |
+| [TomogramReconstructionMethodEnum](TomogramReconstructionMethodEnum.md) | Algorithm used to reconstruct a tomogram |
 | [VitrificationMethodEnum](VitrificationMethodEnum.md) | Methods for vitrification |
 | [WorkflowTypeEnum](WorkflowTypeEnum.md) | Types of processing workflows |
 | [XRaySourceTypeEnum](XRaySourceTypeEnum.md) | Types of X-ray sources |

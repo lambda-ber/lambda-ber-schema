@@ -57,6 +57,7 @@ Alias: phase_plate_type
 | ---  | ---  |
 | self | lambda:phase_plate_type |
 | native | lambda:phase_plate_type |
+| exact | cdp:Tiltseries.microscope_phase_plate |
 
 
 
@@ -68,6 +69,8 @@ Alias: phase_plate_type
 name: phase_plate_type
 description: Type of phase plate if present
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Tiltseries.microscope_phase_plate
 rank: 1000
 alias: phase_plate_type
 owner: CryoEMInstrument

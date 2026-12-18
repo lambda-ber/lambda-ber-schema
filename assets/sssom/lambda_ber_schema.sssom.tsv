@@ -30,8 +30,14 @@
 # CDPO: http://purl.obolibrary.org/obo/CDPO_
 # MONDO: http://purl.obolibrary.org/obo/MONDO_
 # HsapDv: http://purl.obolibrary.org/obo/HsapDv_
+# MmusDv: http://purl.obolibrary.org/obo/MmusDv_
+# WBls: http://purl.obolibrary.org/obo/WBls_
+# WBbt: http://purl.obolibrary.org/obo/WBbt_
+# BTO: http://purl.obolibrary.org/obo/BTO_
+# PATO: http://purl.obolibrary.org/obo/PATO_
 # CVCL: https://www.cellosaurus.org/CVCL_
 # nsls2: https://github.com/NSLS2/BER-LAMBDA/
+# cdp: https://github.com/chanzuckerberg/cryoet-data-portal-backend/blob/main/apiv2/schema/schema.yaml#
 # imgCIF: https://github.com/dials/cbflib/blob/main/doc/cif_img_1.8.6.dic#
 # mmCIF: http://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Items/
 # IHMCIF: https://mmcif.wwpdb.org/dictionaries/mmcif_ihm_ext.dic/Items/
@@ -118,6 +124,10 @@ lambda:TechniqueEnum#time_resolved_crystallography	time_resolved_crystallography
 lambda:TechniqueEnum#xray_tomography	xray_tomography	skos:exactMatch		CHMO:0002743		skos:exactMatch	http://w3id.org/lambda/						TechniqueEnum			
 lambda:TechniqueEnum#solution_nmr	solution_nmr	skos:exactMatch		CHMO:0002397		skos:exactMatch	http://w3id.org/lambda/						TechniqueEnum			
 lambda:TechniqueEnum#molecular_dynamics	molecular_dynamics	skos:exactMatch		sio:000983		skos:exactMatch	http://w3id.org/lambda/						TechniqueEnum			
+lambda:link_name	annotationMethodLink__link_name	skos:exactMatch		cdp:AnnotationMethodLink.name		skos:exactMatch	http://w3id.org/lambda/									
+lambda:link_type	annotationMethodLink__link_type	skos:exactMatch		cdp:AnnotationMethodLink.link_type		skos:exactMatch	http://w3id.org/lambda/									
+lambda:link_url	annotationMethodLink__link_url	skos:exactMatch		cdp:AnnotationMethodLink.link		skos:exactMatch	http://w3id.org/lambda/									
+lambda:shape_type	annotationShape__shape_type	skos:exactMatch		cdp:AnnotationShape.shape_type		skos:exactMatch	http://w3id.org/lambda/									
 lambda:xbeam	beamCenterPixels__xbeam	skos:exactMatch		nsls2:Beam_xy_x		skos:exactMatch	http://w3id.org/lambda/									
 lambda:xbeam	beamCenterPixels__xbeam	skos:exactMatch		imgCIF:_diffrn_detector.beam_center_x		skos:exactMatch	http://w3id.org/lambda/									
 lambda:xbeam	beamCenterPixels__xbeam	skos:exactMatch		mmCIF:_diffrn_detector.beam_center_x		skos:exactMatch	http://w3id.org/lambda/									
@@ -126,17 +136,23 @@ lambda:ybeam	beamCenterPixels__ybeam	skos:exactMatch		nsls2:Beam_xy_y		skos:exac
 lambda:ybeam	beamCenterPixels__ybeam	skos:exactMatch		imgCIF:_diffrn_detector.beam_center_y		skos:exactMatch	http://w3id.org/lambda/									
 lambda:ybeam	beamCenterPixels__ybeam	skos:exactMatch		mmCIF:_diffrn_detector.beam_center_y		skos:exactMatch	http://w3id.org/lambda/									
 lambda:ybeam	beamCenterPixels__ybeam	skos:exactMatch		ispyb:DataCollection.yBeam		skos:exactMatch	http://w3id.org/lambda/									
+lambda:accelerating_voltage	cryoEMInstrument__accelerating_voltage	skos:closeMatch		cdp:Tiltseries.acceleration_voltage		skos:closeMatch	http://w3id.org/lambda/									
 lambda:accelerating_voltage	cryoEMInstrument__accelerating_voltage	skos:exactMatch		mmCIF:_em_imaging.accelerating_voltage		skos:exactMatch	http://w3id.org/lambda/									
 lambda:c2_aperture	cryoEMInstrument__c2_aperture	skos:exactMatch		mmCIF:_em_imaging.c2_aperture_diameter		skos:exactMatch	http://w3id.org/lambda/									
 lambda:cs	cryoEMInstrument__cs	skos:exactMatch		mmCIF:_em_imaging.nominal_cs		skos:exactMatch	http://w3id.org/lambda/									
+lambda:cs	cryoEMInstrument__cs	skos:exactMatch		cdp:Tiltseries.spherical_aberration_constant		skos:exactMatch	http://w3id.org/lambda/									
 lambda:cs_corrector	cryoEMInstrument__cs_corrector	skos:exactMatch		mmCIF:_em_imaging.alignment_procedure		skos:exactMatch	http://w3id.org/lambda/									
+lambda:detector_manufacturer	cryoEMInstrument__detector_manufacturer	skos:exactMatch		cdp:Tiltseries.camera_manufacturer		skos:exactMatch	http://w3id.org/lambda/									
 lambda:detector_mode	cryoEMInstrument__detector_mode	skos:exactMatch		mmCIF:_em_image_recording.detector_mode		skos:exactMatch	http://w3id.org/lambda/									
 lambda:detector_model	cryoEMInstrument__detector_model	skos:exactMatch		mmCIF:_em_image_recording.film_or_detector_model		skos:exactMatch	http://w3id.org/lambda/									
+lambda:detector_model	cryoEMInstrument__detector_model	skos:exactMatch		cdp:Tiltseries.camera_model		skos:exactMatch	http://w3id.org/lambda/									
 lambda:detector_technology	cryoEMInstrument__detector_technology	skos:exactMatch		mmCIF:_em_image_recording.film_or_detector_model		skos:exactMatch	http://w3id.org/lambda/									
 lambda:electron_source	cryoEMInstrument__electron_source	skos:exactMatch		mmCIF:_em_imaging.electron_source		skos:exactMatch	http://w3id.org/lambda/									
+lambda:energy_filter_model	cryoEMInstrument__energy_filter_model	skos:closeMatch		cdp:Tiltseries.microscope_energy_filter		skos:closeMatch	http://w3id.org/lambda/									
 lambda:energy_filter_slit_width	cryoEMInstrument__energy_filter_slit_width	skos:exactMatch		mmCIF:_em_imaging.energy_filter_slit_width		skos:exactMatch	http://w3id.org/lambda/									
 lambda:illumination_mode	cryoEMInstrument__illumination_mode	skos:exactMatch		mmCIF:_em_imaging.illumination_mode		skos:exactMatch	http://w3id.org/lambda/									
 lambda:imaging_mode	cryoEMInstrument__imaging_mode	skos:exactMatch		mmCIF:_em_imaging.mode		skos:exactMatch	http://w3id.org/lambda/									
+lambda:phase_plate_type	cryoEMInstrument__phase_plate_type	skos:exactMatch		cdp:Tiltseries.microscope_phase_plate		skos:exactMatch	http://w3id.org/lambda/									
 lambda:specimen_holder_model	cryoEMInstrument__specimen_holder_model	skos:exactMatch		mmCIF:_em_imaging.specimen_holder_model		skos:exactMatch	http://w3id.org/lambda/									
 lambda:spotsize	cryoEMInstrument__spotsize	skos:exactMatch		mmCIF:_em_imaging.detector_spot_size		skos:exactMatch	http://w3id.org/lambda/									
 lambda:blot_time	cryoEMPreparation__blot_time	skos:exactMatch		mmCIF:_em_vitrification.time_resolved_state		skos:exactMatch	http://w3id.org/lambda/									
@@ -186,7 +202,11 @@ lambda:related_entity	dataFile__related_entity	skos:relatedMatch		IHMCIF:_ihm_da
 lambda:storage_uri	dataFile__storage_uri	skos:relatedMatch		IHMCIF:_ihm_external_reference_info.associated_url		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:storage_uri	dataFile__storage_uri	skos:relatedMatch		IHMCIF:_ihm_external_files.file_path		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:deposition_date	dataset__deposition_date	skos:exactMatch		mmCIF:_pdbx_database_status.recvd_initial_deposition_date		skos:exactMatch	http://w3id.org/lambda/									
+lambda:deposition_date	dataset__deposition_date	skos:exactMatch		cdp:Dataset.deposition_date		skos:exactMatch	http://w3id.org/lambda/									
+lambda:last_revision_date	dataset__last_revision_date	skos:exactMatch		cdp:Dataset.last_modified_date		skos:exactMatch	http://w3id.org/lambda/									
+lambda:release_date	dataset__release_date	skos:exactMatch		cdp:Dataset.release_date		skos:exactMatch	http://w3id.org/lambda/									
 lambda:accelerating_voltage	experimentRun__accelerating_voltage	skos:exactMatch		mmCIF:_em_imaging.accelerating_voltage		skos:exactMatch	http://w3id.org/lambda/									
+lambda:acquisition_software	experimentRun__acquisition_software	skos:exactMatch		cdp:Tiltseries.data_acquisition_software		skos:exactMatch	http://w3id.org/lambda/									
 lambda:beam_center_x	experimentRun__beam_center_x	skos:exactMatch		nsls2:Beam_xy_x		skos:exactMatch	http://w3id.org/lambda/									
 lambda:beam_center_x	experimentRun__beam_center_x	skos:exactMatch		imgCIF:_diffrn_detector.beam_centre_x		skos:exactMatch	http://w3id.org/lambda/									
 lambda:beam_center_x	experimentRun__beam_center_x	skos:exactMatch		mmCIF:_diffrn_detector.beam_center_x		skos:exactMatch	http://w3id.org/lambda/									
@@ -251,9 +271,20 @@ lambda:wavelength	experimentRun__wavelength	skos:exactMatch		nsls2:Wavelength		s
 lambda:wavelength	experimentRun__wavelength	skos:exactMatch		imgCIF:_diffrn_radiation_wavelength.wavelength		skos:exactMatch	http://w3id.org/lambda/									
 lambda:wavelength	experimentRun__wavelength	skos:exactMatch		mmCIF:_diffrn_radiation_wavelength.wavelength		skos:exactMatch	http://w3id.org/lambda/									
 lambda:wavelength	experimentRun__wavelength	skos:exactMatch		ispyb:DataCollection.wavelength		skos:exactMatch	http://w3id.org/lambda/									
+lambda:accumulated_dose	image2D__accumulated_dose	skos:exactMatch		cdp:Frame.accumulated_dose		skos:exactMatch	http://w3id.org/lambda/									
+lambda:acquisition_order	image2D__acquisition_order	skos:exactMatch		cdp:Frame.acquisition_order		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle	image2D__tilt_angle	skos:exactMatch		cdp:PerSectionParameters.raw_angle		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_index	image2D__tilt_index	skos:exactMatch		cdp:PerSectionParameters.z_index		skos:exactMatch	http://w3id.org/lambda/									
+lambda:voxel_size	image3D__voxel_size	skos:closeMatch		cdp:Tomogram.voxel_spacing		skos:closeMatch	http://w3id.org/lambda/									
 lambda:beamline_id	instrument__beamline_id	skos:exactMatch		mmCIF:_diffrn_source.pdbx_synchrotron_beamline		skos:exactMatch	http://w3id.org/lambda/									
 lambda:beamline_id	instrument__beamline_id	skos:exactMatch		nsls2:Beamline		skos:exactMatch	http://w3id.org/lambda/									
 lambda:beamline_id	instrument__beamline_id	skos:exactMatch		ispyb:BLSession.beamLineName		skos:exactMatch	http://w3id.org/lambda/									
+lambda:astigmatism_angle	micrograph__astigmatism_angle	skos:exactMatch		cdp:PerSectionParameters.astigmatic_angle		skos:exactMatch	http://w3id.org/lambda/									
+lambda:defocus_u	micrograph__defocus_u	skos:closeMatch		cdp:PerSectionParameters.major_defocus		skos:closeMatch	http://w3id.org/lambda/									
+lambda:defocus_v	micrograph__defocus_v	skos:closeMatch		cdp:PerSectionParameters.minor_defocus		skos:closeMatch	http://w3id.org/lambda/									
+lambda:dose	micrograph__dose	skos:closeMatch		cdp:Frame.exposure_dose		skos:closeMatch	http://w3id.org/lambda/									
+lambda:phase_shift	micrograph__phase_shift	skos:exactMatch		cdp:PerSectionParameters.phase_shift		skos:exactMatch	http://w3id.org/lambda/									
+lambda:resolution_fit_limit	micrograph__resolution_fit_limit	skos:exactMatch		cdp:PerSectionParameters.max_resolution		skos:exactMatch	http://w3id.org/lambda/									
 lambda:field_strength	nMRInstrument__field_strength	skos:exactMatch		mmCIF:_pdbx_nmr_spectrometer.field_strength		skos:exactMatch	http://w3id.org/lambda/									
 lambda:spectrometer_type	nMRInstrument__spectrometer_type	skos:exactMatch		mmCIF:_pdbx_nmr_spectrometer.type		skos:exactMatch	http://w3id.org/lambda/									
 lambda:gene_name	nucleicAcid__gene_name	skos:exactMatch		mmCIF:_entity_src_gen.pdbx_gene_src_gene		skos:exactMatch	http://w3id.org/lambda/									
@@ -315,17 +346,28 @@ lambda:resolution_high	resolutionShell__resolution_high	skos:exactMatch		mmCIF:_
 lambda:resolution_low	resolutionShell__resolution_low	skos:exactMatch		mmCIF:_reflns_shell.d_res_low		skos:exactMatch	http://w3id.org/lambda/									
 lambda:rmerge	resolutionShell__rmerge	skos:exactMatch		mmCIF:_reflns_shell.Rmerge_I_obs		skos:exactMatch	http://w3id.org/lambda/									
 lambda:rpim	resolutionShell__rpim	skos:exactMatch		mmCIF:_reflns_shell.pdbx_Rpim_I_all		skos:exactMatch	http://w3id.org/lambda/									
+lambda:anatomy	sample__anatomy	skos:closeMatch		cdp:Dataset.tissue_id		skos:closeMatch	http://w3id.org/lambda/									
+lambda:cell_type	sample__cell_type	skos:closeMatch		cdp:Dataset.cell_type_id		skos:closeMatch	http://w3id.org/lambda/									
+lambda:cellular_component	sample__cellular_component	skos:exactMatch		cdp:Dataset.cell_component_id		skos:exactMatch	http://w3id.org/lambda/									
+lambda:condition	sample__condition	skos:exactMatch		cdp:Dataset.disease_ontology_id		skos:exactMatch	http://w3id.org/lambda/									
 lambda:construct	sample__construct	skos:exactMatch		nsls2:Construct		skos:exactMatch	http://w3id.org/lambda/									
+lambda:development_stage	sample__development_stage	skos:exactMatch		cdp:Dataset.development_stage_ontology_id		skos:exactMatch	http://w3id.org/lambda/									
 lambda:expression_system	sample__expression_system	skos:exactMatch		nsls2:Expression_System		skos:exactMatch	http://w3id.org/lambda/									
 lambda:ligand	sample__ligand	skos:exactMatch		nsls2:Ligand		skos:exactMatch	http://w3id.org/lambda/									
 lambda:molecular_weight	sample__molecular_weight	skos:exactMatch		mmCIF:_entity.formula_weight		skos:exactMatch	http://w3id.org/lambda/									
 lambda:mutations	sample__mutations	skos:exactMatch		nsls2:Mutations		skos:exactMatch	http://w3id.org/lambda/									
+lambda:organism	sample__organism	skos:closeMatch		cdp:Dataset.organism_taxid		skos:closeMatch	http://w3id.org/lambda/									
 lambda:protein_name	sample__protein_name	skos:exactMatch		nsls2:Protein_Name		skos:exactMatch	http://w3id.org/lambda/									
+lambda:sample_type	sample__sample_type	skos:closeMatch		cdp:Dataset.sample_type		skos:closeMatch	http://w3id.org/lambda/									
+lambda:strain_or_cell_line	sample__strain_or_cell_line	skos:closeMatch		cdp:Dataset.cell_strain_id		skos:closeMatch	http://w3id.org/lambda/									
 lambda:tag	sample__tag	skos:exactMatch		nsls2:Tag		skos:exactMatch	http://w3id.org/lambda/									
 lambda:copy_number	sampleComponent__copy_number	skos:exactMatch		mmCIF:_entity.pdbx_number_of_molecules		skos:exactMatch	http://w3id.org/lambda/									
 lambda:chain_ids	sampleNucleicAcidAssociation__chain_ids	skos:exactMatch		mmCIF:_entity_poly.pdbx_strand_id		skos:exactMatch	http://w3id.org/lambda/									
 lambda:copy_number	sampleNucleicAcidAssociation__copy_number	skos:exactMatch		mmCIF:_entity.pdbx_number_of_molecules		skos:exactMatch	http://w3id.org/lambda/									
 lambda:residue_range	sampleNucleicAcidAssociation__residue_range	skos:relatedMatch		IHMCIF:_ihm_entity_poly_segment		skos:relatedMatch	http://w3id.org/lambda/									
+lambda:protocol_description	samplePreparation__protocol_description	skos:closeMatch		cdp:Dataset.sample_preparation		skos:closeMatch	http://w3id.org/lambda/									
+lambda:protocol_description	samplePreparation__protocol_description	skos:closeMatch		cdp:Dataset.grid_preparation		skos:closeMatch	http://w3id.org/lambda/									
+lambda:protocol_description	samplePreparation__protocol_description	skos:closeMatch		cdp:Dataset.other_setup		skos:closeMatch	http://w3id.org/lambda/									
 lambda:protocol_references	samplePreparation__protocol_references	skos:relatedMatch		prov:hadPlan		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:chain_ids	sampleProteinAssociation__chain_ids	skos:exactMatch		mmCIF:_entity_poly.pdbx_strand_id		skos:exactMatch	http://w3id.org/lambda/									
 lambda:copy_number	sampleProteinAssociation__copy_number	skos:exactMatch		mmCIF:_entity.pdbx_number_of_molecules		skos:exactMatch	http://w3id.org/lambda/									
@@ -334,13 +376,76 @@ lambda:molecular_formula	smallMolecule__molecular_formula	skos:exactMatch		mmCIF
 lambda:molecular_weight_theoretical	smallMolecule__molecular_weight_theoretical	skos:exactMatch		mmCIF:_chem_comp.formula_weight		skos:exactMatch	http://w3id.org/lambda/									
 lambda:pdb_ligand_id	smallMolecule__pdb_ligand_id	skos:exactMatch		mmCIF:_chem_comp.id		skos:exactMatch	http://w3id.org/lambda/									
 lambda:small_molecule_name	smallMolecule__small_molecule_name	skos:exactMatch		mmCIF:_chem_comp.name		skos:exactMatch	http://w3id.org/lambda/									
+lambda:annotated_object	spatialAnnotation__annotated_object	skos:closeMatch		cdp:Annotation.object_id		skos:closeMatch	http://w3id.org/lambda/									
+lambda:confidence_precision	spatialAnnotation__confidence_precision	skos:exactMatch		cdp:Annotation.confidence_precision		skos:exactMatch	http://w3id.org/lambda/									
+lambda:confidence_recall	spatialAnnotation__confidence_recall	skos:exactMatch		cdp:Annotation.confidence_recall		skos:exactMatch	http://w3id.org/lambda/									
+lambda:ground_truth_status	spatialAnnotation__ground_truth_status	skos:exactMatch		cdp:Annotation.ground_truth_status		skos:exactMatch	http://w3id.org/lambda/									
+lambda:ground_truth_used	spatialAnnotation__ground_truth_used	skos:exactMatch		cdp:Annotation.ground_truth_used		skos:exactMatch	http://w3id.org/lambda/									
+lambda:method_description	spatialAnnotation__method_description	skos:exactMatch		cdp:Annotation.annotation_method		skos:exactMatch	http://w3id.org/lambda/									
+lambda:method_type	spatialAnnotation__method_type	skos:exactMatch		cdp:Annotation.method_type		skos:exactMatch	http://w3id.org/lambda/									
+lambda:object_count	spatialAnnotation__object_count	skos:exactMatch		cdp:Annotation.object_count		skos:exactMatch	http://w3id.org/lambda/									
+lambda:object_description	spatialAnnotation__object_description	skos:exactMatch		cdp:Annotation.object_description		skos:exactMatch	http://w3id.org/lambda/									
+lambda:object_name	spatialAnnotation__object_name	skos:exactMatch		cdp:Annotation.object_name		skos:exactMatch	http://w3id.org/lambda/									
+lambda:object_state	spatialAnnotation__object_state	skos:exactMatch		cdp:Annotation.object_state		skos:exactMatch	http://w3id.org/lambda/									
+lambda:software_name	spatialAnnotation__software_name	skos:exactMatch		cdp:Annotation.annotation_software		skos:exactMatch	http://w3id.org/lambda/									
+lambda:author_position	spatialAnnotationPersonAssociation__author_position	skos:exactMatch		cdp:AnnotationAuthor.author_list_order		skos:exactMatch	http://w3id.org/lambda/									
+lambda:corresponding	spatialAnnotationPersonAssociation__corresponding	skos:exactMatch		cdp:AnnotationAuthor.corresponding_author_status		skos:exactMatch	http://w3id.org/lambda/									
+lambda:primary_author	spatialAnnotationPersonAssociation__primary_author	skos:exactMatch		cdp:AnnotationAuthor.primary_author_status		skos:exactMatch	http://w3id.org/lambda/									
+lambda:award_number	studyOrganizationAssociation__award_number	skos:exactMatch		cdp:DatasetFunding.grant_id		skos:exactMatch	http://w3id.org/lambda/									
+lambda:author_position	studyPersonAssociation__author_position	skos:exactMatch		cdp:DatasetAuthor.author_list_order		skos:exactMatch	http://w3id.org/lambda/									
+lambda:corresponding	studyPersonAssociation__corresponding	skos:exactMatch		cdp:DatasetAuthor.corresponding_author_status		skos:exactMatch	http://w3id.org/lambda/									
+lambda:primary_author	studyPersonAssociation__primary_author	skos:exactMatch		cdp:DatasetAuthor.primary_author_status		skos:exactMatch	http://w3id.org/lambda/									
+lambda:aligned_tilt_series_binning	tiltSeries__aligned_tilt_series_binning	skos:exactMatch		cdp:Tiltseries.aligned_tiltseries_binning		skos:exactMatch	http://w3id.org/lambda/									
+lambda:binning_from_frames	tiltSeries__binning_from_frames	skos:exactMatch		cdp:Tiltseries.binning_from_frames		skos:exactMatch	http://w3id.org/lambda/									
+lambda:dimensions_x	tiltSeries__dimensions_x	skos:exactMatch		cdp:Tiltseries.size_x		skos:exactMatch	http://w3id.org/lambda/									
+lambda:dimensions_y	tiltSeries__dimensions_y	skos:exactMatch		cdp:Tiltseries.size_y		skos:exactMatch	http://w3id.org/lambda/									
+lambda:dimensions_z	tiltSeries__dimensions_z	skos:exactMatch		cdp:Tiltseries.size_z		skos:exactMatch	http://w3id.org/lambda/									
+lambda:is_aligned	tiltSeries__is_aligned	skos:exactMatch		cdp:Tiltseries.is_aligned		skos:exactMatch	http://w3id.org/lambda/									
+lambda:microscope_image_corrector	tiltSeries__microscope_image_corrector	skos:exactMatch		cdp:Tiltseries.microscope_image_corrector		skos:exactMatch	http://w3id.org/lambda/									
+lambda:pixel_size	tiltSeries__pixel_size	skos:exactMatch		cdp:Tiltseries.pixel_spacing		skos:exactMatch	http://w3id.org/lambda/									
+lambda:related_empiar_entry	tiltSeries__related_empiar_entry	skos:exactMatch		cdp:Tiltseries.related_empiar_entry		skos:exactMatch	http://w3id.org/lambda/									
+lambda:run_name	tiltSeries__run_name	skos:exactMatch		cdp:Run.name		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_series_quality	tiltSeries__tilt_series_quality	skos:exactMatch		cdp:Tiltseries.tilt_series_quality		skos:exactMatch	http://w3id.org/lambda/									
 lambda:dose_per_tilt	tiltSeriesAcquisition__dose_per_tilt	skos:closeMatch		mmCIF:_em_image_recording.avg_electron_dose_per_image		skos:closeMatch	http://w3id.org/lambda/									
 lambda:dual_tilt_axis_rotation	tiltSeriesAcquisition__dual_tilt_axis_rotation	skos:exactMatch		mmCIF:_em_tomography.dual_tilt_axis_rotation		skos:exactMatch	http://w3id.org/lambda/									
 lambda:tilt_angle_increment	tiltSeriesAcquisition__tilt_angle_increment	skos:exactMatch		mmCIF:_em_tomography.axis1_angle_increment		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_increment	tiltSeriesAcquisition__tilt_angle_increment	skos:exactMatch		cdp:Tiltseries.tilt_step		skos:exactMatch	http://w3id.org/lambda/									
 lambda:tilt_angle_max	tiltSeriesAcquisition__tilt_angle_max	skos:exactMatch		mmCIF:_em_imaging.tilt_angle_max		skos:exactMatch	http://w3id.org/lambda/									
 lambda:tilt_angle_max	tiltSeriesAcquisition__tilt_angle_max	skos:exactMatch		mmCIF:_em_tomography.axis1_max_angle		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_max	tiltSeriesAcquisition__tilt_angle_max	skos:exactMatch		cdp:Tiltseries.tilt_max		skos:exactMatch	http://w3id.org/lambda/									
 lambda:tilt_angle_min	tiltSeriesAcquisition__tilt_angle_min	skos:exactMatch		mmCIF:_em_imaging.tilt_angle_min		skos:exactMatch	http://w3id.org/lambda/									
 lambda:tilt_angle_min	tiltSeriesAcquisition__tilt_angle_min	skos:exactMatch		mmCIF:_em_tomography.axis1_min_angle		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_angle_min	tiltSeriesAcquisition__tilt_angle_min	skos:exactMatch		cdp:Tiltseries.tilt_min		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_axis_angle	tiltSeriesAcquisition__tilt_axis_angle	skos:exactMatch		cdp:Tiltseries.tilt_axis		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilting_scheme	tiltSeriesAcquisition__tilting_scheme	skos:closeMatch		cdp:Tiltseries.tilting_scheme		skos:closeMatch	http://w3id.org/lambda/									
+lambda:total_dose	tiltSeriesAcquisition__total_dose	skos:exactMatch		cdp:Tiltseries.total_flux		skos:exactMatch	http://w3id.org/lambda/									
+lambda:affine_transformation_matrix	tiltSeriesAlignment__affine_transformation_matrix	skos:closeMatch		cdp:Alignment.affine_transformation_matrix		skos:closeMatch	http://w3id.org/lambda/									
+lambda:alignment_method	tiltSeriesAlignment__alignment_method	skos:exactMatch		cdp:Alignment.alignment_method		skos:exactMatch	http://w3id.org/lambda/									
+lambda:alignment_type	tiltSeriesAlignment__alignment_type	skos:exactMatch		cdp:Alignment.alignment_type		skos:exactMatch	http://w3id.org/lambda/									
+lambda:tilt_offset	tiltSeriesAlignment__tilt_offset	skos:exactMatch		cdp:Alignment.tilt_offset		skos:exactMatch	http://w3id.org/lambda/									
+lambda:volume_dimension_x	tiltSeriesAlignment__volume_dimension_x	skos:exactMatch		cdp:Alignment.volume_x_dimension		skos:exactMatch	http://w3id.org/lambda/									
+lambda:volume_dimension_y	tiltSeriesAlignment__volume_dimension_y	skos:exactMatch		cdp:Alignment.volume_y_dimension		skos:exactMatch	http://w3id.org/lambda/									
+lambda:volume_dimension_z	tiltSeriesAlignment__volume_dimension_z	skos:exactMatch		cdp:Alignment.volume_z_dimension		skos:exactMatch	http://w3id.org/lambda/									
+lambda:volume_offset_x	tiltSeriesAlignment__volume_offset_x	skos:exactMatch		cdp:Alignment.volume_x_offset		skos:exactMatch	http://w3id.org/lambda/									
+lambda:volume_offset_y	tiltSeriesAlignment__volume_offset_y	skos:exactMatch		cdp:Alignment.volume_y_offset		skos:exactMatch	http://w3id.org/lambda/									
+lambda:volume_offset_z	tiltSeriesAlignment__volume_offset_z	skos:exactMatch		cdp:Alignment.volume_z_offset		skos:exactMatch	http://w3id.org/lambda/									
+lambda:x_rotation_offset	tiltSeriesAlignment__x_rotation_offset	skos:exactMatch		cdp:Alignment.x_rotation_offset		skos:exactMatch	http://w3id.org/lambda/									
+lambda:alignment_tilt_angle	tiltSeriesAlignmentParameters__alignment_tilt_angle	skos:exactMatch		cdp:PerSectionAlignmentParameters.tilt_angle		skos:exactMatch	http://w3id.org/lambda/									
+lambda:in_plane_rotation	tiltSeriesAlignmentParameters__in_plane_rotation	skos:closeMatch		cdp:PerSectionAlignmentParameters.in_plane_rotation		skos:closeMatch	http://w3id.org/lambda/									
+lambda:tilt_index	tiltSeriesAlignmentParameters__tilt_index	skos:exactMatch		cdp:PerSectionAlignmentParameters.z_index		skos:exactMatch	http://w3id.org/lambda/									
+lambda:volume_x_rotation	tiltSeriesAlignmentParameters__volume_x_rotation	skos:exactMatch		cdp:PerSectionAlignmentParameters.volume_x_rotation		skos:exactMatch	http://w3id.org/lambda/									
+lambda:x_offset	tiltSeriesAlignmentParameters__x_offset	skos:exactMatch		cdp:PerSectionAlignmentParameters.x_offset		skos:exactMatch	http://w3id.org/lambda/									
+lambda:y_offset	tiltSeriesAlignmentParameters__y_offset	skos:exactMatch		cdp:PerSectionAlignmentParameters.y_offset		skos:exactMatch	http://w3id.org/lambda/									
+lambda:ctf_corrected	tomogram__ctf_corrected	skos:exactMatch		cdp:Tomogram.ctf_corrected		skos:exactMatch	http://w3id.org/lambda/									
+lambda:fiducial_alignment_status	tomogram__fiducial_alignment_status	skos:exactMatch		cdp:Tomogram.fiducial_alignment_status		skos:exactMatch	http://w3id.org/lambda/									
+lambda:is_author_submitted	tomogram__is_author_submitted	skos:exactMatch		cdp:Tomogram.is_author_submitted		skos:exactMatch	http://w3id.org/lambda/									
+lambda:offset_x	tomogram__offset_x	skos:exactMatch		cdp:Tomogram.offset_x		skos:exactMatch	http://w3id.org/lambda/									
+lambda:offset_y	tomogram__offset_y	skos:exactMatch		cdp:Tomogram.offset_y		skos:exactMatch	http://w3id.org/lambda/									
+lambda:offset_z	tomogram__offset_z	skos:exactMatch		cdp:Tomogram.offset_z		skos:exactMatch	http://w3id.org/lambda/									
+lambda:processing	tomogram__processing	skos:exactMatch		cdp:Tomogram.processing		skos:exactMatch	http://w3id.org/lambda/									
+lambda:processing_software	tomogram__processing_software	skos:exactMatch		cdp:Tomogram.processing_software		skos:exactMatch	http://w3id.org/lambda/									
+lambda:reconstruction_method	tomogram__reconstruction_method	skos:exactMatch		cdp:Tomogram.reconstruction_method		skos:exactMatch	http://w3id.org/lambda/									
+lambda:reconstruction_software	tomogram__reconstruction_software	skos:exactMatch		cdp:Tomogram.reconstruction_software		skos:exactMatch	http://w3id.org/lambda/									
 lambda:conformational_state	workflowOutputAssociation__conformational_state	skos:relatedMatch		IHMCIF:_ihm_ensemble_info.ensemble_name		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:conformational_state	workflowOutputAssociation__conformational_state	skos:relatedMatch		IHMCIF:_ihm_model_group.name		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:number_of_particles	workflowOutputAssociation__number_of_particles	skos:relatedMatch		mmCIF:_em_3d_reconstruction.num_particles		skos:relatedMatch	http://w3id.org/lambda/									
@@ -405,6 +510,8 @@ lambda:mounting_method	xRayPreparation__mounting_method	skos:exactMatch		nsls2:M
 lambda:mounting_temperature	xRayPreparation__mounting_temperature	skos:exactMatch		nsls2:Temperature		skos:exactMatch	http://w3id.org/lambda/									
 lambda:solvent_content_percent	xRayPreparation__solvent_content_percent	skos:exactMatch		mmCIF:_exptl_crystal.density_percent_sol		skos:exactMatch	http://w3id.org/lambda/									
 lambda:temperature_c	xRayPreparation__temperature_c	skos:exactMatch		mmCIF:_exptl_crystal_grow.temp		skos:exactMatch	http://w3id.org/lambda/									
+lambda:AnnotationMethodLink	AnnotationMethodLink	skos:exactMatch		cdp:AnnotationMethodLink		skos:exactMatch	http://w3id.org/lambda/									
+lambda:AnnotationShape	AnnotationShape	skos:exactMatch		cdp:AnnotationShape		skos:exactMatch	http://w3id.org/lambda/									
 lambda:DataFile	DataFile	skos:relatedMatch		IHMCIF:_ihm_dataset_list		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:DataFile	DataFile	skos:relatedMatch		IHMCIF:_ihm_dataset_external_reference		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:DataFile	DataFile	skos:closeMatch		IHMCIF:_ihm_external_files		skos:closeMatch	http://w3id.org/lambda/									
@@ -447,8 +554,13 @@ lambda:SampleProteinAssociation	SampleProteinAssociation	skos:relatedMatch		IHMC
 lambda:SAXSPreparation	SAXSPreparation	skos:relatedMatch		IHMCIF:_ihm_sas_restraint		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:SmallMolecule	SmallMolecule	skos:relatedMatch		mmCIF:_chem_comp		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:SmallMolecule	SmallMolecule	skos:relatedMatch		mmCIF:_pdbx_entity_nonpoly		skos:relatedMatch	http://w3id.org/lambda/									
+lambda:SpatialAnnotation	SpatialAnnotation	skos:exactMatch		cdp:Annotation		skos:exactMatch	http://w3id.org/lambda/									
 lambda:Study	Study	skos:relatedMatch		IHMCIF:_ihm_entry_collection		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:Study	Study	skos:relatedMatch		IHMCIF:_ihm_entry_collection_mapping		skos:relatedMatch	http://w3id.org/lambda/									
+lambda:TiltSeries	TiltSeries	skos:exactMatch		cdp:Tiltseries		skos:exactMatch	http://w3id.org/lambda/									
+lambda:TiltSeriesAlignment	TiltSeriesAlignment	skos:exactMatch		cdp:Alignment		skos:exactMatch	http://w3id.org/lambda/									
+lambda:TiltSeriesAlignmentParameters	TiltSeriesAlignmentParameters	skos:exactMatch		cdp:PerSectionAlignmentParameters		skos:exactMatch	http://w3id.org/lambda/									
+lambda:Tomogram	Tomogram	skos:exactMatch		cdp:Tomogram		skos:exactMatch	http://w3id.org/lambda/									
 lambda:WorkflowExperimentAssociation	WorkflowExperimentAssociation	skos:relatedMatch		IHMCIF:_ihm_modeling_protocol_details		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:WorkflowInputAssociation	WorkflowInputAssociation	skos:relatedMatch		IHMCIF:_ihm_dataset_group_link		skos:relatedMatch	http://w3id.org/lambda/									
 lambda:WorkflowInputAssociation	WorkflowInputAssociation	skos:relatedMatch		IHMCIF:_ihm_dataset_list		skos:relatedMatch	http://w3id.org/lambda/									

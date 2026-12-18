@@ -3,11 +3,6 @@
 # Slot: dual_tilt_axis_rotation 
 
 
-_Rotation between the two tilt axes in a dual-axis tomography acquisition, typically specified in degrees. Omit for the far more common single-axis case._
-
-
-
-
 
 URI: [lambda:dual_tilt_axis_rotation](http://w3id.org/lambda/dual_tilt_axis_rotation)
 Alias: dual_tilt_axis_rotation
@@ -23,6 +18,7 @@ Alias: dual_tilt_axis_rotation
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
 | [ExperimentRun](ExperimentRun.md) | An experimental data collection session |  no  |
+| [TiltSeriesAcquisition](TiltSeriesAcquisition.md) | How one electron tilt series was collected: the tilt range, increment, scheme... |  no  |
 
 
 
@@ -31,7 +27,7 @@ Alias: dual_tilt_axis_rotation
 
 ## Properties
 
-* Range: [QuantityValue](QuantityValue.md)
+* Range: [String](String.md)
 
 
 
@@ -43,13 +39,6 @@ Alias: dual_tilt_axis_rotation
 
 
 
-### Schema Source
-
-
-* from schema: http://w3id.org/lambda/
-
-
-
 
 ## Mappings
 
@@ -57,7 +46,6 @@ Alias: dual_tilt_axis_rotation
 | ---  | ---  |
 | self | lambda:dual_tilt_axis_rotation |
 | native | lambda:dual_tilt_axis_rotation |
-| exact | mmCIF:_em_tomography.dual_tilt_axis_rotation |
 
 
 
@@ -67,18 +55,11 @@ Alias: dual_tilt_axis_rotation
 <details>
 ```yaml
 name: dual_tilt_axis_rotation
-description: Rotation between the two tilt axes in a dual-axis tomography acquisition,
-  typically specified in degrees. Omit for the far more common single-axis case.
-from_schema: http://w3id.org/lambda/
-exact_mappings:
-- mmCIF:_em_tomography.dual_tilt_axis_rotation
-rank: 1000
 alias: dual_tilt_axis_rotation
-owner: ExperimentRun
 domain_of:
 - ExperimentRun
-range: QuantityValue
-inlined: true
+- TiltSeriesAcquisition
+range: string
 
 ```
 </details>

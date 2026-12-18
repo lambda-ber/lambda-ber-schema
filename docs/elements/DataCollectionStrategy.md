@@ -404,6 +404,7 @@ attributes:
     from_schema: http://w3id.org/lambda/
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     - DataCollectionStrategy
     range: QuantityValue
     inlined: true
@@ -703,6 +704,7 @@ attributes:
     owner: DataCollectionStrategy
     domain_of:
     - ExperimentRun
+    - TiltSeriesAcquisition
     - DataCollectionStrategy
     range: QuantityValue
     inlined: true

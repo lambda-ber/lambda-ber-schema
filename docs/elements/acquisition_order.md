@@ -22,12 +22,12 @@ Alias: acquisition_order
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [XRFImage](XRFImage.md) | X-ray fluorescence (XRF) image showing elemental distribution |  no  |
-| [Image2D](Image2D.md) | A 2D image (micrograph, diffraction pattern) |  no  |
 | [Movie](Movie.md) | Raw cryo-EM movie with frame-by-frame metadata for motion correction |  no  |
-| [OpticalImage](OpticalImage.md) | Visible light optical microscopy or photography image |  no  |
-| [Micrograph](Micrograph.md) | Motion-corrected micrograph derived from movie |  no  |
 | [FluorescenceImage](FluorescenceImage.md) | Fluorescence microscopy image capturing specific molecular targets through fl... |  no  |
+| [Micrograph](Micrograph.md) | Motion-corrected micrograph derived from movie |  no  |
+| [Image2D](Image2D.md) | A 2D image (micrograph, diffraction pattern) |  no  |
+| [XRFImage](XRFImage.md) | X-ray fluorescence (XRF) image showing elemental distribution |  no  |
+| [OpticalImage](OpticalImage.md) | Visible light optical microscopy or photography image |  no  |
 
 
 
@@ -64,6 +64,7 @@ Alias: acquisition_order
 | ---  | ---  |
 | self | lambda:acquisition_order |
 | native | lambda:acquisition_order |
+| exact | cdp:Frame.acquisition_order |
 
 
 
@@ -76,6 +77,8 @@ name: acquisition_order
 description: Position of this image in the order of acquisition within its tilt series,
   starting at 0 for the first image collected.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Frame.acquisition_order
 rank: 1000
 alias: acquisition_order
 owner: Image2D

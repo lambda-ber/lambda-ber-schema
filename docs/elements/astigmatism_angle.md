@@ -57,6 +57,7 @@ Alias: astigmatism_angle
 | ---  | ---  |
 | self | lambda:astigmatism_angle |
 | native | lambda:astigmatism_angle |
+| exact | cdp:PerSectionParameters.astigmatic_angle |
 
 
 
@@ -69,6 +70,8 @@ name: astigmatism_angle
 description: Astigmatism angle, typically specified in degrees. Data providers may
   specify alternative units by including the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:PerSectionParameters.astigmatic_angle
 rank: 1000
 alias: astigmatism_angle
 owner: Micrograph

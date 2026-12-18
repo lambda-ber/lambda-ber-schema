@@ -61,6 +61,7 @@ Alias: strain_or_cell_line
 | ---  | ---  |
 | self | lambda:strain_or_cell_line |
 | native | lambda:strain_or_cell_line |
+| close | cdp:Dataset.cell_strain_id |
 
 
 
@@ -76,6 +77,8 @@ description: Strain or cell line the sample itself was taken from, for a cellula
 comments:
 - This is the imaged material. The host used to express a recombinant protein is SamplePreparation.host_strain_or_cell_line.
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Dataset.cell_strain_id
 rank: 1000
 alias: strain_or_cell_line
 owner: Sample

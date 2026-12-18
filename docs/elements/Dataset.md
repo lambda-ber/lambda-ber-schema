@@ -22,6 +22,39 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
       NamedThing <|-- Dataset
         click NamedThing href "../NamedThing/"
       
+      Dataset : annotation_file_reconstruction_associations
+        
+          
+    
+        
+        
+        Dataset --> "*" AnnotationFileReconstructionAssociation : annotation_file_reconstruction_associations
+        click AnnotationFileReconstructionAssociation href "../AnnotationFileReconstructionAssociation/"
+    
+
+        
+      Dataset : annotation_shape_file_associations
+        
+          
+    
+        
+        
+        Dataset --> "*" AnnotationShapeFileAssociation : annotation_shape_file_associations
+        click AnnotationShapeFileAssociation href "../AnnotationShapeFileAssociation/"
+    
+
+        
+      Dataset : annotation_shapes
+        
+          
+    
+        
+        
+        Dataset --> "*" AnnotationShape : annotation_shapes
+        click AnnotationShape href "../AnnotationShape/"
+    
+
+        
       Dataset : data_files
         
           
@@ -267,6 +300,28 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
     
 
         
+      Dataset : spatial_annotation_person_associations
+        
+          
+    
+        
+        
+        Dataset --> "*" SpatialAnnotationPersonAssociation : spatial_annotation_person_associations
+        click SpatialAnnotationPersonAssociation href "../SpatialAnnotationPersonAssociation/"
+    
+
+        
+      Dataset : spatial_annotations
+        
+          
+    
+        
+        
+        Dataset --> "*" SpatialAnnotation : spatial_annotations
+        click SpatialAnnotation href "../SpatialAnnotation/"
+    
+
+        
       Dataset : studies
         
           
@@ -341,6 +396,39 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
         
         Dataset --> "*" StudyWorkflowAssociation : study_workflow_associations
         click StudyWorkflowAssociation href "../StudyWorkflowAssociation/"
+    
+
+        
+      Dataset : tilt_series
+        
+          
+    
+        
+        
+        Dataset --> "*" TiltSeries : tilt_series
+        click TiltSeries href "../TiltSeries/"
+    
+
+        
+      Dataset : tilt_series_alignment_parameters
+        
+          
+    
+        
+        
+        Dataset --> "*" TiltSeriesAlignmentParameters : tilt_series_alignment_parameters
+        click TiltSeriesAlignmentParameters href "../TiltSeriesAlignmentParameters/"
+    
+
+        
+      Dataset : tilt_series_alignments
+        
+          
+    
+        
+        
+        Dataset --> "*" TiltSeriesAlignment : tilt_series_alignments
+        click TiltSeriesAlignment href "../TiltSeriesAlignment/"
     
 
         
@@ -436,9 +524,14 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
 | [sample_components](sample_components.md) | * <br/> [SampleComponent](SampleComponent.md) | What each sample contains, one row per constituent: the inventory behind samp... | direct |
 | [sample_preparations](sample_preparations.md) | * <br/> [SamplePreparation](SamplePreparation.md) | All sample preparations | direct |
 | [experiment_runs](experiment_runs.md) | * <br/> [ExperimentRun](ExperimentRun.md) | All experiment runs (data collection sessions) | direct |
+| [tilt_series](tilt_series.md) | * <br/> [TiltSeries](TiltSeries.md) | All tilt series, each acquired during one experiment run | direct |
+| [tilt_series_alignments](tilt_series_alignments.md) | * <br/> [TiltSeriesAlignment](TiltSeriesAlignment.md) | All tilt-series alignments | direct |
+| [tilt_series_alignment_parameters](tilt_series_alignment_parameters.md) | * <br/> [TiltSeriesAlignmentParameters](TiltSeriesAlignmentParameters.md) | Per-tilt parameters of tilt-series alignments, one row per image of the align... | direct |
 | [workflow_runs](workflow_runs.md) | * <br/> [WorkflowRun](WorkflowRun.md) | All workflow runs (computational processing) | direct |
 | [data_files](data_files.md) | * <br/> [DataFile](DataFile.md) | All data files | direct |
 | [images](images.md) | * <br/> [Image](Image.md) | All images | direct |
+| [spatial_annotations](spatial_annotations.md) | * <br/> [SpatialAnnotation](SpatialAnnotation.md) | All spatial annotations: what was located in a tomogram, how, and by whom | direct |
+| [annotation_shapes](annotation_shapes.md) | * <br/> [AnnotationShape](AnnotationShape.md) | The geometric representations of the spatial annotations (points, masks, mesh... | direct |
 | [study_sample_associations](study_sample_associations.md) | * <br/> [StudySampleAssociation](StudySampleAssociation.md) | Links between studies and samples (M:N) | direct |
 | [study_experiment_associations](study_experiment_associations.md) | * <br/> [StudyExperimentAssociation](StudyExperimentAssociation.md) | Links between studies and experiments (M:N) | direct |
 | [study_workflow_associations](study_workflow_associations.md) | * <br/> [StudyWorkflowAssociation](StudyWorkflowAssociation.md) | Links between studies and workflows (M:N) | direct |
@@ -453,6 +546,9 @@ URI: [lambda:Dataset](http://w3id.org/lambda/Dataset)
 | [study_person_associations](study_person_associations.md) | * <br/> [StudyPersonAssociation](StudyPersonAssociation.md) | Links between studies and people (M:N with role) - where authorship lives | direct |
 | [experiment_person_associations](experiment_person_associations.md) | * <br/> [ExperimentPersonAssociation](ExperimentPersonAssociation.md) | Links between experiment runs and people (M:N with role) | direct |
 | [workflow_person_associations](workflow_person_associations.md) | * <br/> [WorkflowPersonAssociation](WorkflowPersonAssociation.md) | Links between workflow runs and people (M:N with role) | direct |
+| [spatial_annotation_person_associations](spatial_annotation_person_associations.md) | * <br/> [SpatialAnnotationPersonAssociation](SpatialAnnotationPersonAssociation.md) | Links between spatial annotations and people (M:N with role) | direct |
+| [annotation_shape_file_associations](annotation_shape_file_associations.md) | * <br/> [AnnotationShapeFileAssociation](AnnotationShapeFileAssociation.md) | Links between annotation shapes and the files that hold their geometry (M:N) | direct |
+| [annotation_file_reconstruction_associations](annotation_file_reconstruction_associations.md) | * <br/> [AnnotationFileReconstructionAssociation](AnnotationFileReconstructionAssociation.md) | Links between annotation files and the tomograms or alignments whose coordina... | direct |
 | [study_organization_associations](study_organization_associations.md) | * <br/> [StudyOrganizationAssociation](StudyOrganizationAssociation.md) | Links between studies and organizations (M:N with role, award number) | direct |
 | [study_publication_associations](study_publication_associations.md) | * <br/> [StudyPublicationAssociation](StudyPublicationAssociation.md) | Links between studies and the publications that describe them (M:N, marking t... | direct |
 | [person_organization_associations](person_organization_associations.md) | * <br/> [PersonOrganizationAssociation](PersonOrganizationAssociation.md) | Links between people and organizations (M:N with role and dates) | direct |
@@ -531,6 +627,7 @@ attributes:
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_pdbx_database_status.recvd_initial_deposition_date
+    - cdp:Dataset.deposition_date
     rank: 1000
     domain_of:
     - Dataset
@@ -539,6 +636,8 @@ attributes:
     name: release_date
     description: Date the archive first made the dataset public (YYYY-MM-DD)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.release_date
     rank: 1000
     domain_of:
     - Dataset
@@ -547,6 +646,8 @@ attributes:
     name: last_revision_date
     description: Date of the archive's most recent revision of the dataset (YYYY-MM-DD)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.last_modified_date
     rank: 1000
     domain_of:
     - Dataset
@@ -708,6 +809,40 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  tilt_series:
+    name: tilt_series
+    description: All tilt series, each acquired during one experiment run
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: TiltSeries
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  tilt_series_alignments:
+    name: tilt_series_alignments
+    description: All tilt-series alignments
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: TiltSeriesAlignment
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  tilt_series_alignment_parameters:
+    name: tilt_series_alignment_parameters
+    description: Per-tilt parameters of tilt-series alignments, one row per image
+      of the aligned stack
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: TiltSeriesAlignmentParameters
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   workflow_runs:
     name: workflow_runs
     description: All workflow runs (computational processing)
@@ -738,6 +873,30 @@ attributes:
     domain_of:
     - Dataset
     range: Image
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  spatial_annotations:
+    name: spatial_annotations
+    description: 'All spatial annotations: what was located in a tomogram, how, and
+      by whom'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: SpatialAnnotation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  annotation_shapes:
+    name: annotation_shapes
+    description: The geometric representations of the spatial annotations (points,
+      masks, meshes)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: AnnotationShape
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -899,6 +1058,41 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  spatial_annotation_person_associations:
+    name: spatial_annotation_person_associations
+    description: Links between spatial annotations and people (M:N with role)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: SpatialAnnotationPersonAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  annotation_shape_file_associations:
+    name: annotation_shape_file_associations
+    description: Links between annotation shapes and the files that hold their geometry
+      (M:N)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: AnnotationShapeFileAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  annotation_file_reconstruction_associations:
+    name: annotation_file_reconstruction_associations
+    description: Links between annotation files and the tomograms or alignments whose
+      coordinates they use (M:N)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    domain_of:
+    - Dataset
+    range: AnnotationFileReconstructionAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   study_organization_associations:
     name: study_organization_associations
     description: Links between studies and organizations (M:N with role, award number)
@@ -970,6 +1164,7 @@ attributes:
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_pdbx_database_status.recvd_initial_deposition_date
+    - cdp:Dataset.deposition_date
     rank: 1000
     alias: deposition_date
     owner: Dataset
@@ -980,6 +1175,8 @@ attributes:
     name: release_date
     description: Date the archive first made the dataset public (YYYY-MM-DD)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.release_date
     rank: 1000
     alias: release_date
     owner: Dataset
@@ -990,6 +1187,8 @@ attributes:
     name: last_revision_date
     description: Date of the archive's most recent revision of the dataset (YYYY-MM-DD)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.last_modified_date
     rank: 1000
     alias: last_revision_date
     owner: Dataset
@@ -1181,6 +1380,46 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  tilt_series:
+    name: tilt_series
+    description: All tilt series, each acquired during one experiment run
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: tilt_series
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: TiltSeries
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  tilt_series_alignments:
+    name: tilt_series_alignments
+    description: All tilt-series alignments
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: tilt_series_alignments
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: TiltSeriesAlignment
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  tilt_series_alignment_parameters:
+    name: tilt_series_alignment_parameters
+    description: Per-tilt parameters of tilt-series alignments, one row per image
+      of the aligned stack
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: tilt_series_alignment_parameters
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: TiltSeriesAlignmentParameters
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   workflow_runs:
     name: workflow_runs
     description: All workflow runs (computational processing)
@@ -1217,6 +1456,34 @@ attributes:
     domain_of:
     - Dataset
     range: Image
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  spatial_annotations:
+    name: spatial_annotations
+    description: 'All spatial annotations: what was located in a tomogram, how, and
+      by whom'
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: spatial_annotations
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: SpatialAnnotation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  annotation_shapes:
+    name: annotation_shapes
+    description: The geometric representations of the spatial annotations (points,
+      masks, meshes)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: annotation_shapes
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: AnnotationShape
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -1403,6 +1670,47 @@ attributes:
     domain_of:
     - Dataset
     range: WorkflowPersonAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  spatial_annotation_person_associations:
+    name: spatial_annotation_person_associations
+    description: Links between spatial annotations and people (M:N with role)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: spatial_annotation_person_associations
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: SpatialAnnotationPersonAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  annotation_shape_file_associations:
+    name: annotation_shape_file_associations
+    description: Links between annotation shapes and the files that hold their geometry
+      (M:N)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: annotation_shape_file_associations
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: AnnotationShapeFileAssociation
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  annotation_file_reconstruction_associations:
+    name: annotation_file_reconstruction_associations
+    description: Links between annotation files and the tomograms or alignments whose
+      coordinates they use (M:N)
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: annotation_file_reconstruction_associations
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: AnnotationFileReconstructionAssociation
     multivalued: true
     inlined: true
     inlined_as_list: true
