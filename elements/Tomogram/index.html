@@ -313,6 +313,14 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/cryoet-portal-import/">
+<span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -594,6 +602,28 @@
 
       Tomogram : acquisition_date
 
+      Tomogram : additional_metrics
+
+
+
+
+
+        Tomogram --&gt; "*" QuantityValue : additional_metrics
+        click QuantityValue href "../QuantityValue/"
+
+
+
+      Tomogram : additional_properties
+
+
+
+
+
+        Tomogram --&gt; "*" TextValue : additional_properties
+        click TextValue href "../TextValue/"
+
+
+
       Tomogram : alignment_id
 
 
@@ -804,6 +834,18 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../additional_metrics/">additional_metrics</a></td>
+<td>* <br/> <a href="../QuantityValue/">QuantityValue</a></td>
+<td>Numeric values the source reports that have no named slot on this class, each...</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../additional_properties/">additional_properties</a></td>
+<td>* <br/> <a href="../TextValue/">TextValue</a></td>
+<td>Text values the source reports that have no named slot on this class, each a ...</td>
+<td>direct</td>
+</tr>
+<tr>
 <td><a href="../tilt_series_id/">tilt_series_id</a></td>
 <td>0..1 <br/> <a href="../TiltSeries/">TiltSeries</a></td>
 <td>The tilt series this tomogram was reconstructed from</td>
@@ -1001,6 +1043,10 @@
 <td>native</td>
 <td>lambda:Tomogram</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Tomogram</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1016,7 +1062,12 @@ comments:
   are dimensions_x/y/z and voxel_size, inherited from Image and Image3D.
 - 'In a Dataset, write `image_type: Tomogram` on the entry in images.'
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Tomogram
 is_a: Image3D
+slots:
+- additional_metrics
+- additional_properties
 attributes:
   tilt_series_id:
     name: tilt_series_id
@@ -1045,6 +1096,8 @@ attributes:
     - Image3D.reconstruction_method is free text; a Tomogram takes a value from the
       enum.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.reconstruction_method
     domain_of:
     - Image3D
     - Tomogram
@@ -1053,6 +1106,8 @@ attributes:
     name: reconstruction_software
     description: Software used for reconstruction (e.g., IMOD, AreTomo)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.reconstruction_software
     rank: 1000
     domain_of:
     - Tomogram
@@ -1062,6 +1117,8 @@ attributes:
     description: Whether the alignment the tomogram was reconstructed from used fiducial
       markers
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.fiducial_alignment_status
     rank: 1000
     domain_of:
     - Tomogram
@@ -1070,6 +1127,8 @@ attributes:
     name: processing
     description: Processing applied after reconstruction
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.processing
     rank: 1000
     domain_of:
     - Tomogram
@@ -1078,6 +1137,8 @@ attributes:
     name: processing_software
     description: Software used for that processing, where there was any
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.processing_software
     rank: 1000
     domain_of:
     - Tomogram
@@ -1086,6 +1147,8 @@ attributes:
     name: ctf_corrected
     description: Whether the tomogram was corrected for the contrast transfer function
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.ctf_corrected
     rank: 1000
     domain_of:
     - Tomogram
@@ -1098,6 +1161,8 @@ attributes:
     comments:
     - The portal reports offsets as whole pixels; record them with unit voxels.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.offset_x
     rank: 1000
     domain_of:
     - Tomogram
@@ -1109,6 +1174,8 @@ attributes:
       of its tilt series (the portal run), typically specified in voxels. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.offset_y
     rank: 1000
     domain_of:
     - Tomogram
@@ -1120,6 +1187,8 @@ attributes:
       of its tilt series (the portal run), typically specified in voxels. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.offset_z
     rank: 1000
     domain_of:
     - Tomogram
@@ -1130,6 +1199,8 @@ attributes:
     description: Whether the dataset's authors deposited this tomogram, as opposed
       to an archive or portal reconstructing it from the deposited tilt series
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.is_author_submitted
     rank: 1000
     domain_of:
     - Tomogram
@@ -1148,6 +1219,8 @@ comments:
   are dimensions_x/y/z and voxel_size, inherited from Image and Image3D.
 - 'In a Dataset, write `image_type: Tomogram` on the entry in images.'
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Tomogram
 is_a: Image3D
 attributes:
   tilt_series_id:
@@ -1181,6 +1254,8 @@ attributes:
     - Image3D.reconstruction_method is free text; a Tomogram takes a value from the
       enum.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.reconstruction_method
     alias: reconstruction_method
     owner: Tomogram
     domain_of:
@@ -1191,6 +1266,8 @@ attributes:
     name: reconstruction_software
     description: Software used for reconstruction (e.g., IMOD, AreTomo)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.reconstruction_software
     rank: 1000
     alias: reconstruction_software
     owner: Tomogram
@@ -1202,6 +1279,8 @@ attributes:
     description: Whether the alignment the tomogram was reconstructed from used fiducial
       markers
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.fiducial_alignment_status
     rank: 1000
     alias: fiducial_alignment_status
     owner: Tomogram
@@ -1212,6 +1291,8 @@ attributes:
     name: processing
     description: Processing applied after reconstruction
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.processing
     rank: 1000
     alias: processing
     owner: Tomogram
@@ -1222,6 +1303,8 @@ attributes:
     name: processing_software
     description: Software used for that processing, where there was any
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.processing_software
     rank: 1000
     alias: processing_software
     owner: Tomogram
@@ -1232,6 +1315,8 @@ attributes:
     name: ctf_corrected
     description: Whether the tomogram was corrected for the contrast transfer function
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.ctf_corrected
     rank: 1000
     alias: ctf_corrected
     owner: Tomogram
@@ -1246,6 +1331,8 @@ attributes:
     comments:
     - The portal reports offsets as whole pixels; record them with unit voxels.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.offset_x
     rank: 1000
     alias: offset_x
     owner: Tomogram
@@ -1259,6 +1346,8 @@ attributes:
       of its tilt series (the portal run), typically specified in voxels. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.offset_y
     rank: 1000
     alias: offset_y
     owner: Tomogram
@@ -1272,6 +1361,8 @@ attributes:
       of its tilt series (the portal run), typically specified in voxels. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.offset_z
     rank: 1000
     alias: offset_z
     owner: Tomogram
@@ -1284,12 +1375,73 @@ attributes:
     description: Whether the dataset's authors deposited this tomogram, as opposed
       to an archive or portal reconstructing it from the deposited tilt series
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Tomogram.is_author_submitted
     rank: 1000
     alias: is_author_submitted
     owner: Tomogram
     domain_of:
     - Tomogram
     range: boolean
+  additional_metrics:
+    name: additional_metrics
+    description: Numeric values the source reports that have no named slot on this
+      class, each a QuantityValue whose attribute names the source item it came from
+      (attribute id mmCIF:_refine.B_iso_max, label refine.B_iso_max). A loader puts
+      a value here only after checking that no named slot fits; a value that recurs
+      across sources should get a named slot instead.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_metrics
+    owner: Tomogram
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
+    - ResolutionShell
+    range: QuantityValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  additional_properties:
+    name: additional_properties
+    description: Text values the source reports that have no named slot on this class,
+      each a TextValue whose attribute names the source item it came from. The same
+      rule as additional_metrics applies.
+    from_schema: http://w3id.org/lambda/
+    rank: 1000
+    alias: additional_properties
+    owner: Tomogram
+    domain_of:
+    - Sample
+    - Protein
+    - ProteinConstruct
+    - NucleicAcid
+    - SmallMolecule
+    - SampleComponent
+    - SamplePreparation
+    - Instrument
+    - ExperimentRun
+    - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
+    - SpatialAnnotation
+    range: TextValue
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
   dimensions_z:
     name: dimensions_z
     description: Image depth, typically specified in pixels or slices. Data providers
@@ -1307,6 +1459,8 @@ attributes:
     description: Voxel size, typically specified in Angstroms. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Tomogram.voxel_spacing
     rank: 1000
     alias: voxel_size
     owner: Tomogram

@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1393,6 +1416,10 @@ Alias: strain_or_cell_line</p>
 <td>native</td>
 <td>lambda:strain_or_cell_line</td>
 </tr>
+<tr>
+<td>close</td>
+<td>cdp:Dataset.cell_strain_id</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1405,6 +1432,8 @@ description: Strain or cell line the sample itself was taken from, for a cellula
 comments:
 - This is the imaged material. The host used to express a recombinant protein is SamplePreparation.host_strain_or_cell_line.
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Dataset.cell_strain_id
 rank: 1000
 alias: strain_or_cell_line
 owner: Sample

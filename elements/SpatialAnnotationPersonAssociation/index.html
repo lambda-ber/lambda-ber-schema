@@ -313,6 +313,14 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/cryoet-portal-import/">
+<span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -763,6 +771,8 @@ attributes:
     description: Position in the annotation's author list. 1 is first author. Absent
       when the source does not state an order; do not invent one.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:AnnotationAuthor.author_list_order
     domain_of:
     - StudyPersonAssociation
     - SpatialAnnotationPersonAssociation
@@ -771,6 +781,8 @@ attributes:
     name: corresponding
     description: Whether this person is a corresponding author for the annotation
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:AnnotationAuthor.corresponding_author_status
     domain_of:
     - StudyPersonAssociation
     - SpatialAnnotationPersonAssociation
@@ -782,8 +794,10 @@ attributes:
     - 'Corresponds to the portal''s primary_author_status. Not the same as author_position
       1: some portal annotations name eight primary authors.'
     from_schema: http://w3id.org/lambda/
-    rank: 1000
+    exact_mappings:
+    - cdp:AnnotationAuthor.primary_author_status
     domain_of:
+    - StudyPersonAssociation
     - SpatialAnnotationPersonAssociation
     range: boolean
 
@@ -847,6 +861,8 @@ attributes:
     description: Position in the annotation's author list. 1 is first author. Absent
       when the source does not state an order; do not invent one.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:AnnotationAuthor.author_list_order
     alias: author_position
     owner: SpatialAnnotationPersonAssociation
     domain_of:
@@ -857,6 +873,8 @@ attributes:
     name: corresponding
     description: Whether this person is a corresponding author for the annotation
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:AnnotationAuthor.corresponding_author_status
     alias: corresponding
     owner: SpatialAnnotationPersonAssociation
     domain_of:
@@ -870,10 +888,12 @@ attributes:
     - 'Corresponds to the portal''s primary_author_status. Not the same as author_position
       1: some portal annotations name eight primary authors.'
     from_schema: http://w3id.org/lambda/
-    rank: 1000
+    exact_mappings:
+    - cdp:AnnotationAuthor.primary_author_status
     alias: primary_author
     owner: SpatialAnnotationPersonAssociation
     domain_of:
+    - StudyPersonAssociation
     - SpatialAnnotationPersonAssociation
     range: boolean
 

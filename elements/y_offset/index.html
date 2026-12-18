@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: y_offset</p>
 <td>native</td>
 <td>lambda:y_offset</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:PerSectionAlignmentParameters.y_offset</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1389,6 +1416,8 @@ Alias: y_offset</p>
 description: In-plane shift along y of this image, typically specified in Angstroms.
   Data providers may specify alternative units by including the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:PerSectionAlignmentParameters.y_offset
 rank: 1000
 alias: y_offset
 owner: TiltSeriesAlignmentParameters

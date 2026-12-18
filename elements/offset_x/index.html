@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1393,6 +1416,10 @@ Alias: offset_x</p>
 <td>native</td>
 <td>lambda:offset_x</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Tomogram.offset_x</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1405,6 +1432,8 @@ description: Offset along x of this tomogram relative to the canonical tomogram 
 comments:
 - The portal reports offsets as whole pixels; record them with unit voxels.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Tomogram.offset_x
 rank: 1000
 alias: offset_x
 owner: Tomogram

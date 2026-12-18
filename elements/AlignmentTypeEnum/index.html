@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1395,9 +1418,13 @@ permissible_values:
   global_alignment:
     text: global_alignment
     description: Only a rigid alignment of each image is available
+    exact_mappings:
+    - cdp:alignment_type_enum.GLOBAL
   local_alignment:
     text: local_alignment
     description: A non-rigid alignment of each image is available
+    exact_mappings:
+    - cdp:alignment_type_enum.LOCAL
 
 </code></pre>
 

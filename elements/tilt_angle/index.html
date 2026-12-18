@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1357,13 +1380,18 @@ Alias: tilt_angle</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../Image2D/">Image2D</a></td>
-<td>A 2D image (micrograph, diffraction pattern)</td>
+<td><a href="../Micrograph/">Micrograph</a></td>
+<td>Motion-corrected micrograph derived from movie</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../FluorescenceImage/">FluorescenceImage</a></td>
-<td>Fluorescence microscopy image capturing specific molecular targets through fl...</td>
+<td><a href="../Movie/">Movie</a></td>
+<td>Raw cryo-EM movie with frame-by-frame metadata for motion correction</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Image2D/">Image2D</a></td>
+<td>A 2D image (micrograph, diffraction pattern)</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1372,18 +1400,13 @@ Alias: tilt_angle</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../Micrograph/">Micrograph</a></td>
-<td>Motion-corrected micrograph derived from movie</td>
+<td><a href="../FluorescenceImage/">FluorescenceImage</a></td>
+<td>Fluorescence microscopy image capturing specific molecular targets through fl...</td>
 <td>no</td>
 </tr>
 <tr>
 <td><a href="../OpticalImage/">OpticalImage</a></td>
 <td>Visible light optical microscopy or photography image</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Movie/">Movie</a></td>
-<td>Raw cryo-EM movie with frame-by-frame metadata for motion correction</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1419,6 +1442,10 @@ Alias: tilt_angle</p>
 <td>native</td>
 <td>lambda:tilt_angle</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:PerSectionParameters.raw_angle</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1434,6 +1461,8 @@ comments:
 - For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt
   instead.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:PerSectionParameters.raw_angle
 rank: 1000
 alias: tilt_angle
 owner: Image2D

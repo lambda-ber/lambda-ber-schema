@@ -313,6 +313,14 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/cryoet-portal-import/">
+<span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -700,6 +708,10 @@
 <td>native</td>
 <td>lambda:AnnotationMethodLink</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:AnnotationMethodLink</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -712,12 +724,16 @@ description: 'A link to a resource for an annotation method: its code, trained m
 comments:
 - Corresponds to a Biohub CryoET Data Portal AnnotationMethodLink.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:AnnotationMethodLink
 is_a: AttributeGroup
 attributes:
   link_url:
     name: link_url
     description: Address of the resource
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:AnnotationMethodLink.link
     rank: 1000
     domain_of:
     - AnnotationMethodLink
@@ -727,6 +743,8 @@ attributes:
     name: link_type
     description: What the link points at
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:AnnotationMethodLink.link_type
     rank: 1000
     domain_of:
     - AnnotationMethodLink
@@ -737,6 +755,8 @@ attributes:
     comments:
     - Corresponds to custom_name in the portal's annotation metadata files.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:AnnotationMethodLink.name
     rank: 1000
     domain_of:
     - AnnotationMethodLink
@@ -752,12 +772,16 @@ description: 'A link to a resource for an annotation method: its code, trained m
 comments:
 - Corresponds to a Biohub CryoET Data Portal AnnotationMethodLink.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:AnnotationMethodLink
 is_a: AttributeGroup
 attributes:
   link_url:
     name: link_url
     description: Address of the resource
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:AnnotationMethodLink.link
     rank: 1000
     alias: link_url
     owner: AnnotationMethodLink
@@ -769,6 +793,8 @@ attributes:
     name: link_type
     description: What the link points at
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:AnnotationMethodLink.link_type
     rank: 1000
     alias: link_type
     owner: AnnotationMethodLink
@@ -781,6 +807,8 @@ attributes:
     comments:
     - Corresponds to custom_name in the portal's annotation metadata files.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:AnnotationMethodLink.name
     rank: 1000
     alias: link_name
     owner: AnnotationMethodLink

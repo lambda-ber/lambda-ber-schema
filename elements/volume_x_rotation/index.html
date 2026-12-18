@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: volume_x_rotation</p>
 <td>native</td>
 <td>lambda:volume_x_rotation</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:PerSectionAlignmentParameters.volume_x_rotation</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1389,6 +1416,8 @@ Alias: volume_x_rotation</p>
 description: Rotation about the x-axis for this image, typically specified in degrees.
   Data providers may specify alternative units by including the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:PerSectionAlignmentParameters.volume_x_rotation
 rank: 1000
 alias: volume_x_rotation
 owner: TiltSeriesAlignmentParameters

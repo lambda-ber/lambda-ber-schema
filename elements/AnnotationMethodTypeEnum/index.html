@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1403,16 +1426,24 @@ permissible_values:
   manual:
     text: manual
     description: Made by hand
+    exact_mappings:
+    - cdp:annotation_method_type_enum.manual
   automated:
     text: automated
     description: Made by software, with no manual step
+    exact_mappings:
+    - cdp:annotation_method_type_enum.automated
   hybrid:
     text: hybrid
     description: Made by software and by hand together, such as a network's prediction
       that a person corrected
+    exact_mappings:
+    - cdp:annotation_method_type_enum.hybrid
   simulated:
     text: simulated
     description: Known from a simulation rather than found in an image
+    exact_mappings:
+    - cdp:annotation_method_type_enum.simulated
 
 </code></pre>
 

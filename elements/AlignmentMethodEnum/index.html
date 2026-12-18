@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1405,17 +1428,25 @@ permissible_values:
   fiducial_based:
     text: fiducial_based
     description: Computed from fiducial markers
+    exact_mappings:
+    - cdp:alignment_method_type_enum.fiducial_based
   patch_tracking:
     text: patch_tracking
     description: Computed by tracking patches of the specimen, without fiducials,
       as IMOD does
+    close_mappings:
+    - cdp:alignment_method_type_enum.patch_tracking
   projection_matching:
     text: projection_matching
     description: Computed by matching the images to projections of a reconstruction,
       as AreTomo does
+    close_mappings:
+    - cdp:alignment_method_type_enum.projection_matching
   simulated:
     text: simulated
     description: Derived from the known geometry of a simulated tilt series
+    exact_mappings:
+    - cdp:alignment_method_type_enum.simulated
 
 </code></pre>
 

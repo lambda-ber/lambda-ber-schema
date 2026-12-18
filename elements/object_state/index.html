@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: object_state</p>
 <td>native</td>
 <td>lambda:object_state</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Annotation.object_state</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1389,6 +1416,8 @@ Alias: object_state</p>
 description: State of the located objects, where the annotation distinguishes one
   (e.g., apo, dimeric, 96 nm repeat, limiting membrane)
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Annotation.object_state
 rank: 1000
 alias: object_state
 owner: SpatialAnnotation

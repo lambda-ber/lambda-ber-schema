@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: anatomy</p>
 <td>native</td>
 <td>lambda:anatomy</td>
 </tr>
+<tr>
+<td>close</td>
+<td>cdp:Dataset.tissue_id</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1388,6 +1415,8 @@ Alias: anatomy</p>
 <pre><code class="language-yaml">name: anatomy
 description: Anatomical part or tissue (e.g., UBERON:0008945 for leaf)
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Dataset.tissue_id
 rank: 1000
 alias: anatomy
 owner: Sample

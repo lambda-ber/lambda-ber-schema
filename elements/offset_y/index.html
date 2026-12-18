@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: offset_y</p>
 <td>native</td>
 <td>lambda:offset_y</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Tomogram.offset_y</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1390,6 +1417,8 @@ description: Offset along y of this tomogram relative to the canonical tomogram 
   its tilt series (the portal run), typically specified in voxels. Data providers
   may specify alternative units by including the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Tomogram.offset_y
 rank: 1000
 alias: offset_y
 owner: Tomogram

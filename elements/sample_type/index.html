@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1385,6 +1408,10 @@ Alias: sample_type</p>
 <td>native</td>
 <td>lambda:sample_type</td>
 </tr>
+<tr>
+<td>close</td>
+<td>cdp:Dataset.sample_type</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1393,6 +1420,8 @@ Alias: sample_type</p>
 <pre><code class="language-yaml">name: sample_type
 description: Coarse kind of sample, a one-word summary. The detail is in SampleComponent.
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Dataset.sample_type
 rank: 1000
 alias: sample_type
 owner: Sample

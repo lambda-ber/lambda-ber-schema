@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: is_aligned</p>
 <td>native</td>
 <td>lambda:is_aligned</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Tiltseries.is_aligned</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1388,6 +1415,8 @@ Alias: is_aligned</p>
 <pre><code class="language-yaml">name: is_aligned
 description: Whether the images in this stack have already been aligned to one another
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Tiltseries.is_aligned
 rank: 1000
 alias: is_aligned
 owner: TiltSeries

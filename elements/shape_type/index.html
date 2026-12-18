@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1385,6 +1408,10 @@ Alias: shape_type</p>
 <td>native</td>
 <td>lambda:shape_type</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:AnnotationShape.shape_type</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1393,6 +1420,8 @@ Alias: shape_type</p>
 <pre><code class="language-yaml">name: shape_type
 description: Kind of geometry
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:AnnotationShape.shape_type
 rank: 1000
 alias: shape_type
 owner: AnnotationShape

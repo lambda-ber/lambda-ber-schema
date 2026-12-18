@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: microscope_image_corrector</p>
 <td>native</td>
 <td>lambda:microscope_image_corrector</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Tiltseries.microscope_image_corrector</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1388,6 +1415,8 @@ Alias: microscope_image_corrector</p>
 <pre><code class="language-yaml">name: microscope_image_corrector
 description: Image corrector setup used for this tilt series, where there was one
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Tiltseries.microscope_image_corrector
 rank: 1000
 alias: microscope_image_corrector
 owner: TiltSeries

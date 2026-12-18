@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: resolution_fit_limit</p>
 <td>native</td>
 <td>lambda:resolution_fit_limit</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:PerSectionParameters.max_resolution</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1389,6 +1416,8 @@ Alias: resolution_fit_limit</p>
 description: Resolution fit limit, typically specified in Angstroms. Data providers
   may specify alternative units by including the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:PerSectionParameters.max_resolution
 rank: 1000
 alias: resolution_fit_limit
 owner: Micrograph

@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1348,33 +1371,8 @@ Alias: additional_properties</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../NMRInstrument/">NMRInstrument</a></td>
-<td>An NMR spectrometer</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../XRayInstrument/">XRayInstrument</a></td>
-<td>X-ray diffractometer or synchrotron beamline specifications</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../WorkflowRun/">WorkflowRun</a></td>
-<td>A computational processing workflow execution</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../SpatialAnnotation/">SpatialAnnotation</a></td>
-<td>A statement that objects of one kind were located in a tomogram: what they ar...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../NucleicAcid/">NucleicAcid</a></td>
-<td>A nucleic acid as a molecular entity: one DNA, RNA or hybrid strand, with its...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../ProteinConstruct/">ProteinConstruct</a></td>
-<td>Detailed information about a protein construct including cloning and sequence...</td>
+<td><a href="../Sample/">Sample</a></td>
+<td>A physical biological sample used in structural biology experiments</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1383,28 +1381,13 @@ Alias: additional_properties</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../BeamlineInstrument/">BeamlineInstrument</a></td>
-<td>Multi-technique synchrotron beamline that supports multiple experimental meth...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../SANSInstrument/">SANSInstrument</a></td>
-<td>Small-angle neutron scattering (SANS) instrument specifications</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Sample/">Sample</a></td>
-<td>A physical biological sample used in structural biology experiments</td>
-<td>no</td>
-</tr>
-<tr>
 <td><a href="../ExperimentRun/">ExperimentRun</a></td>
 <td>An experimental data collection session</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../CryoEMInstrument/">CryoEMInstrument</a></td>
-<td>Cryo-EM microscope specifications</td>
+<td><a href="../BeamlineInstrument/">BeamlineInstrument</a></td>
+<td>Multi-technique synchrotron beamline that supports multiple experimental meth...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1413,13 +1396,23 @@ Alias: additional_properties</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../SamplePreparation/">SamplePreparation</a></td>
-<td>A process that prepares a sample for imaging</td>
+<td><a href="../XRayInstrument/">XRayInstrument</a></td>
+<td>X-ray diffractometer or synchrotron beamline specifications</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../SmallMolecule/">SmallMolecule</a></td>
-<td>A small molecule as a chemical entity: a ligand, drug, substrate, cofactor, m...</td>
+<td><a href="../TiltSeriesAlignment/">TiltSeriesAlignment</a></td>
+<td>One alignment of a tilt series: the transforms that register its images to a ...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../WorkflowRun/">WorkflowRun</a></td>
+<td>A computational processing workflow execution</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../NucleicAcid/">NucleicAcid</a></td>
+<td>A nucleic acid as a molecular entity: one DNA, RNA or hybrid strand, with its...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1428,8 +1421,53 @@ Alias: additional_properties</p>
 <td>no</td>
 </tr>
 <tr>
+<td><a href="../TiltSeries/">TiltSeries</a></td>
+<td>One tilt series: the stack of images of one specimen area recorded over a ran...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SANSInstrument/">SANSInstrument</a></td>
+<td>Small-angle neutron scattering (SANS) instrument specifications</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../Instrument/">Instrument</a></td>
 <td>An instrument used to collect data</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../NMRInstrument/">NMRInstrument</a></td>
+<td>An NMR spectrometer</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SmallMolecule/">SmallMolecule</a></td>
+<td>A small molecule as a chemical entity: a ligand, drug, substrate, cofactor, m...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SamplePreparation/">SamplePreparation</a></td>
+<td>A process that prepares a sample for imaging</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../ProteinConstruct/">ProteinConstruct</a></td>
+<td>Detailed information about a protein construct including cloning and sequence...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../CryoEMInstrument/">CryoEMInstrument</a></td>
+<td>Cryo-EM microscope specifications</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Tomogram/">Tomogram</a></td>
+<td>A 3D volume reconstructed from an aligned tilt series</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SpatialAnnotation/">SpatialAnnotation</a></td>
+<td>A statement that objects of one kind were located in a tomogram: what they ar...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1488,6 +1526,9 @@ domain_of:
 - Instrument
 - ExperimentRun
 - WorkflowRun
+- TiltSeries
+- TiltSeriesAlignment
+- Tomogram
 - SpatialAnnotation
 range: TextValue
 multivalued: true

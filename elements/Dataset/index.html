@@ -313,6 +313,14 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/cryoet-portal-import/">
+<span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -1419,6 +1427,7 @@ attributes:
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_pdbx_database_status.recvd_initial_deposition_date
+    - cdp:Dataset.deposition_date
     rank: 1000
     domain_of:
     - Dataset
@@ -1427,6 +1436,8 @@ attributes:
     name: release_date
     description: Date the archive first made the dataset public (YYYY-MM-DD)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.release_date
     rank: 1000
     domain_of:
     - Dataset
@@ -1435,6 +1446,8 @@ attributes:
     name: last_revision_date
     description: Date of the archive's most recent revision of the dataset (YYYY-MM-DD)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.last_modified_date
     rank: 1000
     domain_of:
     - Dataset
@@ -1948,6 +1961,7 @@ attributes:
     from_schema: http://w3id.org/lambda/
     exact_mappings:
     - mmCIF:_pdbx_database_status.recvd_initial_deposition_date
+    - cdp:Dataset.deposition_date
     rank: 1000
     alias: deposition_date
     owner: Dataset
@@ -1958,6 +1972,8 @@ attributes:
     name: release_date
     description: Date the archive first made the dataset public (YYYY-MM-DD)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.release_date
     rank: 1000
     alias: release_date
     owner: Dataset
@@ -1968,6 +1984,8 @@ attributes:
     name: last_revision_date
     description: Date of the archive's most recent revision of the dataset (YYYY-MM-DD)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.last_modified_date
     rank: 1000
     alias: last_revision_date
     owner: Dataset

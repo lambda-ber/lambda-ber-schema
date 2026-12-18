@@ -313,6 +313,14 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/cryoet-portal-import/">
+<span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -680,6 +688,17 @@
 
 
 
+      Sample : condition
+
+
+
+
+
+        Sample --&gt; "0..1" OntologyTerm : condition
+        click OntologyTerm href "../OntologyTerm/"
+
+
+
       Sample : conformational_ensemble
 
 
@@ -713,17 +732,6 @@
 
 
         Sample --&gt; "0..1" OntologyTerm : development_stage
-        click OntologyTerm href "../OntologyTerm/"
-
-
-
-      Sample : disease
-
-
-
-
-
-        Sample --&gt; "0..1" OntologyTerm : disease
         click OntologyTerm href "../OntologyTerm/"
 
 
@@ -1032,9 +1040,9 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../disease/">disease</a></td>
+<td><a href="../condition/">condition</a></td>
 <td>0..1 <br/> <a href="../OntologyTerm/">OntologyTerm</a></td>
-<td>Disease or condition of the organism the sample was taken from, as a MONDO te...</td>
+<td>State of health of the organism or cells the sample was taken from: a disease...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -1314,6 +1322,8 @@ attributes:
     name: sample_type
     description: Coarse kind of sample, a one-word summary. The detail is in SampleComponent.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.sample_type
     rank: 1000
     domain_of:
     - Sample
@@ -1383,6 +1393,8 @@ attributes:
     description: Source organism for the sample (e.g., NCBITaxon:3702 for Arabidopsis
       thaliana)
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.organism_taxid
     rank: 1000
     domain_of:
     - Sample
@@ -1394,6 +1406,8 @@ attributes:
     name: anatomy
     description: Anatomical part or tissue (e.g., UBERON:0008945 for leaf)
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.tissue_id
     rank: 1000
     domain_of:
     - Sample
@@ -1402,6 +1416,8 @@ attributes:
     name: cell_type
     description: Cell type if applicable (e.g., CL:0000057 for fibroblast)
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.cell_type_id
     rank: 1000
     domain_of:
     - Sample
@@ -1415,6 +1431,8 @@ attributes:
     - This is the imaged material. The host used to express a recombinant protein
       is SamplePreparation.host_strain_or_cell_line.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.cell_strain_id
     rank: 1000
     domain_of:
     - Sample
@@ -1435,6 +1453,8 @@ attributes:
       already says what the sample is.'
     - Corresponds to cell_component on a Biohub CryoET Data Portal dataset.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.cell_component_id
     rank: 1000
     domain_of:
     - Sample
@@ -1444,15 +1464,26 @@ attributes:
     description: Developmental stage of the organism the sample was taken from (e.g.,
       an HsapDv or UBERON stage term).
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.development_stage_ontology_id
     rank: 1000
     domain_of:
     - Sample
     range: OntologyTerm
-  disease:
-    name: disease
-    description: Disease or condition of the organism the sample was taken from, as
-      a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).
+  condition:
+    name: condition
+    description: 'State of health of the organism or cells the sample was taken from:
+      a disease, as a MONDO term where one exists (MONDO:0004975 for Alzheimer disease),
+      or PATO:0000461 where the source says it was normal.'
+    comments:
+    - 'A value here does not by itself mean a disease. Leave it unset when the source
+      says nothing: unset means not stated, and PATO:0000461 means stated to be normal.'
+    - 'For a cell line taken from a tumour, this is the tumour''s disease. Treatments,
+      buffers and temperatures are not conditions in this sense: they belong in the
+      sample preparation, buffer_composition and storage_conditions.'
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.disease_ontology_id
     rank: 1000
     domain_of:
     - Sample
@@ -1730,6 +1761,8 @@ attributes:
     name: sample_type
     description: Coarse kind of sample, a one-word summary. The detail is in SampleComponent.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.sample_type
     rank: 1000
     alias: sample_type
     owner: Sample
@@ -1814,6 +1847,8 @@ attributes:
     description: Source organism for the sample (e.g., NCBITaxon:3702 for Arabidopsis
       thaliana)
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.organism_taxid
     rank: 1000
     alias: organism
     owner: Sample
@@ -1827,6 +1862,8 @@ attributes:
     name: anatomy
     description: Anatomical part or tissue (e.g., UBERON:0008945 for leaf)
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.tissue_id
     rank: 1000
     alias: anatomy
     owner: Sample
@@ -1837,6 +1874,8 @@ attributes:
     name: cell_type
     description: Cell type if applicable (e.g., CL:0000057 for fibroblast)
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.cell_type_id
     rank: 1000
     alias: cell_type
     owner: Sample
@@ -1852,6 +1891,8 @@ attributes:
     - This is the imaged material. The host used to express a recombinant protein
       is SamplePreparation.host_strain_or_cell_line.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Dataset.cell_strain_id
     rank: 1000
     alias: strain_or_cell_line
     owner: Sample
@@ -1874,6 +1915,8 @@ attributes:
       already says what the sample is.'
     - Corresponds to cell_component on a Biohub CryoET Data Portal dataset.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.cell_component_id
     rank: 1000
     alias: cellular_component
     owner: Sample
@@ -1885,19 +1928,30 @@ attributes:
     description: Developmental stage of the organism the sample was taken from (e.g.,
       an HsapDv or UBERON stage term).
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.development_stage_ontology_id
     rank: 1000
     alias: development_stage
     owner: Sample
     domain_of:
     - Sample
     range: OntologyTerm
-  disease:
-    name: disease
-    description: Disease or condition of the organism the sample was taken from, as
-      a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).
+  condition:
+    name: condition
+    description: 'State of health of the organism or cells the sample was taken from:
+      a disease, as a MONDO term where one exists (MONDO:0004975 for Alzheimer disease),
+      or PATO:0000461 where the source says it was normal.'
+    comments:
+    - 'A value here does not by itself mean a disease. Leave it unset when the source
+      says nothing: unset means not stated, and PATO:0000461 means stated to be normal.'
+    - 'For a cell line taken from a tumour, this is the tumour''s disease. Treatments,
+      buffers and temperatures are not conditions in this sense: they belong in the
+      sample preparation, buffer_composition and storage_conditions.'
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Dataset.disease_ontology_id
     rank: 1000
-    alias: disease
+    alias: condition
     owner: Sample
     domain_of:
     - Sample
@@ -2193,6 +2247,9 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
     - SpatialAnnotation
     - ResolutionShell
     range: QuantityValue
@@ -2219,6 +2276,9 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
     - SpatialAnnotation
     range: TextValue
     multivalued: true

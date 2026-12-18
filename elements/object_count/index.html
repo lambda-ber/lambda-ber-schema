@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1398,6 +1421,10 @@ Alias: object_count</p>
 <td>native</td>
 <td>lambda:object_count</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Annotation.object_count</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1411,6 +1438,8 @@ comments:
   as not counted rather than none found, so leave the field out instead of copying
   a 0 that comes with a mask.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Annotation.object_count
 rank: 1000
 alias: object_count
 owner: SpatialAnnotation

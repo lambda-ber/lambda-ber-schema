@@ -313,6 +313,14 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/cryoet-portal-import/">
+<span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -756,6 +764,10 @@
 <td>native</td>
 <td>lambda:TiltSeriesAlignmentParameters</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:PerSectionAlignmentParameters</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -776,6 +788,8 @@ comments:
 - The image the row describes is the Image2D with the same tilt_index whose tilt_series_id
   is the alignment's tilt series.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:PerSectionAlignmentParameters
 attributes:
   alignment_id:
     name: alignment_id
@@ -793,6 +807,8 @@ attributes:
     description: Zero-based position of the image in the tilt-series stack, as ordered
       in the stack file; the same numbering as Image2D.tilt_index
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionAlignmentParameters.z_index
     rank: 1000
     domain_of:
     - TiltSeriesAlignmentParameters
@@ -805,6 +821,8 @@ attributes:
     description: In-plane shift along x of this image, typically specified in Angstroms.
       Data providers may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionAlignmentParameters.x_offset
     rank: 1000
     domain_of:
     - TiltSeriesAlignmentParameters
@@ -815,6 +833,8 @@ attributes:
     description: In-plane shift along y of this image, typically specified in Angstroms.
       Data providers may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionAlignmentParameters.y_offset
     rank: 1000
     domain_of:
     - TiltSeriesAlignmentParameters
@@ -828,6 +848,8 @@ attributes:
       text calls it an angle in degrees. In TS_026 it encodes a rotation of about
       85 degrees, close to the tilt-axis angle, so it is not a small correction.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:PerSectionAlignmentParameters.in_plane_rotation
     rank: 1000
     domain_of:
     - TiltSeriesAlignmentParameters
@@ -839,6 +861,8 @@ attributes:
       degrees. Data providers may specify alternative units by including the unit
       in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionAlignmentParameters.volume_x_rotation
     rank: 1000
     domain_of:
     - TiltSeriesAlignmentParameters
@@ -854,6 +878,8 @@ attributes:
       is the nominal angle the microscope reported; this one belongs to the alignment,
       and tomograms reconstructed from different alignments may use different values.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionAlignmentParameters.tilt_angle
     rank: 1000
     domain_of:
     - TiltSeriesAlignmentParameters
@@ -878,6 +904,8 @@ comments:
 - The image the row describes is the Image2D with the same tilt_index whose tilt_series_id
   is the alignment's tilt series.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:PerSectionAlignmentParameters
 attributes:
   alignment_id:
     name: alignment_id
@@ -897,6 +925,8 @@ attributes:
     description: Zero-based position of the image in the tilt-series stack, as ordered
       in the stack file; the same numbering as Image2D.tilt_index
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionAlignmentParameters.z_index
     rank: 1000
     alias: tilt_index
     owner: TiltSeriesAlignmentParameters
@@ -911,6 +941,8 @@ attributes:
     description: In-plane shift along x of this image, typically specified in Angstroms.
       Data providers may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionAlignmentParameters.x_offset
     rank: 1000
     alias: x_offset
     owner: TiltSeriesAlignmentParameters
@@ -923,6 +955,8 @@ attributes:
     description: In-plane shift along y of this image, typically specified in Angstroms.
       Data providers may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionAlignmentParameters.y_offset
     rank: 1000
     alias: y_offset
     owner: TiltSeriesAlignmentParameters
@@ -938,6 +972,8 @@ attributes:
       text calls it an angle in degrees. In TS_026 it encodes a rotation of about
       85 degrees, close to the tilt-axis angle, so it is not a small correction.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:PerSectionAlignmentParameters.in_plane_rotation
     rank: 1000
     alias: in_plane_rotation
     owner: TiltSeriesAlignmentParameters
@@ -951,6 +987,8 @@ attributes:
       degrees. Data providers may specify alternative units by including the unit
       in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionAlignmentParameters.volume_x_rotation
     rank: 1000
     alias: volume_x_rotation
     owner: TiltSeriesAlignmentParameters
@@ -968,6 +1006,8 @@ attributes:
       is the nominal angle the microscope reported; this one belongs to the alignment,
       and tomograms reconstructed from different alignments may use different values.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionAlignmentParameters.tilt_angle
     rank: 1000
     alias: alignment_tilt_angle
     owner: TiltSeriesAlignmentParameters

@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1428,30 +1451,46 @@ permissible_values:
   point:
     text: point
     description: A list of positions
+    exact_mappings:
+    - cdp:annotation_file_shape_type_enum.Point
   oriented_point:
     text: oriented_point
     description: A list of positions, each with an orientation
+    exact_mappings:
+    - cdp:annotation_file_shape_type_enum.OrientedPoint
   segmentation_mask:
     text: segmentation_mask
     description: A volume marking which voxels belong to the object
+    exact_mappings:
+    - cdp:annotation_file_shape_type_enum.SegmentationMask
   instance_segmentation_mask:
     text: instance_segmentation_mask
     description: A volume in which each instance of the object has its own label
+    exact_mappings:
+    - cdp:annotation_file_shape_type_enum.InstanceSegmentationMask
   instance_segmentation:
     text: instance_segmentation
     description: A list of points, each labelled with the instance it belongs to
     comments:
     - The portal's description says a volume, but every file it has published for
       this shape is NDJSON; its volumes are instance_segmentation_mask.
+    close_mappings:
+    - cdp:annotation_file_shape_type_enum.InstanceSegmentation
   mesh:
     text: mesh
     description: A surface mesh
+    exact_mappings:
+    - cdp:annotation_file_shape_type_enum.Mesh
   global_caption:
     text: global_caption
     description: A text caption for the whole tomogram
+    exact_mappings:
+    - cdp:annotation_file_shape_type_enum.GlobalCaption
   annotation_caption:
     text: annotation_caption
     description: A text caption for each instance of another shape
+    exact_mappings:
+    - cdp:annotation_file_shape_type_enum.AnnotationCaption
 
 </code></pre>
 

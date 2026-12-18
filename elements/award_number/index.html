@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: award_number</p>
 <td>native</td>
 <td>lambda:award_number</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:DatasetFunding.grant_id</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1390,6 +1417,8 @@ description: Grant or award number, where the organization is a funder. Distinct
   Study.proposal_id, which is the facility's beamtime allocation rather than the funding
   that paid for the science.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:DatasetFunding.grant_id
 rank: 1000
 alias: award_number
 owner: StudyOrganizationAssociation

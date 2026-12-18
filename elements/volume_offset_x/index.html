@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1393,6 +1416,10 @@ Alias: volume_offset_x</p>
 <td>native</td>
 <td>lambda:volume_offset_x</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Alignment.volume_x_offset</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1405,6 +1432,8 @@ comments:
 - Corresponds to volume_x_offset (and _y, _z) on a portal Alignment, which describes
   it as relative to the canonical tomogram.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Alignment.volume_x_offset
 rank: 1000
 alias: volume_offset_x
 owner: TiltSeriesAlignment

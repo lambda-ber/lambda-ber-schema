@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1398,6 +1421,10 @@ Alias: binning_from_frames</p>
 <td>native</td>
 <td>lambda:binning_from_frames</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Tiltseries.binning_from_frames</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1410,6 +1437,8 @@ comments:
 - A float because the portal's is, but a factor below 1 would mean the stack was upsampled
   from the frames.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Tiltseries.binning_from_frames
 rank: 1000
 alias: binning_from_frames
 owner: TiltSeries

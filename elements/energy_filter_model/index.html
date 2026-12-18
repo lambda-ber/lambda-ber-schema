@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: energy_filter_model</p>
 <td>native</td>
 <td>lambda:energy_filter_model</td>
 </tr>
+<tr>
+<td>close</td>
+<td>cdp:Tiltseries.microscope_energy_filter</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1388,6 +1415,8 @@ Alias: energy_filter_model</p>
 <pre><code class="language-yaml">name: energy_filter_model
 description: Energy filter model
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Tiltseries.microscope_energy_filter
 rank: 1000
 alias: energy_filter_model
 owner: CryoEMInstrument

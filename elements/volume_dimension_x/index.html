@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1393,6 +1416,10 @@ Alias: volume_dimension_x</p>
 <td>native</td>
 <td>lambda:volume_dimension_x</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Alignment.volume_x_dimension</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1407,6 +1434,8 @@ comments:
   class text says voxels, but its fields and data are in Angstroms: TS_026''s 12940.8
   is its tomogram''s 960 voxels times 13.48 Angstroms.'
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Alignment.volume_x_dimension
 rank: 1000
 alias: volume_dimension_x
 owner: TiltSeriesAlignment

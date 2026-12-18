@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://lambda-ber.github.io/lambda-ber-schema/elements/disease/">
+        <link rel="canonical" href="https://lambda-ber.github.io/lambda-ber-schema/elements/condition/">
       
       
       
@@ -18,7 +18,7 @@
     
     
       
-        <title>Slot: disease - lambda-ber-schema</title>
+        <title>Slot: condition - lambda-ber-schema</title>
       
     
     
@@ -70,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-disease" class="md-skip">
+        <a href="#slot-condition" class="md-skip">
           Skip to content
         </a>
       
@@ -106,7 +106,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: disease
+              Slot: condition
             
           </span>
         </div>
@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1271,6 +1294,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comments
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       Identifier and Mapping Information
@@ -1331,10 +1363,10 @@
   
 
 
-<h1 id="slot-disease">Slot: disease</h1>
-<p><em>Disease or condition of the organism the sample was taken from, as a MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).</em></p>
-<p>URI: <a href="http://w3id.org/lambda/disease">lambda:disease</a>
-Alias: disease</p>
+<h1 id="slot-condition">Slot: condition</h1>
+<p><em>State of health of the organism or cells the sample was taken from: a disease, as a MONDO term where one exists (MONDO:0004975 for Alzheimer disease), or PATO:0000461 where the source says it was normal.</em></p>
+<p>URI: <a href="http://w3id.org/lambda/condition">lambda:condition</a>
+Alias: condition</p>
 <!-- no inheritance hierarchy -->
 
 <h2 id="applicable-classes">Applicable Classes</h2>
@@ -1358,6 +1390,11 @@ Alias: disease</p>
 <ul>
 <li>Range: <a href="../OntologyTerm/">OntologyTerm</a></li>
 </ul>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>A value here does not by itself mean a disease. Leave it unset when the source says nothing: unset means not stated, and PATO:0000461 means stated to be normal.</li>
+<li>For a cell line taken from a tumour, this is the tumour's disease. Treatments, buffers and temperatures are not conditions in this sense: they belong in the sample preparation, buffer_composition and storage_conditions.</li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -1374,23 +1411,36 @@ Alias: disease</p>
 <tbody>
 <tr>
 <td>self</td>
-<td>lambda:disease</td>
+<td>lambda:condition</td>
 </tr>
 <tr>
 <td>native</td>
-<td>lambda:disease</td>
+<td>lambda:condition</td>
+</tr>
+<tr>
+<td>exact</td>
+<td>cdp:Dataset.disease_ontology_id</td>
 </tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 
-<pre><code class="language-yaml">name: disease
-description: Disease or condition of the organism the sample was taken from, as a
-  MONDO term where one exists (e.g., MONDO:0004975 for Alzheimer disease).
+<pre><code class="language-yaml">name: condition
+description: 'State of health of the organism or cells the sample was taken from:
+  a disease, as a MONDO term where one exists (MONDO:0004975 for Alzheimer disease),
+  or PATO:0000461 where the source says it was normal.'
+comments:
+- 'A value here does not by itself mean a disease. Leave it unset when the source
+  says nothing: unset means not stated, and PATO:0000461 means stated to be normal.'
+- 'For a cell line taken from a tumour, this is the tumour''s disease. Treatments,
+  buffers and temperatures are not conditions in this sense: they belong in the sample
+  preparation, buffer_composition and storage_conditions.'
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Dataset.disease_ontology_id
 rank: 1000
-alias: disease
+alias: condition
 owner: Sample
 domain_of:
 - Sample

@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: release_date</p>
 <td>native</td>
 <td>lambda:release_date</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Dataset.release_date</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1388,6 +1415,8 @@ Alias: release_date</p>
 <pre><code class="language-yaml">name: release_date
 description: Date the archive first made the dataset public (YYYY-MM-DD)
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Dataset.release_date
 rank: 1000
 alias: release_date
 owner: Dataset

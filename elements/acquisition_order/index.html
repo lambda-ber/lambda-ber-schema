@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1348,13 +1371,18 @@ Alias: acquisition_order</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../Image2D/">Image2D</a></td>
-<td>A 2D image (micrograph, diffraction pattern)</td>
+<td><a href="../Micrograph/">Micrograph</a></td>
+<td>Motion-corrected micrograph derived from movie</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../FluorescenceImage/">FluorescenceImage</a></td>
-<td>Fluorescence microscopy image capturing specific molecular targets through fl...</td>
+<td><a href="../Movie/">Movie</a></td>
+<td>Raw cryo-EM movie with frame-by-frame metadata for motion correction</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Image2D/">Image2D</a></td>
+<td>A 2D image (micrograph, diffraction pattern)</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1363,18 +1391,13 @@ Alias: acquisition_order</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../Micrograph/">Micrograph</a></td>
-<td>Motion-corrected micrograph derived from movie</td>
+<td><a href="../FluorescenceImage/">FluorescenceImage</a></td>
+<td>Fluorescence microscopy image capturing specific molecular targets through fl...</td>
 <td>no</td>
 </tr>
 <tr>
 <td><a href="../OpticalImage/">OpticalImage</a></td>
 <td>Visible light optical microscopy or photography image</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Movie/">Movie</a></td>
-<td>Raw cryo-EM movie with frame-by-frame metadata for motion correction</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1410,6 +1433,10 @@ Alias: acquisition_order</p>
 <td>native</td>
 <td>lambda:acquisition_order</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Frame.acquisition_order</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1419,6 +1446,8 @@ Alias: acquisition_order</p>
 description: Position of this image in the order of acquisition within its tilt series,
   starting at 0 for the first image collected.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Frame.acquisition_order
 rank: 1000
 alias: acquisition_order
 owner: Image2D

@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: volume_offset_z</p>
 <td>native</td>
 <td>lambda:volume_offset_z</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Alignment.volume_z_offset</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1389,6 +1416,8 @@ Alias: volume_offset_z</p>
 description: Shift along z of the reconstruction volume, typically specified in Angstroms.
   Data providers may specify alternative units by including the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Alignment.volume_z_offset
 rank: 1000
 alias: volume_offset_z
 owner: TiltSeriesAlignment

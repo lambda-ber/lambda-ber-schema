@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: confidence_precision</p>
 <td>native</td>
 <td>lambda:confidence_precision</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Annotation.confidence_precision</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1390,6 +1417,8 @@ description: Share of the located objects that are truly the object, typically s
   as a percentage (0-100). Data providers may specify as a decimal fraction by including
   the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Annotation.confidence_precision
 rank: 1000
 alias: confidence_precision
 owner: SpatialAnnotation

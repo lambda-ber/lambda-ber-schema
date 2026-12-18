@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: protocol_description</p>
 <td>native</td>
 <td>lambda:protocol_description</td>
 </tr>
+<tr>
+<td>close</td>
+<td>cdp:Dataset.sample_preparation, cdp:Dataset.grid_preparation, cdp:Dataset.other_setup</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1388,6 +1415,10 @@ Alias: protocol_description</p>
 <pre><code class="language-yaml">name: protocol_description
 description: Detailed protocol description
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Dataset.sample_preparation
+- cdp:Dataset.grid_preparation
+- cdp:Dataset.other_setup
 rank: 1000
 alias: protocol_description
 owner: SamplePreparation

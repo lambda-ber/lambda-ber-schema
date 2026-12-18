@@ -313,6 +313,14 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/cryoet-portal-import/">
+<span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -987,6 +995,8 @@ attributes:
     name: dose
     description: Total electron dose in e-/Angstrom^2
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Frame.exposure_dose
     domain_of:
     - Image
     - Micrograph
@@ -1005,6 +1015,8 @@ attributes:
     description: Defocus U, typically specified in micrometers. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:PerSectionParameters.major_defocus
     rank: 1000
     domain_of:
     - Micrograph
@@ -1015,6 +1027,8 @@ attributes:
     description: Defocus V, typically specified in micrometers. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:PerSectionParameters.minor_defocus
     rank: 1000
     domain_of:
     - Micrograph
@@ -1025,6 +1039,8 @@ attributes:
     description: Astigmatism angle, typically specified in degrees. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.astigmatic_angle
     rank: 1000
     domain_of:
     - Micrograph
@@ -1035,6 +1051,8 @@ attributes:
     description: Resolution fit limit, typically specified in Angstroms. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.max_resolution
     rank: 1000
     domain_of:
     - Micrograph
@@ -1057,6 +1075,8 @@ attributes:
     comments:
     - Omit when no phase plate was used and the fit did not estimate a phase shift.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.phase_shift
     rank: 1000
     domain_of:
     - Micrograph
@@ -1076,6 +1096,8 @@ attributes:
     name: dose
     description: Total electron dose in e-/Angstrom^2
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Frame.exposure_dose
     alias: dose
     owner: Micrograph
     domain_of:
@@ -1098,6 +1120,8 @@ attributes:
     description: Defocus U, typically specified in micrometers. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:PerSectionParameters.major_defocus
     rank: 1000
     alias: defocus_u
     owner: Micrograph
@@ -1110,6 +1134,8 @@ attributes:
     description: Defocus V, typically specified in micrometers. Data providers may
       specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:PerSectionParameters.minor_defocus
     rank: 1000
     alias: defocus_v
     owner: Micrograph
@@ -1122,6 +1148,8 @@ attributes:
     description: Astigmatism angle, typically specified in degrees. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.astigmatic_angle
     rank: 1000
     alias: astigmatism_angle
     owner: Micrograph
@@ -1134,6 +1162,8 @@ attributes:
     description: Resolution fit limit, typically specified in Angstroms. Data providers
       may specify alternative units by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.max_resolution
     rank: 1000
     alias: resolution_fit_limit
     owner: Micrograph
@@ -1160,6 +1190,8 @@ attributes:
     comments:
     - Omit when no phase plate was used and the fit did not estimate a phase shift.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.phase_shift
     rank: 1000
     alias: phase_shift
     owner: Micrograph
@@ -1216,6 +1248,8 @@ attributes:
     - For a single-orientation acquisition at a fixed tilt, use ExperimentRun.stage_tilt
       instead.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.raw_angle
     rank: 1000
     alias: tilt_angle
     owner: Micrograph
@@ -1231,6 +1265,8 @@ attributes:
     - Use acquisition_order for the order in which the tilts were collected; in a
       dose-symmetric scheme the two differ.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:PerSectionParameters.z_index
     alias: tilt_index
     owner: Micrograph
     domain_of:
@@ -1243,6 +1279,8 @@ attributes:
     description: Position of this image in the order of acquisition within its tilt
       series, starting at 0 for the first image collected.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Frame.acquisition_order
     rank: 1000
     alias: acquisition_order
     owner: Micrograph
@@ -1262,6 +1300,8 @@ attributes:
     - Some sources report a cumulative dose that includes the current exposure; subtract
       the image's own dose when converting from them.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Frame.accumulated_dose
     rank: 1000
     alias: accumulated_dose
     owner: Micrograph

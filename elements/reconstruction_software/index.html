@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: reconstruction_software</p>
 <td>native</td>
 <td>lambda:reconstruction_software</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Tomogram.reconstruction_software</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1388,6 +1415,8 @@ Alias: reconstruction_software</p>
 <pre><code class="language-yaml">name: reconstruction_software
 description: Software used for reconstruction (e.g., IMOD, AreTomo)
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Tomogram.reconstruction_software
 rank: 1000
 alias: reconstruction_software
 owner: Tomogram

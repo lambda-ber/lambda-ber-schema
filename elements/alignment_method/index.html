@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: alignment_method</p>
 <td>native</td>
 <td>lambda:alignment_method</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Alignment.alignment_method</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1388,6 +1415,8 @@ Alias: alignment_method</p>
 <pre><code class="language-yaml">name: alignment_method
 description: What the alignment was computed from
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Alignment.alignment_method
 rank: 1000
 alias: alignment_method
 owner: TiltSeriesAlignment

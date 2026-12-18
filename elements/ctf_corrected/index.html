@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: ctf_corrected</p>
 <td>native</td>
 <td>lambda:ctf_corrected</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Tomogram.ctf_corrected</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1388,6 +1415,8 @@ Alias: ctf_corrected</p>
 <pre><code class="language-yaml">name: ctf_corrected
 description: Whether the tomogram was corrected for the contrast transfer function
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Tomogram.ctf_corrected
 rank: 1000
 alias: ctf_corrected
 owner: Tomogram

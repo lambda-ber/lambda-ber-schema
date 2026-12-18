@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: object_description</p>
 <td>native</td>
 <td>lambda:object_description</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Annotation.object_description</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1388,6 +1415,8 @@ Alias: object_description</p>
 <pre><code class="language-yaml">name: object_description
 description: Anything about the located objects that the name and state do not say
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Annotation.object_description
 rank: 1000
 alias: object_description
 owner: SpatialAnnotation

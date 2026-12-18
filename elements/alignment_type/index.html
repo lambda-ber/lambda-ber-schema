@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: alignment_type</p>
 <td>native</td>
 <td>lambda:alignment_type</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Alignment.alignment_type</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1389,6 +1416,8 @@ Alias: alignment_type</p>
 description: Whether only a rigid alignment of each image is available (global_alignment)
   or a non-rigid one too (local_alignment)
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Alignment.alignment_type
 rank: 1000
 alias: alignment_type
 owner: TiltSeriesAlignment

@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1332,18 +1355,8 @@ Alias: sample_id</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../StudySampleAssociation/">StudySampleAssociation</a></td>
-<td>M:N link between Study and Sample with role metadata</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../SampleNucleicAcidAssociation/">SampleNucleicAcidAssociation</a></td>
-<td>M:N link between Sample and NucleicAcid</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../SampleComponentInteraction/">SampleComponentInteraction</a></td>
-<td>A relationship between two components of one sample: this ligand binds that p...</td>
+<td><a href="../SampleComponent/">SampleComponent</a></td>
+<td>One constituent of one sample: a protein, a nucleic acid, a small molecule, a...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1352,8 +1365,18 @@ Alias: sample_id</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../SampleComponent/">SampleComponent</a></td>
-<td>One constituent of one sample: a protein, a nucleic acid, a small molecule, a...</td>
+<td><a href="../StudySampleAssociation/">StudySampleAssociation</a></td>
+<td>M:N link between Study and Sample with role metadata</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SamplePreparation/">SamplePreparation</a></td>
+<td>A process that prepares a sample for imaging</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SampleComponentInteraction/">SampleComponentInteraction</a></td>
+<td>A relationship between two components of one sample: this ligand binds that p...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1362,8 +1385,8 @@ Alias: sample_id</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../SamplePreparation/">SamplePreparation</a></td>
-<td>A process that prepares a sample for imaging</td>
+<td><a href="../SampleNucleicAcidAssociation/">SampleNucleicAcidAssociation</a></td>
+<td>M:N link between Sample and NucleicAcid</td>
 <td>no</td>
 </tr>
 </tbody>

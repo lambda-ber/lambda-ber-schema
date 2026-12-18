@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: method_type</p>
 <td>native</td>
 <td>lambda:method_type</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Annotation.method_type</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1388,6 +1415,8 @@ Alias: method_type</p>
 <pre><code class="language-yaml">name: method_type
 description: How far the annotation was made by hand or by software
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Annotation.method_type
 rank: 1000
 alias: method_type
 owner: SpatialAnnotation

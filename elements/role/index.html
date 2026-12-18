@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1332,33 +1355,8 @@ Alias: role</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../StudySampleAssociation/">StudySampleAssociation</a></td>
-<td>M:N link between Study and Sample with role metadata</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../ExperimentPersonAssociation/">ExperimentPersonAssociation</a></td>
-<td>M:N link between ExperimentRun and Person with role metadata - who actually c...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../SampleNucleicAcidAssociation/">SampleNucleicAcidAssociation</a></td>
-<td>M:N link between Sample and NucleicAcid</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../ExperimentInstrumentAssociation/">ExperimentInstrumentAssociation</a></td>
-<td>M:N link between ExperimentRun and Instrument</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../StudyOrganizationAssociation/">StudyOrganizationAssociation</a></td>
-<td>M:N link between Study and Organization with role metadata - the host institu...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../PersonOrganizationAssociation/">PersonOrganizationAssociation</a></td>
-<td>M:N link between Person and Organization with role metadata</td>
+<td><a href="../SampleComponent/">SampleComponent</a></td>
+<td>One constituent of one sample: a protein, a nucleic acid, a small molecule, a...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1367,18 +1365,18 @@ Alias: role</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../SampleComponent/">SampleComponent</a></td>
-<td>One constituent of one sample: a protein, a nucleic acid, a small molecule, a...</td>
+<td><a href="../StudySampleAssociation/">StudySampleAssociation</a></td>
+<td>M:N link between Study and Sample with role metadata</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../StudyPersonAssociation/">StudyPersonAssociation</a></td>
-<td>M:N link between Study and Person with role metadata</td>
+<td><a href="../ExperimentInstrumentAssociation/">ExperimentInstrumentAssociation</a></td>
+<td>M:N link between ExperimentRun and Instrument</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../WorkflowPersonAssociation/">WorkflowPersonAssociation</a></td>
-<td>M:N link between WorkflowRun and Person with role metadata - who ran the proc...</td>
+<td><a href="../PersonOrganizationAssociation/">PersonOrganizationAssociation</a></td>
+<td>M:N link between Person and Organization with role metadata</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1387,8 +1385,33 @@ Alias: role</p>
 <td>no</td>
 </tr>
 <tr>
+<td><a href="../ExperimentPersonAssociation/">ExperimentPersonAssociation</a></td>
+<td>M:N link between ExperimentRun and Person with role metadata - who actually c...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../WorkflowPersonAssociation/">WorkflowPersonAssociation</a></td>
+<td>M:N link between WorkflowRun and Person with role metadata - who ran the proc...</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../SpatialAnnotationPersonAssociation/">SpatialAnnotationPersonAssociation</a></td>
 <td>M:N link between SpatialAnnotation and Person with role metadata - who made t...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../StudyOrganizationAssociation/">StudyOrganizationAssociation</a></td>
+<td>M:N link between Study and Organization with role metadata - the host institu...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../StudyPersonAssociation/">StudyPersonAssociation</a></td>
+<td>M:N link between Study and Person with role metadata</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SampleNucleicAcidAssociation/">SampleNucleicAcidAssociation</a></td>
+<td>M:N link between Sample and NucleicAcid</td>
 <td>no</td>
 </tr>
 </tbody>

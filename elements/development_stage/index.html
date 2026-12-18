@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: development_stage</p>
 <td>native</td>
 <td>lambda:development_stage</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Dataset.development_stage_ontology_id</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1389,6 +1416,8 @@ Alias: development_stage</p>
 description: Developmental stage of the organism the sample was taken from (e.g.,
   an HsapDv or UBERON stage term).
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Dataset.development_stage_ontology_id
 rank: 1000
 alias: development_stage
 owner: Sample

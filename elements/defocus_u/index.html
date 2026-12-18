@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: defocus_u</p>
 <td>native</td>
 <td>lambda:defocus_u</td>
 </tr>
+<tr>
+<td>close</td>
+<td>cdp:PerSectionParameters.major_defocus</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1389,6 +1416,8 @@ Alias: defocus_u</p>
 description: Defocus U, typically specified in micrometers. Data providers may specify
   alternative units by including the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:PerSectionParameters.major_defocus
 rank: 1000
 alias: defocus_u
 owner: Micrograph

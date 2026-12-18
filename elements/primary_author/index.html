@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1271,35 +1294,11 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#comments" class="md-nav__link">
-    <span class="md-ellipsis">
-      Comments
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       Identifier and Mapping Information
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      Schema Source
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1341,7 +1340,6 @@
 
 
 <h1 id="slot-primary_author">Slot: primary_author</h1>
-<p><em>Whether this person is one of the main people who made the annotation</em></p>
 <p>URI: <a href="http://w3id.org/lambda/primary_author">lambda:primary_author</a>
 Alias: primary_author</p>
 <!-- no inheritance hierarchy -->
@@ -1361,21 +1359,18 @@ Alias: primary_author</p>
 <td>M:N link between SpatialAnnotation and Person with role metadata - who made t...</td>
 <td>no</td>
 </tr>
+<tr>
+<td><a href="../StudyPersonAssociation/">StudyPersonAssociation</a></td>
+<td>M:N link between Study and Person with role metadata</td>
+<td>no</td>
+</tr>
 </tbody>
 </table>
 <h2 id="properties">Properties</h2>
 <ul>
-<li>Range: <a href="../Boolean/">Boolean</a></li>
-</ul>
-<h2 id="comments">Comments</h2>
-<ul>
-<li>Corresponds to the portal's primary_author_status. Not the same as author_position 1: some portal annotations name eight primary authors.</li>
+<li>Range: <a href="../String/">String</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: http://w3id.org/lambda/</li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -1399,17 +1394,11 @@ Alias: primary_author</p>
 <details>
 
 <pre><code class="language-yaml">name: primary_author
-description: Whether this person is one of the main people who made the annotation
-comments:
-- 'Corresponds to the portal''s primary_author_status. Not the same as author_position
-  1: some portal annotations name eight primary authors.'
-from_schema: http://w3id.org/lambda/
-rank: 1000
 alias: primary_author
-owner: SpatialAnnotationPersonAssociation
 domain_of:
+- StudyPersonAssociation
 - SpatialAnnotationPersonAssociation
-range: boolean
+range: string
 
 </code></pre>
 

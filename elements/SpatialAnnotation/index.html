@@ -313,6 +313,14 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../examples/cryoet-portal-import/">
+<span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -922,6 +930,10 @@
 <td>native</td>
 <td>lambda:SpatialAnnotation</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Annotation</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -944,6 +956,8 @@ comments:
   or function, and must not be copied into ProteinAnnotation. Assertions about a protein
   are made there, on their own evidence.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Annotation
 is_a: NamedThing
 slots:
 - additional_metrics
@@ -961,6 +975,8 @@ attributes:
       becomes uniprot:P03630, and PDB-7BLG becomes pdb:7BLG. Where the source''s own
       spelling has to be kept, put it in additional_properties.'
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Annotation.object_id
     rank: 1000
     domain_of:
     - SpatialAnnotation
@@ -971,6 +987,8 @@ attributes:
     description: Name of the kind of object located, as the annotator gave it (e.g.,
       cytosolic ribosome, membrane, microtubule)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.object_name
     rank: 1000
     domain_of:
     - SpatialAnnotation
@@ -981,6 +999,8 @@ attributes:
     description: Anything about the located objects that the name and state do not
       say
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.object_description
     rank: 1000
     domain_of:
     - SpatialAnnotation
@@ -990,6 +1010,8 @@ attributes:
     description: State of the located objects, where the annotation distinguishes
       one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.object_state
     rank: 1000
     domain_of:
     - SpatialAnnotation
@@ -1003,6 +1025,8 @@ attributes:
       as not counted rather than none found, so leave the field out instead of copying
       a 0 that comes with a mask.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.object_count
     rank: 1000
     domain_of:
     - SpatialAnnotation
@@ -1025,6 +1049,8 @@ attributes:
     name: method_type
     description: How far the annotation was made by hand or by software
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.method_type
     rank: 1000
     domain_of:
     - SpatialAnnotation
@@ -1034,6 +1060,8 @@ attributes:
     description: How the annotation was made, in words (e.g., template matching followed
       by visual filtering)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.annotation_method
     rank: 1000
     domain_of:
     - SpatialAnnotation
@@ -1042,6 +1070,8 @@ attributes:
     name: software_name
     description: Software used to make the annotation
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.annotation_software
     domain_of:
     - WorkflowRun
     - TiltSeriesAlignment
@@ -1080,6 +1110,8 @@ attributes:
     name: ground_truth_status
     description: Whether the annotator considers this annotation ground truth
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.ground_truth_status
     rank: 1000
     domain_of:
     - SpatialAnnotation
@@ -1090,6 +1122,8 @@ attributes:
       specified as a percentage (0-100). Data providers may specify as a decimal fraction
       by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.confidence_precision
     rank: 1000
     domain_of:
     - SpatialAnnotation
@@ -1101,6 +1135,8 @@ attributes:
       as a percentage (0-100). Data providers may specify as a decimal fraction by
       including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.confidence_recall
     rank: 1000
     domain_of:
     - SpatialAnnotation
@@ -1114,6 +1150,8 @@ attributes:
     - The portal defines this as a filename, but its published values are text such
       as "author estimation".
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.ground_truth_used
     rank: 1000
     domain_of:
     - SpatialAnnotation
@@ -1147,6 +1185,8 @@ comments:
   or function, and must not be copied into ProteinAnnotation. Assertions about a protein
   are made there, on their own evidence.
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Annotation
 is_a: NamedThing
 attributes:
   annotated_object:
@@ -1161,6 +1201,8 @@ attributes:
       becomes uniprot:P03630, and PDB-7BLG becomes pdb:7BLG. Where the source''s own
       spelling has to be kept, put it in additional_properties.'
     from_schema: http://w3id.org/lambda/
+    close_mappings:
+    - cdp:Annotation.object_id
     rank: 1000
     alias: annotated_object
     owner: SpatialAnnotation
@@ -1173,6 +1215,8 @@ attributes:
     description: Name of the kind of object located, as the annotator gave it (e.g.,
       cytosolic ribosome, membrane, microtubule)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.object_name
     rank: 1000
     alias: object_name
     owner: SpatialAnnotation
@@ -1185,6 +1229,8 @@ attributes:
     description: Anything about the located objects that the name and state do not
       say
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.object_description
     rank: 1000
     alias: object_description
     owner: SpatialAnnotation
@@ -1196,6 +1242,8 @@ attributes:
     description: State of the located objects, where the annotation distinguishes
       one (e.g., apo, dimeric, 96 nm repeat, limiting membrane)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.object_state
     rank: 1000
     alias: object_state
     owner: SpatialAnnotation
@@ -1211,6 +1259,8 @@ attributes:
       as not counted rather than none found, so leave the field out instead of copying
       a 0 that comes with a mask.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.object_count
     rank: 1000
     alias: object_count
     owner: SpatialAnnotation
@@ -1237,6 +1287,8 @@ attributes:
     name: method_type
     description: How far the annotation was made by hand or by software
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.method_type
     rank: 1000
     alias: method_type
     owner: SpatialAnnotation
@@ -1248,6 +1300,8 @@ attributes:
     description: How the annotation was made, in words (e.g., template matching followed
       by visual filtering)
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.annotation_method
     rank: 1000
     alias: method_description
     owner: SpatialAnnotation
@@ -1258,6 +1312,8 @@ attributes:
     name: software_name
     description: Software used to make the annotation
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.annotation_software
     alias: software_name
     owner: SpatialAnnotation
     domain_of:
@@ -1302,6 +1358,8 @@ attributes:
     name: ground_truth_status
     description: Whether the annotator considers this annotation ground truth
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.ground_truth_status
     rank: 1000
     alias: ground_truth_status
     owner: SpatialAnnotation
@@ -1314,6 +1372,8 @@ attributes:
       specified as a percentage (0-100). Data providers may specify as a decimal fraction
       by including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.confidence_precision
     rank: 1000
     alias: confidence_precision
     owner: SpatialAnnotation
@@ -1327,6 +1387,8 @@ attributes:
       as a percentage (0-100). Data providers may specify as a decimal fraction by
       including the unit in the QuantityValue.
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.confidence_recall
     rank: 1000
     alias: confidence_recall
     owner: SpatialAnnotation
@@ -1342,6 +1404,8 @@ attributes:
     - The portal defines this as a filename, but its published values are text such
       as "author estimation".
     from_schema: http://w3id.org/lambda/
+    exact_mappings:
+    - cdp:Annotation.ground_truth_used
     rank: 1000
     alias: ground_truth_used
     owner: SpatialAnnotation
@@ -1380,6 +1444,9 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
     - SpatialAnnotation
     - ResolutionShell
     range: QuantityValue
@@ -1406,6 +1473,9 @@ attributes:
     - Instrument
     - ExperimentRun
     - WorkflowRun
+    - TiltSeries
+    - TiltSeriesAlignment
+    - Tomogram
     - SpatialAnnotation
     range: TextValue
     multivalued: true

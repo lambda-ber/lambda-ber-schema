@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1348,13 +1371,13 @@ Alias: voxel_size</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../Tomogram/">Tomogram</a></td>
-<td>A 3D volume reconstructed from an aligned tilt series</td>
+<td><a href="../Image3D/">Image3D</a></td>
+<td>A 3D volume or tomogram</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../Image3D/">Image3D</a></td>
-<td>A 3D volume or tomogram</td>
+<td><a href="../Tomogram/">Tomogram</a></td>
+<td>A 3D volume reconstructed from an aligned tilt series</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1385,6 +1408,10 @@ Alias: voxel_size</p>
 <td>native</td>
 <td>lambda:voxel_size</td>
 </tr>
+<tr>
+<td>close</td>
+<td>cdp:Tomogram.voxel_spacing</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1394,6 +1421,8 @@ Alias: voxel_size</p>
 description: Voxel size, typically specified in Angstroms. Data providers may specify
   alternative units by including the unit in the QuantityValue.
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Tomogram.voxel_spacing
 rank: 1000
 alias: voxel_size
 owner: Image3D

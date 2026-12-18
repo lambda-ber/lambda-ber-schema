@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1385,19 +1408,29 @@ permissible_values:
   wbp:
     text: wbp
     description: Weighted back-projection
+    exact_mappings:
+    - cdp:tomogram_reconstruction_method_enum.WBP
   sart:
     text: sart
     description: Simultaneous algebraic reconstruction technique
+    exact_mappings:
+    - cdp:tomogram_reconstruction_method_enum.SART
   sirt:
     text: sirt
     description: Simultaneous iterative reconstruction technique
+    exact_mappings:
+    - cdp:tomogram_reconstruction_method_enum.SIRT
   fourier_space:
     text: fourier_space
     description: Fourier-space reconstruction
+    exact_mappings:
+    - cdp:tomogram_reconstruction_method_enum.Fourier%20Space
   unknown:
     text: unknown
     description: The source states that the method is not known; leave the field unset
       when the source says nothing
+    exact_mappings:
+    - cdp:tomogram_reconstruction_method_enum.Unknown
 
 </code></pre>
 

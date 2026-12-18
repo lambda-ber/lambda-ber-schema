@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1380,6 +1403,10 @@ Alias: run_name</p>
 <td>native</td>
 <td>lambda:run_name</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Run.name</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1389,6 +1416,8 @@ Alias: run_name</p>
 description: Name the source gives the imaging location or run this tilt series belongs
   to, such as a portal run name (e.g., TS_026)
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Run.name
 rank: 1000
 alias: run_name
 owner: TiltSeries

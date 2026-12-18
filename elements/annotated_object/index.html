@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1399,6 +1422,10 @@ Alias: annotated_object</p>
 <td>native</td>
 <td>lambda:annotated_object</td>
 </tr>
+<tr>
+<td>close</td>
+<td>cdp:Annotation.object_id</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1415,6 +1442,8 @@ comments:
   becomes uniprot:P03630, and PDB-7BLG becomes pdb:7BLG. Where the source''s own spelling
   has to be kept, put it in additional_properties.'
 from_schema: http://w3id.org/lambda/
+close_mappings:
+- cdp:Annotation.object_id
 rank: 1000
 alias: annotated_object
 owner: SpatialAnnotation

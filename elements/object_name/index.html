@@ -763,6 +763,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/cryoet-portal-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CryoET Data Portal Import
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1385,6 +1408,10 @@ Alias: object_name</p>
 <td>native</td>
 <td>lambda:object_name</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>cdp:Annotation.object_name</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1394,6 +1421,8 @@ Alias: object_name</p>
 description: Name of the kind of object located, as the annotator gave it (e.g., cytosolic
   ribosome, membrane, microtubule)
 from_schema: http://w3id.org/lambda/
+exact_mappings:
+- cdp:Annotation.object_name
 rank: 1000
 alias: object_name
 owner: SpatialAnnotation
